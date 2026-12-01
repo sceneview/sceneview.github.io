@@ -3528,44 +3528,44 @@ The callback is delivered on IO, but you must marshal any Filament calls back to
 </div>
 <hr />
 <h2 id="resource-lifecycle">Resource lifecycle<a class="headerlink" href="#resource-lifecycle" title="Permanent link">&para;</a></h2>
-<p>SceneView ties every Filament resource to Compose's lifecycle through <code>remember</code> +
-<code>DisposableEffect</code>, following a consistent pattern:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>remember { create resource }  →  DisposableEffect { onDispose { destroy resource } }
-</span></code></pre></div>
+<p>The Android engine and resource helpers below register a <code>RememberObserver</code> when they
+acquire a resource during composition. Compose calls <code>onForgotten</code> on removal or
+<code>onAbandoned</code> if it discards the composition before applying its effects. Both callbacks run
+the resource's cleanup.</p>
 <h3 id="engine-and-loaders">Engine and loaders<a class="headerlink" href="#engine-and-loaders" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th>Resource</th>
 <th>Created by</th>
-<th>Destroyed by</th>
+<th>Cleanup</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>Engine</code> + EGL context</td>
+<td>Engine and EGL context</td>
 <td><code>rememberEngine()</code></td>
-<td><code>DisposableEffect.onDispose</code> calls <code>engine.safeDestroy()</code> + <code>eglContext.destroy()</code></td>
+<td>Releases the composition's reference. The default engine stays alive for reuse. A custom engine and its context are destroyed once the backend is idle.</td>
 </tr>
 <tr>
-<td><code>ModelLoader</code></td>
+<td>Model loader</td>
 <td><code>rememberModelLoader(engine)</code></td>
-<td><code>DisposableEffect.onDispose</code> destroys <code>AssetLoader</code>, <code>ResourceLoader</code>, <code>MaterialProvider</code></td>
+<td>Releases models and gltfio resources after pending loads settle.</td>
 </tr>
 <tr>
-<td><code>MaterialLoader</code></td>
+<td>Material loader</td>
 <td><code>rememberMaterialLoader(engine)</code></td>
-<td><code>DisposableEffect.onDispose</code></td>
+<td>Cancels pending loads and destroys owned material instances and materials.</td>
 </tr>
 <tr>
-<td><code>EnvironmentLoader</code></td>
+<td>Environment loader</td>
 <td><code>rememberEnvironmentLoader(engine)</code></td>
-<td><code>DisposableEffect.onDispose</code></td>
+<td>Releases environments and defers GPU prefilter teardown until the backend is idle.</td>
 </tr>
 <tr>
-<td><code>Renderer</code>, <code>View</code>, <code>Scene</code></td>
-<td><code>rememberRenderer()</code>, <code>rememberView()</code>, <code>rememberScene()</code></td>
-<td><code>DisposableEffect.onDispose</code></td>
+<td>Renderer, view, scene</td>
+<td><code>rememberRenderer(engine)</code>, <code>rememberView(engine)</code>, <code>rememberScene(engine)</code></td>
+<td>Releases the renderer once the backend is idle, destroys the view with its SDK color grading, and destroys the scene.</td>
 </tr>
 </tbody>
 </table>
@@ -3588,22 +3588,22 @@ registered models when the loader itself is disposed.</p>
 <hr />
 <h2 id="scene-rendering-pipeline">Scene rendering pipeline<a class="headerlink" href="#scene-rendering-pipeline" title="Permanent link">&para;</a></h2>
 <p>Every frame follows this sequence:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a> 1.  Compose recomposition
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>     └─ keyed DisposableEffect / SideEffect pushes changed node properties to Filament entities
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a> 2.  Choreographer frame callback (withFrameNanos)
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>     ├─ modelLoader.updateLoad()         ← finishes async resource loads
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>     ├─ node.onFrame(frameTimeNanos)     ← per-node frame tick (animations, etc.)
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>     ├─ CameraManipulator.update()       ← orbit/pan/zoom from gestures
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>     │   └─ cameraNode.transform = ...   ← updates Filament camera transform
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>     ├─ onFrame callback                 ← user-supplied per-frame hook
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>     └─ renderer.beginFrame / render / endFrame
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>         └─ Filament PBR pipeline:
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>             ├─ Shadow map passes
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>             ├─ Color pass (PBR shading, IBL, fog)
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>             └─ Post-processing (tone mapping, FXAA, bloom)
-</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a> 3.  Result composited onto SurfaceView or TextureView
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a> 1.  Compose recomposition
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>     └─ keyed DisposableEffect / SideEffect pushes changed node properties to Filament entities
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a> 2.  Choreographer frame callback (withFrameNanos)
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>     ├─ modelLoader.updateLoad()         ← finishes async resource loads
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>     ├─ node.onFrame(frameTimeNanos)     ← per-node frame tick (animations, etc.)
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>     ├─ CameraManipulator.update()       ← orbit/pan/zoom from gestures
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>     │   └─ cameraNode.transform = ...   ← updates Filament camera transform
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>     ├─ onFrame callback                 ← user-supplied per-frame hook
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>     └─ renderer.beginFrame / render / endFrame
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>         └─ Filament PBR pipeline:
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>             ├─ Shadow map passes
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>             ├─ Color pass (PBR shading, IBL, fog)
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>             └─ Post-processing (tone mapping, FXAA, bloom)
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a> 3.  Result composited onto SurfaceView or TextureView
 </span></code></pre></div>
 <p>For AR scenes (<code>ARScene</code>), step 2 additionally:</p>
 <ul>
@@ -3616,20 +3616,20 @@ registered models when the loader itself is disposed.</p>
 <hr />
 <h2 id="module-boundaries">Module boundaries<a class="headerlink" href="#module-boundaries" title="Permanent link">&para;</a></h2>
 <p>SceneView is split into two Gradle modules with a strict dependency direction:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a> ┌─────────────────────┐         ┌─────────────────────────┐
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a> │     sceneview/       │◀────────│     arsceneview/         │
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a> │                     │ depends │                         │
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a> │  Scene              │   on    │  ARScene                │
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a> │  SceneScope         │         │  ARSceneScope           │
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a> │  SceneNodeManager   │         │  ARCameraNode           │
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a> │  Node, ModelNode,   │         │  AnchorNode, PoseNode,  │
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a> │  LightNode, ...     │         │  AugmentedImageNode,    │
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a> │  ModelLoader        │         │  TrackableNode, ...     │
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a> │  Engine utilities   │         │  ArSession, ARCameraStream│
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a> │  CollisionSystem    │         │  LightEstimator         │
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a> │  CameraManipulator  │         │  PlaneRenderer          │
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a> └─────────────────────┘         └─────────────────────────┘
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    No ARCore dependency             Depends on ARCore SDK
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a> ┌─────────────────────┐         ┌─────────────────────────┐
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a> │     sceneview/       │◀────────│     arsceneview/         │
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a> │                     │ depends │                         │
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a> │  Scene              │   on    │  ARScene                │
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a> │  SceneScope         │         │  ARSceneScope           │
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a> │  SceneNodeManager   │         │  ARCameraNode           │
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a> │  Node, ModelNode,   │         │  AnchorNode, PoseNode,  │
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a> │  LightNode, ...     │         │  AugmentedImageNode,    │
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a> │  ModelLoader        │         │  TrackableNode, ...     │
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a> │  Engine utilities   │         │  ArSession, ARCameraStream│
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a> │  CollisionSystem    │         │  LightEstimator         │
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a> │  CameraManipulator  │         │  PlaneRenderer          │
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a> └─────────────────────┘         └─────────────────────────┘
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    No ARCore dependency             Depends on ARCore SDK
 </span></code></pre></div>
 <h3 id="sceneview-pure-3d"><code>sceneview/</code> -- pure 3D<a class="headerlink" href="#sceneview-pure-3d" title="Permanent link">&para;</a></h3>
 <p>Contains everything needed for 3D rendering without AR: the <code>Scene</code> composable,
@@ -3663,16 +3663,16 @@ child blocks.</p>
 <h2 id="apple-platforms-ios-macos-visionos">Apple platforms (iOS, macOS, visionOS)<a class="headerlink" href="#apple-platforms-ios-macos-visionos" title="Permanent link">&para;</a></h2>
 <p>The Apple side (<code>SceneViewSwift/</code>) follows the same declarative philosophy but uses
 <strong>RealityKit</strong> instead of Filament, and <strong>SwiftUI</strong> instead of Jetpack Compose.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a> ┌──────────────────────────────────────────────────┐
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a> │        Your App (Swift / SwiftUI)                 │
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a> ├──────────────────────────────────────────────────┤
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a> │   SceneViewSwift (SceneView, ARSceneView, nodes)  │
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a> ├──────────────────────────────────────────────────┤
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a> │        Apple RealityKit  (PBR rendering, Metal)   │
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a> ├──────────────────────────────────────────────────┤
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a> │     ARKit  (motion tracking, plane detection)     │
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a> │          ↑ only present on iOS                    │
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a> └──────────────────────────────────────────────────┘
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a> ┌──────────────────────────────────────────────────┐
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a> │        Your App (Swift / SwiftUI)                 │
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a> ├──────────────────────────────────────────────────┤
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a> │   SceneViewSwift (SceneView, ARSceneView, nodes)  │
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a> ├──────────────────────────────────────────────────┤
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a> │        Apple RealityKit  (PBR rendering, Metal)   │
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a> ├──────────────────────────────────────────────────┤
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a> │     ARKit  (motion tracking, plane detection)     │
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a> │          ↑ only present on iOS                    │
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a> └──────────────────────────────────────────────────┘
 </span></code></pre></div>
 <table>
 <thead>
