@@ -17,7 +17,7 @@ entities. Its API was inspected in 4.76.0; it has not been verified on a headset
 
 ## Shared content and mobile hosts
 
-Use `implementation("io.github.sceneview:arsceneview:4.76.0")`, which includes
+Use `implementation("io.github.sceneview:arsceneview:4.79.0")`, which includes
 3D. Follow the [Android setup](../quickstart.md) for the toolchain and AR
 manifest. Put a GLB at `app/src/main/assets/models/model.glb`.
 
@@ -67,13 +67,13 @@ fun MobileArInspection(modelPath: String = "models/model.glb") {
 `NodeScope` and `ARSceneScope` inherit `SceneScope`, so the same extension can
 run at the root or under an anchor. Each call owns its own model instance; do
 not attach one instance to multiple nodes. This is a 25 cm inspection model.
-For authored dimensions and grounding, use the [real-size placement recipe](native-ar-product-placement.md).
+For authored dimensions and grounding, use the [real-size placement recipe](/docs/codelabs/codelab-ar-compose/#real-size-product-placement).
 
 ## Optional Jetpack XR adapter
 
 `arsceneview/build.gradle` declares the XR artifact as `compileOnly`. Phone-only
 apps do not receive it transitively. In the **XR app module or XR build variant**,
-add the same pin used by this tree:
+add the version SceneView is built against:
 
 ```kotlin
 implementation("androidx.xr.arcore:arcore:1.1.0-alpha02")

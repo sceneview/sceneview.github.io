@@ -3,20 +3,22 @@
 <html lang="en" class="no-js">
   <head>
     
+  
+    
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Complete API reference for SceneView's 48+ node types, composables, resource loading, camera controls, gestures, and AR features on Android.">
+        <meta name="description" content="Complete API reference for SceneView's composable node types, composables, resource loading, camera controls, gestures, and AR features on Android.">
       
       
       
-        <link rel="canonical" href="https://sceneview.github.io/docs/cheatsheet/">
+        <link rel="canonical" href="https://sceneview.dev/docs/cheatsheet/">
       
       
         <link rel="prev" href="../platforms/">
       
       
-        <link rel="next" href="../cheatsheet-ios/">
+        <link rel="next" href="../nodes/">
       
       
         
@@ -25,6 +27,8 @@
       <link rel="icon" href="../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
+  
+
     
       
         <title>API Cheatsheet — SceneView Android - SceneView</title>
@@ -44,6 +48,12 @@
       
     
     
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
@@ -66,22 +76,23 @@
     
     
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.github.io/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Complete API reference for SceneView\u0027s 48+ node types, composables, resource loading, camera controls, gestures, and AR features on Android.", "headline": "API Cheatsheet \u2014 SceneView Android", "inLanguage": "en", "url": "https://sceneview.github.io/docs/cheatsheet/"}]}</script>
+  <script src="/assets/theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Complete API reference for SceneView\u0027s composable node types, composables, resource loading, camera controls, gestures, and AR features on Android.", "headline": "API Cheatsheet \u2014 SceneView Android", "inLanguage": "en", "url": "https://sceneview.dev/docs/cheatsheet/"}]}</script>
 
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="API Cheatsheet — SceneView Android - SceneView" />
-<meta property="og:description" content="Complete API reference for SceneView's 48+ node types, composables, resource loading, camera controls, gestures, and AR features on Android." />
-<meta property="og:image" content="https://sceneview.github.io/docs/assets/images/social/cheatsheet.png" />
+<meta property="og:description" content="Complete API reference for SceneView's composable node types, composables, resource loading, camera controls, gestures, and AR features on Android." />
+<meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/cheatsheet.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:url" content="https://sceneview.github.io/docs/cheatsheet/" />
+<meta property="og:url" content="https://sceneview.dev/docs/cheatsheet/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="API Cheatsheet — SceneView Android - SceneView" />
-<meta property="twitter:description" content="Complete API reference for SceneView's 48+ node types, composables, resource loading, camera controls, gestures, and AR features on Android." />
-<meta property="twitter:image" content="https://sceneview.github.io/docs/assets/images/social/cheatsheet.png" />
-  <link rel="alternate" type="text/markdown" href="https://sceneview.github.io/docs/cheatsheet.md">
+<meta property="twitter:description" content="Complete API reference for SceneView's composable node types, composables, resource loading, camera controls, gestures, and AR features on Android." />
+<meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/cheatsheet.png" />
+  <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/cheatsheet.md">
 </head>
   
   
@@ -111,76 +122,22 @@
     </div>
     
     
-      
+      <header class="masthead" data-md-component="header">
+<div class="nav-shell">
+<a class="brand" href="/" aria-label="SceneView home"><svg class="mark" viewBox="27 22 54 61" aria-hidden="true"><polygon points="54,24.5 77,37.8 54,51.1 31,37.8" fill="currentColor"/><polygon points="29.7,40.3 52.7,53.6 52.7,80.2 29.7,66.9" fill="currentColor" opacity=".62"/><polygon points="78.3,40.3 78.3,66.9 55.3,80.2 55.3,53.6" fill="currentColor" opacity=".3"/></svg><span>SceneView</span></a>
+<button class="theme-button nav-toggle" type="button" aria-label="Open main navigation" aria-expanded="false">Menu</button>
+<nav aria-label="Main navigation">
+<a href="/">Home</a>
+<a href="/playground.html">Playground</a>
+<a href="/docs/" aria-current="page">Docs</a>
+<a href="/production.html">Production</a>
+<a href="/sponsors.html">Sponsors</a></nav>
+<a class="header-github" data-github href="https://github.com/sceneview/sceneview" aria-label="SceneView on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.54 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.3-2.63 5.25-5.13 5.53.4.35.76 1.03.76 2.08v3.09c0 .3.21.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span data-github-stars>1.4k</span></a>
+<button class="theme-button" id="theme-toggle" type="button" aria-label="Switch color theme"><span aria-hidden="true">◐</span></button></div></header>
+<div class="docs-tools" aria-label="Documentation tools"><button class="theme-button docs-drawer" type="button" data-docs-toggle="__drawer" aria-label="Open documentation navigation"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2"/></svg>Sections</button>
 
-  
-
-<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="https://sceneview.github.io/" title="SceneView" class="md-header__button md-logo" aria-label="SceneView" data-md-component="logo">
-      
-  <img src="../assets/images/logo-sceneview.svg" alt="logo">
-
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
-    </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            SceneView
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              API Cheatsheet — SceneView Android
-            
-          </span>
-        </div>
-      </div>
-    </div>
-    
-      
-        <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
-      </label>
-    
-  
-</form>
-      
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
+<button class="theme-button" type="button" data-docs-toggle="__search" aria-label="Search documentation">Search</button>
+<div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -219,214 +176,16 @@
     </div>
   </div>
 </div>
-      
-    
-    
-      <div class="md-header__source">
-        <a href="https://github.com/sceneview/sceneview" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
-  </div>
-  <div class="md-source__repository">
-    sceneview/sceneview
-  </div>
-</a>
-      </div>
-    
-  </nav>
-  
-    
-      
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
-        
-  
-  
-    
-  
-  Home
 
-      </a>
-    </li>
-  
+</div>
 
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../3d-ar-library/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Get Started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../architecture/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../showcase/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Features
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../codelabs/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Codelabs
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="https://github.com/sceneview/sceneview/tree/main/sceneview" class="md-tabs__link">
-          
-  
-  
-    
-  
-  API
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../samples/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Samples
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../community/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Community
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-    
-  
-</header>
+<script src="/assets/site-data.js" defer></script>
     
     <div class="md-container" data-md-component="container">
       
       
+        
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -440,12 +199,10 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://sceneview.github.io/" title="SceneView" class="md-nav__button md-logo" aria-label="SceneView" data-md-component="logo">
+    <a href="https://sceneview.dev/" title="SceneView" class="md-nav__button md-logo" aria-label="SceneView" data-md-component="logo">
       
   <img src="../assets/images/logo-sceneview.svg" alt="logo">
 
@@ -454,15 +211,8 @@
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/sceneview/sceneview" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
-  </div>
-  <div class="md-source__repository">
-    sceneview/sceneview
-  </div>
-</a>
+      
+<a href="https://github.com/sceneview/sceneview" class="md-source" aria-label="SceneView source on GitHub">Source on GitHub</a>
     </div>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -481,7 +231,7 @@
   <span class="md-ellipsis">
     
   
-    Home
+    Documentation
   
 
     
@@ -529,22 +279,11 @@
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
       
         
-        
-      
-      
         
       
     
@@ -648,34 +387,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../quickstart-ios/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quickstart (Apple — end of life)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../quickstart-web/" class="md-nav__link">
         
   
@@ -712,62 +423,6 @@
     
   
     Quickstart (TV)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../quickstart-flutter/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quickstart (Flutter — end of life)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../quickstart-react-native/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quickstart (React Native — end of life)
   
 
     
@@ -1174,34 +829,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../cheatsheet-ios/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    API Cheatsheet (Apple)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../nodes/" class="md-nav__link">
         
   
@@ -1268,42 +895,22 @@
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
       
-      
-        
-          
-          
-        
-      
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_14" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_10" >
         
           
-          <label class="md-nav__link" for="__nav_2_14" id="__nav_2_14_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
             
   
   
@@ -1321,8 +928,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_14">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1347,118 +954,6 @@
     
   
     Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/ar-measure-and-fit/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AR distance and clearance
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/native-ar-product-placement/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Native AR product placement
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/glb-animation-studio-relight/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLB animation and lighting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/migrate-2x-to-4x/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Migrate 2.x and 3.x to 4.x
   
 
     
@@ -1515,90 +1010,6 @@
     
   
     Blender asset pipeline
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/ios-visual-polish/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    iOS visual polish
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/sketchfab-streaming/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Sketchfab streaming
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/demo-settings-sheet/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo settings sheet
   
 
     
@@ -1734,18 +1145,16 @@
       
         
       
+    
+    
+    
+      
+        
         
       
     
     
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -1754,7 +1163,7 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
@@ -1854,34 +1263,6 @@
     
   
     Android XR
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../visionos-spatial/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    visionOS Spatial Computing
   
 
     
@@ -2031,20 +1412,16 @@
       
         
       
+    
+    
+    
+      
         
-      
-        
-      
-    
-    
-    
-      
-      
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -2053,7 +1430,7 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -2173,62 +1550,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../ai-development/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AI-Assisted Development
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ai-context/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Use SceneView with AI Assistants
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../comparison/" class="md-nav__link">
         
   
@@ -2282,20 +1603,16 @@
       
         
       
+    
+    
+    
+      
         
-      
-        
-      
-    
-    
-    
-      
-      
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -2323,7 +1640,7 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
@@ -2385,62 +1702,6 @@
     
   
     AR with Compose
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../codelabs/codelab-3d-swiftui/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3D with SwiftUI (end of life)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../codelabs/codelab-ar-swiftui/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AR with SwiftUI (end of life)
   
 
     
@@ -2592,12 +1853,12 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -2606,7 +1867,7 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -2698,7 +1959,7 @@
   
   
     <li class="md-nav__item">
-      <a href="https://sceneview.github.io/llms.txt" class="md-nav__link">
+      <a href="https://sceneview.dev/llms.txt" class="md-nav__link">
         
   
   
@@ -2739,18 +2000,16 @@
       
         
       
+    
+    
+    
+      
+        
         
       
     
     
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -2759,7 +2018,7 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -2823,34 +2082,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../samples-ios/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Samples (Apple)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../try/" class="md-nav__link">
         
   
@@ -2885,6 +2116,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../end-of-life/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End of life
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -2902,21 +2160,21 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
             
   
   
@@ -2934,8 +2192,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3402,30 +2660,32 @@
 <p>A quick reference for SceneView's most-used APIs. Print it, pin it, keep it next to your keyboard.</p>
 <div class="admonition note">
 <p class="admonition-title">Apple package: end of life at 4.68.0</p>
-<p>See <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">DEPRECATION.md</a> and the retained <a href="../cheatsheet-ios/">Apple API Cheatsheet</a> for SwiftUI + RealityKit equivalents.</p>
+<p>See <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">end-of-life policy</a> for the status of the retired SwiftUI and RealityKit package.</p>
 </div>
 <hr />
 <h2 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
-<pre class="language-kotlin"><code>// build.gradle
-implementation("io.github.sceneview:sceneview:4.79.0")     // 3D
-implementation("io.github.sceneview:arsceneview:4.79.0")    // AR + 3D</code></pre>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">// build.gradle</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:4.79.0"</span><span class="p">)</span><span class="w">     </span><span class="c1">// 3D</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:4.79.0"</span><span class="p">)</span><span class="w">    </span><span class="c1">// AR + 3D</span>
+</span></code></pre></div>
 <hr />
 <h2 id="core-remember-hooks">Core Remember Hooks<a class="headerlink" href="#core-remember-hooks" title="Permanent link">&para;</a></h2>
-<pre class="language-kotlin"><code>val engine = rememberEngine()
-val modelLoader = rememberModelLoader(engine)
-val materialLoader = rememberMaterialLoader(engine)
-val environmentLoader = rememberEnvironmentLoader(engine)
-
-val model = rememberModelInstance(modelLoader, "models/file.glb")  // null while loading
-val env = rememberEnvironment(environmentLoader) {
-    createHDREnvironment("environments/sky.hdr")
-        ?: createEnvironment(environmentLoader)
-}
-
-val cameraManipulator = rememberCameraManipulator()  // flicks coast; inertia = Inertia.None stops dead
-val mainLight = rememberMainLightNode(engine) { intensity = 100_000f }
-val cameraNode = rememberCameraNode(engine) { position = Position(0f, 2f, 5f) }
-val viewNodeManager = rememberViewNodeManager()</code></pre>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEngine</span><span class="p">()</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kd">val</span><span class="w"> </span><span class="nv">materialLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberMaterialLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kd">val</span><span class="w"> </span><span class="nv">environmentLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEnvironmentLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="kd">val</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/file.glb"</span><span class="p">)</span><span class="w">  </span><span class="c1">// null while loading</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="kd">val</span><span class="w"> </span><span class="nv">env</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="n">createHDREnvironment</span><span class="p">(</span><span class="s">"environments/sky.hdr"</span><span class="p">)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">        </span><span class="o">?:</span><span class="w"> </span><span class="n">createEnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">)</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">}</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="kd">val</span><span class="w"> </span><span class="nv">cameraManipulator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCameraManipulator</span><span class="p">()</span><span class="w">  </span><span class="c1">// flicks coast; inertia = Inertia.None stops dead</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="kd">val</span><span class="w"> </span><span class="nv">mainLight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberMainLightNode</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">intensity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">100</span><span class="n">_000f</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="kd">val</span><span class="w"> </span><span class="nv">cameraNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCameraNode</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="m">2f</span><span class="p">,</span><span class="w"> </span><span class="m">5f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="kd">val</span><span class="w"> </span><span class="nv">viewNodeManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberViewNodeManager</span><span class="p">()</span>
+</span></code></pre></div>
 <hr />
 <h2 id="sceneview">SceneView<a class="headerlink" href="#sceneview" title="Permanent link">&para;</a></h2>
 <p>Inside a scrolling list, pager or draggable bottom sheet, set
@@ -3435,35 +2695,37 @@ intercept drags. Changes apply to the next touch stream. This option is specific
 <code>SceneView</code> and works with both surface types.</p>
 <p>An <code>isEditable = true</code> node absorbs touches instead of moving the camera, including
 double-tap zoom. Keep a display-only subject non-editable if dragging it should orbit the camera.</p>
-<pre class="language-kotlin"><code>SceneView(
-    modifier = Modifier.fillMaxSize(),
-    engine = engine,
-    modelLoader = modelLoader,
-    cameraManipulator = cameraManipulator,    // orbit/pan/zoom
-    cameraNode = cameraNode,                  // OR fixed camera
-    environment = env,
-    mainLightNode = mainLight,
-    surfaceType = SurfaceType.Surface,        // or TextureSurface
-    isOpaque = true,
-    viewNodeWindowManager = viewNodeManager,  // for ViewNode
-    onGestureListener = rememberOnGestureListener(
-        onSingleTapConfirmed = { event, node -&gt; },
-        onDoubleTap = { event, node -&gt; },
-        onLongPress = { event, node -&gt; }
-    ),
-    onTouchEvent = { event, hitResult -&gt; false },
-    onFrame = { frameTimeNanos -&gt; }
-) {
-    // SceneScope — declare nodes here
-}</code></pre>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">SceneView</span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="n">cameraManipulator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cameraManipulator</span><span class="p">,</span><span class="w">    </span><span class="c1">// orbit/pan/zoom</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="n">cameraNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cameraNode</span><span class="p">,</span><span class="w">                  </span><span class="c1">// OR fixed camera</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="n">environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">env</span><span class="p">,</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="n">mainLightNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mainLight</span><span class="p">,</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="n">surfaceType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SurfaceType</span><span class="p">.</span><span class="na">Surface</span><span class="p">,</span><span class="w">        </span><span class="c1">// or TextureSurface</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="n">isOpaque</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="n">viewNodeWindowManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewNodeManager</span><span class="p">,</span><span class="w">  </span><span class="c1">// for ViewNode</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="n">onGestureListener</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberOnGestureListener</span><span class="p">(</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">        </span><span class="n">onSingleTapConfirmed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">event</span><span class="p">,</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">        </span><span class="n">onDoubleTap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">event</span><span class="p">,</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">        </span><span class="n">onLongPress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">event</span><span class="p">,</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="p">),</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">    </span><span class="n">onTouchEvent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">event</span><span class="p">,</span><span class="w"> </span><span class="n">hitResult</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span><span class="n">onFrame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">frameTimeNanos</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="c1">// SceneScope — declare nodes here</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="p">}</span>
+</span></code></pre></div>
 <h3 id="change-the-visible-area-without-resizing">Change the visible area without resizing<a class="headerlink" href="#change-the-visible-area-without-resizing" title="Permanent link">&para;</a></h3>
 <p>Keep <code>SceneView</code> full size and animate <code>contentPadding</code>; never resize the composable for a
 full-screen toggle or an animated bar (surface/swap-chain resizing can flash a black band).</p>
-<pre class="language-kotlin"><code>val covered by animateDpAsState(if (panelOpen) panelHeight else 0.dp)
-SceneView(
-    modifier = Modifier.fillMaxSize(),
-    contentPadding = PaddingValues(bottom = covered),
-) { /* nodes */ }</code></pre>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">covered</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">animateDpAsState</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">panelOpen</span><span class="p">)</span><span class="w"> </span><span class="n">panelHeight</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">0.</span><span class="n">dp</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">SceneView</span><span class="p">(</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PaddingValues</span><span class="p">(</span><span class="n">bottom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">covered</span><span class="p">),</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* nodes */</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
 <p>When an opaque surface covers every padded pixel (no scrim, no rounded corners showing the
 scene through), add <code>clipToContentPadding = true</code> so the GPU skips the hidden pixels.</p>
 <p><code>clipToContentPadding</code> defaults to <code>false</code>: the camera scales/shifts and the whole surface is
@@ -3480,25 +2742,26 @@ Android options.</p>
 request. It uses normal camera tracking, upward-facing horizontal surfaces (<code>SURFACE</code>)
 or vertical planes (<code>WALL</code>), a center ray followed by visible polygon-validated plane
 centers, and a 0.25–3 m interaction range. No reticle: the detected surfaces show while the
-object looks for one and while it is moved, then fade once it stands (<code>state.guide</code>, #5209).</p>
-<pre class="language-kotlin"><code>import io.github.sceneview.ar.*
-
-val engine = rememberEngine()
-val modelLoader = rememberModelLoader(engine)
-val model = rememberModelInstance(modelLoader, "models/khronos_toy_car.glb")
-val placement = rememberAutoPlacementState()
-AutoPlacementScene(
-    assetReady = model != null,
-    state = placement,
-    engine = engine,
-    modelLoader = modelLoader,
-    surface = PlacementSurface.SURFACE, // WALL accepts vertical planes directly
-    onPlaced = { result -&gt; /* result.anchor, result.plane, result.pose */ },
-) { result -&gt;
-    model?.let { AutoPlacementModel(result, placement, it, scaleToUnits = 0.3f) }
-}
-// Explicit reset retains the asset and the camera session:
-// placement.resetPlacement(android.os.SystemClock.uptimeMillis())</code></pre>
+object looks for one and while it is moved, then fade once it stands (<code>state.guide</code>).</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.ar.*</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kd">val</span><span class="w"> </span><span class="nv">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEngine</span><span class="p">()</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kd">val</span><span class="w"> </span><span class="nv">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="kd">val</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/khronos_toy_car.glb"</span><span class="p">)</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="kd">val</span><span class="w"> </span><span class="nv">placement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberAutoPlacementState</span><span class="p">()</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">AutoPlacementScene</span><span class="p">(</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="n">assetReady</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">placement</span><span class="p">,</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="n">surface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PlacementSurface</span><span class="p">.</span><span class="na">SURFACE</span><span class="p">,</span><span class="w"> </span><span class="c1">// WALL accepts vertical planes directly</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="n">onPlaced</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="cm">/* result.anchor, result.plane, result.pose */</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">    </span><span class="n">model</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">AutoPlacementModel</span><span class="p">(</span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">placement</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.3f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="p">}</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="c1">// Explicit reset retains the asset and the camera session:</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="c1">// placement.resetPlacement(android.os.SystemClock.uptimeMillis())</span>
+</span></code></pre></div>
 <p><code>AutoPlacementModel</code> grounds the complete model bounds, preserves the contact pivot
 while rotating/scaling, and constrains dragging to supported plane geometry. By default
 it keeps the asset's authored metres (<strong>Actual size</strong>, as AR Quick Look and Scene Viewer);
@@ -3570,34 +2833,34 @@ around its normal, and <code>scaleTo(factor)</code> changes its base-size multip
 <code>scaleFactor</code> is observable. Keep these controls in a sheet, with <strong>Reset placement</strong>.
 <code>playbackDataset</code> is forwarded by the Android wall demo; a floor-only replay does not
 validate wall placement.</p>
-<table>
+<table class="stacked-table">
 <thead>
 <tr>
-<th>Wall-demo rendering</th>
-<th>Android</th>
-<th>iOS</th>
+<th data-label="Wall-demo rendering">Wall-demo rendering</th>
+<th data-label="Android">Android</th>
+<th data-label="iOS">iOS</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>TV geometry and size</td>
-<td>Two boxes, 0.3 m preview</td>
-<td>Same dimensions and material parameters</td>
+<td data-label="Wall-demo rendering">TV geometry and size</td>
+<td data-label="Android">Two boxes, 0.3 m preview</td>
+<td data-label="iOS">Same dimensions and material parameters</td>
 </tr>
 <tr>
-<td>Contact</td>
-<td>Back/bottom pivot on the real wall</td>
-<td>Same</td>
+<td data-label="Wall-demo rendering">Contact</td>
+<td data-label="Android">Back/bottom pivot on the real wall</td>
+<td data-label="iOS">Same</td>
 </tr>
 <tr>
-<td>Wall contact shading</td>
-<td>Disabled in the demo; no procedural shadow blob</td>
-<td>No wall shadow; RealityKit grounding shadows project downward</td>
+<td data-label="Wall-demo rendering">Wall contact shading</td>
+<td data-label="Android">Disabled in the demo; no procedural shadow blob</td>
+<td data-label="iOS">No wall shadow; RealityKit grounding shadows project downward</td>
 </tr>
 <tr>
-<td>Reveal / tracking loss</td>
-<td>300 ms opacity fade</td>
-<td>300 ms opacity fade</td>
+<td data-label="Wall-demo rendering">Reveal / tracking loss</td>
+<td data-label="Android">300 ms opacity fade</td>
+<td data-label="iOS">300 ms opacity fade</td>
 </tr>
 </tbody>
 </table>
@@ -3609,57 +2872,60 @@ capture <code>camera.pose</code> and <code>camera.imageIntrinsics</code> with th
 output pixel back to the unrotated image with
 <code>DetectorImageMapping(imageSize, rotationDegrees).detectorPixelToImagePixel(x, y)</code>, then
 <code>frame.hitTest(origin, 0, direction, 0)</code> on a later frame.</p>
-<pre class="language-kotlin"><code>ARSceneView(
-    modifier = Modifier.fillMaxSize(),
-    engine = engine,
-    modelLoader = modelLoader,
-    planeRenderer = true,
-    sessionConfiguration = { session, config -&gt;
-        config.depthMode = Config.DepthMode.AUTOMATIC
-        // ENVIRONMENTAL_HDR is the v4.3.0+ library default — pre-set BEFORE this callback.
-        // Override only to opt back into AMBIENT_INTENSITY for the cost profile.
-    },
-    sessionFeatures = setOf(),  // e.g., Session.Feature.FRONT_CAMERA
-    // fillLightNode = null,     // v4.3.0+: pass null to disable the dual-light AR baseline
-    cameraExposure = null,      // null = default (recommended); absolute exposure scale, NOT EV stops (#1179)
-    flashMode = Config.FlashMode.OFF,  // v4.11+: Config.FlashMode.TORCH for low-light tracking
-    // playbackDataset = file,      // v4.5+: deterministic replay from a recorded MP4 (File)
-    // playbackDatasetUri = uri,    // v4.11+ scoped-storage equivalent (mutually exclusive)
-    onSessionUpdated = { session, frame -&gt; },
-    onSessionFailure = { failure -&gt;     // v4.11+: typed exhaustive when (#1759)
-        when (failure) {
-            is ARSessionFailure.ArCoreNotInstalled -&gt; { /* install ARCore */ }
-            is ARSessionFailure.CameraNotAvailable -&gt; { /* camera busy — close other camera apps */ }
-            // ... see ARSessionFailure for the full sealed hierarchy. Prefer an exhaustive
-            // `when` with NO `else` branch so the compiler flags new failure modes;
-            // an `else -&gt;` silently swallows future subtypes (llms.txt § Error Handling).
-            else -&gt; { /* fallback while prototyping only */ }
-        }
-    },
-    // Return true only to consume the event: it then never reaches the nodes' gestures nor
-    // onGestureListener. Place models from onGestureListener's onSingleTapConfirmed instead.
-    onTouchEvent = { event, hitResult -&gt; false }
-) {
-    // ARSceneScope — declare AR nodes here
-}</code></pre>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">ARSceneView</span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="n">planeRenderer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="n">sessionConfiguration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">        </span><span class="n">config</span><span class="p">.</span><span class="na">depthMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Config</span><span class="p">.</span><span class="na">DepthMode</span><span class="p">.</span><span class="na">AUTOMATIC</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">        </span><span class="c1">// ENVIRONMENTAL_HDR is the v4.3.0+ library default — pre-set BEFORE this callback.</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">        </span><span class="c1">// Override only to opt back into AMBIENT_INTENSITY for the cost profile.</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="n">sessionFeatures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">setOf</span><span class="p">(),</span><span class="w">  </span><span class="c1">// e.g., Session.Feature.FRONT_CAMERA</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span><span class="c1">// fillLightNode = null,     // v4.3.0+: pass null to disable the dual-light AR baseline</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="n">cameraExposure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">      </span><span class="c1">// null = default (recommended); absolute exposure scale, NOT EV stops</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">    </span><span class="n">flashMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Config</span><span class="p">.</span><span class="na">FlashMode</span><span class="p">.</span><span class="na">OFF</span><span class="p">,</span><span class="w">  </span><span class="c1">// v4.11+: Config.FlashMode.TORCH for low-light tracking</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="c1">// playbackDataset = file,      // v4.5+: deterministic replay from a recorded MP4 (File)</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="c1">// playbackDatasetUri = uri,    // v4.11+ scoped-storage equivalent (mutually exclusive)</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">    </span><span class="n">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">    </span><span class="n">onSessionFailure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">failure</span><span class="w"> </span><span class="o">-&gt;</span><span class="w">     </span><span class="c1">// v4.11+: typed exhaustive when</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">        </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">failure</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">ARSessionFailure</span><span class="p">.</span><span class="na">ArCoreNotInstalled</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* install ARCore */</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">ARSessionFailure</span><span class="p">.</span><span class="na">CameraNotAvailable</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* camera busy — close other camera apps */</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">            </span><span class="c1">// ... see ARSessionFailure for the full sealed hierarchy. Prefer an exhaustive</span>
+</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">            </span><span class="c1">// `when` with NO `else` branch so the compiler flags new failure modes;</span>
+</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">            </span><span class="c1">// an `else -&gt;` silently swallows future subtypes (llms.txt § Error Handling).</span>
+</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* fallback while prototyping only */</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="w">    </span><span class="c1">// Return true only to consume the event: it then never reaches the nodes' gestures nor</span>
+</span><span id="__span-5-29"><a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="w">    </span><span class="c1">// onGestureListener. Place models from onGestureListener's onSingleTapConfirmed instead.</span>
+</span><span id="__span-5-30"><a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="w">    </span><span class="n">onTouchEvent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">event</span><span class="p">,</span><span class="w"> </span><span class="n">hitResult</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-5-31"><a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-32"><a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a><span class="w">    </span><span class="c1">// ARSceneScope — declare AR nodes here</span>
+</span><span id="__span-5-33"><a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a><span class="p">}</span>
+</span></code></pre></div>
 <h3 id="session-lifecycle">Session lifecycle<a class="headerlink" href="#session-lifecycle" title="Permanent link">&para;</a></h3>
 <p><code>ARSceneView</code> follows <code>LocalLifecycleOwner</code> by default. Inside a <code>NavHost</code> that is the
 destination, which stops the camera as soon as the exit transition starts: the last camera image
 stays frozen on screen while the screen animates out. Opt in to the host activity's lifecycle
 for an AR destination with transitions:</p>
-<pre class="language-kotlin"><code>ARSceneView(lifecycle = rememberHostLifecycle())   // camera live through enter/exit transitions</code></pre>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">ARSceneView</span><span class="p">(</span><span class="n">lifecycle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberHostLifecycle</span><span class="p">())</span><span class="w">   </span><span class="c1">// camera live through enter/exit transitions</span>
+</span></code></pre></div>
 <p>Keep the default where the AR screen stays composed but hidden (a <code>ViewPager2</code> page, a screen
 under a full-screen <code>dialog()</code>): with the host lifecycle the camera would stay on there. Two
 <code>ARSceneView</code>s resumed at once share the single camera: the last one to resume runs.</p>
 <h3 id="recording-playback">Recording / playback<a class="headerlink" href="#recording-playback" title="Permanent link">&para;</a></h3>
-<pre class="language-kotlin"><code>val recorder = rememberARRecorder()
-val status by rememberARPlaybackStatus(arSession)   // v4.11+: PlaybackStatus as State
-
-ARSceneView(
-    playbackDatasetUri = pickedUri,                 // scoped-storage Uri
-    onSessionUpdated = { s, _ -&gt; recorder.recordFrame(s) },
-    onPlaybackFailed = { e -&gt; /* MP4 unreadable */ },
-) { /* DSL */ }</code></pre>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">recorder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberARRecorder</span><span class="p">()</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">status</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberARPlaybackStatus</span><span class="p">(</span><span class="n">arSession</span><span class="p">)</span><span class="w">   </span><span class="c1">// v4.11+: PlaybackStatus as State</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">ARSceneView</span><span class="p">(</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="n">playbackDatasetUri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pickedUri</span><span class="p">,</span><span class="w">                 </span><span class="c1">// scoped-storage Uri</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="n">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">recorder</span><span class="p">.</span><span class="na">recordFrame</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="n">onPlaybackFailed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="cm">/* MP4 unreadable */</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* DSL */</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
 <p><strong>Two different "recordings" — pick by what you capture:</strong></p>
 <ul>
 <li><strong><code>SceneRecorder</code></strong> (<code>sceneview</code>, works on <code>ARSceneView</code> too) — a <strong>photo or MP4 of the rendered
@@ -3668,240 +2934,246 @@ ARSceneView(
 <li><strong><code>ARRecorder</code></strong> (above, <code>arsceneview</code> only) — records an <strong>ARCore session dataset</strong> (raw sensor
   streams) for deterministic <strong>replay</strong> through <code>playbackDataset</code> — a debugging tool, not a video.</li>
 </ul>
-<pre class="language-kotlin"><code>val recorder = rememberSceneRecorder()                  // io.github.sceneview.capture
-ARSceneView(surfaceMirrorer = recorder.surfaceMirrorer) { /* DSL */ }   // or SceneView(…)
-
-scope.launch { recorder.savePhoto() }                   // full-res PixelCopy → JPEG (or PNG), File?
-recorder.startRecording(                                 // H.264 MP4, 1080p30 by default, main thread
-    settings = VideoSettings(recordAudio = true, maxDurationMillis = 30_000),  // mic needs RECORD_AUDIO
-)
-recorder.stopRecording()                                 // SceneRecording? (file, size, duration)
-recorder.overlay = CaptureOverlay { canvas, width, height -&gt; /* watermark, photo + video (API 29+) */ }</code></pre>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">recorder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberSceneRecorder</span><span class="p">()</span><span class="w">                  </span><span class="c1">// io.github.sceneview.capture</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">ARSceneView</span><span class="p">(</span><span class="n">surfaceMirrorer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">recorder</span><span class="p">.</span><span class="na">surfaceMirrorer</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* DSL */</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// or SceneView(…)</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">recorder</span><span class="p">.</span><span class="na">savePhoto</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">                   </span><span class="c1">// full-res PixelCopy → JPEG (or PNG), File?</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">recorder</span><span class="p">.</span><span class="na">startRecording</span><span class="p">(</span><span class="w">                                 </span><span class="c1">// H.264 MP4, 1080p30 by default, main thread</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="n">settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VideoSettings</span><span class="p">(</span><span class="n">recordAudio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">maxDurationMillis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">30</span><span class="n">_000</span><span class="p">),</span><span class="w">  </span><span class="c1">// mic needs RECORD_AUDIO</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="p">)</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">recorder</span><span class="p">.</span><span class="na">stopRecording</span><span class="p">()</span><span class="w">                                 </span><span class="c1">// SceneRecording? (file, size, duration)</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="n">recorder</span><span class="p">.</span><span class="na">overlay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CaptureOverlay</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">canvas</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="cm">/* watermark, photo + video (API 29+) */</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
 <p>Lower level: <code>rememberSurfaceMirrorer()</code> + <code>startMirroring(surface, width, height)</code> /
 <code>stopMirroring(surface)</code> (main thread) mirrors the frames to your own encoder surface.</p>
 <h3 id="camera-exposure-override">Camera exposure override<a class="headerlink" href="#camera-exposure-override" title="Permanent link">&para;</a></h3>
 <p><code>cameraExposure</code> is Filament's <strong>absolute exposure scale</strong> (the single-<code>Float</code> <code>setExposure</code>
 overload — <code>1.0 ≈ ISO 100 ≈ EV 0</code>). It is <strong>NOT a signed EV-stop bias</strong>: negative values clamp
-to zero and render a fully black framebuffer (#1179). Realistic range is roughly <code>0.05</code>–<code>16</code>.</p>
-<pre class="language-kotlin"><code>// Brighten a too-dark camera preview
-ARSceneView(
-    cameraExposure = 2.0f   // &gt; 1.0 = brighter, &lt; 1.0 = darker, null = default (recommended)
-) { }
-
-// Darken a washed-out preview
-ARSceneView(
-    cameraExposure = 0.5f   // NEVER pass a negative value — it clamps to a black frame
-) { }</code></pre>
+to zero and render a fully black framebuffer. Realistic range is roughly <code>0.05</code>–<code>16</code>.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1">// Brighten a too-dark camera preview</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">ARSceneView</span><span class="p">(</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">cameraExposure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2.0f</span><span class="w">   </span><span class="c1">// &gt; 1.0 = brighter, &lt; 1.0 = darker, null = default (recommended)</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="c1">// Darken a washed-out preview</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">ARSceneView</span><span class="p">(</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">    </span><span class="n">cameraExposure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.5f</span><span class="w">   </span><span class="c1">// NEVER pass a negative value — it clamps to a black frame</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
 <p>Prefer leaving it <code>null</code> — the default AR camera tuning is correct for both back- and
 front-camera sessions. Note: the <strong>iOS</strong> <code>ARSceneView(cameraExposure:)</code> is a different
 mechanism (EV-stop post-process via CIColorControls) — do not copy values across platforms.</p>
 <hr />
 <h2 id="node-types-3d">Node Types — 3D<a class="headerlink" href="#node-types-3d" title="Permanent link">&para;</a></h2>
-<table>
+<table class="stacked-table">
 <thead>
 <tr>
-<th>Node</th>
-<th>Key Parameters</th>
+<th data-label="Node">Node</th>
+<th data-label="Key Parameters">Key Parameters</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>ModelNode</code></td>
-<td><code>modelInstance</code>, <code>scaleToUnits</code>, <code>centerOrigin</code>, <code>position</code>, <code>rotation</code>, <code>isEditable</code>, <code>autoAnimate</code>, <code>animationName</code>, <code>animationLoop</code></td>
+<td data-label="Node"><code>ModelNode</code></td>
+<td data-label="Key Parameters"><code>modelInstance</code>, <code>scaleToUnits</code>, <code>centerOrigin</code>, <code>position</code>, <code>rotation</code>, <code>isEditable</code>, <code>autoAnimate</code>, <code>animationName</code>, <code>animationLoop</code></td>
 </tr>
 <tr>
-<td><code>CubeNode</code></td>
-<td><code>size: Size</code>, <code>materialInstance</code></td>
+<td data-label="Node"><code>CubeNode</code></td>
+<td data-label="Key Parameters"><code>size:<wbr> Size</code>, <code>materialInstance</code></td>
 </tr>
 <tr>
-<td><code>SphereNode</code></td>
-<td><code>radius: Float</code>, <code>materialInstance</code></td>
+<td data-label="Node"><code>SphereNode</code></td>
+<td data-label="Key Parameters"><code>radius:<wbr> Float</code>, <code>materialInstance</code></td>
 </tr>
 <tr>
-<td><code>CylinderNode</code></td>
-<td><code>radius</code>, <code>height</code>, <code>materialInstance</code></td>
+<td data-label="Node"><code>CylinderNode</code></td>
+<td data-label="Key Parameters"><code>radius</code>, <code>height</code>, <code>materialInstance</code></td>
 </tr>
 <tr>
-<td><code>PlaneNode</code></td>
-<td><code>size: Size</code>, <code>materialInstance</code></td>
+<td data-label="Node"><code>PlaneNode</code></td>
+<td data-label="Key Parameters"><code>size:<wbr> Size</code>, <code>materialInstance</code></td>
 </tr>
 <tr>
-<td><code>LightNode</code></td>
-<td><code>type: LightManager.Type</code>, <code>apply = { intensity(); color(); castShadows() }</code></td>
+<td data-label="Node"><code>LightNode</code></td>
+<td data-label="Key Parameters"><code>type:<wbr> LightManager.<wbr>Type</code>, <code>apply =<wbr> { intensity(<wbr>); color(<wbr>); castShadows(<wbr>) }</code></td>
 </tr>
 <tr>
-<td><code>ImageNode</code></td>
-<td><code>imageFileLocation</code> / <code>imageResId</code> / <code>bitmap</code>, <code>size</code></td>
+<td data-label="Node"><code>ImageNode</code></td>
+<td data-label="Key Parameters"><code>imageFileLocation</code> / <code>imageResId</code> / <code>bitmap</code>, <code>size</code></td>
 </tr>
 <tr>
-<td><code>VideoNode</code></td>
-<td><code>videoPath</code> (asset path or URL, with <code>autoPlay</code>, <code>isLooping</code>, <code>onError</code>) / <code>player: MediaPlayer</code> (advanced), <code>chromaKeyColor</code>, <code>size</code></td>
+<td data-label="Node"><code>VideoNode</code></td>
+<td data-label="Key Parameters"><code>videoPath</code> (asset path or URL, with <code>autoPlay</code>, <code>isLooping</code>, <code>onError</code>) / <code>player:<wbr> MediaPlayer</code> (advanced), <code>chromaKeyColor</code>, <code>size</code></td>
 </tr>
 <tr>
-<td><code>ViewNode</code></td>
-<td><code>windowManager</code>, <code>unlit</code>, <code>position</code>, <code>rotation</code>, <code>scale</code>, <code>isVisible</code>, <code>cameraPositionProvider</code>, content = <code>@Composable</code></td>
+<td data-label="Node"><code>ViewNode</code></td>
+<td data-label="Key Parameters"><code>windowManager</code>, <code>unlit</code>, <code>position</code>, <code>rotation</code>, <code>scale</code>, <code>isVisible</code>, <code>cameraPositionProvider</code>, content = <code>@Composable</code></td>
 </tr>
 <tr>
-<td><code>TextNode</code></td>
-<td><code>text</code>, <code>fontSize</code>, <code>textColor</code>, <code>backgroundColor</code>, <code>typeface</code>, <code>widthMeters</code>, <code>heightMeters</code>, <code>cameraPositionProvider</code></td>
+<td data-label="Node"><code>TextNode</code></td>
+<td data-label="Key Parameters"><code>text</code>, <code>fontSize</code>, <code>textColor</code>, <code>backgroundColor</code>, <code>typeface</code>, <code>widthMeters</code>, <code>heightMeters</code>, <code>cameraPositionProvider</code></td>
 </tr>
 <tr>
-<td><code>BillboardNode</code></td>
-<td><code>bitmap</code>, <code>widthMeters</code>, <code>heightMeters</code>, <code>cameraPositionProvider</code></td>
+<td data-label="Node"><code>BillboardNode</code></td>
+<td data-label="Key Parameters"><code>bitmap</code>, <code>widthMeters</code>, <code>heightMeters</code>, <code>cameraPositionProvider</code></td>
 </tr>
 <tr>
-<td><code>LineNode</code></td>
-<td><code>start</code>, <code>end</code>, <code>materialInstance</code></td>
+<td data-label="Node"><code>LineNode</code></td>
+<td data-label="Key Parameters"><code>start</code>, <code>end</code>, <code>materialInstance</code></td>
 </tr>
 <tr>
-<td><code>PathNode</code></td>
-<td><code>points: List&lt;Position&gt;</code>, <code>closed</code>, <code>materialInstance</code></td>
+<td data-label="Node"><code>PathNode</code></td>
+<td data-label="Key Parameters"><code>points:<wbr> List&lt;Position&gt;</code>, <code>closed</code>, <code>materialInstance</code></td>
 </tr>
 <tr>
-<td><code>DynamicSkyNode</code></td>
-<td><code>timeOfDay</code> (0-24), <code>turbidity</code>, <code>sunIntensity</code></td>
+<td data-label="Node"><code>DynamicSkyNode</code></td>
+<td data-label="Key Parameters"><code>timeOfDay</code> (0-24), <code>turbidity</code>, <code>sunIntensity</code></td>
 </tr>
 <tr>
-<td><code>FogNode</code></td>
-<td><code>view</code>, <code>density</code>, <code>height</code>, <code>color</code>, <code>enabled</code></td>
+<td data-label="Node"><code>FogNode</code></td>
+<td data-label="Key Parameters"><code>view</code>, <code>density</code>, <code>height</code>, <code>color</code>, <code>enabled</code></td>
 </tr>
 <tr>
-<td><code>ReflectionProbeNode</code></td>
-<td><code>filamentScene</code>, <code>environment</code>, <code>position</code>, <code>radius</code>, <code>cameraPosition</code></td>
+<td data-label="Node"><code>ReflectionProbeNode</code></td>
+<td data-label="Key Parameters"><code>filamentScene</code>, <code>environment</code>, <code>position</code>, <code>radius</code>, <code>cameraPosition</code></td>
 </tr>
 <tr>
-<td><code>PhysicsNode</code></td>
-<td><code>node</code>, <code>restitution</code>, <code>linearVelocity</code>, <code>floorY</code>, <code>radius</code>, <code>floorProvider</code> (<code>mass</code> overload is deprecated — no-op)</td>
+<td data-label="Node"><code>PhysicsNode</code></td>
+<td data-label="Key Parameters"><code>node</code>, <code>restitution</code>, <code>linearVelocity</code>, <code>floorY</code>, <code>radius</code>, <code>floorProvider</code> (<code>mass</code> overload is deprecated — no-op)</td>
 </tr>
 <tr>
-<td><code>MeshNode</code></td>
-<td><code>primitiveType</code>, <code>vertexBuffer</code>, <code>indexBuffer</code>, <code>materialInstance</code></td>
+<td data-label="Node"><code>MeshNode</code></td>
+<td data-label="Key Parameters"><code>primitiveType</code>, <code>vertexBuffer</code>, <code>indexBuffer</code>, <code>materialInstance</code></td>
 </tr>
 <tr>
-<td><code>Node</code></td>
-<td><code>position</code>, <code>rotation</code>, <code>scale</code> + child content</td>
+<td data-label="Node"><code>Node</code></td>
+<td data-label="Key Parameters"><code>position</code>, <code>rotation</code>, <code>scale</code> + child content</td>
 </tr>
 <tr>
-<td><code>SecondaryCamera</code></td>
-<td><code>apply</code> — non-active camera (formerly <code>CameraNode</code>)</td>
+<td data-label="Node"><code>SecondaryCamera</code></td>
+<td data-label="Key Parameters"><code>apply</code> — non-active camera (formerly <code>CameraNode</code>)</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="node-types-ar">Node Types — AR<a class="headerlink" href="#node-types-ar" title="Permanent link">&para;</a></h2>
-<table>
+<table class="stacked-table">
 <thead>
 <tr>
-<th>Node</th>
-<th>Key Parameters</th>
+<th data-label="Node">Node</th>
+<th data-label="Key Parameters">Key Parameters</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>AnchorNode</code></td>
-<td><code>anchor: Anchor</code> + child content</td>
+<td data-label="Node"><code>AnchorNode</code></td>
+<td data-label="Key Parameters"><code>anchor:<wbr> Anchor</code> + child content</td>
 </tr>
 <tr>
-<td><code>HitResultNode</code></td>
-<td><code>xPx</code>, <code>yPx</code> + child content (reticle)</td>
+<td data-label="Node"><code>HitResultNode</code></td>
+<td data-label="Key Parameters"><code>xPx</code>, <code>yPx</code> + child content (reticle)</td>
 </tr>
 <tr>
-<td><code>AugmentedImageNode</code></td>
-<td><code>augmentedImage</code> + child content</td>
+<td data-label="Node"><code>AugmentedImageNode</code></td>
+<td data-label="Key Parameters"><code>augmentedImage</code> + child content</td>
 </tr>
 <tr>
-<td><code>AugmentedFaceNode</code></td>
-<td><code>augmentedFace</code>, <code>meshMaterialInstance</code></td>
+<td data-label="Node"><code>AugmentedFaceNode</code></td>
+<td data-label="Key Parameters"><code>augmentedFace</code>, <code>meshMaterialInstance</code></td>
 </tr>
 <tr>
-<td><code>CloudAnchorNode</code></td>
-<td><code>anchor</code>, <code>cloudAnchorId</code>, <code>onHosted</code> + child content</td>
+<td data-label="Node"><code>CloudAnchorNode</code></td>
+<td data-label="Key Parameters"><code>anchor</code>, <code>cloudAnchorId</code>, <code>onHosted</code> + child content</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="common-node-properties">Common Node Properties<a class="headerlink" href="#common-node-properties" title="Permanent link">&para;</a></h2>
-<pre class="language-kotlin"><code>node.position = Position(x, y, z)      // meters
-node.rotation = Rotation(x, y, z)      // degrees
-node.scale = Scale(x, y, z)            // multiplier
-node.isVisible = true
-node.isEditable = true                 // pinch-scale, drag-move, rotate
-node.editingInertia = Inertia.None     // stop dead on release (default: a flick coasts)
-node.isTouchable = true
-node.onSingleTapConfirmed = { event -&gt; true }
-node.onFrame = { frameTimeNanos -&gt; }
-
-// Smooth movement
-node.transform(position = Position(2f, 0f, 0f), smooth = true, smoothSpeed = 5f)
-node.lookAt(targetNode)
-
-// Animation
-node.animateRotations(Rotation(0f), Rotation(y = 360f)).also {
-    it.duration = 2000
-    it.repeatCount = ValueAnimator.INFINITE
-}.start()</code></pre>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">node</span><span class="p">.</span><span class="na">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="p">)</span><span class="w">      </span><span class="c1">// meters</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">node</span><span class="p">.</span><span class="na">rotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rotation</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="p">)</span><span class="w">      </span><span class="c1">// degrees</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">node</span><span class="p">.</span><span class="na">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Scale</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="p">)</span><span class="w">            </span><span class="c1">// multiplier</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">node</span><span class="p">.</span><span class="na">isVisible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">node</span><span class="p">.</span><span class="na">isEditable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">                 </span><span class="c1">// pinch-scale, drag-move, rotate</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">node</span><span class="p">.</span><span class="na">editingInertia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Inertia</span><span class="p">.</span><span class="na">None</span><span class="w">     </span><span class="c1">// stop dead on release (default: a flick coasts)</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="n">node</span><span class="p">.</span><span class="na">isTouchable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">node</span><span class="p">.</span><span class="na">onSingleTapConfirmed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">event</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">node</span><span class="p">.</span><span class="na">onFrame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">frameTimeNanos</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="c1">// Smooth movement</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="n">node</span><span class="p">.</span><span class="na">transform</span><span class="p">(</span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="m">2f</span><span class="p">,</span><span class="w"> </span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="m">0f</span><span class="p">),</span><span class="w"> </span><span class="n">smooth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">smoothSpeed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5f</span><span class="p">)</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="n">node</span><span class="p">.</span><span class="na">lookAt</span><span class="p">(</span><span class="n">targetNode</span><span class="p">)</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="c1">// Animation</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="n">node</span><span class="p">.</span><span class="na">animateRotations</span><span class="p">(</span><span class="n">Rotation</span><span class="p">(</span><span class="m">0f</span><span class="p">),</span><span class="w"> </span><span class="n">Rotation</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">360f</span><span class="p">)).</span><span class="na">also</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">    </span><span class="nb">it</span><span class="p">.</span><span class="na">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2000</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">    </span><span class="nb">it</span><span class="p">.</span><span class="na">repeatCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ValueAnimator</span><span class="p">.</span><span class="na">INFINITE</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="p">}.</span><span class="na">start</span><span class="p">()</span>
+</span></code></pre></div>
 <hr />
 <h2 id="math-types">Math Types<a class="headerlink" href="#math-types" title="Permanent link">&para;</a></h2>
-<pre class="language-kotlin"><code>import io.github.sceneview.math.*
-
-Position(x = 0f, y = 1f, z = -2f)     // Float3, meters
-Rotation(x = 0f, y = 90f, z = 0f)     // Float3, degrees
-Scale(1.5f)                             // uniform
-Scale(x = 2f, y = 1f, z = 2f)         // non-uniform
-Direction(x = 0f, y = 1f, z = 0f)     // unit vector
-Size(x = 1f, y = 0.5f, z = 0f)        // Float3 — dimensions in meters</code></pre>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.math.*</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">Position</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">2f</span><span class="p">)</span><span class="w">     </span><span class="c1">// Float3, meters</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">Rotation</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">90f</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0f</span><span class="p">)</span><span class="w">     </span><span class="c1">// Float3, degrees</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">Scale</span><span class="p">(</span><span class="m">1.5f</span><span class="p">)</span><span class="w">                             </span><span class="c1">// uniform</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">Scale</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2f</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2f</span><span class="p">)</span><span class="w">         </span><span class="c1">// non-uniform</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="n">Direction</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0f</span><span class="p">)</span><span class="w">     </span><span class="c1">// unit vector</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="n">Size</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.5f</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0f</span><span class="p">)</span><span class="w">        </span><span class="c1">// Float3 — dimensions in meters</span>
+</span></code></pre></div>
 <hr />
 <h2 id="resource-loading">Resource Loading<a class="headerlink" href="#resource-loading" title="Permanent link">&para;</a></h2>
-<pre class="language-kotlin"><code>// Composable (preferred)
-val model = rememberModelInstance(modelLoader, "models/file.glb")
-
-// Imperative
-val model = modelLoader.loadModelInstance("models/file.glb")   // suspend — call from a coroutine
-modelLoader.loadModelInstanceAsync("models/file.glb") { instance -&gt; }
-
-// Environment
-environmentLoader.createHDREnvironment("environments/sky.hdr")
-environmentLoader.createKTX1Environment(iblAssetFile = "environments/studio_ibl.ktx")
-
-// Material
-materialLoader.createColorInstance(Color.Red)</code></pre>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1">// Composable (preferred)</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/file.glb"</span><span class="p">)</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="c1">// Imperative</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="kd">val</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">.</span><span class="na">loadModelInstance</span><span class="p">(</span><span class="s">"models/file.glb"</span><span class="p">)</span><span class="w">   </span><span class="c1">// suspend — call from a coroutine</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="n">modelLoader</span><span class="p">.</span><span class="na">loadModelInstanceAsync</span><span class="p">(</span><span class="s">"models/file.glb"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">instance</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="c1">// Environment</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="n">environmentLoader</span><span class="p">.</span><span class="na">createHDREnvironment</span><span class="p">(</span><span class="s">"environments/sky.hdr"</span><span class="p">)</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="n">environmentLoader</span><span class="p">.</span><span class="na">createKTX1Environment</span><span class="p">(</span><span class="n">iblAssetFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"environments/studio_ibl.ktx"</span><span class="p">)</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="c1">// Material</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="n">materialLoader</span><span class="p">.</span><span class="na">createColorInstance</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">Red</span><span class="p">)</span>
+</span></code></pre></div>
 <h3 id="custom-3d-content">Custom 3D content<a class="headerlink" href="#custom-3d-content" title="Permanent link">&para;</a></h3>
 <p>Authoring your own model? See the <a href="../recipes/blender-pipeline/">Blender pipeline recipe</a>:
 export <code>.glb</code> from Blender for Android (native), or convert <code>.glb</code> → <code>.usdz</code> via Reality
 Converter + Reality Composer Pro for Apple platforms.</p>
 <h3 id="thumbnails-off-screen-no-view">Thumbnails (off screen, no view)<a class="headerlink" href="#thumbnails-off-screen-no-view" title="Permanent link">&para;</a></h3>
-<pre class="language-kotlin"><code>// @OptIn(ExperimentalSceneViewApi::class)
-val snapshot = rememberModelSnapshot(engine)                  // one per screen: queue + cache
-val thumb: ModelThumbnailState = rememberModelThumbnail(snapshot, "models/file.glb", size = 96.dp)
-thumb.bitmapOrNull()?.let { Image(it, contentDescription = null) }   // Loading / Ready / Failed
-
-val bitmap: Bitmap? = snapshot.snapshot("models/file.glb", width = 512)   // suspend
-snapshot.snapshot("models/file.glb", 512, options = ModelSnapshotOptions(yawDegrees = 210f))</code></pre>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1">// @OptIn(ExperimentalSceneViewApi::class)</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">snapshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelSnapshot</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span><span class="w">                  </span><span class="c1">// one per screen: queue + cache</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="kd">val</span><span class="w"> </span><span class="nv">thumb</span><span class="p">:</span><span class="w"> </span><span class="n">ModelThumbnailState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelThumbnail</span><span class="p">(</span><span class="n">snapshot</span><span class="p">,</span><span class="w"> </span><span class="s">"models/file.glb"</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">96.</span><span class="n">dp</span><span class="p">)</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">thumb</span><span class="p">.</span><span class="na">bitmapOrNull</span><span class="p">()</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Image</span><span class="p">(</span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// Loading / Ready / Failed</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="kd">val</span><span class="w"> </span><span class="nv">bitmap</span><span class="p">:</span><span class="w"> </span><span class="n">Bitmap?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">snapshot</span><span class="p">.</span><span class="na">snapshot</span><span class="p">(</span><span class="s">"models/file.glb"</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">512</span><span class="p">)</span><span class="w">   </span><span class="c1">// suspend</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">snapshot</span><span class="p">.</span><span class="na">snapshot</span><span class="p">(</span><span class="s">"models/file.glb"</span><span class="p">,</span><span class="w"> </span><span class="m">512</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ModelSnapshotOptions</span><span class="p">(</span><span class="n">yawDegrees</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">210f</span><span class="p">))</span>
+</span></code></pre></div>
 <p>Framed whole on its bounding box, three-quarter view from slightly above, transparent
 background. Requests render one model at a time; each costs the main thread a model load
 (texture upload included), so a grid drops frames while it fills. Results are cached;
 failures (unloadable, empty box, <code>KHR_mesh_quantization</code>, nothing drawn) are <code>Failed(reason)</code>.</p>
 <hr />
 <h2 id="threading-rules">Threading Rules<a class="headerlink" href="#threading-rules" title="Permanent link">&para;</a></h2>
-<table>
+<table class="stacked-table">
 <thead>
 <tr>
-<th>Safe</th>
-<th>Unsafe</th>
+<th data-label="Safe">Safe</th>
+<th data-label="Unsafe">Unsafe</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>rememberModelInstance(...)</code></td>
-<td><code>modelLoader.createModelInstance(...)</code> on IO</td>
+<td data-label="Safe"><code>rememberModelInstance(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
+<td data-label="Unsafe"><code>modelLoader.<wbr>createModelInstance(<wbr>.<wbr>.<wbr>.<wbr>)</code> on IO</td>
 </tr>
 <tr>
-<td><code>loadModelInstanceAsync(...)</code></td>
-<td><code>materialLoader.createMaterial(...)</code> on IO</td>
+<td data-label="Safe"><code>loadModelInstanceAsync(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
+<td data-label="Unsafe"><code>materialLoader.<wbr>createMaterial(<wbr>.<wbr>.<wbr>.<wbr>)</code> on IO</td>
 </tr>
 <tr>
-<td>Any composable in <code>SceneView { }</code></td>
-<td>Direct Filament API on background thread</td>
+<td data-label="Safe">Any composable in <code>SceneView { }</code></td>
+<td data-label="Unsafe">Direct Filament API on background thread</td>
 </tr>
 </tbody>
 </table>
@@ -3910,83 +3182,85 @@ failures (unloadable, empty box, <code>KHR_mesh_quantization</code>, nothing dra
 <h2 id="ar-debug-rerunio">AR debug — Rerun.io<a class="headerlink" href="#ar-debug-rerunio" title="Permanent link">&para;</a></h2>
 <p>Stream ARCore frames into the <a href="https://rerun.io">Rerun</a> viewer for
 scrub-and-replay debugging.</p>
-<pre class="language-kotlin"><code>import io.github.sceneview.ar.rerun.rememberRerunBridge
-
-@Composable
-fun ARDebugScreen() {
-    val bridge = rememberRerunBridge(rateHz = 10, enabled = BuildConfig.DEBUG)
-    ARSceneView(onSessionUpdated = { s, f -&gt; bridge.logFrame(s, f) })
-}</code></pre>
-<table>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.ar.rerun.rememberRerunBridge</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nd">@Composable</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">ARDebugScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">bridge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberRerunBridge</span><span class="p">(</span><span class="n">rateHz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BuildConfig</span><span class="p">.</span><span class="na">DEBUG</span><span class="p">)</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="n">ARSceneView</span><span class="p">(</span><span class="n">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">bridge</span><span class="p">.</span><span class="na">logFrame</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="p">})</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="p">}</span>
+</span></code></pre></div>
+<table class="stacked-table">
 <thead>
 <tr>
-<th>Mode</th>
-<th>Sidecar command</th>
-<th>Shareable?</th>
+<th data-label="Mode">Mode</th>
+<th data-label="Sidecar command">Sidecar command</th>
+<th data-label="Shareable?">Shareable?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Live</td>
-<td><code>python rerun-bridge.py</code></td>
-<td>No — viewer is local-only</td>
+<td data-label="Mode">Live</td>
+<td data-label="Sidecar command"><code>python rerun-bridge.<wbr>py</code></td>
+<td data-label="Shareable?">No — viewer is local-only</td>
 </tr>
 <tr>
-<td>Save</td>
-<td><code>python rerun-bridge.py --save</code></td>
-<td>Yes — writes a <code>.rrd</code> file</td>
+<td data-label="Mode">Save</td>
+<td data-label="Sidecar command"><code>python rerun-bridge.<wbr>py --save</code></td>
+<td data-label="Shareable?">Yes — writes a <code>.<wbr>rrd</code> file</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Save &amp; Share</strong> trigger from the app:</p>
-<pre class="language-kotlin"><code>bridge.requestSaveAndShare { result -&gt;
-    // result.path     -&gt; /Users/dev/.sceneview/recordings/&lt;ts&gt;.rrd
-    // result.viewerUrl -&gt; null (local save; host the file before sharing a link)
-    // result.events   -&gt; 1234
-}</code></pre>
-<p>Drop the saved <code>.rrd</code> onto <strong><a href="https://sceneview.github.io/rerun/">https://sceneview.github.io/rerun/</a></strong> to scrub
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">bridge</span><span class="p">.</span><span class="na">requestSaveAndShare</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="c1">// result.path     -&gt; /Users/dev/.sceneview/recordings/&lt;ts&gt;.rrd</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="c1">// result.viewerUrl -&gt; null (local save; host the file before sharing a link)</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="c1">// result.events   -&gt; 1234</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Drop the saved <code>.rrd</code> onto <strong><a href="https://sceneview.dev/rerun/">https://sceneview.dev/rerun/</a></strong> to scrub
 the AR session frame-by-frame in any browser — no install required, no
 re-hosting needed for local inspection. To share with a remote teammate,
 host the file at an https address that ends in <code>.rrd</code> and send them
-<strong><code>https://sceneview.github.io/rerun/?url=&lt;encoded-public-url&gt;</code></strong>. The host
+<strong><code>https://sceneview.dev/rerun/?url=&lt;encoded-public-url&gt;</code></strong>. The host
 has to allow cross-origin requests (CORS): a public GitHub repository's
 <code>raw.githubusercontent.com</code> link and GitHub Pages do, a GitHub release asset
 does not (checked 2026-10-13); an R2 or S3 bucket does with a CORS rule that
-allows <code>https://sceneview.github.io</code>.</p>
+allows <code>https://sceneview.dev</code>.</p>
 <hr />
 <h2 id="spatial-audio-haptic-cross-platform-availability">Spatial Audio &amp; Haptic — cross-platform availability<a class="headerlink" href="#spatial-audio-haptic-cross-platform-availability" title="Permanent link">&para;</a></h2>
-<p>v4.12.0 shipped Spatial Audio (#1900) and Haptic Feedback (#1901). Both have
+<p>v4.12.0 shipped Spatial Audio and Haptic Feedback. Both have
 real implementations on <strong>all three platforms</strong> — they are <em>not</em> Android-only —
 each using the platform-native audio / vibration backend:</p>
-<table>
+<table class="stacked-table">
 <thead>
 <tr>
-<th>Feature</th>
-<th>Android</th>
-<th>Web (<code>sceneview-web</code>)</th>
-<th>iOS</th>
+<th data-label="Feature">Feature</th>
+<th data-label="Android">Android</th>
+<th data-label="Web (sceneview-web)">Web (<code>sceneview-web</code>)</th>
+<th data-label="iOS">iOS</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Spatial Audio</strong></td>
-<td><code>SpatialAudioNode { }</code> composable</td>
-<td><code>io.github.sceneview.web.audio.SpatialAudioNode</code> — a real Kotlin/JS class backed by the Web Audio <code>PannerNode</code> (HRTF panning + distance falloff). Load assets with <code>loadAudioSource(url)</code> / <code>loadAudioSourcePromise(url)</code>; drive the listener with <code>setSpatialAudioListenerPose(...)</code>. <strong>Exposed to Kotlin/JS consumers</strong> — it is <em>not</em> <code>@JsExport</code>-ed to a plain-JavaScript <code>sceneview.js</code> global (the module uses <code>suspend</code>, <code>external</code> Web Audio declarations and a <code>sealed interface</code>, none <code>@JsExport</code>-compatible). The web Spatial Audio demo (#1944) uses this API.</td>
-<td><code>SpatialAudioNode.spatial(...)</code></td>
+<td data-label="Feature"><strong>Spatial Audio</strong></td>
+<td data-label="Android"><code>SpatialAudioNode { }</code> composable</td>
+<td data-label="Web (sceneview-web)"><code>io.<wbr>github.<wbr>sceneview.<wbr>web.<wbr>audio.<wbr>SpatialAudioNode</code> — a real Kotlin/JS class backed by the Web Audio <code>PannerNode</code> (HRTF panning + distance falloff). Load assets with <code>loadAudioSource(<wbr>url)</code> / <code>loadAudioSourcePromise(<wbr>url)</code>; drive the listener with <code>setSpatialAudioListenerPose(<wbr>.<wbr>.<wbr>.<wbr>)</code>. <strong>Exposed to Kotlin/JS consumers</strong> — it is <em>not</em> <code>@JsExport</code>-ed to a plain-JavaScript <code>sceneview.<wbr>js</code> global (the module uses <code>suspend</code>, <code>external</code> Web Audio declarations and a <code>sealed interface</code>, none <code>@JsExport</code>-compatible). The web Spatial Audio demo uses this API.</td>
+<td data-label="iOS"><code>SpatialAudioNode.<wbr>spatial(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
 </tr>
 <tr>
-<td><strong>Haptic Feedback</strong></td>
-<td><code>rememberHapticFeedback()</code> → <code>SceneViewHaptic</code></td>
-<td><code>io.github.sceneview.web.haptic.SceneViewHaptic</code> — semantic presets via the <a href="https://developer.mozilla.org/docs/Web/API/Navigator/vibrate">Web Vibration API</a> (<code>navigator.vibrate</code>). <strong><code>@JsExport</code>-ed</strong> — callable from plain JavaScript as <code>sceneview.haptic.light()</code> / <code>.success()</code> / <code>.continuous(intensity, durationMs)</code> etc. Durations only — <code>intensity</code> / <code>sharpness</code> are accepted for cross-platform parity but ignored at runtime (the Vibration API has no amplitude control). Silent no-op on browsers without <code>navigator.vibrate</code> (most desktop, Safari iOS).</td>
-<td><code>SceneViewHaptic()</code> (Core Haptics)</td>
+<td data-label="Feature"><strong>Haptic Feedback</strong></td>
+<td data-label="Android"><code>rememberHapticFeedback(<wbr>)</code> → <code>SceneViewHaptic</code></td>
+<td data-label="Web (sceneview-web)"><code>io.<wbr>github.<wbr>sceneview.<wbr>web.<wbr>haptic.<wbr>SceneViewHaptic</code> — semantic presets via the <a href="https://developer.mozilla.org/docs/Web/API/Navigator/vibrate">Web Vibration API</a> (<code>navigator.<wbr>vibrate</code>). <strong><code>@JsExport</code>-ed</strong> — callable from plain JavaScript as <code>sceneview.<wbr>haptic.<wbr>light(<wbr>)</code> / <code>.<wbr>success(<wbr>)</code> / <code>.<wbr>continuous(<wbr>intensity,<wbr> durationMs)</code> etc. Durations only — <code>intensity</code> / <code>sharpness</code> are accepted for cross-platform parity but ignored at runtime (the Vibration API has no amplitude control). Silent no-op on browsers without <code>navigator.<wbr>vibrate</code> (most desktop, Safari iOS).</td>
+<td data-label="iOS"><code>SceneViewHaptic(<wbr>)</code> (Core Haptics)</td>
 </tr>
 </tbody>
 </table>
-<p>See <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">DEPRECATION.md</a> and the retained <a href="../cheatsheet-ios/#spatial-audio--haptic-parity-1900-1901">Apple API Cheatsheet</a>
+<p>See <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">end-of-life policy</a> and the retained <a href="/docs/end-of-life/">Apple API Cheatsheet</a>
 for the iOS maturity detail.</p>
 <hr />
 <h2 id="apple-platforms">Apple platforms<a class="headerlink" href="#apple-platforms" title="Permanent link">&para;</a></h2>
-<p>Building for iOS, macOS, or visionOS? See <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">DEPRECATION.md</a> and the retained <a href="../cheatsheet-ios/">Apple API Cheatsheet</a>.</p>
+<p>Building for iOS, macOS, or visionOS? See <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">end-of-life policy</a> and the retained <a href="/docs/end-of-life/">Apple API Cheatsheet</a>.</p>
 
 
 
@@ -4072,51 +3346,18 @@ for the iOS maturity detail.</p>
         
       </main>
       
-        <footer class="md-footer">
-  
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-    <div class="md-copyright__highlight">
-      Copyright &copy; 2021-2026 Thomas Gorisse — Apache 2.0 License
-    </div>
-  
-  
-</div>
-      
-        
-<div class="md-social">
-  
-    
-    
-    
-    
-    <a href="https://github.com/sceneview/sceneview" target="_blank" rel="noopener" title="SceneView on GitHub" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
-    </a>
-  
-    
-    
-    
-    
-    <a href="https://discord.gg/UbNDDBTNqb" target="_blank" rel="noopener" title="SceneView Discord" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
-    </a>
-  
-    
-    
-    
-    
-    <a href="https://www.npmjs.com/package/sceneview-mcp" target="_blank" rel="noopener" title="SceneView MCP on npm" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M288 288h-32v-64h32zm288-128v192H288v32H160v-32H0V160zm-416 32H32v128h64v-96h32v96h32zm160 0H192v160h64v-32h64zm224 0H352v128h64v-96h32v96h32v-96h32v96h32z"/></svg>
-    </a>
-  
-</div>
-      
-    </div>
-  </div>
-</footer>
+        <footer class="site-footer">
+<div class="footer-top">
+<a class="brand" href="/"><svg class="mark" viewBox="27 22 54 61" aria-hidden="true"><polygon points="54,24.5 77,37.8 54,51.1 31,37.8" fill="currentColor"/><polygon points="29.7,40.3 52.7,53.6 52.7,80.2 29.7,66.9" fill="currentColor" opacity=".62"/><polygon points="78.3,40.3 78.3,66.9 55.3,80.2 55.3,53.6" fill="currentColor" opacity=".3"/></svg><span>SceneView<small>Make room for another dimension.</small></span></a>
+<div class="footer-links">
+<div><p>Build</p><a href="/docs/">Docs</a><a href="/docs/samples/">Samples</a><a href="/api/sceneview/latest/sceneview/">API reference</a><a href="/docs/migration/">Migration guide</a><a href="/llms.txt">llms.txt</a><a href="/docs/quickstart/">Android quickstart</a><a href="/docs/quickstart-web/">Web quickstart</a><a href="/docs/compose-multiplatform/">Desktop quickstart</a></div>
+<div><p>Demos</p><a href="/playground.html">Playground</a><a href="/view.html">View</a><a href="/showcase.html">Showcase</a><a href="/geometry-demo.html">Geometry</a><a href="/web.html">Web</a></div>
+<div><p>Community</p><a href="/docs/contributing/">Contributing</a><a href="https://discord.gg/UbNDDBTNqb">Discord</a><a href="/docs/changelog/">Changelog</a><a href="/sponsors.html">Sponsors</a><a href="/production.html">Production</a></div>
+</div></div>
+<div class="footer-bottom"><span>Open source · Apache 2.0</span>
+<div>
+<a href="/privacy.html">Privacy</a>
+<a href="/credits.html">Credits</a></div><span>Built with SceneView + Filament</span></div></footer>
       
     </div>
     <div class="md-dialog" data-md-component="dialog">
@@ -4127,10 +3368,12 @@ for the iOS maturity detail.</p>
     
     
     
+  
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "/docs/", "features": ["navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
+
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       

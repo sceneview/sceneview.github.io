@@ -3,17 +3,19 @@
 <html lang="en" class="no-js">
   <head>
     
+  
+    
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Show a glTF / GLB model in a web page with sceneview-web (Filament.js, WebGL2/WASM): npm install or two script tags, then SceneView.modelViewer, from plain JavaScript or Kotlin/JS.">
+        <meta name="description" content="Install sceneview-web and load a GLB using its exported JavaScript viewer API.">
       
       
       
-        <link rel="canonical" href="https://sceneview.github.io/docs/quickstart-web/">
+        <link rel="canonical" href="https://sceneview.dev/docs/quickstart-web/">
       
       
-        <link rel="prev" href="../quickstart-ios/">
+        <link rel="prev" href="../quickstart/">
       
       
         <link rel="next" href="../quickstart-tv/">
@@ -25,9 +27,11 @@
       <link rel="icon" href="../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
+  
+
     
       
-        <title>Web Quickstart — show a 3D model in the browser with SceneView - SceneView</title>
+        <title>Web quickstart (Alpha) - SceneView</title>
       
     
     
@@ -44,6 +48,12 @@
       
     
     
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
@@ -66,22 +76,23 @@
     
     
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.github.io/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Show a glTF / GLB model in a web page with sceneview-web (Filament.js, WebGL2/WASM): npm install or two script tags, then SceneView.modelViewer, from plain JavaScript or Kotlin/JS.", "headline": "Web Quickstart \u2014 show a 3D model in the browser with SceneView", "inLanguage": "en", "url": "https://sceneview.github.io/docs/quickstart-web/"}]}</script>
+  <script src="/assets/theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Install sceneview-web and load a GLB using its exported JavaScript viewer API.", "headline": "Web quickstart (Alpha)", "inLanguage": "en", "url": "https://sceneview.dev/docs/quickstart-web/"}]}</script>
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Web Quickstart — show a 3D model in the browser with SceneView - SceneView" />
-<meta property="og:description" content="Show a glTF / GLB model in a web page with sceneview-web (Filament.js, WebGL2/WASM): npm install or two script tags, then SceneView.modelViewer, from plain JavaScript or Kotlin/JS." />
-<meta property="og:image" content="https://sceneview.github.io/docs/assets/images/social/quickstart-web.png" />
+<meta property="og:title" content="Web quickstart (Alpha) - SceneView" />
+<meta property="og:description" content="Install sceneview-web and load a GLB using its exported JavaScript viewer API." />
+<meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/quickstart-web.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:url" content="https://sceneview.github.io/docs/quickstart-web/" />
+<meta property="og:url" content="https://sceneview.dev/docs/quickstart-web/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="Web Quickstart — show a 3D model in the browser with SceneView - SceneView" />
-<meta property="twitter:description" content="Show a glTF / GLB model in a web page with sceneview-web (Filament.js, WebGL2/WASM): npm install or two script tags, then SceneView.modelViewer, from plain JavaScript or Kotlin/JS." />
-<meta property="twitter:image" content="https://sceneview.github.io/docs/assets/images/social/quickstart-web.png" />
-  <link rel="alternate" type="text/markdown" href="https://sceneview.github.io/docs/quickstart-web.md">
+<meta property="twitter:title" content="Web quickstart (Alpha) - SceneView" />
+<meta property="twitter:description" content="Install sceneview-web and load a GLB using its exported JavaScript viewer API." />
+<meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/quickstart-web.png" />
+  <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/quickstart-web.md">
 </head>
   
   
@@ -101,7 +112,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#web-quickstart" class="md-skip">
+        <a href="#web-quickstart-alpha" class="md-skip">
           Skip to content
         </a>
       
@@ -111,76 +122,22 @@
     </div>
     
     
-      
+      <header class="masthead" data-md-component="header">
+<div class="nav-shell">
+<a class="brand" href="/" aria-label="SceneView home"><svg class="mark" viewBox="27 22 54 61" aria-hidden="true"><polygon points="54,24.5 77,37.8 54,51.1 31,37.8" fill="currentColor"/><polygon points="29.7,40.3 52.7,53.6 52.7,80.2 29.7,66.9" fill="currentColor" opacity=".62"/><polygon points="78.3,40.3 78.3,66.9 55.3,80.2 55.3,53.6" fill="currentColor" opacity=".3"/></svg><span>SceneView</span></a>
+<button class="theme-button nav-toggle" type="button" aria-label="Open main navigation" aria-expanded="false">Menu</button>
+<nav aria-label="Main navigation">
+<a href="/">Home</a>
+<a href="/playground.html">Playground</a>
+<a href="/docs/" aria-current="page">Docs</a>
+<a href="/production.html">Production</a>
+<a href="/sponsors.html">Sponsors</a></nav>
+<a class="header-github" data-github href="https://github.com/sceneview/sceneview" aria-label="SceneView on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.54 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.3-2.63 5.25-5.13 5.53.4.35.76 1.03.76 2.08v3.09c0 .3.21.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span data-github-stars>1.4k</span></a>
+<button class="theme-button" id="theme-toggle" type="button" aria-label="Switch color theme"><span aria-hidden="true">◐</span></button></div></header>
+<div class="docs-tools" aria-label="Documentation tools"><button class="theme-button docs-drawer" type="button" data-docs-toggle="__drawer" aria-label="Open documentation navigation"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2"/></svg>Sections</button>
 
-  
-
-<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="https://sceneview.github.io/" title="SceneView" class="md-header__button md-logo" aria-label="SceneView" data-md-component="logo">
-      
-  <img src="../assets/images/logo-sceneview.svg" alt="logo">
-
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
-    </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            SceneView
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              Web Quickstart — show a 3D model in the browser with SceneView
-            
-          </span>
-        </div>
-      </div>
-    </div>
-    
-      
-        <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
-      </label>
-    
-  
-</form>
-      
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
+<button class="theme-button" type="button" data-docs-toggle="__search" aria-label="Search documentation">Search</button>
+<div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -219,214 +176,16 @@
     </div>
   </div>
 </div>
-      
-    
-    
-      <div class="md-header__source">
-        <a href="https://github.com/sceneview/sceneview" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
-  </div>
-  <div class="md-source__repository">
-    sceneview/sceneview
-  </div>
-</a>
-      </div>
-    
-  </nav>
-  
-    
-      
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
-        
-  
-  
-    
-  
-  Home
 
-      </a>
-    </li>
-  
+</div>
 
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../3d-ar-library/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Get Started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../architecture/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../showcase/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Features
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../codelabs/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Codelabs
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="https://github.com/sceneview/sceneview/tree/main/sceneview" class="md-tabs__link">
-          
-  
-  
-    
-  
-  API
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../samples/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Samples
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../community/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Community
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-    
-  
-</header>
+<script src="/assets/site-data.js" defer></script>
     
     <div class="md-container" data-md-component="container">
       
       
+        
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -440,12 +199,10 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://sceneview.github.io/" title="SceneView" class="md-nav__button md-logo" aria-label="SceneView" data-md-component="logo">
+    <a href="https://sceneview.dev/" title="SceneView" class="md-nav__button md-logo" aria-label="SceneView" data-md-component="logo">
       
   <img src="../assets/images/logo-sceneview.svg" alt="logo">
 
@@ -454,15 +211,8 @@
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/sceneview/sceneview" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
-  </div>
-  <div class="md-source__repository">
-    sceneview/sceneview
-  </div>
-</a>
+      
+<a href="https://github.com/sceneview/sceneview" class="md-source" aria-label="SceneView source on GitHub">Source on GitHub</a>
     </div>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -481,7 +231,7 @@
   <span class="md-ellipsis">
     
   
-    Home
+    Documentation
   
 
     
@@ -529,22 +279,11 @@
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
       
         
-        
-      
-      
         
       
     
@@ -645,34 +384,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../quickstart-ios/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quickstart (Apple — end of life)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -747,49 +458,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#minimal-example" class="md-nav__link">
+  <a href="#exported-javascript-api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Minimal Example
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Minimal Example">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#html" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        HTML
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#kotlinjs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Kotlin/JS
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#api-overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        API Overview
+        Exported JavaScript API
       
     </span>
   </a>
@@ -797,54 +469,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#imperative-node-api-plain-javascript" class="md-nav__link">
+  <a href="#add-and-transform-nodes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Imperative node API (plain JavaScript)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#gaussian-splatting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Gaussian Splatting
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#environment-lighting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Environment Lighting
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-scene-of-several-models-on-a-phone-budget" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A scene of several models on a phone budget
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Limitations
+        Add and transform nodes
       
     </span>
   </a>
@@ -875,62 +503,6 @@
     
   
     Quickstart (TV)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../quickstart-flutter/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quickstart (Flutter — end of life)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../quickstart-react-native/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quickstart (React Native — end of life)
   
 
     
@@ -1035,34 +607,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../cheatsheet-ios/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    API Cheatsheet (Apple)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../nodes/" class="md-nav__link">
         
   
@@ -1129,42 +673,22 @@
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
       
-      
-        
-          
-          
-        
-      
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_14" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_10" >
         
           
-          <label class="md-nav__link" for="__nav_2_14" id="__nav_2_14_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
             
   
   
@@ -1182,8 +706,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_14">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1208,118 +732,6 @@
     
   
     Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/ar-measure-and-fit/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AR distance and clearance
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/native-ar-product-placement/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Native AR product placement
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/glb-animation-studio-relight/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GLB animation and lighting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/migrate-2x-to-4x/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Migrate 2.x and 3.x to 4.x
   
 
     
@@ -1376,90 +788,6 @@
     
   
     Blender asset pipeline
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/ios-visual-polish/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    iOS visual polish
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/sketchfab-streaming/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Sketchfab streaming
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recipes/demo-settings-sheet/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo settings sheet
   
 
     
@@ -1595,18 +923,16 @@
       
         
       
+    
+    
+    
+      
+        
         
       
     
     
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -1615,7 +941,7 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
@@ -1715,34 +1041,6 @@
     
   
     Android XR
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../visionos-spatial/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    visionOS Spatial Computing
   
 
     
@@ -1892,20 +1190,16 @@
       
         
       
+    
+    
+    
+      
         
-      
-        
-      
-    
-    
-    
-      
-      
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -1914,7 +1208,7 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -2034,62 +1328,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../ai-development/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AI-Assisted Development
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ai-context/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Use SceneView with AI Assistants
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../comparison/" class="md-nav__link">
         
   
@@ -2143,20 +1381,16 @@
       
         
       
+    
+    
+    
+      
         
-      
-        
-      
-    
-    
-    
-      
-      
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -2184,7 +1418,7 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
@@ -2246,62 +1480,6 @@
     
   
     AR with Compose
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../codelabs/codelab-3d-swiftui/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3D with SwiftUI (end of life)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../codelabs/codelab-ar-swiftui/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AR with SwiftUI (end of life)
   
 
     
@@ -2453,12 +1631,12 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -2467,7 +1645,7 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -2559,7 +1737,7 @@
   
   
     <li class="md-nav__item">
-      <a href="https://sceneview.github.io/llms.txt" class="md-nav__link">
+      <a href="https://sceneview.dev/llms.txt" class="md-nav__link">
         
   
   
@@ -2600,18 +1778,16 @@
       
         
       
+    
+    
+    
+      
+        
         
       
     
     
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -2620,7 +1796,7 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -2684,34 +1860,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../samples-ios/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Samples (Apple)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../try/" class="md-nav__link">
         
   
@@ -2746,6 +1894,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../end-of-life/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End of life
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -2763,21 +1938,21 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
             
   
   
@@ -2795,8 +1970,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2991,49 +2166,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#minimal-example" class="md-nav__link">
+  <a href="#exported-javascript-api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Minimal Example
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Minimal Example">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#html" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        HTML
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#kotlinjs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Kotlin/JS
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#api-overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        API Overview
+        Exported JavaScript API
       
     </span>
   </a>
@@ -3041,54 +2177,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#imperative-node-api-plain-javascript" class="md-nav__link">
+  <a href="#add-and-transform-nodes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Imperative node API (plain JavaScript)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#gaussian-splatting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Gaussian Splatting
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#environment-lighting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Environment Lighting
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-scene-of-several-models-on-a-phone-budget" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A scene of several models on a phone budget
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Limitations
+        Add and transform nodes
       
     </span>
   </a>
@@ -3120,254 +2212,105 @@
   
 
 
-<h1 id="web-quickstart">Web Quickstart<a class="headerlink" href="#web-quickstart" title="Permanent link">&para;</a></h1>
-<p>SceneView Web uses <strong>Filament.js</strong> — the same Filament rendering engine as SceneView Android, compiled to WebAssembly for browsers (WebGL2).</p>
+<h1 id="web-quickstart-alpha">Web quickstart (Alpha)<a class="headerlink" href="#web-quickstart-alpha" title="Permanent link">&para;</a></h1>
+<p>SceneView Web renders glTF and GLB using Filament.js and WebAssembly. WebGL2 is
+required. The Web target is <strong>Alpha</strong>; test model loading, memory use and input on
+your target browsers before adopting it.</p>
+<p><img alt="A KitchenAid stand mixer rendered in the SceneView browser demo" src="../assets/images/web-demo-browser.jpg" /></p>
+<p><a href="/web-demo/">Open the Web demo</a> · Capture from the browser demo.</p>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>npm<span class="w"> </span>install<span class="w"> </span>sceneview-web
 </span></code></pre></div>
-<p>Or use the Kotlin/JS module directly in your Gradle project:</p>
-<pre class="language-kotlin"><code>// build.gradle.kts
-kotlin {
-    js(IR) { browser() }
-    sourceSets {
-        jsMain.dependencies {
-            implementation(project(":sceneview-web"))
-        }
-    }
-}</code></pre>
-<h2 id="minimal-example">Minimal Example<a class="headerlink" href="#minimal-example" title="Permanent link">&para;</a></h2>
-<h3 id="html">HTML<a class="headerlink" href="#html" title="Permanent link">&para;</a></h3>
-<div class="language-html highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">&lt;!DOCTYPE html&gt;</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;&lt;</span><span class="nt">title</span><span class="p">&gt;</span>SceneView Web<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="p">&lt;</span><span class="nt">canvas</span> <span class="na">id</span><span class="o">=</span><span class="s">"scene-canvas"</span> <span class="na">style</span><span class="o">=</span><span class="s">"width:100%;height:100vh"</span><span class="p">&gt;&lt;/</span><span class="nt">canvas</span><span class="p">&gt;</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"your-app.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+<p>Use your bundler's static asset handling to serve the package's Filament runtime and
+WASM alongside its JavaScript. For a buildless page, load the published browser bundle:</p>
+<div class="language-html highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">&lt;</span><span class="nt">canvas</span> <span class="na">id</span><span class="o">=</span><span class="s">"scene-canvas"</span> <span class="na">width</span><span class="o">=</span><span class="s">"640"</span> <span class="na">height</span><span class="o">=</span><span class="s">"480"</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>        <span class="na">style</span><span class="o">=</span><span class="s">"width:100%;aspect-ratio:4/3"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"3D product viewer"</span><span class="p">&gt;&lt;/</span><span class="nt">canvas</span><span class="p">&gt;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"viewer-status"</span> <span class="na">role</span><span class="o">=</span><span class="s">"status"</span><span class="p">&gt;</span>Loading model…<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/sceneview-web@4.79.0/sceneview-web.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nx">sceneview</span><span class="p">.</span><span class="nx">createViewer</span><span class="p">(</span><span class="s2">"scene-canvas"</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">viewer</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">viewer</span><span class="p">.</span><span class="nx">loadModel</span><span class="p">(</span><span class="s2">"https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb"</span><span class="p">);</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nx">viewer</span><span class="p">.</span><span class="nx">setAutoRotate</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"viewer-status"</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Drag to orbit; pinch to zoom."</span><span class="p">;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="nb">window</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"pagehide"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">viewer</span><span class="p">.</span><span class="nx">destroy</span><span class="p">(),</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">once</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">  </span><span class="p">}).</span><span class="k">catch</span><span class="p">((</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"viewer-status"</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Unable to open the 3D viewer."</span><span class="p">;</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">error</span><span class="p">);</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">  </span><span class="p">});</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 </span></code></pre></div>
-<h3 id="kotlinjs">Kotlin/JS<a class="headerlink" href="#kotlinjs" title="Permanent link">&para;</a></h3>
-<pre class="language-kotlin"><code>import io.github.sceneview.web.SceneView
-import kotlinx.browser.document
-import org.w3c.dom.HTMLCanvasElement
-
-fun main() {
-    val canvas = document.getElementById("scene-canvas") as HTMLCanvasElement
-    canvas.width = canvas.clientWidth
-    canvas.height = canvas.clientHeight
-
-    SceneView.create(
-        canvas = canvas,
-        configure = {
-            camera {
-                eye(0.0, 1.5, 5.0)
-                target(0.0, 0.0, 0.0)
-                fov(45.0)
-            }
-            light {
-                directional()
-                intensity(10_000.0)   // lux — read under the photometric
-                                      // default exposure (f/12, 1/200s, ISO 200)
-            }
-            model("models/ToyCar.glb")
-        },
-        onError = { error -&gt;
-            // Init runs async — a thrown error can't propagate to the caller.
-            // Handle it here (the createViewer JS wrapper rejects its Promise).
-            console.error("SceneView init failed", error)
-        },
-        onReady = { sceneView -&gt;
-            sceneView.startRendering()
-        }
-    )
-}</code></pre>
-<h2 id="api-overview">API Overview<a class="headerlink" href="#api-overview" title="Permanent link">&para;</a></h2>
-<table>
+<p>The example model is the Khronos Toy Car (CC0).</p>
+<p>Serve the page over HTTP or HTTPS. Replace the model URL with your own GLB. Assets on
+another origin need CORS headers. Keep a real model poster and an explicit activation
+button on mobile or when the visitor requests reduced motion or data savings.</p>
+<h2 id="exported-javascript-api">Exported JavaScript API<a class="headerlink" href="#exported-javascript-api" title="Permanent link">&para;</a></h2>
+<p>The package registers <strong><code>window.sceneview</code></strong> (lowercase). Factory calls return a promise
+of a viewer. The separate <code>SceneView</code> helper used by this site's own examples has a
+different API; its methods cannot be mixed with this package.</p>
+<table class="stacked-table">
 <thead>
 <tr>
-<th>Class</th>
-<th>Purpose</th>
+<th data-label="Call">Call</th>
+<th data-label="Purpose">Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>SceneView</code></td>
-<td>Main entry — <code>create(canvas, configure, onReady)</code></td>
+<td data-label="Call"><code>sceneview.<wbr>createViewer(<wbr>canvasId)</code></td>
+<td data-label="Purpose">Create an empty viewer with orbit controls</td>
 </tr>
 <tr>
-<td><code>SceneViewBuilder</code></td>
-<td>DSL: <code>camera {}</code>, <code>light {}</code>, <code>model()</code>, <code>environment()</code></td>
+<td data-label="Call"><code>sceneview.<wbr>modelViewer(<wbr>canvasId,<wbr> modelUrl)</code></td>
+<td data-label="Purpose">Create a viewer and initiate a model load</td>
 </tr>
 <tr>
-<td><code>CameraConfig</code></td>
-<td>Position, FOV, clip planes, exposure</td>
+<td data-label="Call"><code>viewer.<wbr>loadModel(<wbr>url)</code></td>
+<td data-label="Purpose">Load a model; await completion</td>
 </tr>
 <tr>
-<td><code>LightConfig</code></td>
-<td>Type (directional/point/spot), intensity, color</td>
+<td data-label="Call"><code>viewer.<wbr>setEnvironment(<wbr>iblUrl)</code></td>
+<td data-label="Purpose">Apply a Filament KTX environment</td>
 </tr>
 <tr>
-<td><code>ModelConfig</code></td>
-<td>URL, scale, animation</td>
+<td data-label="Call"><code>viewer.<wbr>setEnvironmentWithSkybox(<wbr>iblUrl,<wbr> skyboxUrl)</code></td>
+<td data-label="Purpose">Apply environment and skybox</td>
+</tr>
+<tr>
+<td data-label="Call"><code>viewer.<wbr>setAutoRotate(<wbr>enabled)</code></td>
+<td data-label="Purpose">Toggle camera auto-rotation</td>
+</tr>
+<tr>
+<td data-label="Call"><code>viewer.<wbr>setCameraOrbit(<wbr>theta,<wbr> phi,<wbr> distance)</code></td>
+<td data-label="Purpose">Set orbit angles in radians and distance in metres</td>
+</tr>
+<tr>
+<td data-label="Call"><code>viewer.<wbr>fitToModels(<wbr>margin)</code></td>
+<td data-label="Purpose">Frame loaded content</td>
+</tr>
+<tr>
+<td data-label="Call"><code>viewer.<wbr>destroy(<wbr>)</code></td>
+<td data-label="Purpose">Release the viewer when the page/component leaves</td>
 </tr>
 </tbody>
 </table>
-<h2 id="imperative-node-api-plain-javascript">Imperative node API (plain JavaScript)<a class="headerlink" href="#imperative-node-api-plain-javascript" title="Permanent link">&para;</a></h2>
-<p>The <code>configure {}</code> builder DSL is fire-and-forget: it describes a static scene
-once. Since <a href="https://github.com/sceneview/sceneview/issues/2024">#2024</a> slice 3
-the plain-JavaScript viewer (<code>window.sceneview</code>) also exposes a minimal
-<strong>imperative node surface</strong> for scenes that mutate at runtime. Each factory adds
-a retained node and returns an opaque <code>NodeHandle</code> you keep to move, rotate,
-scale, hide, re-parent, or destroy the content <strong>after</strong> it is built:</p>
-<div class="language-js highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">sceneview</span><span class="p">.</span><span class="nx">createViewer</span><span class="p">(</span><span class="s2">"scene-canvas"</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">sv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">cube</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sv</span><span class="p">.</span><span class="nx">addCubeNode</span><span class="p">(</span><span class="mf">0.2</span><span class="p">);</span><span class="w">        </span><span class="c1">// → NodeHandle, content already in scene</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nx">cube</span><span class="p">.</span><span class="nx">setPosition</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nx">cube</span><span class="p">.</span><span class="nx">setRotation</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">45</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span><span class="w">              </span><span class="c1">// Euler degrees (ZYX)</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nx">cube</span><span class="p">.</span><span class="nx">setScaleUniform</span><span class="p">(</span><span class="mf">1.5</span><span class="p">);</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="nx">sv</span><span class="p">.</span><span class="nx">addModelNode</span><span class="p">(</span><span class="s2">"models/ToyCar.glb"</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">model</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nx">model</span><span class="p">.</span><span class="nx">addChild</span><span class="p">(</span><span class="nx">cube</span><span class="p">);</span><span class="w">                  </span><span class="c1">// cube now follows the model</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">  </span><span class="p">});</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">});</span>
+<h2 id="add-and-transform-nodes">Add and transform nodes<a class="headerlink" href="#add-and-transform-nodes" title="Permanent link">&para;</a></h2>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">viewer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">sceneview</span><span class="p">.</span><span class="nx">createViewer</span><span class="p">(</span><span class="s2">"scene-canvas"</span><span class="p">);</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">viewer</span><span class="p">.</span><span class="nx">addModelNode</span><span class="p">(</span><span class="s2">"https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb"</span><span class="p">);</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nx">model</span><span class="p">.</span><span class="nx">setPosition</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nx">model</span><span class="p">.</span><span class="nx">setRotation</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">45</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span><span class="w"> </span><span class="c1">// Euler degrees</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nx">model</span><span class="p">.</span><span class="nx">setScaleUniform</span><span class="p">(</span><span class="mf">1.5</span><span class="p">);</span>
 </span></code></pre></div>
-<p>Factories: <code>addNode()</code> (empty pivot), <code>addModelNode(url)</code> (→ <code>Promise&lt;NodeHandle&gt;</code>),
-<code>addCubeNode(size)</code>, <code>addSphereNode(radius)</code>,
-<code>addLightNode("directional" | "point" | "spot")</code>, <code>addSplatNode(url)</code>
-(→ <code>Promise&lt;NodeHandle&gt;</code>, see below), and <code>removeNode(handle)</code>.
-<code>NodeHandle</code> methods: <code>setPosition</code> / <code>setRotation</code> (Euler degrees) / <code>setScale</code>
-/ <code>setScaleUniform</code> / <code>setVisible</code> / <code>visible</code> / <code>addChild</code> / <code>removeChild</code> /
-<code>getWorldPosition</code> / <code>destroy</code>. This is a first, minimal slice — no gestures or
-collision yet, and <code>CameraNode</code> / <code>addGeometryNode</code> stay Kotlin-only. Full
-Android/iOS node parity continues under #2024.</p>
-<h2 id="gaussian-splatting">Gaussian Splatting<a class="headerlink" href="#gaussian-splatting" title="Permanent link">&para;</a></h2>
-<p>Since <a href="https://github.com/sceneview/sceneview/issues/2646">#2646</a> P2 the web
-viewer renders <strong>3D Gaussian Splatting</strong> captures (Scaniverse, Polycam, Luma,
-INRIA trainers) with the same Filament engine and the same rendering design as
-Android — camera-facing gaussian discs, per-splat data in <code>RGBA16F</code> textures,
-premultiplied-alpha blending, and a back-to-front painter's sort that re-runs as
-the camera moves.</p>
-<div class="language-js highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">sceneview</span><span class="p">.</span><span class="nx">createViewer</span><span class="p">(</span><span class="s2">"scene-canvas"</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">sv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nx">sv</span><span class="p">.</span><span class="nx">addSplatNode</span><span class="p">(</span><span class="s2">"models/splats/capture.ply"</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">splat</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nx">splat</span><span class="p">.</span><span class="nx">setPosition</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span><span class="w">   </span><span class="c1">// a NodeHandle like any other</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="p">});</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">});</span>
-</span></code></pre></div>
-<p><code>.ply</code> (INRIA binary little-endian) and <code>.spz</code> (Niantic) are auto-detected and
-parsed by the shared KMP <code>sceneview-core</code> parsers — the same code path Android
-uses. Kotlin/JS additionally exposes <code>SceneView.addSplatNode(splatCloud)</code> for an
-already-parsed <code>io.github.sceneview.core.splat.SplatCloud</code>.</p>
-<p>Current web scope: <strong>isotropic</strong> billboards (each gaussian renders as the
-circumscribed disc of its largest axis) and SH degree-0 colour. Android already
-renders oriented ellipses; the web port is tracked in
-<a href="https://github.com/sceneview/sceneview/issues/4046">#4046</a>.</p>
-<h2 id="environment-lighting">Environment Lighting<a class="headerlink" href="#environment-lighting" title="Permanent link">&para;</a></h2>
-<p>The default key light travels along <code>(-0.25, -1, -0.25)</code> in world space, matching
-Android's steep studio angle in both the Kotlin DSL and JavaScript viewer factories.</p>
-<pre class="language-kotlin"><code>environment(
-    iblUrl = "environments/pillars_2k_ibl.ktx",
-    skyboxUrl = "environments/pillars_2k_skybox.ktx"
-)</code></pre>
-<h2 id="a-scene-of-several-models-on-a-phone-budget">A scene of several models on a phone budget<a class="headerlink" href="#a-scene-of-several-models-on-a-phone-budget" title="Permanent link">&para;</a></h2>
-<p>The script-tag viewer (<code>https://sceneview.github.io/js/sceneview.js</code>, global <code>SceneView</code>,
-not the <code>sceneview-web</code> package above) loads a whole set — one primary model, props, an
-environment — and keeps it smooth on a mid-range phone:</p>
-<div class="language-html highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">&lt;</span><span class="nt">canvas</span> <span class="na">id</span><span class="o">=</span><span class="s">"viewer"</span> <span class="na">style</span><span class="o">=</span><span class="s">"width:100%;aspect-ratio:4/3"</span><span class="p">&gt;&lt;/</span><span class="nt">canvas</span><span class="p">&gt;</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://sceneview.github.io/js/filament/filament.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://sceneview.github.io/js/sceneview.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nx">SceneView</span><span class="p">.</span><span class="nx">create</span><span class="p">(</span><span class="s1">'viewer'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">autoRotate</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}).</span><span class="nx">then</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">sv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nx">scene</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sv</span><span class="p">.</span><span class="nx">loadScene</span><span class="p">({</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">      </span><span class="nx">environment</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">url</span><span class="o">:</span><span class="w"> </span><span class="s1">'/environments/studio_showroom_light_ibl.ktx'</span><span class="p">,</span><span class="w"> </span><span class="nx">intensity</span><span class="o">:</span><span class="w"> </span><span class="mf">30000</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">      </span><span class="nx">camera</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.45</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">],</span><span class="w"> </span><span class="nx">angle</span><span class="o">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="nx">height</span><span class="o">:</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="nx">radius</span><span class="o">:</span><span class="w"> </span><span class="mf">4.2</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">      </span><span class="nx">models</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s1">'fox'</span><span class="p">,</span><span class="w"> </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s1">'primary'</span><span class="p">,</span><span class="w"> </span><span class="nx">src</span><span class="o">:</span><span class="w"> </span><span class="s1">'/models/fox.glb'</span><span class="p">,</span><span class="w"> </span><span class="nx">scale</span><span class="o">:</span><span class="w"> </span><span class="mf">0.008</span><span class="p">,</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">          </span><span class="nx">position</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="nx">rotation</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">60</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">],</span><span class="w"> </span><span class="nx">animation</span><span class="o">:</span><span class="w"> </span><span class="s1">'Survey'</span><span class="p">,</span>
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">          </span><span class="nx">bytes</span><span class="o">:</span><span class="w"> </span><span class="mf">162852</span><span class="p">,</span><span class="w"> </span><span class="nx">triangles</span><span class="o">:</span><span class="w"> </span><span class="mf">576</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s1">'sofa'</span><span class="p">,</span><span class="w"> </span><span class="nx">src</span><span class="o">:</span><span class="w"> </span><span class="s1">'/models/sofa.glb'</span><span class="p">,</span>
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">          </span><span class="nx">lod</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">mid</span><span class="o">:</span><span class="w"> </span><span class="s1">'/models/sofa-mid.glb'</span><span class="p">,</span><span class="w"> </span><span class="nx">low</span><span class="o">:</span><span class="w"> </span><span class="s1">'/models/sofa-low.glb'</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">          </span><span class="nx">position</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="nx">bytes</span><span class="o">:</span><span class="w"> </span><span class="mf">3149844</span><span class="p">,</span><span class="w"> </span><span class="nx">triangles</span><span class="o">:</span><span class="w"> </span><span class="mf">4196</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s1">'lantern'</span><span class="p">,</span><span class="w"> </span><span class="nx">src</span><span class="o">:</span><span class="w"> </span><span class="s1">'/models/lantern.glb'</span><span class="p">,</span><span class="w"> </span><span class="nx">optional</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">position</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">1.2</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="w">      </span><span class="p">]</span>
-</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">    </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">onProgress</span><span class="o">:</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">type</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
-</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">    </span><span class="nx">scene</span><span class="p">.</span><span class="nx">complete</span><span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">stats</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">stats</span><span class="p">);</span><span class="w"> </span><span class="p">});</span>
-</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">  </span><span class="p">});</span>
-</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</span></code></pre></div>
-<ul>
-<li><strong>Order.</strong> <code>loadScene()</code> returns at once. The environment and the primary model load
-  first; the rest waits until the canvas is on screen and the page is idle, and each model
-  is built in its own idle period. Keep a poster image in the HTML until <code>scene.primary</code>
-  resolves. Loading stops when the visitor leaves the page or the canvas leaves the
-  document; <code>scene.abort()</code> and <code>scene.remove()</code> do it by hand.</li>
-<li><strong>Budget.</strong> <code>sv.deviceTier()</code> reads the device memory, cores, pixel ratio, Save-Data and
-  the GPU, and picks a tier:</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>Tier</th>
-<th>Typical device</th>
-<th>Download</th>
-<th>Triangles</th>
-<th>Texture edge</th>
-<th>Pixel ratio</th>
-<th><code>optional</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>low</td>
-<td>2 GB, Save-Data, 3G, old GPU</td>
-<td>5 MB</td>
-<td>100k</td>
-<td>1024</td>
-<td>1.25</td>
-<td>skipped</td>
-</tr>
-<tr>
-<td>mid</td>
-<td>Pixel 4a, Moto G</td>
-<td>12 MB</td>
-<td>300k</td>
-<td>2048</td>
-<td>1.5</td>
-<td>loaded</td>
-</tr>
-<tr>
-<td>high</td>
-<td>recent flagship, desktop</td>
-<td>40 MB</td>
-<td>1.5M</td>
-<td>4096</td>
-<td>2</td>
-<td>loaded</td>
-</tr>
-</tbody>
-</table>
-<p>An entry that would pass what is left of the budget is skipped (<code>stats.skipped</code>). The
-<code>bytes</code> and <code>triangles</code> hints let it be skipped before it downloads. <code>lod.low</code> and
-<code>lod.mid</code> are smaller files for those tiers. Embedded PNG and JPEG textures above the
-tier's edge are downscaled before upload.
-- <strong>One model at a time.</strong> <code>sv.addModel(url, { position, rotation, scale, animation })</code>
-  adds a model next to the others and resolves with a handle: <code>setTransform()</code>,
-  <code>playAnimation()</code>, <code>stopAnimation()</code>, <code>boundingBox</code>, <code>ready</code>, <code>remove()</code>.
-  <code>loadModel()</code> still replaces the model.
-- <strong>Preparing the files.</strong> Filament.js decodes Draco, meshopt, <code>KHR_mesh_quantization</code>,
-  <code>KHR_texture_transform</code>, WebP and KTX2 Basis textures. A good default is
-  <code>npx gltfpack -i in.glb -o out.glb -cc -tc</code> (meshopt geometry, KTX2 textures that stay
-  compressed on the GPU). Make the low-tier file with
-  <code>npx @gltf-transform/cli resize in.glb low.glb --width 1024 --height 1024</code>, then
-  <code>simplify</code>, and write each file's size and triangle count into the descriptor.</p>
-<p>The test page <code>website-static/scene-lab.html</code> shows the tier, the timings, the bytes, the
-triangles and the frame time of such a scene; <code>?tier=low|mid|high</code> forces a tier.</p>
-<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>No AR</strong> — requires native sensors (camera, compass, accelerometer)</li>
-<li><strong>WebGL2 required</strong> — ~95% of browsers support it</li>
-<li><strong>glTF 2.0 / GLB for models</strong> — same format as Android (plus <code>.ply</code> / <code>.spz</code>
-  Gaussian-Splatting captures, see above)</li>
-<li><strong>Cross-origin</strong> — assets need CORS headers if hosted on a different domain</li>
-</ul>
+<p><code>addNode</code>, <code>addCubeNode(size)</code>, <code>addSphereNode(radius)</code> and
+<code>addLightNode("directional")</code> return handles synchronously. <code>addModelNode(url)</code> and
+<code>addSplatNode(url)</code> return promises. Handles support transforms, visibility,
+parent/child relationships and <code>destroy()</code>. Use <code>viewer.hitTest(x, y)</code> with canvas-pixel
+coordinates to pick nodes.</p>
+<p>Gaussian splats accept INRIA binary little-endian <code>.ply</code> and Niantic <code>.spz</code> files.
+The Web renderer currently uses isotropic billboards and degree-zero colour.
+WebXR features depend on browser/device capabilities and are separate from this model
+viewer setup.</p>
+<p><a href="https://sceneview.dev/web-demo/">Open the Web demo</a> or browse the
+<a href="https://github.com/sceneview/sceneview/blob/main/sceneview-web/sceneview-web.d.ts">JavaScript API declarations</a>.</p>
 
 
 
@@ -3453,51 +2396,18 @@ triangles and the frame time of such a scene; <code>?tier=low|mid|high</code> fo
         
       </main>
       
-        <footer class="md-footer">
-  
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-    <div class="md-copyright__highlight">
-      Copyright &copy; 2021-2026 Thomas Gorisse — Apache 2.0 License
-    </div>
-  
-  
-</div>
-      
-        
-<div class="md-social">
-  
-    
-    
-    
-    
-    <a href="https://github.com/sceneview/sceneview" target="_blank" rel="noopener" title="SceneView on GitHub" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
-    </a>
-  
-    
-    
-    
-    
-    <a href="https://discord.gg/UbNDDBTNqb" target="_blank" rel="noopener" title="SceneView Discord" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
-    </a>
-  
-    
-    
-    
-    
-    <a href="https://www.npmjs.com/package/sceneview-mcp" target="_blank" rel="noopener" title="SceneView MCP on npm" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M288 288h-32v-64h32zm288-128v192H288v32H160v-32H0V160zm-416 32H32v128h64v-96h32v96h32zm160 0H192v160h64v-32h64zm224 0H352v128h64v-96h32v96h32v-96h32v96h32z"/></svg>
-    </a>
-  
-</div>
-      
-    </div>
-  </div>
-</footer>
+        <footer class="site-footer">
+<div class="footer-top">
+<a class="brand" href="/"><svg class="mark" viewBox="27 22 54 61" aria-hidden="true"><polygon points="54,24.5 77,37.8 54,51.1 31,37.8" fill="currentColor"/><polygon points="29.7,40.3 52.7,53.6 52.7,80.2 29.7,66.9" fill="currentColor" opacity=".62"/><polygon points="78.3,40.3 78.3,66.9 55.3,80.2 55.3,53.6" fill="currentColor" opacity=".3"/></svg><span>SceneView<small>Make room for another dimension.</small></span></a>
+<div class="footer-links">
+<div><p>Build</p><a href="/docs/">Docs</a><a href="/docs/samples/">Samples</a><a href="/api/sceneview/latest/sceneview/">API reference</a><a href="/docs/migration/">Migration guide</a><a href="/llms.txt">llms.txt</a><a href="/docs/quickstart/">Android quickstart</a><a href="/docs/quickstart-web/">Web quickstart</a><a href="/docs/compose-multiplatform/">Desktop quickstart</a></div>
+<div><p>Demos</p><a href="/playground.html">Playground</a><a href="/view.html">View</a><a href="/showcase.html">Showcase</a><a href="/geometry-demo.html">Geometry</a><a href="/web.html">Web</a></div>
+<div><p>Community</p><a href="/docs/contributing/">Contributing</a><a href="https://discord.gg/UbNDDBTNqb">Discord</a><a href="/docs/changelog/">Changelog</a><a href="/sponsors.html">Sponsors</a><a href="/production.html">Production</a></div>
+</div></div>
+<div class="footer-bottom"><span>Open source · Apache 2.0</span>
+<div>
+<a href="/privacy.html">Privacy</a>
+<a href="/credits.html">Credits</a></div><span>Built with SceneView + Filament</span></div></footer>
       
     </div>
     <div class="md-dialog" data-md-component="dialog">
@@ -3508,10 +2418,12 @@ triangles and the frame time of such a scene; <code>?tier=low|mid|high</code> fo
     
     
     
+  
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "/docs/", "features": ["navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
+
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
