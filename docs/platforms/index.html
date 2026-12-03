@@ -128,7 +128,7 @@
 <button class="theme-button nav-toggle" type="button" aria-label="Open main navigation" aria-expanded="false">Menu</button>
 <nav aria-label="Main navigation">
 <a href="/">Home</a>
-<a href="/playground.html">Playground</a>
+<a href="/demos/">Demos</a>
 <a href="/docs/" aria-current="page">Docs</a>
 <a href="/production.html">Production</a>
 <a href="/sponsors.html">Sponsors</a></nav>
@@ -1927,35 +1927,10 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../end-of-life/" class="md-nav__link">
+    
+    
+      
         
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    End of life
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
       
         
       
@@ -1982,10 +1957,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
             
   
   
@@ -2003,8 +1978,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2154,6 +2129,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-of-life/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End of life
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2280,7 +2283,6 @@
 
 <h1 id="supported-platforms">Supported Platforms<a class="headerlink" href="#supported-platforms" title="Permanent link">&para;</a></h1>
 <p>Android (Jetpack Compose), web, and Compose Multiplatform desktop are maintained. Android is Stable; web and desktop are Alpha.</p>
-<p><strong>End of life:</strong> SceneView for SwiftUI (<code>SceneViewSwift</code>), Flutter (<code>flutter_sceneview</code>) and React Native (<code>@sceneview-sdk/react-native</code>). <strong>4.68.0 (November 2026)</strong> is the last release. No new releases. Published versions stay installable. See <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">end-of-life policy</a>.</p>
 <p>SceneView uses <strong>native renderers per platform</strong> for the best performance and tooling on each target. Shared logic (math, collision, geometry, animations) lives in <code>sceneview-core</code> via Kotlin Multiplatform.</p>
 <hr />
 <h2 id="platform-overview">Platform Overview<a class="headerlink" href="#platform-overview" title="Permanent link">&para;</a></h2>
@@ -2331,39 +2333,11 @@
 <td data-label="Status">Alpha (Android and Desktop viewer)</td>
 </tr>
 <tr>
-<td data-label="Platform"><strong>iOS</strong></td>
-<td data-label="Renderer">RealityKit</td>
-<td data-label="Framework">SwiftUI</td>
-<td data-label="Module"><code>SceneViewSwift</code></td>
-<td data-label="Status">End of life — <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">4.68.0 is the last release</a></td>
-</tr>
-<tr>
-<td data-label="Platform"><strong>macOS</strong></td>
-<td data-label="Renderer">RealityKit</td>
-<td data-label="Framework">SwiftUI</td>
-<td data-label="Module"><code>SceneViewSwift</code></td>
-<td data-label="Status">End of life — <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">4.68.0 is the last release</a></td>
-</tr>
-<tr>
-<td data-label="Platform"><strong>visionOS</strong></td>
-<td data-label="Renderer">RealityKit</td>
-<td data-label="Framework">SwiftUI</td>
-<td data-label="Module"><code>SceneViewSwift</code></td>
-<td data-label="Status">End of life — <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">4.68.0 is the last release</a></td>
-</tr>
-<tr>
-<td data-label="Platform"><strong>Flutter</strong></td>
-<td data-label="Renderer">Filament / RealityKit</td>
-<td data-label="Framework">PlatformView</td>
-<td data-label="Module"><code>flutter/<wbr>sceneview_flutter</code></td>
-<td data-label="Status">End of life — <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">4.68.0 is the last release</a></td>
-</tr>
-<tr>
-<td data-label="Platform"><strong>React Native</strong></td>
-<td data-label="Renderer">Filament / RealityKit</td>
-<td data-label="Framework">Fabric</td>
-<td data-label="Module"><code>react-native/<wbr>react-native-sceneview</code></td>
-<td data-label="Status">End of life — <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">4.68.0 is the last release</a></td>
+<td data-label="Platform"><strong>iOS, macOS, visionOS, Flutter, React Native</strong></td>
+<td data-label="Renderer">RealityKit / Filament</td>
+<td data-label="Framework">SwiftUI, Flutter, React Native</td>
+<td data-label="Module">—</td>
+<td data-label="Status"><a href="../end-of-life/">End of life</a>: 4.68.0 is the last release</td>
 </tr>
 </tbody>
 </table>
@@ -2388,7 +2362,6 @@ until it does. See <a href="../compose-multiplatform/">Compose Multiplatform</a>
 </ul>
 <p><a href="../quickstart/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Android Quickstart</a></p>
 <hr />
-<p>See <a href="../end-of-life/">End of life</a> for Apple, Flutter and React Native.</p>
 <h2 id="web">Web<a class="headerlink" href="#web" title="Permanent link">&para;</a></h2>
 <p>SceneView Web uses <strong>Filament.js</strong> -- the same Filament rendering engine as Android, compiled to WebAssembly for browsers (WebGL2).</p>
 <ul>
@@ -2424,7 +2397,6 @@ offscreen render, pipelined <code>readPixels</code>, then a Skia image in the Co
 </ul>
 <p><a href="../quickstart-tv/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> TV Quickstart</a></p>
 <hr />
-<p>See <a href="../end-of-life/">End of life</a> for Apple, Flutter and React Native.</p>
 <h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sceneview-core (Kotlin Multiplatform)
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  math · collision · geometry · animations
@@ -2523,9 +2495,10 @@ offscreen render, pipelined <code>readPixels</code>, then a Skia image in the Co
 <div class="footer-top">
 <a class="brand" href="/"><svg class="mark" viewBox="27 22 54 61" aria-hidden="true"><polygon points="54,24.5 77,37.8 54,51.1 31,37.8" fill="currentColor"/><polygon points="29.7,40.3 52.7,53.6 52.7,80.2 29.7,66.9" fill="currentColor" opacity=".62"/><polygon points="78.3,40.3 78.3,66.9 55.3,80.2 55.3,53.6" fill="currentColor" opacity=".3"/></svg><span>SceneView<small>Make room for another dimension.</small></span></a>
 <div class="footer-links">
-<div><p>Build</p><a href="/docs/">Docs</a><a href="/docs/samples/">Samples</a><a href="/api/sceneview/latest/sceneview/">API reference</a><a href="/docs/migration/">Migration guide</a><a href="/llms.txt">llms.txt</a><a href="/docs/quickstart/">Android quickstart</a><a href="/docs/quickstart-web/">Web quickstart</a><a href="/docs/compose-multiplatform/">Desktop quickstart</a></div>
-<div><p>Demos</p><a href="/playground.html">Playground</a><a href="/view.html">View</a><a href="/showcase.html">Showcase</a><a href="/geometry-demo.html">Geometry</a><a href="/web.html">Web</a></div>
+<div><p>Build</p><a href="/docs/">Docs</a><a href="/docs/samples/">Samples</a><a href="/api/sceneview/latest/sceneview/">API reference</a><a href="/docs/migration/">Migration guide</a><a href="/llms.txt">llms.txt</a><a href="/docs/quickstart/">Android quickstart</a><a href="/docs/quickstart-web/">Web quickstart</a><a href="/docs/compose-multiplatform/">Desktop quickstart</a><a href="/web.html">SceneView Web</a><a href="/ai-3d.html">AI assistants</a></div>
+<div><p>Demos</p><a href="/demos/">Overview</a><a href="/playground.html">Playground</a><a href="/web-demo/">Web demo</a><a href="/view.html">Open a model</a><a href="/geometry-demo.html">Geometry</a><a href="/showcase.html">Showcase</a></div>
 <div><p>Community</p><a href="/docs/contributing/">Contributing</a><a href="https://discord.gg/UbNDDBTNqb">Discord</a><a href="/docs/changelog/">Changelog</a><a href="/sponsors.html">Sponsors</a><a href="/production.html">Production</a></div>
+<div><p>Companies</p><a href="/companies.html">For companies</a><a href="/teams.html">Paid support</a></div>
 </div></div>
 <div class="footer-bottom"><span>Open source · Apache 2.0</span>
 <div>
