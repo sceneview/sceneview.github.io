@@ -48,7 +48,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.68.x](changelog/4.68.md) — 2026-11-11
 
-    generate_3d_model can run Microsoft TRELLIS.2 on Runware.
+    Last release for SwiftUI (iOS, macOS, visionOS), Flutter and React Native: they are [end of life](end-of-life.md) at 4.68.0.
 
 - [SceneView 4.67.x](changelog/4.67.md) — 2026-11-07
 
