@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.45.x - SceneView</title>
-      
-    
+    <title>SceneView 4.45.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2167,7 +2164,7 @@
 <li>iOS demo: the idle "Surprise me" pill in Model Viewer no longer looks disabled.</li>
 <li>iOS demo: Face anchor accessories now shows its ring around the face.</li>
 <li>Demo — release builds: R8 no longer strips what ML Kit and MediaPipe load by reflection.</li>
-<li>Demo — Point &amp; Ask.</li>
+<li>Demo — Point &amp; Ask: when Gemini Nano is unavailable the question field is hidden, the card explains why, and the only action offered is AICore's Google Play listing, shown only when AICore is installed.</li>
 <li>AR — session teardown: <code>ARSceneView</code> now pauses a still-resumed ARCore session before closing it, so a playback (or live) session is always torn down in the order ARCore expects.</li>
 <li>Demo — AR Recording replay: the replay closes every placement <code>TrackData</code> right after decoding it instead of leaving it to the finalizer, which could release native track data after Back had already closed the playback session.</li>
 <li>Demo — Model Viewer: the Lighting sheet's title, labels and unselected environment names are readable again in the dark theme.</li>

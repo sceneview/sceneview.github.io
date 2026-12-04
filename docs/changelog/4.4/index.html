@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.4.x - SceneView</title>
-      
-    
+    <title>SceneView 4.4.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2130,17 +2127,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#added_2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2174,7 +2160,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_2" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2251,7 +2237,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_3" class="md-nav__link">
+  <a href="#fixed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2262,7 +2248,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_4" class="md-nav__link">
+  <a href="#fixed_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2295,6 +2281,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#fixed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fixed_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2307,17 +2304,6 @@
         
           <li class="md-nav__item">
   <a href="#fixed_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fixed_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2383,7 +2369,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_8" class="md-nav__link">
+  <a href="#fixed_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2416,7 +2402,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_9" class="md-nav__link">
+  <a href="#fixed_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2479,10 +2465,6 @@
 <ul>
 <li>sceneview-web now auto-centres loaded content on the orbit-camera target — library-level port of iOS autoCenterContent.</li>
 </ul>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
-<ul>
-<li>iOS demo bug cluster — swift test build, CameraControls rename, deep-link, Plane, first-paint audit.</li>
-</ul>
 <h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>ARRecorder.saveToPhotoLibrary(_:) now returns the saved asset's PHAsset.localIdentifier (String?).</li>
@@ -2495,7 +2477,7 @@
 <ul>
 <li>Removed the French localization from the sample apps — sample apps are English-only by design.</li>
 </ul>
-<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>DefaultCameraNode now starts at a framed 3/4 view.</li>
 </ul>
@@ -2524,11 +2506,11 @@
 <ul>
 <li>The AR tab launcher now doubles as a discovery surface.</li>
 </ul>
-<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>AppStoreUpdater snooze is now version-keyed instead of a 7-day TTL.</li>
 </ul>
-<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>SceneEnvironment.showSkybox = true now actually paints the HDR as the scene background (<a href="https://github.com/sceneview/sceneview/pull/1215"></a>, ported from <a href="https://github.com/radcli14">@radcli14</a>'s <a href="https://github.com/sceneview/sceneview-swift/pull/1">sceneview-swift</a>).</li>
 <li>Orbit + pan camera modes now physically move the perspective camera in world-space (<a href="https://github.com/sceneview/sceneview/pull/1215"></a>).</li>
@@ -2543,7 +2525,7 @@
 <ul>
 <li>sceneview-swift SPM mirror retired in favour of monorepo-direct package resolution (<a href="https://github.com/sceneview/sceneview/pull/1215"></a>).</li>
 </ul>
-<h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Android — InAppUpdateManager listener stacking.</li>
 <li>Web — update snackbar hidden behind the loading overlay.</li>
@@ -2552,12 +2534,12 @@
 <li>iOS / macOS — AppStoreUpdater.openAppStore no-op on macOS.</li>
 <li>iOS — update throttle hard-locked on clock rollback.</li>
 </ul>
-<h3 id="fixed_6">Fixed<a class="headerlink" href="#fixed_6" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
 <ul>
 <li>AR Instant Placement — "Initializing camera" pill alignment.</li>
 <li>Debug Overlay — invisible stress-test spheres.</li>
 </ul>
-<h3 id="fixed_7">Fixed<a class="headerlink" href="#fixed_7" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_6">Fixed<a class="headerlink" href="#fixed_6" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Web demo — deferred update snackbar stranded on engine-init failure.</li>
 <li>DemoInteractionTest — FR-locale gap in control helpers.</li>
@@ -2592,7 +2574,7 @@
 <li>SamplesTab.swift. — added Model Viewer / Multi-Model Park entries under Geometry, and promoted "AR Plane Placement" + "AR Instant Placement" from <code>Coming soon</code> to fully wired demos.</li>
 <li>DemoDeepLinkRegistry.swift. — <code>model-viewer</code> and <code>multi-model</code> ids no longer route to the <code>SceneGalleryDemo</code> placeholder; both land on the dedicated demos. <code>ar-placement</code> newly routed to <code>ARPlacementDemo</code>.</li>
 </ul>
-<h3 id="fixed_8">Fixed<a class="headerlink" href="#fixed_8" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_7">Fixed<a class="headerlink" href="#fixed_7" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>AppStoreUpdater.swift:66</code> default parameter <code>currentVersion: @escaping -&gt; String? = AppStoreUpdater.bundleVersion</code> was losing the <code>@MainActor</code> global-actor isolation under Swift 6 strict concurrency, breaking the iOS demo build on main.</li>
 </ul>
@@ -2607,7 +2589,7 @@
 <ul>
 <li>ARCloudAnchorDemo.kt host/resolve error messages broadened.</li>
 </ul>
-<h3 id="fixed_9">Fixed<a class="headerlink" href="#fixed_9" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_8">Fixed<a class="headerlink" href="#fixed_8" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Secondary Camera demo — restore PiP overlay (<a href="https://github.com/sceneview/sceneview/pull/1213"></a>).</li>
 </ul>

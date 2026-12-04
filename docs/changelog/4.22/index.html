@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.22.x - SceneView</title>
-      
-    
+    <title>SceneView 4.22.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2119,17 +2116,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2177,24 +2163,18 @@
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Binary compatibility.</li>
+<li>Binary compatibility: the new <code>predicate</code> parameter added to the already-released public <code>PlacementReticle</code> composable and <code>open class PlacementReticleNode</code> is source-compatible but binary-incompatible (it changes the shipped JVM signatures / Kotlin default-args synthetic).</li>
 <li>Reworded the <code>AssetSourceChip</code> "Bundled fallback" label to plain-language "Offline model" (demo apps only — tap-to-place unification plan item 4, ).</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>sceneview-web.</li>
+<li>sceneview-web: <code>Node.parent</code> setter now guards the engine write after <code>destroy</code>.</li>
 <li>Restored the Maestro 3D zoom-QA coverage that had silently stopped running.</li>
-<li>The advisory ar/android device-QA leg no longer hard-fails a CI job when the runner is low on disk.</li>
-<li>The advisory ar device-QA leg now completes on CI with a per-demo verdict instead of dying silently.</li>
 <li>Explore search no longer "loses the connection" when typing fast.</li>
 <li>The bug reporter no longer silently attaches a blank-viewport screenshot.</li>
 <li><code>PlacementScene</code>: the <code>groundShadows</code> contact-shadow catchers are now mutually exclusive with the plane-detection grid, closing the latent double-receiver footgun at the library level. <code>planeRenderer = true</code> + <code>fadePlaneOnFirstPlacement = false</code> + <code>groundShadows = true</code> used to stack the V1 plane renderer's built-in shadow receiver and a <code>ShadowReceiverPlane</code> — two exactly coplanar <code>shadowMultiplier</code> quads that z-fight and darken the contact shadow twice (0.4 × 0.4 ≈ 0.16, near-black) — for the whole session. <code>PlacementScene</code> now enforces the exclusion itself: while the grid renders, its own receiver serves the contact shadows; once the grid is gone (disabled or faded after the first placement), the dedicated catcher takes over.</li>
 <li>Tap-to-place AR demo: a detected floor plane no longer renders as a dark, double-darkened polygon under placed models. <code>TapToPlaceArSession</code> kept the V1 plane renderer's shadow receiver and a <code>ShadowReceiverPlane</code> stacked on the same plane — two coplanar <code>shadowMultiplier</code> quads that z-fight and darken the contact shadow twice (0.4 × 0.4 ≈ 0.16, near-black).</li>
 <li>Explore/Sketchfab: a search cancelled mid-body-read now reliably surfaces <code>CancellationException</code> instead of the socket-abort <code>SocketException</code>, so a query superseded by fast typing can no longer flash the "Sketchfab unavailable" error banner.</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Maestro zoom-QA near/far screenshots now capture the actually-rendered model instead of the black cold-start viewport.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>

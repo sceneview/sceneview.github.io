@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.31.x - SceneView</title>
-      
-    
+    <title>SceneView 4.31.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2141,17 +2138,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2200,8 +2186,6 @@
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The version bumper stops rewriting the homepage's GA4 stream id.</li>
-<li>The deployed-site version check no longer reddens every release's pre-push gate.</li>
-<li>The static site's.filamat blobs are compiled for the runtime that loads them.</li>
 <li>ViewNode now forwards touch events to its embedded View.</li>
 <li>A ViewNode's collider no longer stays stuck at 1 × 1 unit.</li>
 <li>A ViewNode built with invertFrontFaceWinding = true no longer maps touches to the un-mirrored pixel.</li>
@@ -2209,7 +2193,6 @@
 <li>The CREDITS file inside the Play Store APK was neither generated nor gated.</li>
 <li>iOS: ReflectionProbeNode.intensity is applied as the linear multiplier it documents.</li>
 <li>android-demo: the Materials section now derives autoAnimate from QA mode.</li>
-<li>The MCP server's lint script now runs in CI — and cleaning its baseline uncovered a real bug: every generated Gradle coordinate said ${LATEST_SCENEVIEW_RELEASE} instead of a version.</li>
 <li>The release pipeline now refuses to publish a patch version that carries a source-incompatible change.</li>
 <li>The pre-push gate no longer shares one log directory with every other worktree on the machine.</li>
 <li>A glTF can no longer buy unbounded WebP decode work on Android.</li>
@@ -2222,7 +2205,6 @@
 <li>Three AR defects that only a physical device could expose, plus the test that hid one of them.</li>
 <li>ARMLObjectLabelDemo's in-flight guard is now released on task cancellation too.</li>
 <li>A native double free in LightEstimator teardown, and the reason three test suites all missed it.</li>
-<li>iOS CI no longer fails when a runner's simulator list is still warming up.</li>
 <li>CLAUDE.md stated two different, both-wrong counts of the automation surface.</li>
 <li>A declared asset could be reported as undeclared, intermittently, by the licence-compliance gate.</li>
 <li>The PR-review gate no longer reports contamination when the base branch moves mid-run.</li>
@@ -2231,7 +2213,6 @@
 <li>A resized node now picks at the size it renders at.</li>
 <li>Resizing a cube no longer makes it disappear.</li>
 <li>The pre-push gate now finds a node installed by nvm.</li>
-<li>The pre-push gate ran 4 of the 7 unit-test tasks CI runs.</li>
 <li>A ViewNode's hand-assigned collisionShape now survives a resize.</li>
 <li>The demo app's overlapping Compose components are gone, and the shape that produced them is now refused.</li>
 <li>The demos' bottom banners no longer run under the Settings button, at any font scale or in any language.</li>
@@ -2246,11 +2227,6 @@
 <h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>iOS/macOS: CameraControlMode.gimbal is gone — RealityKit has no gimbal camera mode.</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>A vertex-attribute contract between every plane visualizer's mesh and the materials applied to it.</li>
-<li>The TV demo's unit tests now run in CI; they never had.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>

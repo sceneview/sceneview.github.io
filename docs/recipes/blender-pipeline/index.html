@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Export a GLB from Blender and load it on Android, web or desktop.">
+        <meta name="description" content="Export a GLB from Blender and load it on Android, Android TV, web or desktop.">
       
       
       
@@ -29,11 +29,8 @@
     
   
 
-    
-      
-        <title>Blender → SceneView asset pipeline - SceneView</title>
-      
-    
+    <title>Blender → SceneView asset pipeline</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -77,12 +74,12 @@
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Export a GLB from Blender and load it on Android, web or desktop.", "headline": "Blender \u2192 SceneView asset pipeline", "inLanguage": "en", "url": "https://sceneview.dev/docs/recipes/blender-pipeline/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Export a GLB from Blender and load it on Android, Android TV, web or desktop.", "headline": "Blender \u2192 SceneView asset pipeline", "inLanguage": "en", "url": "https://sceneview.dev/docs/recipes/blender-pipeline/"}]}</script>
 
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Blender → SceneView asset pipeline - SceneView" />
-<meta property="og:description" content="Export a GLB from Blender and load it on Android, web or desktop." />
+<meta property="og:description" content="Export a GLB from Blender and load it on Android, Android TV, web or desktop." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/recipes/blender-pipeline.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -90,7 +87,7 @@
 <meta property="og:url" content="https://sceneview.dev/docs/recipes/blender-pipeline/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="Blender → SceneView asset pipeline - SceneView" />
-<meta property="twitter:description" content="Export a GLB from Blender and load it on Android, web or desktop." />
+<meta property="twitter:description" content="Export a GLB from Blender and load it on Android, Android TV, web or desktop." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/recipes/blender-pipeline.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/recipes/blender-pipeline.md">
 </head>
@@ -2238,8 +2235,8 @@
 
 
 <h1 id="blender-sceneview-asset-pipeline">Blender → SceneView asset pipeline<a class="headerlink" href="#blender-sceneview-asset-pipeline" title="Permanent link">&para;</a></h1>
-<p>Export one GLB from Blender for Android, web and the Compose Multiplatform desktop viewer.
-Android is Stable; web and desktop are Alpha.</p>
+<p>Export one GLB from Blender for Android, Android TV, web and the Compose Multiplatform desktop viewer.
+Android is Stable; Android TV, web and desktop are Alpha.</p>
 <h2 id="step-1-export-from-blender">Step 1 — Export from Blender<a class="headerlink" href="#step-1-export-from-blender" title="Permanent link">&para;</a></h2>
 <p>Choose <strong>File → Export → glTF 2.0</strong>, then <strong>glTF Binary (.glb)</strong> to keep textures in one file.
 Bake displacement into a normal map before export. Check material colours, scale and animations in the exported model.</p>
@@ -2254,14 +2251,13 @@ Bake displacement into a normal map before export. Check material colours, scale
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">SceneView</span><span class="p">(</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">        </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">        </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="n">cameraManipulator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCameraManipulator</span><span class="p">()</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">        </span><span class="n">model</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">            </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="p">)</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="p">}</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">        </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="n">model</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">            </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Filament JNI calls must run on the main thread. <code>rememberModelInstance</code> handles loading and lifecycle for you.</p>
 <h2 id="web-and-desktop">Web and desktop<a class="headerlink" href="#web-and-desktop" title="Permanent link">&para;</a></h2>

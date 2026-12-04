@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.1.x - SceneView</title>
-      
-    
+    <title>SceneView 4.1.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2097,17 +2094,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#changed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2123,17 +2109,6 @@
     <span class="md-ellipsis">
       
         Changed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#other" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Other
       
     </span>
   </a>
@@ -2158,7 +2133,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#fixed_2" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2208,7 +2183,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_3" class="md-nav__link">
+  <a href="#fixed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2241,7 +2216,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_4" class="md-nav__link">
+  <a href="#fixed_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2345,11 +2320,6 @@
 <h2 id="v412-demo-app-recovery-filamentfilamat-mismatch-fixed-ar-tab-no-longer-crashes-samples-tab-redesign-2026-05-13">v4.1.2 — Demo app recovery: Filament.filamat mismatch fixed + AR tab no longer crashes + Samples tab redesign (2026-05-13)<a class="headerlink" href="#v412-demo-app-recovery-filamentfilamat-mismatch-fixed-ar-tab-no-longer-crashes-samples-tab-redesign-2026-05-13" title="Permanent link">&para;</a></h2>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Recompiled the two newer <code>opaque_unlit_colored.filamat</code> + <code>transparent_unlit_colored.filamat</code> with <code>matc 1.70.2</code> from the upstream <code>v1.70.2</code> release tarball so they match the runtime.</li>
-<li>Verified on a Pixel_7a <code>-gpu host</code> emulator: 25 / 25 non-AR demos now pass (was 14 / 25 in the v4.1.0 audit).</li>
-</ul>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
-<ul>
 <li>New launcher screen gates the live <code>ARSceneView</code> behind an explicit "Start AR Camera" CTA, with an <code>ArCoreApk.checkAvailability</code> status pill and a 2×3 grid of the six headline AR demos visible immediately.</li>
 <li><code>runCatching</code> around <code>checkAvailability</code> so it can't silently die on OEMs without Play Services.</li>
 <li>Top-right exit button on the live AR view detaches every anchor and flips back to the launcher — no more no-affordance dead end.</li>
@@ -2368,12 +2338,8 @@
 <li><code>FeedSection</code> self-hides when its Sketchfab feed is empty and not loading — no more three "Nothing here yet." headers stacked under each other in the offline path.</li>
 <li>Dropped the red "Couldn't reach Sketchfab" banner.</li>
 </ul>
-<h3 id="other">Other<a class="headerlink" href="#other" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Local Sketchfab API key support in <code>local.properties</code> for developer builds (CI is unchanged; release builds still source the key from the GitHub Secret).</li>
-</ul>
 <h2 id="v411-filament-1710-filamat-abi-realignment-hotfix-2026-05-12">v4.1.1 — Filament 1.71.0 /.filamat ABI realignment hotfix (2026-05-12)<a class="headerlink" href="#v411-filament-1710-filamat-abi-realignment-hotfix-2026-05-12" title="Permanent link">&para;</a></h2>
-<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>v4.0.8, v4.0.9, and v4.1.0 all shipped this broken pair, but only v4.1.0 was caught (Lighting / Geometry / Animation / MovableLight / MultiModel were all new or refactored demos in the v4.1.0 sprint, exposing the regression).</li>
 </ul>
@@ -2389,18 +2355,18 @@
 <h2 id="v410-ios-v1-honest-android-rendering-uplift-sketchfab-streaming-claude-code-plugin-marketplace-2026-05-11">v4.1.0 — iOS V1 honest + Android rendering uplift + Sketchfab streaming + Claude Code plugin marketplace (2026-05-11)<a class="headerlink" href="#v410-ios-v1-honest-android-rendering-uplift-sketchfab-streaming-claude-code-plugin-marketplace-2026-05-11" title="Permanent link">&para;</a></h2>
 <h3 id="breaking">⚠️ BREAKING<a class="headerlink" href="#breaking" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Main directional light intensity. : <code>100_000</code> → <code>10_000</code> lux (×10 drop).</li>
-<li>Shadows. : now on by default (<code>setShadowingEnabled(true)</code>).</li>
-<li>Fill light. : new <code>fillLightNode: LightNode?</code> param on <code>SceneView</code>, defaulted to <code>rememberFillLightNode(engine)</code>.</li>
-<li>SSAO + bloom + Filmic tone mapper. : now on by default on <code>View</code>.</li>
+<li>Main directional light intensity: <code>100_000</code> → <code>10_000</code> lux (×10 drop).</li>
+<li>Shadows: now on by default (<code>setShadowingEnabled(true)</code>).</li>
+<li>Fill light: new <code>fillLightNode: LightNode?</code> param on <code>SceneView</code>, defaulted to <code>rememberFillLightNode(engine)</code>.</li>
+<li>SSAO + bloom + Filmic tone mapper: now on by default on <code>View</code>.</li>
 </ul>
-<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
 <ul>
-<li>ModelViewerDemo. : helmet was pinned to the lower half of the viewport with a big empty band at the top. <code>rememberHeroOrbitCameraManipulator(yHeight = 0.2f → 0f)</code>.</li>
-<li>CameraControlsDemo. : helmet rendered at ~10% of the viewport at the default home camera distance. <code>homePosition = Position(0, 0, 4) → (0, 0, 1.5)</code>.</li>
-<li>PhysicsDemo. : first frame showed a single ball on an empty floor — the demo's hook ("colourful rain on the floor") was invisible until the user pressed Drop.</li>
-<li>ARStreetscapeDemo. : the permission gate showed only a "Denied" error message with no escape — Back was the only way out.</li>
-<li>DynamicSkyDemo. : rendered as "fully black at noon" because <code>DynamicSkyNode</code> positions a directional sun but doesn't paint a sky dome, and the default neutral IBL had no skybox.</li>
+<li>ModelViewerDemo: helmet was pinned to the lower half of the viewport with a big empty band at the top. <code>rememberHeroOrbitCameraManipulator(yHeight = 0.2f → 0f)</code>.</li>
+<li>CameraControlsDemo: helmet rendered at ~10% of the viewport at the default home camera distance. <code>homePosition = Position(0, 0, 4) → (0, 0, 1.5)</code>.</li>
+<li>PhysicsDemo: first frame showed a single ball on an empty floor — the demo's hook ("colourful rain on the floor") was invisible until the user pressed Drop.</li>
+<li>ARStreetscapeDemo: the permission gate showed only a "Denied" error message with no escape — Back was the only way out.</li>
+<li>DynamicSkyDemo: rendered as "fully black at noon" because <code>DynamicSkyNode</code> positions a directional sun but doesn't paint a sky dome, and the default neutral IBL had no skybox.</li>
 </ul>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2411,7 +2377,7 @@
 <ul>
 <li>Wow-factor hero state on the Sketchfab download screen.</li>
 </ul>
-<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>First-paint black screen.</li>
 </ul>

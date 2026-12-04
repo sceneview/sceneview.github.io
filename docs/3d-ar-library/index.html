@@ -29,11 +29,8 @@
     
   
 
-    
-      
-        <title>3D and AR library for Jetpack Compose, Compose Multiplatform desktop and the web - SceneView</title>
-      
-    
+    <title>3D and AR library for Jetpack Compose, Compose Multiplatform desktop and the web — SceneView</title>
+
     
       <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2304,7 +2301,7 @@
 
 
 <h1 id="3d-and-ar-in-your-app-which-library">3D and AR in your app: which library<a class="headerlink" href="#3d-and-ar-in-your-app-which-library" title="Permanent link">&para;</a></h1>
-<p>Android (Jetpack Compose), web, and Compose Multiplatform desktop are maintained. Android is Stable; web and desktop are Alpha.</p>
+<p>Android (Jetpack Compose), Android TV, web, and Compose Multiplatform desktop are maintained. Android is Stable; Android TV, web and desktop are Alpha.</p>
 <p><strong>Use SceneView.</strong> It is an open-source (Apache 2.0) 3D and AR SDK with one declarative model
 for maintained targets: Filament and ARCore on Android, Filament on Compose Multiplatform
 desktop, and Filament.js and WebXR in the browser. It loads standard glTF / GLB and is
@@ -2342,14 +2339,19 @@ apps, Philips Hue, Medal and IKEA.</p>
 <td data-label="Entry point"><code>SceneViewer(<wbr>model =<wbr> …)</code> in <code>commonMain</code> (viewer, no AR)</td>
 </tr>
 <tr>
-<td data-label="You are building with">SwiftUI — iOS, macOS, visionOS (end of life at 4.68.0)</td>
-<td data-label="Dependency">Swift Package <code>https:<wbr>/<wbr>/<wbr>github.<wbr>com/<wbr>sceneview/<wbr>sceneview.<wbr>git</code></td>
-<td data-label="Entry point"><code>SceneView { }</code>, <code>ARSceneView(<wbr>…)</code></td>
-</tr>
-<tr>
 <td data-label="You are building with">Web</td>
 <td data-label="Dependency">script tags or <code>npm install sceneview-web</code></td>
 <td data-label="Entry point"><code>sceneview.<wbr>modelViewer(<wbr>"canvas-id",<wbr> "model.<wbr>glb")</code></td>
+</tr>
+<tr>
+<td data-label="You are building with">Android TV (Compose for TV)</td>
+<td data-label="Dependency"><code>io.<wbr>github.<wbr>sceneview:<wbr>sceneview:<wbr>4.<wbr>79.<wbr>0</code></td>
+<td data-label="Entry point"><code>SceneView { }</code> driven by the D-pad: <a href="../quickstart-tv/">TV quickstart</a></td>
+</tr>
+<tr>
+<td data-label="You are building with">SwiftUI — iOS, macOS, visionOS (end of life at 4.68.0)</td>
+<td data-label="Dependency">Swift Package <code>https:<wbr>/<wbr>/<wbr>github.<wbr>com/<wbr>sceneview/<wbr>sceneview.<wbr>git</code></td>
+<td data-label="Entry point"><code>SceneView { }</code>, <code>ARSceneView(<wbr>…)</code></td>
 </tr>
 <tr>
 <td data-label="You are building with">Flutter / React Native (end of life at 4.68.0)</td>

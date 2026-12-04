@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.19.x - SceneView</title>
-      
-    
+    <title>SceneView 4.19.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2119,28 +2116,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#performance" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Performance
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2184,7 +2159,6 @@
 <li>PlaneDiscoveryGuide — AR plane-discovery onboarding overlay.</li>
 <li>ShadowReceiverPlane — invisible AR shadow-catcher ground ( Sprint-1, PR 3/6).</li>
 <li>sceneview-web: wired the model { scale(...); autoAnimate(...) } DSL builder options that were silent no-ops.</li>
-<li><code>ARSceneView</code> gains a <code>renderQuality: RenderQuality?</code> parameter, closing the 3D/AR API asymmetry the docs previously advertised as symmetric (, audit).</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2209,10 +2183,10 @@
 <li>Fixed the shared <code>sceneview-core</code> <code>TorusGeometry</code> generator winding every triangle inward (clockwise), which rendered the torus inside-out under a single-sided material on the web (Filament.js) and the iOS reference path.</li>
 <li>android-demo: Fix the AR View "Start AR Camera" experience always placing the default Damaged Helmet regardless of the model picked.</li>
 <li>ML Kit Object Labels demo: label billboards no longer render oversized, warped or mirrored/upside-down.</li>
-<li>AR Depth of Field demo. : lowered the default blur strength from <code>2.0×</code> to <code>1.0×</code> (Filament's stock cinematic strength).</li>
+<li>AR Depth of Field demo: lowered the default blur strength from <code>2.0×</code> to <code>1.0×</code> (Filament's stock cinematic strength).</li>
 <li>Orbital AR demo: the "Turn around — N models orbiting" banner and the directional edge-arrow now dismiss once the user has turned toward a model (the chase target enters the camera frustum) or after a short onboarding window, instead of staying up for the whole session and cluttering the view.</li>
 <li>AR demos no longer open on a raw black viewport.</li>
-<li>AR Body Tracker. : replaced silent black screen with a camera-init scrim (spinner while ARCore starts) and a persistent in-viewport hint pill ("Point camera at a person — full body visible") that fades out once a skeleton is detected.</li>
+<li>AR Body Tracker: replaced silent black screen with a camera-init scrim (spinner while ARCore starts) and a persistent in-viewport hint pill ("Point camera at a person — full body visible") that fades out once a skeleton is detected.</li>
 <li>Cloud Anchors demo: made the host→resolve flow discoverable.</li>
 <li>android-demo: The Explore tab's live 3D model viewer no longer flips the model fully upside-down when an orbit drag is carried past the top or bottom pole (, Pixel 9 device review).</li>
 <li>Flutter (Android): the AR plane-discovery bridge now dedupes detected planes by reference identity (<code>IdentityHashMap</code>-backed set) instead of <code>System.identityHashCode</code>, which is not collision-free — a new plane whose hash collided with an already-reported one could silently drop its <code>onPlaneDetected</code> callback.</li>
@@ -2221,22 +2195,15 @@
 <li>Website showcase viewer: a failed model load (network error, 404, or corrupt GLB) now paints a subtle "3D preview unavailable" placeholder over the canvas — themed from the site's design tokens, light + dark — and logs <code>console.warn</code>, instead of leaving a permanently blank canvas.</li>
 <li>Fixed the two-finger camera pan gesture being wildly over-sensitive — the slightest drag could throw the model off-screen.</li>
 <li>AR docs &amp; KDoc: the canonical plane tap-to-place snippet called <code>frame.createAnchorOrNull(plane.centerPose)</code>, but no <code>Frame.createAnchorOrNull</code> extension exists (ARCore's <code>Frame.session</code> field is package-private, so the extension is infeasible).</li>
-<li>iOS demo. : removed the "Sponsor" / GitHub Sponsors card from the About tab to comply with App Store Guideline 3.1.1 (no external payment or donation links).</li>
+<li>iOS demo: removed the "Sponsor" / GitHub Sponsors card from the About tab to comply with App Store Guideline 3.1.1 (no external payment or donation links).</li>
 <li>Website: fixed the garbled ("forky") GitHub icon in the site header.</li>
-<li>Website. : 3D was dead site-wide — the pages' CSP <code>script-src</code> was missing <code>'unsafe-eval'</code>, which Filament's Emscripten WASM glue requires, so <code>Filament</code> rejected and every viewer spun forever.</li>
-<li>Website. : Filament engine init now has a 15s watchdog and a graceful "3D preview unavailable" placeholder — an init failure (blocked WASM, asset 404, OOM) degrades visibly instead of an infinite "Loading 3D engine…" spinner.</li>
-<li>Website. : "Pricing" nav item now appears on every page (was only on the homepage), same position and markup, desktop and mobile menus.</li>
-<li>Website. : added <code>:focus-visible</code> styles — keyboard users get a visible, token-themed focus ring on links, buttons and form controls in both themes (WCAG 2.4.7).</li>
+<li>Website: hero layout no longer collapses at ≥769px.</li>
+<li>Website: 3D was dead site-wide — the pages' CSP <code>script-src</code> was missing <code>'unsafe-eval'</code>, which Filament's Emscripten WASM glue requires, so <code>Filament</code> rejected and every viewer spun forever.</li>
+<li>Website: Filament engine init now has a 15s watchdog and a graceful "3D preview unavailable" placeholder — an init failure (blocked WASM, asset 404, OOM) degrades visibly instead of an infinite "Loading 3D engine…" spinner.</li>
+<li>Website: "Pricing" nav item now appears on every page (was only on the homepage), same position and markup, desktop and mobile menus.</li>
+<li>Website: added <code>:focus-visible</code> styles — keyboard users get a visible, token-themed focus ring on links, buttons and form controls in both themes (WCAG 2.4.7).</li>
+<li>Website: hygiene.</li>
 <li><code>arsceneview</code>: <code>ARSceneView</code>'s reactive <code>LaunchedEffect</code> for <code>flashMode</code> and every typed <code>Config.*Mode</code> param (<code>depthMode</code>, <code>planeFindingMode</code>, <code>instantPlacementMode</code>, <code>geospatialMode</code>, <code>streetscapeGeometryMode</code>, <code>cloudAnchorMode</code>, <code>augmentedFaceMode</code>, <code>imageStabilizationMode</code>, <code>semanticMode</code>, <code>updateMode</code>, <code>focusMode</code>) no longer reverts a <code>sessionConfiguration</code> callback override right after session creation. <code>LaunchedEffect(param)</code> always runs once on the composable's initial composition — using the parameter's untouched default — not only on genuine later changes; that first run compared the live session config against the default and, on any mismatch, silently pushed the default back into the session without re-invoking <code>sessionConfiguration</code>.</li>
-</ul>
-<h3 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h3>
-<ul>
-<li>PlaneRenderer / PlaneRendererV2: O(1) updated-plane membership in RENDER_CENTER mode (, audit row AR10).</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>DemoRenderingScreenshotTest now asserts (not silently skips) for 3 more unified demos.</li>
-<li>4 render-goldens committed from the pinned CI profile (<code>animationphysics</code>, <code>cameragestures</code>, <code>lightinglab</code>, <code>pickingcollision</code> <code>_default</code>) — harvested from the new <code>demo-render-goldens</code> job; <code>DemoRenderingScreenshotTest</code> now compares instead of silently skipping for them.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>

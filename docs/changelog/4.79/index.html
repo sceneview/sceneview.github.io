@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.79.x - SceneView</title>
-      
-    
+    <title>SceneView 4.79.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2119,17 +2116,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2172,7 +2158,6 @@
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Cache Robolectric runtime jars in hosted CI so transient Maven Central rate limits no longer fail unit-test jobs.</li>
 <li>Matter adds a Drop test, millimetre depth gauge, and material specifications.</li>
 <li>AR Pool switches between a 1:10 tabletop and 1:1 garden view with m²/m³ measurements.</li>
 <li>Collaborative co-design now uses real PBR furniture, while Cosmos adds time warp and recenter controls.</li>
@@ -2192,11 +2177,6 @@
 <li>Android now releases scenes and other Filament resources when Compose abandons a composition before it appears on screen.</li>
 <li>Fixed,, and : collaborative-session restarts no longer leak shared anchors, forget per-node counters, or accept stale node mutations.</li>
 <li><code>CollaborativeSession.stop</code> is main-thread-only and releases the shared anchor node and its children.</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>AR runs on a CI emulator, with no phone.</li>
-<li>The Android demo's debug build can force one fatal ARCore session update after a chosen frame count (<code>--ei qa_fatal_after_frames N</code>), so QA can verify the session-failure card and its Try again path.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>

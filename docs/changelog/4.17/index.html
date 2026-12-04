@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.17.x - SceneView</title>
-      
-    
+    <title>SceneView 4.17.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2108,17 +2105,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2157,8 +2143,7 @@
 <h2 id="v4170-performance-correctness-the-hot-path-audit-2026-05-31">v4.17.0 — Performance &amp; correctness: the hot-path audit (2026-05-31)<a class="headerlink" href="#v4170-performance-correctness-the-hot-path-audit-2026-05-31" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The transform drift is now fully fixed.</li>
-<li>Per-frame work cut across the board.</li>
-<li>Correctness fixes.</li>
+<li>Per-frame work cut across the board: world-space TRS cache, cached Filament instance handles, <code>Mat4.copyColumnsInto</code> (zero-alloc matrix upload), a pre-decomposed <code>slerp</code> overload, collision <code>Ray</code> by-ref, camera-manipulator memoization, batched ARCore updated-set lookups, web <code>requestAnimationFrame</code> allocation elimination, and SwiftUI auto-rotate off <code>@State</code>.</li>
 <li>Docs: a hot-path / allocation-free API guidance page so generated code avoids the whole class of bug.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
@@ -2182,6 +2167,7 @@
 <li>Node world-space TRS cache completes the fix.</li>
 <li>Node.transformInstance cached after first lookup.</li>
 <li>NodeAnimationDelegate.onFrame reads node.transform once per frame.</li>
+<li>Perf: <code>PoseNode.pose</code> (and <code>ARCameraNode.pose</code>) now write the world translation + rotation directly from the ARCore <code>Pose</code> components instead of routing through <code>worldTransform(pose.transform)</code>, which allocated a fresh <code>FloatArray(16)</code> + <code>Transform</code> and ran a matrix decompose/recompose on every anchor / plane / face / image / camera pose update, every frame.</li>
 <li>World ↔ local quaternion conversions no longer run a Mat4 polar decomposition on every call.</li>
 <li>Web refreshContentCentering no longer copies + writes back a mat4 per model per frame.</li>
 <li>Hot-path allocation: Mat4/Mat3.copyColumnsInto buffer-fill overloads.</li>
@@ -2194,13 +2180,6 @@
 <li>ModelNode now evicts a renderable from its sanitize-once latch when its geometry or bounding box is explicitly mutated (, part of ).</li>
 <li>Completed the transform-drift fix — per-component setters no longer re-decompose.</li>
 <li>Fixed <code>DemoHostActivity</code> (debug deep-link test harness) crashing with <code>Unknown demo id</code> when launched for <code>double-pendulum</code>, <code>spatial-audio</code>, or <code>placement-scene</code> — these three demos are registered in the catalog but were missing from the host's <code>when</code> routing.</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Removed the orphaned <code>shapeDemo_default_state</code> render-screenshot test left behind by the Batch 1 <code>custom-geometry</code> consolidation: it launched the retired <code>shape</code> deep-link slug (aliased to <code>custom-geometry</code>) against the deleted <code>shape_default</code> golden, so it only ever silently <code>assumeTrue</code>-skipped.</li>
-<li>Fixed a stale <code>llms.txt</code> reference naming the retired <code>gesture-editing</code> demo as the canonical gesture example; it now points at the <code>camera-gestures</code> demo's Node Gestures tab.</li>
-<li>Added <code>NodeWorldTransformDriftTest</code>, an instrumented (<code>androidTest</code>) Filament-Engine-backed regression test for the world-space TRS cache (, the world half of the transform-drift fix).</li>
-<li>Added an Engine-backed instrumented test (<code>NodeSmoothFollowTest</code>) that pins the AR-reticle smooth-follow glide behavior preserved by.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>

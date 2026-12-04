@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.23.x - SceneView</title>
-      
-    
+    <title>SceneView 4.23.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2130,17 +2127,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2179,11 +2165,10 @@
 <h2 id="v4230-gaussian-splatting-on-android-web-on-device-ai-with-point-ask-2026-07-18">v4.23.0 — Gaussian Splatting on Android &amp; Web, on-device AI with Point &amp; Ask (2026-07-18)<a class="headerlink" href="#v4230-gaussian-splatting-on-android-web-on-device-ai-with-point-ask-2026-07-18" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
-<li>sceneview-web.</li>
+<li>sceneview-web: 3D Gaussian Splatting on the web (<code>SplatNode</code>).</li>
 <li>iOS demo: the Explore tab is now multi-source (Sketchfab | Icosa Gallery | Poly Haven) via a <code>ModelSource</code> abstraction, in parity with the Android port.</li>
 <li>Web demo: multi-source Explore parity — the Models tab's catalog layer is now source-agnostic (Sketchfab | Icosa Gallery | Poly Haven), closing the platform trio after Android and iOS.</li>
 <li>Public API surface tracking..</li>
-<li>Automated pub.dev publishing for <code>sceneview_flutter</code>: OIDC <code>pub-publish</code> job in the release workflow (idempotent, honest-red until pub.dev-side activation) + PR-time <code>flutter pub publish --dry-run</code> preflight in CI.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2194,19 +2179,15 @@
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Sketchfab model viewer: the ground shadow under the model is now visible.</li>
-<li>sceneview-core.</li>
-<li>sceneview-web. : a hit-test source resolving after teardown no longer overwrites the intentional <code>hitTestSource = null</code> — it is cancelled immediately instead, fixing an <code>XRHitTestSource</code> leak on a quick tap-to-cancel or early error path.</li>
+<li>sceneview-core: <code>SmoothTransform.updateSmoothTransform</code> gained a pre-decomposed TRS-tuple overload.</li>
+<li>sceneview-web: a hit-test source resolving after teardown no longer overwrites the intentional <code>hitTestSource = null</code> — it is cancelled immediately instead, fixing an <code>XRHitTestSource</code> leak on a quick tap-to-cancel or early error path.</li>
 <li><code>EnvironmentLoader</code>: the three suspend loaders (<code>loadHDREnvironment</code>, both <code>loadKTX1Environment</code> overloads) now build the environment inside <code>withContext(Dispatchers.Main)</code> instead of on the loader's IO scope — Filament asserts (native abort) on JNI thread mismatch.</li>
 <li><code>ARSceneScope.PoseNode</code>: the composable no longer re-applies the declared <code>pose</code> on every recomposition.</li>
-<li>sceneview-web.</li>
-<li>sceneview-web.</li>
+<li>sceneview-web: <code>loadModel</code> no longer use-after-frees a destroyed engine when <code>destroy</code> runs while the initial GLB fetch is in flight.</li>
 <li>Harden the Sketchfab/gallery model-viewer ground-shadow receiver against the FL2+ flat-quad crash.</li>
 <li>Fix NPE in Filament DisplayHelper.updateDisplayInfo when closing a SceneView screen.</li>
 <li>Pose Placement AR demo: the live X/Y/Z coordinate readout no longer clips off the right screen edge.</li>
-<li>Fixed the nightly-CI failure reporter that was blind to <code>cancelled</code> runs and to the render-tests/device-qa legs (a week of silently-dying nightly runs produced zero reports): the reporter now grades the last two completed scheduled nights at the START of each run — immune to its own run being cancelled — and opens/updates a single deduplicated tracking issue only after 2 consecutive bad nights.</li>
 <li>Deterministic issue-form auto-labeling and stale-bot label integrity.</li>
-<li>Saved workflows: guard against JSON-stringified args.</li>
-<li>device-QA harness.</li>
 <li>Explore gallery (Android): flat models (e.g. a Poly Haven grass/terrain slab) were orbited at the ~3° hero tilt and shown edge-on, "by the slice".</li>
 <li>Augmented Faces demo (Android): a slow-to-open front camera was falsely reported as "Front camera unavailable on this device" and the black-viewport scrim lifted after only 5 s.</li>
 <li>AR Body Tracker demo (Android): the <code>PoseLandmarker</code> init was wrapped in <code>runCatching { … }.getOrNull</code>, silently swallowing any failure.</li>
@@ -2222,14 +2203,9 @@
 <ul>
 <li>Decommission the orphaned feedback-worker/ Cloudflare Worker.</li>
 </ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>arsceneview. : <code>RerunBridgeTest</code> can no longer hang indefinitely.</li>
-<li>Device-QA: Maestro runs are now pinned to the leased QA emulator (--device "$ANDROID_SERIAL").</li>
-</ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
-<li>AI-first docs.</li>
+<li>AI-first docs: new Point &amp; Ask recipe.</li>
 </ul>
 
 

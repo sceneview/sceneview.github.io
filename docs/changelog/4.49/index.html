@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.49.x - SceneView</title>
-      
-    
+    <title>SceneView 4.49.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2146,25 +2143,25 @@
 <h2 id="v4490-2026-09-29">v4.49.0 — 2026-09-29<a class="headerlink" href="#v4490-2026-09-29" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Demo (Android).</li>
+<li>Demo (Android): Rerun Record captures a dense coloured point cloud on phones with ARCore's Depth API (e.g. Pixel 9).</li>
 <li>Demo: HD pack (Android). The Model Viewer gains a full-resolution Flight Helmet (Khronos, CC0, 48 MB) that downloads once on Wi-Fi after install, resumes if interrupted and is checked against its SHA-256 before use.</li>
 <li>iOS demo — HD pack: heavy demo assets now ship outside the App Store build.</li>
-<li>Demo app — Cosmos.</li>
+<li>Demo app — Cosmos: a new demo of four procedural, real-time space scenes lit only by their own HDR light and bloom.</li>
 <li>iOS demo: Cosmos. The iOS demo app now has the four Cosmos scenes (galaxy, star, particle burst, vortex flow) with the same captions and dock as Android.</li>
-<li>iOS demo — Museum &amp; Space.</li>
+<li>iOS demo — Museum &amp; Space: the Model Viewer's picker gets a "Museum &amp; Space" section with four HD pack models, at parity with Android.</li>
 <li>Demo: "Museum &amp; Space" in the Model Viewer (Android).</li>
 <li>iOS demo app: Real-World Scan, Models and Explore's hero now match Android.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Demo app (debug builds).</li>
+<li>Demo app (debug builds): a debug build of the Android demo is now its own app, installed next to the Play Store one instead of replacing it.</li>
 <li>Demo app home: cards are pictures first. Each catalogue card is now a square picture that melts into a frosted caption made from its own blurred image, instead of a picture stacked on a white text box.</li>
 <li>iOS demo: <code>porsche_911_turbo.usdz</code> was a byte-identical copy of <code>porsche_911.usdz</code>.</li>
 <li>iOS demo app home: cards are pictures first, as on Android.</li>
 <li>iOS demo — Model Viewer at parity with Android:.</li>
-<li>iOS demo — Model Viewer. : the model picker shows each model on a transparent background over the card, as on Android, in light and dark.</li>
+<li>iOS demo — Model Viewer: the model picker shows each model on a transparent background over the card, as on Android, in light and dark.</li>
 <li>iOS demo: Cosmos moves like Android. The ribbon dashes of the star, burst and flow scenes now travel, stars and sparks twinkle, and the star's plasma surface churns instead of only turning — all without a custom shader.</li>
-<li>iOS demo — Model Viewer. : models open in the same pose and at the same size as on Android.</li>
+<li>iOS demo — Model Viewer: models open in the same pose and at the same size as on Android.</li>
 <li>iOS demo: the Home reads like any app under its 3D header, as on Android.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
@@ -2172,7 +2169,7 @@
 <li>iOS demo app: Materials and Lighting now open on the same scene as Android.</li>
 <li>iOS demo: the home header is the same live dusk flight as on Android.</li>
 <li>The Lighting demos' stage now looks infinite, and the Sun rig's day actually runs.</li>
-<li>Demo · Your Room, as a Dollhouse.</li>
+<li>Demo · Your Room, as a Dollhouse: the miniature now stands 40 to 60 cm long instead of at most 35 cm (a 4 m room opens at 1:8, not 1:12), its points are drawn about twice as large and the path the phone walked reads as a clear line, about twice as thick as the points.</li>
 <li>Demo app: "Your Room, as a Dollhouse" no longer freezes, says which recording stands, and Reset really resets.</li>
 <li>Demo (Android): Rerun AR Replay's Record mode records the room again on a real phone.</li>
 <li>Demo (Android): the replay's photo-coloured feature points draw again.</li>
@@ -2185,19 +2182,19 @@
 <li>Docs: version numbers match what the SDK builds against.</li>
 <li>Docs: the Android XR snippets compile against the Jetpack XR beta SDK they cite.</li>
 <li>Website: every 3D model the site serves is credited on a new /credits.html page.</li>
-<li>Demo app. : the loading cover now hands over to a demo's first rendered frame in 150 ms instead of 350 ms (new <code>motion-handover</code> token).</li>
+<li>Demo app: the loading cover now hands over to a demo's first rendered frame in 150 ms instead of 350 ms (new <code>motion-handover</code> token).</li>
 <li>iOS demo app home and Explore now match Android.</li>
-<li>Demo app. : Cosmos no longer pops brighter about half a second after it opens.</li>
-<li>iOS / macOS demo. : the demo app builds again on every Apple platform.</li>
+<li>Demo app: Cosmos no longer pops brighter about half a second after it opens.</li>
+<li>iOS / macOS demo: the demo app builds again on every Apple platform.</li>
 <li>Demo — Museum &amp; Space follow-ups.</li>
 <li>ModelNode — an animated model no longer vanishes when another model is destroyed after it was added.</li>
 <li>iOS demo: Cosmos Flow survives a rotation.</li>
 <li>Android demo: Museum &amp; Space models look as clean as on iOS.</li>
 <li>Android demo: picking a model in the Model Viewer frames it from its own pose.</li>
-<li>iOS demo — Model Viewer. : models fly in the way they do on Android.</li>
-<li>SceneViewSwift. : a <code>cameraPose(_:)</code> write that moves the camera now takes it from the fit-to-bounds pass, as a drag does, so a pose animated frame by frame is no longer pulled back to the fit while the content's bounds settle.</li>
+<li>iOS demo — Model Viewer: models fly in the way they do on Android.</li>
+<li>SceneViewSwift: a <code>cameraPose(_:)</code> write that moves the camera now takes it from the fit-to-bounds pass, as a drag does, so a pose animated frame by frame is no longer pulled back to the fit while the content's bounds settle.</li>
 <li>Android demo: the Home reads like any app under its 3D header.</li>
-<li>iOS demo — Model Viewer. : models stand on the navy stage, as on Android, instead of in front of the Chinese Garden sky.</li>
+<li>iOS demo — Model Viewer: models stand on the navy stage, as on Android, instead of in front of the Chinese Garden sky.</li>
 </ul>
 
 

@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.26.x - SceneView</title>
-      
-    
+    <title>SceneView 4.26.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2119,17 +2116,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2168,7 +2154,6 @@
 <h2 id="v4260-2026-08-04">v4.26.0 — 2026-08-04<a class="headerlink" href="#v4260-2026-08-04" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
-<li>App Store listing drift is now visible read-only, and the assumption the screenshot diff rests on is measured rather than assumed.</li>
 <li>Point &amp; Ask demo: answers are now anchored in world space — a tap that lands on a tracked horizontal surface pins its answer card there (<code>frame.hitTest</code> → <code>createAnchor</code> → <code>AnchorNode</code> + <code>ViewNode</code>), so it stays on the object it describes while the camera moves around it.</li>
 <li>iOS port: Cloud Anchors (ar-cloud-anchor).</li>
 <li>Honest unavailable state, no fake success. <code>SceneViewSwift</code> deliberately does not vendor Google's <code>arcore-ios-sdk</code>, and neither does the demo app, so there is no <code>GARSession</code> to reach the ARCore Cloud service with.</li>
@@ -2179,12 +2164,11 @@
 <li>iOS port: AR Placement Reticle Preview.</li>
 <li>SceneView.framingMargin(_:).</li>
 <li>SceneView.cameraOrbit(azimuth:elevation:). (iOS/macOS/visionOS) — seeds the initial orbit pose.</li>
-<li>Blocking CI gate on assets/CREDITS.md.</li>
 <li>The <code>automation-map</code> skill no longer carries a 7-row subset of the version location map: a partial copy of a completeness-critical list is worse than no copy, and one of its rows had already gone stale.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>ContactShadowControls</code> and the new <code>WallShadowBeat</code> are covered by <code>ContactShadowControlsSnapshotTest</code> (Robolectric + Roborazzi, pure JVM, no emulator) — including one golden per wall preset, so a regression collapsing the per-preset verdicts back into a single shared caption cannot merge silently ( pattern, ).</li>
+<li>Demo app: numbers on the English UI no longer render with the device's decimal separator. 61 <code>String.format</code> call sites across 21 demo files formatted against the device default locale, so a French phone showed `Camera distance.</li>
 <li>Picking &amp; Collision demo: the "Tapped N times" counter no longer increments on a tap anywhere in the scene.</li>
 <li>iOS demo: two PBR demos now render through the wrapper's studio IBL for catalog + Android parity.</li>
 <li>Docs: <code>ViewNode</code> now documents that its rendered view is not interactive — the hosting window is <code>FLAG_NOT_TOUCHABLE</code> and no touch is dispatched into it, so an embedded <code>Button.onClick</code> never fires.</li>
@@ -2221,7 +2205,6 @@
 <li>New: <code>NULL_ENTITY</code> (the "no entity" sentinel, and the new default of every optional <code>entity</code> constructor parameter) and <code>Engine.safeRecycleEntity(entity)</code>.</li>
 <li>The pool also refuses to lease an emulator that is not the pool AVD: a stray device sitting on a pool port used to be leased and driven as if it were the ARCore-ready <code>Pixel_7a</code>, producing a QA verdict about a device nobody meant to test.</li>
 <li>Demo: the materials demo now shows the same subject on the same backdrop on every launch.</li>
-<li>iOS CI no longer swallows build/test failures.</li>
 <li>AnchorNode.removeAll / AugmentedImageNode.removeAll now remove every child.</li>
 <li>CameraNode far clip plane now defaults to a deterministic 1000 m.</li>
 <li>iOS environments never lit anything.</li>
@@ -2230,12 +2213,12 @@
 <li>The committed App Store screenshots predate this fix.</li>
 <li>dynamic-sky on iOS now demonstrates the sun with a subject that can show it.</li>
 <li>The iOS App Store screenshots are re-captured from a post- build.</li>
-<li>Recorded a capture defect the mosaic surfaced.</li>
+<li>Recorded a capture defect the mosaic surfaced: the iPad frames leak their capture date (<code>09:41 Tue 28 Jul</code> vs <code>09:41 Mon 3 Aug</code>), because <code>simctl status_bar override --time</code> does not cover the date iPadOS draws beside the clock.</li>
 <li>Store-screenshot docs now describe what the repo actually ships instead of a parity that no longer holds. moved the phone class to set v2 (<code>model-viewer · dynamic-sky · multi-model</code>) without re-shooting the tablets, so four surfaces had drifted: <code>PLAY_STORE_SETUP.md</code> still advertised five phone screenshots and "the same five demos" across all classes; the Play graphics README still presented the retired pre-v2 five as the shipped set; the capture script's own usage example still offered the retired ids as its <code>--demos</code> sample, next to the banner warning against re-adding them; and the App Store README claimed parity with Android while its images are the pre-v2 five.</li>
 <li>Play Store: both tablet classes are now on screenshot set v2 (<code>model-viewer · dynamic-sky</code>).</li>
 <li>The demo app's Multi-Model ("park") scene now frames itself from the live viewport aspect instead of a hardcoded camera pose, so it composes correctly on a tablet instead of filling the frame with one model's bare flank against the backdrop wall.</li>
 <li>Switching between the Model Viewer's sections no longer carries the camera-distance override across.</li>
-<li>Point &amp; Ask. : anchored answer cards no longer drift and jump.</li>
+<li>Point &amp; Ask: anchored answer cards no longer drift and jump.</li>
 <li>Docs: the <code>ViewNode</code> KDoc (mirrored in <code>llms.txt</code>) claimed there is "no parent to measure against", so <code>fillMaxWidth</code> has "nothing to fill".</li>
 <li>The obvious fix here — "just call <code>emu_lease_acquire</code>" — is a regression, and the hermetic self-test now pins that.</li>
 <li>The ar leg is no longer graded on its exit code alone.</li>
@@ -2260,26 +2243,14 @@
 <li>contact-shadow-preview: the Wall preset's verdict line now describes what actually renders.</li>
 <li>iOS demo: a keyless build now says which model it is actually showing, and four stand-ins stopped contradicting their own label.</li>
 <li>Contact-shadow preview (android-demo): <code>DemoMath.CONTACT_FLOAT_CENTER_Y_METERS</code> no longer documents a face-to-face clearance the constants do not provide.</li>
-<li>A changelog fragment carrying several <!-- category: --> tags no longer files every bullet under the last one.</li>
 <li>The merge grader was being loaded from the code it was grading.</li>
 <li>The missing-verdict diagnostic now prints the denial messages, not just the count.</li>
 <li>The step written to prevent a false reassurance produced one.</li>
 <li>The Android demo's staged-fallback guard now enforces the same 12-byte floor iOS does. <code>stagedLooksComplete</code> gated on <code>length &gt; 0</code> plus the <code>glTF</code> magic, so a 4-byte file whose entire content <em>is</em> that magic counted as a complete GLB and was served once the bundled asset vanished from the APK. iOS gates the same last-resort path on <code>boundsAreSane</code>, which carries the floor — the two platforms disagreed about the same file while both comments claimed parity.</li>
 <li>The new test is mutation-tested: restoring <code>length &gt; 0L</code> makes it fail with the 4-byte file served instead of refused.</li>
-<li>android-demo.</li>
+<li>android-demo: the six <code>ar_placement</code> slugs no longer share bundled fallbacks.</li>
 <li><code>android_cli_install_and_launch</code> can no longer report success without installing anything.</li>
 <li>The event-driven agent jobs now carry daily budgets, because a public repo's issues and comments spend the maintainer's quota.</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Leak-churn guard — a committed instrumented suite that builds and tears down node trees 40 times per test and asserts engine state returns to baseline, so the repo's most recurrent bug class (leaks) is measured on every run instead of only after a user reports it.</li>
-<li>A permanent, <em>differential</em> mutation test (leaked vs properly-destroyed control, for both the <code>LightManager</code> and <code>TransformManager</code> probes) fails loudly if a Filament upgrade ever turns the probes into no-ops — so the suite cannot pass vacuously on a dead instrument. <code>CONTRIBUTING.md</code> gains a per-probe guide to reading a red run.</li>
-<li>The harness found a real pre-existing leak on its first run: <code>Node.destroy</code> frees an entity's components but never returns the id to <code>EntityManager</code>, so every node burns a Filament entity id for the process lifetime — filed as and <em>pinned</em> (not asserted) by the suite, so a fix there turns the pin red on purpose.</li>
-<li>Realigned stale SceneViewSwift tests exposed by the iOS CI fix.</li>
-<li>Every guard added here is mutation-tested individually.</li>
-<li>The assumption under the freshness check is tested against the real AssetManager, not a fake.</li>
-<li>iOS demo: repointing an ar_placement fallback back onto a shared asset is now caught by a test.</li>
-<li>iOS demo: the AR placement picker no longer renders one Game Boy under two different labels.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>

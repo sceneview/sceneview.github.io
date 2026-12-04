@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.25.x - SceneView</title>
-      
-    
+    <title>SceneView 4.25.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2159,7 +2156,6 @@
 <ul>
 <li>Web XR: <code>XRAnchorNode.drive(node)</code> bridges a tracked anchor to the retained scene graph — the bound root <code>Node</code>'s <code>worldTransform</code> follows the anchor's per-frame pose, so AR-placed content is real graph content with children composing beneath it. <code>stopDriving</code> releases the node; a destroyed node is auto-released; parented nodes are rejected (world-space poses must not double-compose).</li>
 <li>Web: <code>sv.hitTest(x, y)</code> — screen-point picking on the retained node tree ( P5c).</li>
-<li>Automated pub.dev publishing for the Flutter plugin: OIDC <code>pub-publish</code> job in the release workflow (idempotent, honest-red until pub.dev-side activation) + PR-time <code>flutter pub publish --dry-run</code> preflight in CI.</li>
 <li>New <code>contact-shadow-preview</code> demo — a non-AR scene grounding a wall-mounted TV and a floor box, with an on/off toggle for the A/B.</li>
 <li>The <code>wall-placement</code> AR demo now grounds its mounted TV with a <code>ContactShadowContext.Wall</code> pool, so the panel reads as mounted rather than floating on-device.</li>
 <li>MCP <code>validate_code</code> v2 — symbol-existence checking against the real public API.</li>
@@ -2169,18 +2165,16 @@
 <ul>
 <li>The Flutter plugin's package name is now <code>flutter_sceneview</code> (was <code>sceneview_flutter</code>) for its pub.dev debut — both natural names on pub.dev turned out to be unrelated third-party uploads.</li>
 <li>Re-captured the five Play Store phone screenshots on the unified showcase set (<code>model-viewer, lighting, materials, geometry, double-pendulum</code>) in dark appearance, replacing a stale four-shot light-mode set, so the Play and App Store phone listings finally show the same demos in the same order.</li>
-<li>App Store listing tooling: symmetric offline guard for screenshotDisplayType.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Play Store listing sync has never applied anything.</li>
 <li>iOS demo ids that diverged from Android's canonical <code>DemoRegistry</code> slugs are now aligned: <code>ar-cloud-anchors</code> → <code>ar-cloud-anchor</code>, <code>ar-rooftop-anchors</code> → <code>ar-rooftop</code>, <code>ar-terrain-anchors</code> → <code>ar-terrain</code>, <code>ar-recording</code> → <code>ar-record-playback</code>.</li>
 <li>iOS demo: every one of Android's 53 canonical demo ids now resolves to something honest — a real screen, an alias to an existing equivalent screen, or a clearly-labeled coming-soon/Android-only card — never a silent no-op.</li>
+<li>ios-demo: 6 more demo views now render with an image-based light (<code>.environment(.studio)</code>), same preset and pattern as the <code>ModelViewerDemo</code>, <code>MaterialsDemo</code> and Scene Gallery/Multi-Model ( predecessors).</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Flutter: <code>flutter_sceneview</code> is now live on pub.dev — quickstart, <code>llms.txt</code>, platforms doc and MCP setup snippets flipped from the git-pin fallback to the pub.dev install form, and the <code>pub-publish</code> release job is promoted into <code>create-release</code>'s needs-gate.</li>
-<li>Doc truth pass — stale demo/deep-link counts and two flatly-false CI claims corrected (, part of ).</li>
 </ul>
 
 

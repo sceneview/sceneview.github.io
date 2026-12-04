@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.16.x - SceneView</title>
-      
-    
+    <title>SceneView 4.16.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2342,31 +2339,30 @@
 <h2 id="v41610-lint-security-patch-2026-05-27">v4.16.10 — Lint &amp; security patch (2026-05-27)<a class="headerlink" href="#v41610-lint-security-patch-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Lint. : declare <code>VIBRATE</code> permission in <code>sceneview</code> library manifest so <code>HapticEngine</code>'s <code>Vibrator.vibrate</code> calls no longer generate <code>MissingPermission</code> lint errors in the library and its consumers.</li>
+<li>Lint: declare <code>VIBRATE</code> permission in <code>sceneview</code> library manifest so <code>HapticEngine</code>'s <code>Vibrator.vibrate</code> calls no longer generate <code>MissingPermission</code> lint errors in the library and its consumers.</li>
 </ul>
 <h2 id="v4169-sketchfab-viewer-polish-code-quality-2026-05-27">v4.16.9 — Sketchfab viewer polish + code quality (2026-05-27)<a class="headerlink" href="#v4169-sketchfab-viewer-polish-code-quality-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Feedback flow.</li>
 <li>Sketchfab viewer.</li>
-<li>Sketchfab viewer. — models no longer float on a blank background: a directional light + invisible <code>plane_renderer_shadow.filamat</code> plane at the model's ground level cast a soft contact shadow beneath every Sketchfab model.</li>
 </ul>
 <h2 id="v4168-google-play-16-kb-page-size-plane-renderer-polish-2026-05-27">v4.16.8 — Google Play 16 KB page-size + plane renderer polish (2026-05-27)<a class="headerlink" href="#v4168-google-play-16-kb-page-size-plane-renderer-polish-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Fix Play Store upload rejection: enable 16 KB page-size alignment for native libraries in the demo AAB (<code>packaging.jniLibs.pageAlignSharedLibraries = true</code>, required by Google Play since January 2026 for apps targeting Android 15+).</li>
 <li>Plane renderer white-blob: tighter alpha cap.</li>
 <li>Library 16 KB page-size alignment.</li>
 </ul>
 <h2 id="v4166-2026-05-27">v4.16.6 — 2026-05-27<a class="headerlink" href="#v4166-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
 <ul>
-<li>macOS App Store. : fixed all compile errors blocking macOS archive since (Xcode 16.2+).</li>
+<li>macOS App Store: fixed all compile errors blocking macOS archive since (Xcode 16.2+).</li>
 </ul>
 <h2 id="v4165-2026-05-27">v4.16.5 — 2026-05-27<a class="headerlink" href="#v4165-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Fix opaque white plane bug..</li>
+<li>iOS demo: fixed App Store archive crash.</li>
 </ul>
 <h2 id="v4163-2026-05-27">v4.16.3 — 2026-05-27<a class="headerlink" href="#v4163-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
@@ -2381,7 +2377,6 @@
 <h3 id="fixed_6">Fixed<a class="headerlink" href="#fixed_6" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Fix macOS archive failure: <code>CameraControls.gimbal</code> is iOS-only — guard with <code>#elseif os(macOS)</code> and fall back to orbit gesture path on macOS ( follow-up).</li>
-<li>Fix Play Store upload rejection: enable 16 KB page-size alignment for native libraries in the demo AAB (<code>packaging.jniLibs.pageAlignSharedLibraries = true</code>, required by Google Play since January 2026 for apps targeting Android 15+).</li>
 <li>Bump MediaPipe Tasks Vision <code>0.20230731</code> → <code>0.10.26</code>: pre-0.10.26 builds ship 4 KB-aligned ELF <code>.so</code> files that Google Play rejects with "Artifact does not support 16KB page size" (enforced January 2026).</li>
 <li>Restored V1 as the default plane renderer.</li>
 </ul>
@@ -2395,7 +2390,8 @@
 <ul>
 <li>[Android AR].</li>
 <li>[Android 3D]. Fix <code>Node</code> transform floating-point drift when updating <code>position</code>, <code>quaternion</code>, or <code>scale</code> at high frame rates (60–120 Hz) — e.g. <code>node.quaternion = newQ</code> in an <code>onFrame</code> loop.</li>
-<li>ModelLoader.createInstance.</li>
+<li>catmullRom: Fix centripetal/chordal parameterisation.</li>
+<li>ModelLoader.createInstance: Annotate with <code>@MainThread</code>.</li>
 </ul>
 
 

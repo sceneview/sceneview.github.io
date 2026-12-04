@@ -96,7 +96,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.56.x](changelog/4.56.md) — 2026-10-13
 
-    Demo app. : a .rrd exported from the Android Rerun demo now opens on a default layout in the Rerun viewer: the room in 3D beside the camera's photos, side panels collapsed.
+    Demo app: a .rrd exported from the Android Rerun demo now opens on a default layout in the Rerun viewer: the room in 3D beside the camera's photos, side panels collapsed.
 
 - [SceneView 4.55.x](changelog/4.55.md) — 2026-10-10
 
@@ -104,7 +104,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.54.x](changelog/4.54.md) — 2026-10-10
 
-    The project's funding manifest is published.
+    A website page shows what a room scan is good for.
 
 - [SceneView 4.53.x](changelog/4.53.md) — 2026-10-08
 
@@ -124,11 +124,11 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.49.x](changelog/4.49.md) — 2026-09-29
 
-    Demo (Android).
+    Demo (Android): Rerun Record captures a dense coloured point cloud on phones with ARCore's Depth API (e.g. Pixel 9).
 
 - [SceneView 4.48.x](changelog/4.48.md) — 2026-09-28
 
-    Demo builds and screenshots can run on CI instead of a local machine.
+    Demo app: Rolling Balls is its own demo.
 
 - [SceneView 4.47.x](changelog/4.47.md) — 2026-09-28
 
@@ -156,7 +156,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.41.x](changelog/4.41.md) — 2026-09-26
 
-    MCP: the view_3d_model viewer offers "Open in AR on your phone".
+    Website: the home page's "Community & adoption" section shows the number of public GitHub repositories that declare a SceneView dependency and names the teams whose own public code or posts show it, each with a link to that evidence, plus the source and date of every figure.
 
 - [SceneView 4.40.x](changelog/4.40.md) — 2026-09-26
 
@@ -192,7 +192,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.32.x](changelog/4.32.md) — 2026-08-22
 
-    sceneview. : rememberCameraManipulator(orbitRadius = 2.5f) — a distance-first overload (also on createDefaultCameraManipulator and DefaultCameraManipulator).
+    sceneview: rememberCameraManipulator(orbitRadius = 2.5f) — a distance-first overload (also on createDefaultCameraManipulator and DefaultCameraManipulator).
 
 - [SceneView 4.31.x](changelog/4.31.md) — 2026-08-17
 
@@ -208,7 +208,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.28.x](changelog/4.28.md) — 2026-08-10
 
-    A release that ships a breaking change can no longer be tagged as a patch.
+    Flutter: SceneView / ARSceneView now claim taps on Android too.
 
 - [SceneView 4.27.x](changelog/4.27.md) — 2026-08-10
 
@@ -216,7 +216,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.26.x](changelog/4.26.md) — 2026-08-04
 
-    App Store listing drift is now visible read-only, and the assumption the screenshot diff rests on is measured rather than assumed.
+    Point & Ask demo: answers are now anchored in world space — a tap that lands on a tracked horizontal surface pins its answer card there (frame.hitTest → createAnchor → AnchorNode + ViewNode), so it stays on the object it describes while the camera moves around it.
 
 - [SceneView 4.25.x](changelog/4.25.md) — 2026-07-21
 
@@ -228,7 +228,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.23.x](changelog/4.23.md) — 2026-07-18
 
-    sceneview-web.
+    sceneview-web: 3D Gaussian Splatting on the web (SplatNode).
 
 - [SceneView 4.22.x](changelog/4.22.md) — 2026-07-12
 
@@ -256,15 +256,15 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.16.x](changelog/4.16.md) — 2026-05-27
 
-    Lint. : declare VIBRATE permission in sceneview library manifest so HapticEngine's Vibrator.vibrate calls no longer generate MissingPermission lint errors in the library and its consumers.
+    Lint: declare VIBRATE permission in sceneview library manifest so HapticEngine's Vibrator.vibrate calls no longer generate MissingPermission lint errors in the library and its consumers.
 
 - [SceneView 4.15.x](changelog/4.15.md) — 2026-05-26
 
-    Play Store production deploy unblocked v4.15.3 production track 403'd on :commit with PERMISSION_DENIED — Artifact does not support 16KB page size.
+    Maintenance and stability updates.
 
 - [SceneView 4.14.x](changelog/4.14.md) — 2026-05-21
 
-    AR Record interpretation: new ARRecordInterpreter (+ rememberARRecordInterpreter) folds every frame of a replayed AR Record dataset into an ARRecordInterpretation — camera trajectory length & extent, tracked-frame ratio with a per-TrackingFailureReason breakdown, and discovered plane count & area — turning a record/playback session into a quantified, CI-assertable tracking-quality report.
+    People Occlusion.
 
 - [SceneView 4.13.x](changelog/4.13.md) — 2026-05-21
 
@@ -296,11 +296,11 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.6.x](changelog/4.6.md) — 2026-05-16
 
-    Play Store release deploy no longer blocked by AAB validation.
+    Maintenance and stability updates.
 
 - [SceneView 4.5.x](changelog/4.5.md) — 2026-05-15
 
-    Adopted a towncrier-style fragment changelog.
+    visionOS immersive-space skybox.
 
 - [SceneView 4.4.x](changelog/4.4.md) — 2026-05-15
 
@@ -312,11 +312,11 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.2.x](changelog/4.2.md) — 2026-05-13
 
-    Main / key directional light intensity. : 1 000 → 10 000 lux (×10), pointing straight down ((0, -1, 0)).
+    Main / key directional light intensity: 1 000 → 10 000 lux (×10), pointing straight down ((0, -1, 0)).
 
 - [SceneView 4.1.x](changelog/4.1.md) — 2026-05-13
 
-    Recompiled the two newer opaque_unlit_colored.filamat + transparent_unlit_colored.filamat with matc 1.70.2 from the upstream v1.70.2 release tarball so they match the runtime.
+    New launcher screen gates the live ARSceneView behind an explicit "Start AR Camera" CTA, with an ArCoreApk.checkAvailability status pill and a 2×3 grid of the six headline AR demos visible immediately.
 
 - [SceneView 4.0.x](changelog/4.0.md) — 2026-05-07
 

@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.15.x - SceneView</title>
-      
-    
+    <title>SceneView 4.15.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2082,23 +2079,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="v4.15.4 — 2026-05-26">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -2147,21 +2127,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
+  <a href="#fixed" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
       
     </span>
   </a>
@@ -2208,21 +2177,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_2" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#tests_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
       
     </span>
   </a>
@@ -2269,7 +2227,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_3" class="md-nav__link">
+  <a href="#fixed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2316,10 +2274,7 @@
 <p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/blob/main/CHANGELOG.md">Full release notes on GitHub</a></p>
 <p>Highlights of each release. The full notes on GitHub list every change and pull request.</p>
 <h2 id="v4154-2026-05-26">v4.15.4 — 2026-05-26<a class="headerlink" href="#v4154-2026-05-26" title="Permanent link">&para;</a></h2>
-<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Play Store production deploy unblocked v4.15.3 production track 403'd on <code>:commit</code> with <code>PERMISSION_DENIED — Artifact does not support 16KB page size</code>.</li>
-</ul>
+<p>Maintenance and stability updates.</p>
 <h2 id="v4153-2026-05-26">v4.15.3 — 2026-05-26<a class="headerlink" href="#v4153-2026-05-26" title="Permanent link">&para;</a></h2>
 <p>Maintenance and stability updates.</p>
 <h2 id="v4152-ios-demo-catalog-parity-sprint-complete-android-crash-burn-down-2026-05-26">v4.15.2 — iOS demo catalog parity sprint complete + Android crash burn-down (2026-05-26)<a class="headerlink" href="#v4152-ios-demo-catalog-parity-sprint-complete-android-crash-burn-down-2026-05-26" title="Permanent link">&para;</a></h2>
@@ -2334,42 +2289,39 @@
 <li>iOS AR Depth Occlusion demo.</li>
 <li>iOS AR Image Tracking demo.</li>
 <li>iOS AR Plane Node demo. (<code>ar-plane-node</code>): detects ARKit horizontal and vertical planes, places a translucent blue marker cube at each plane centre, and displays a live plane-count pill.</li>
-<li>iOS — Collision &amp; Hit Test demo.</li>
+<li>iOS — Collision &amp; Hit Test demo: port the <code>collision</code> demo from placeholder to a full implementation.</li>
 <li>iOS demo: Debug Overlay. — RealityKit sphere stress test with live FPS stats, frame time, node/triangle counts, and a rolling FPS sparkline.</li>
-<li>iOS — HDR Environment demo.</li>
-<li>iOS — Gesture Editing demo.</li>
-<li>iOS demo — Occlusion Material. : new <code>OcclusionMaterialDemo</code> shows RealityKit's built-in <code>OcclusionMaterial</code> in action — an invisible, depth-writing plane that cuts a sphere, with a toggle to reveal the occluder as a semi-transparent slab.</li>
+<li>iOS — HDR Environment demo: port the <code>environment</code> demo from placeholder to a full SwiftUI implementation.</li>
+<li>iOS — Gesture Editing demo: port the <code>gesture-editing</code> demo from placeholder to a full implementation.</li>
+<li>iOS demo — Occlusion Material: new <code>OcclusionMaterialDemo</code> shows RealityKit's built-in <code>OcclusionMaterial</code> in action — an invisible, depth-writing plane that cuts a sphere, with a toggle to reveal the occluder as a semi-transparent slab.</li>
 <li>iOS AR People Occlusion demo (<code>ar-people-occlusion</code>): toggle ARKit <code>personSegmentationWithDepth</code> to hide virtual cubes behind real people walking in front; requires A12+ chip.</li>
 <li>iOS AR Body Tracker demo (<code>ar-body-tracker</code>): <code>ARBodyTrackingConfiguration</code> + RealityKit <code>BodyTrackedEntity</code> marks the detected skeleton root joint in real time; requires A12+ chip.</li>
 <li>iOS AR Scene Mesh demo (<code>ar-scene-mesh</code>): <code>ARWorldTrackingConfiguration.sceneReconstruction =.meshWithClassification</code> builds a live LiDAR mesh with a debug wireframe toggle; requires LiDAR device.</li>
-<li>iOS — Reflection Probes demo. : port the <code>reflection-probes</code> demo from a placeholder to a full SwiftUI implementation using <code>ReflectionProbeNode</code>.</li>
-<li>iOS — Shape Extrude demo. : port the <code>shape</code> demo from a placeholder to a full SwiftUI implementation using <code>ShapeNode</code>.</li>
+<li>iOS — Reflection Probes demo: port the <code>reflection-probes</code> demo from a placeholder to a full SwiftUI implementation using <code>ReflectionProbeNode</code>.</li>
+<li>iOS — Shape Extrude demo: port the <code>shape</code> demo from a placeholder to a full SwiftUI implementation using <code>ShapeNode</code>.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Bump Filament from 1.71.0 to 1.71.4 (patch — no <code>.filamat</code> recompile needed; includes Metal async resource loading, bounds-check fixes in <code>filaflat</code>, and iOS arm64 simulator support in Xcode 16+).</li>
-<li>Refresh store listing assets: update app icon (Android + iOS) to the canonical 3D isometric cube branding, regenerate feature graphic ("3D and AR for Android, iOS &amp; Web"), and replace all App Store / Play Store screenshots with fresh captures.</li>
 <li>Bump Compose BOM to <code>2026.05.01</code> (commit <code>6a2b4b4d1</code>).</li>
 </ul>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Xcode project registration for new AR demos.</li>
 <li>ARFaceDemo: front-camera unavailability diagnostic.</li>
 <li>Feedback (Android demo): lower the screen-recording size cap from 28 MB to 25 MB to give 5 MB of headroom for the AAC audio track + multipart envelope (vs the previous ~2 MB) before the worker's 30 MB 413 threshold.</li>
 <li>Feedback (FeedbackContextTest): fix stale KDoc mentioning the removed <code>route</code> key; add <code>isEmulator</code> reachability test.</li>
 <li>iOS (SceneViewSwift): <code>SceneEntities.deinit</code> no longer traps if the instance is released off the main thread.</li>
-<li>iOS demo (samples).</li>
-<li>Fix Play Store CI deploys blocked by undeclared Foreground Service (FGS) permission.</li>
+<li>iOS demo (samples): <code>ModelViewerDemo</code>, <code>PhysicsDemo</code>, and <code>SpatialAudioDemo</code> now set <code>.environment(.studio)</code> on their <code>SceneView</code>.</li>
 <li>ARSceneView: <code>detectConfigDowngrades</code> now captures the post-<code>sessionConfiguration</code>-callback depth mode, so a callback-driven depth-mode request that gets silently downgraded is correctly surfaced as <code>ARConfigDowngrade.DepthMode</code>.</li>
 <li>MaterialsDemo: fixed infinite "Loading…" scrim when the <code>materials</code> registry category is empty (null selected slug now exits to an <code>Empty</code> state instead of staying in <code>Loading</code> forever).</li>
 <li>Feedback (Android demo): detect emulator in <code>FeedbackContext</code> (<code>isEmulator</code> flag).</li>
-<li>Feedback (worker).</li>
+<li>Feedback (worker): the GitHub issue body now explains <em>why</em> there is no transcript when both transcript and typed text are empty.</li>
 <li>iOS registry: remove stale ar-eis / ar-pose-placement deep-link aliases.</li>
-<li>Feedback (Android demo).</li>
+<li>Feedback (Android demo): stop crashing the app when the user triggers screen recording on a Play Store build that ships without <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code> (the catch-22). <code>FeedbackRecordingService.isRecordingAvailable</code> now detects the missing typed-FGS permission on Android 14+.</li>
 <li>Sketchfab (Android demo Explore tab): repair the silently-empty Discover/Gallery/Tutorials carousels.</li>
 <li>Sketchfab (Android demo): stop the 5+ second ANR when opening the model preview sheet.</li>
 <li>Feedback chip (Android demo): stop masking the bottom row of content across tabs.</li>
-<li>AR-View "Try an AR demo" tiles (Android demo).</li>
+<li>AR-View "Try an AR demo" tiles (Android demo): stop rendering the same generic <code>Icons.Filled.ViewInAr</code> on every tile. <code>FeaturedArDemo</code> now carries a per-demo <code>ImageVector</code> (<code>AddLocationAlt</code>, <code>Face</code>, <code>Cloud</code>, <code>LocationCity</code>, <code>Layers</code>, <code>SelfImprovement</code>) so users can tell the 6 demos apart at a glance.</li>
 <li>Fixed BillboardNode silently ignoring billboard rotation on macOS.</li>
 <li>iOS demo (SketchfabService): <code>downloadBinary</code> now surfaces real download progress instead of always emitting <code>1.0</code> at completion.</li>
 <li>Fixed iOS AR screenshot capturing a black hole instead of 3D content.</li>
@@ -2377,33 +2329,23 @@
 <li>sceneview-web now ships its TypeScript declarations.</li>
 <li>sceneview-mcp sceneview://known-issues resource no longer crashes on malformed GitHub API items.</li>
 </ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>iOS deep-link registry.</li>
-<li>Android Maestro.</li>
-</ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
-<li>iOS — Scene Reconstruction parity. : update <code>cheatsheet-ios.md</code> and <code>llms.txt</code> to mark <code>SceneReconstructionNode</code> (renderable mesh) and <code>enablePhysics(in:)</code> (physics collider) as Available — closes the documentation gap from.</li>
+<li>iOS — Scene Reconstruction parity: update <code>cheatsheet-ios.md</code> and <code>llms.txt</code> to mark <code>SceneReconstructionNode</code> (renderable mesh) and <code>enablePhysics(in:)</code> (physics collider) as Available — closes the documentation gap from.</li>
 </ul>
 <h2 id="v4151-play-store-r8-deploy-fix-burn-down-sweep-black-model-ibl-sketchfab-repair-demo-hang-macos-archive-fixes-2026-05-22">v4.15.1 — Play Store R8 deploy fix + burn-down sweep: black-model IBL, Sketchfab repair, demo-hang &amp; macOS-archive fixes (2026-05-22)<a class="headerlink" href="#v4151-play-store-r8-deploy-fix-burn-down-sweep-black-model-ibl-sketchfab-repair-demo-hang-macos-archive-fixes-2026-05-22" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Surface AR camera-config / depth-mode downgrades.</li>
 </ul>
-<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>macOS demo target archives again.</li>
 <li>Demo settings sheet remembers its last detent per demo.</li>
 <li>materials and scene-gallery Android demos no longer hang on "Streaming…".</li>
 <li>Sketchfab integration repaired in the demo apps.</li>
-<li>Fixed the <code>android-demo</code> release AAB build failing at <code>minifyReleaseWithR8</code> with <code>Missing class javax.lang.model.</code>.</li>
 <li>glTF models no longer render solid black in demos that didn't set an environment.</li>
 <li>Fresh iOS App Store screenshots + -demo launch argument.</li>
-</ul>
-<h3 id="tests_1">Tests<a class="headerlink" href="#tests_1" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Deterministic CollaborativeSessionTest.</li>
 </ul>
 <h2 id="v4150-cross-platform-bridge-audit-hardening-flutterrn-ios-bridges-resource-leak-sweep-ci-drift-fixes-2026-05-22">v4.15.0 — Cross-platform bridge &amp; audit hardening: Flutter/RN iOS bridges, resource-leak sweep, CI-drift fixes (2026-05-22)<a class="headerlink" href="#v4150-cross-platform-bridge-audit-hardening-flutterrn-ios-bridges-resource-leak-sweep-ci-drift-fixes-2026-05-22" title="Permanent link">&para;</a></h2>
 <h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
@@ -2414,7 +2356,7 @@
 <ul>
 <li>AR demos: fitting per-demo content instead of the generic Damaged Helmet.</li>
 </ul>
-<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>feedback-worker: minor cleanups deferred from the hardening review.</li>
 <li>android-demo: in-app feedback — lower-priority review follow-ups.</li>

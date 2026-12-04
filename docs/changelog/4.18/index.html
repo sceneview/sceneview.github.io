@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.18.x - SceneView</title>
-      
-    
+    <title>SceneView 4.18.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2119,17 +2116,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2174,10 +2160,8 @@
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>perf(sceneview, arsceneview): cache/throttle the remaining MED Filament-JNI &amp; per-frame allocation hot paths (, ; …5 + the V1/V2 plane list churn).</li>
 <li>perf(SceneViewSwift): diff-guard applyCamera so an unchanged orbit skips the per-frame RealityKit camera write.</li>
 <li>perf(web): <code>sceneview-web</code> now renders on-demand instead of redrawing every frame.</li>
-<li>Perf: cache Node parent/local-transform reads and reuse the Pose.transform scratch buffer — fewer Filament JNI round-trips and per-frame allocations on hot paths (,,, ; audit umbrella ).</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2193,8 +2177,6 @@
 <li>perf(sceneview): trimmed per-frame and per-gesture-event allocations on Android hot paths. <code>LightComponent.color</code> reads (overridden in <code>LightNode</code>) now reuse a per-instance scratch <code>FloatArray</code> instead of allocating a throwaway one every read; <code>NodeGestureDelegate.onRotate</code> reuses a shared world-up axis constant instead of allocating a <code>Float3</code> per rotate event; <code>CameraGestureDetector</code>'s <code>TouchPair</code> is built directly from the <code>MotionEvent</code> (1–2 <code>Float2</code> for the common 1–2-pointer case instead of 3–4); and <code>ModelNode.applyAnimations</code> drops its per-frame <code>MutableIterator</code>/in-place-removal in favour of a reused scratch list.</li>
 <li>arsceneview Phase-2 hot-path cleanups — per-frame AR allocation/JNI wins.</li>
 <li>Collision math allocation hygiene in sceneview-core.</li>
-<li>perf(SceneViewSwift).</li>
-<li>The weekly doc-audit cron now surfaces failures as a de-duplicated tracking issue instead of failing silently.</li>
 <li>Demo device-QA now builds WITH the API keys and honestly SKIPS the key-gated paths when a key is absent.</li>
 <li>Explore "Open in SceneView" viewer now auto-fits any model to the camera.</li>
 <li>AR Geospatial demos no longer leak the raw FatalException class name into the UI.</li>
@@ -2209,16 +2191,6 @@
 <li>Demo app: fixed two pre-existing issues found while landing the offline-scrim fix.</li>
 <li><code>ViewNode.WindowManager.resume</code> now arms the off-screen retry listener synchronously when the owner View is detached, instead of deferring through <code>View.post</code>.</li>
 <li>A model swapped into a single slot no longer leaves the previous model "stacked" behind the new one.</li>
-<li>iOS AR: ARSceneView no longer leaks RealityKit/ARKit resources when the SwiftUI view is removed (, — ).</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>iOS gesture-delta tests now drive the production code path instead of a re-implementation.</li>
-<li>Every ALL_DEMOS id is now guaranteed routable by the debug deep-link host, with a pure-JVM guard.</li>
-<li>iOS demo QA can now build WITH the Sketchfab API key, so the Explore/Sketchfab path is exercised instead of shipping untested.</li>
-<li>Web: the published sceneview-web Kotlin/JS bundle could not initialise Filament in a browser — createViewer hung forever on a blank canvas.</li>
-<li>Web: real in-browser smoke test for the compiled Kotlin/JS bundle.</li>
-<li>Unit-tested the iOS camera diff-guard and the web render-gate against their production code paths (same rigor as ).</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>

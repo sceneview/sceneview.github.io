@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.32.x - SceneView</title>
-      
-    
+    <title>SceneView 4.32.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2118,17 +2115,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2157,7 +2143,7 @@
 <h2 id="v4320-2026-08-22">v4.32.0 — 2026-08-22<a class="headerlink" href="#v4320-2026-08-22" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
-<li>sceneview. : <code>rememberCameraManipulator(orbitRadius = 2.5f)</code> — a distance-first overload (also on <code>createDefaultCameraManipulator</code> and <code>DefaultCameraManipulator</code>).</li>
+<li>sceneview: <code>rememberCameraManipulator(orbitRadius = 2.5f)</code> — a distance-first overload (also on <code>createDefaultCameraManipulator</code> and <code>DefaultCameraManipulator</code>).</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2166,19 +2152,16 @@
 <li>Redesigned the demo app Explore screen as a spatial gallery.</li>
 <li>The five ARCore Cloud demos share one "Cloud service unavailable" banner, always in the main AR view.</li>
 <li>ArcoreCloudDemoGuardTest now enforces the shared banner, not just the shared strings.</li>
-<li>android-demo.</li>
+<li>android-demo: the in-app bug-report sheet now dismisses itself and shows a confirmation snackbar after a report is sent, instead of staying open with no feedback.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Ensure every push to <code>main</code> evaluates CI path filters against its own parent commit.</li>
-<li>android-demo. : the <em>Shape Extrude</em> sub-mode of <code>custom-geometry</code> no longer clips its triangle, star and hexagon on a portrait phone.</li>
-<li>android-demo.</li>
+<li>android-demo: the <em>Shape Extrude</em> sub-mode of <code>custom-geometry</code> no longer clips its triangle, star and hexagon on a portrait phone.</li>
+<li>android-demo: the streamed-model leak fixed in the Materials demo by is now fixed in its two siblings too.</li>
 <li>The iOS App Store screenshot docs stop claiming the iPad frames are byte-reproducible across days.</li>
 <li>Point &amp; Ask describes whatever you tap, including the prop you dropped.</li>
 <li>Point &amp; Ask always shows its answer on screen.</li>
-<li>The Kotlin/JS test browser is configured to survive a CI runner, and to say what happened when it does not.</li>
 <li>karma.config.d/ is now an input of the Kotlin/JS test task, so a change to it re-runs the tests.</li>
-<li>Four JS/TS test suites ran in no workflow at all.</li>
 <li>Nine fail-open holes in the gate's own parser, each closed with a fixture and a mutant.</li>
 <li>The bounds that remain are stated in the script's own BOUNDS block rather than left to be discovered.</li>
 <li>29 cases and 24 mutants, and the mutation harness itself was rebuilt after it reported a vacuous catch.</li>
@@ -2193,15 +2176,10 @@
 <li>The (i) button in the Samples app bar works.</li>
 <li>The status-bar strip uses the SceneView surface colour.</li>
 <li>Smaller demo-app fixes.</li>
-<li>android-demo. : <code>ar-body-tracker</code> now actually detects a body.</li>
-<li>android-demo. : <code>ar-ml-object-label</code> no longer crashes after a handful of detections.</li>
+<li>android-demo: <code>ar-body-tracker</code> now actually detects a body.</li>
+<li>android-demo: <code>ar-ml-object-label</code> no longer crashes after a handful of detections.</li>
 <li>ar-orbital's off-screen arrow now stays up for every orbiting object, continuously, with its distance.</li>
 <li>Point &amp; Ask no longer sends Gemini a blank frame, and its in-scene answer stays readable from anywhere in the room.</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>DemoScaffoldTopBandTest pins the top band at three font scales.</li>
-<li>DemoBackgroundRoleTest pins background to surface.</li>
 </ul>
 
 

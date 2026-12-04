@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.20.x - SceneView</title>
-      
-    
+    <title>SceneView 4.20.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2118,17 +2115,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2167,11 +2153,6 @@
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>AR: placed models rendered too dark / green-tinted under ENVIRONMENTAL_HDR light estimation (the ARSceneView default).</li>
-<li>Demo app: added a <code>-dontwarn com.google.android.gms.nearby.</code> ProGuard rule so the release AAB's R8 minification no longer aborts on the <code>compileOnly</code> Nearby Connections types referenced by arsceneview's <code>NearbyCollaborativeTransport</code> reference implementation.</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>DemoRenderingScreenshotTest</code> now FAILS (instead of silently assume-skipping) when a slug listed in <code>BASELINED_GOLDENS</code> has no committed golden — a deleted/renamed baseline can no longer disable its own regression guard unnoticed ( suggestion 2).</li>
 </ul>
 
 

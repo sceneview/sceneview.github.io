@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.70.x - SceneView</title>
-      
-    
+    <title>SceneView 4.70.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2191,13 +2188,11 @@
 <li>Demo app: Matter's opening no longer leaves a dark patch in the foam.</li>
 <li>Scan replay benchmark: stop the live scan with its current "Finish scan" control, read floor coverage from the live "m² scanned" HUD, and enlarge the device log buffer so the first ScanBench lines survive the result build.</li>
 <li>Desktop <code>SceneViewer</code>: the shaded side of models is no longer pure black; the <code>Default</code> and <code>Color</code> lighting modes now add a neutral studio ambient fill, as on Android.</li>
-<li>Node editing overlay.</li>
+<li>Node editing overlay: Include application content beneath empty models’ glTF anchors, capture final gesture announcements before a same-event pinch restart, apply scale announcement hysteresis near limits, and clear final announcement text after three seconds.</li>
 <li>Selection ring stays visible when rotating a node.</li>
 <li>Desktop <code>SceneViewer</code>: <code>EnvironmentSource.Color</code> is lit by the key light alone again, as its contract and Android say; the neutral studio ambient added in now applies to <code>EnvironmentSource.Default</code> only.</li>
 <li>Keep SceneView Maven dependencies in Cursor, Windsurf, Copilot, GPT Store instructions and the OpenAI plugin guide aligned with the current SDK release, with regression tests for version drift.</li>
 <li>Mark SwiftUI (iOS, macOS, visionOS), Flutter and React Native as end of life at 4.68.0 across public documentation, website and agent references.</li>
-<li>Keep MCP setup, roadmap and project analysis aligned with the last retired-platform release, retain product descriptions alongside short end-of-life notices, and test frozen package and SwiftPM version rules in CI.</li>
-<li>README and Android quickstart snippets are compiled in CI.</li>
 <li>Website: lighter interactive homepage models.</li>
 <li>Model loading documentation: keep the minimal Android examples in the README, quickstart and AI reference, with separate loading and retry overlays that keep the scene visible.</li>
 <li>Demo app: smoother, more reliable 3D scans. The demo now requests a large heap, so long room scans keep full model detail, with a memory safety net on phones still below 384 MiB.</li>

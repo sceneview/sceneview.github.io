@@ -1,8 +1,13 @@
 # Migration Guide
 
-For SceneView 2.x or 3.x, upgrade to the current **4.79.0** release.
-Follow [Upgrading from 2.3.x](upgrading-from-2-3.md) for the API replacements and
-build requirements. Do not install an intermediate 3.x release.
+Upgrade straight to the current **4.79.0** release. Find where you come from:
+
+| You come from | Read |
+|---|---|
+| SceneView 2.x or 3.x | [Upgrading from 2.3.x](upgrading-from-2-3.md): API replacements and build requirements. Do not install an intermediate 3.x release. |
+| An older 4.x release | The sections below between your version and the current one, newest first. |
+| Sceneform | [Sceneform replacement](sceneform-replacement.md) |
+| SceneViewSwift, `flutter_sceneview` or `@sceneview-sdk/react-native` | [End of life](end-of-life.md): these packages stopped at 4.68.0. |
 
 The sections below are historical release-to-release notes, newest first. The
 2.x-to-3.x section explains the original Compose transition; apply those API changes
@@ -13,7 +18,7 @@ support the project on [Open Collective](https://opencollective.com/sceneview).
 
 ---
 
-## Android camera permission recovery — `SettingsWithRequest`
+## SceneView 4.69.x to 4.70.0 (Android) — camera permission recovery `SettingsWithRequest`
 
 Replace `ARCameraPermissionRecovery.RequestWithSettings` (4.69.6 and 4.69.7) with
 `ARCameraPermissionRecovery.SettingsWithRequest`. Settings remains the primary action and
@@ -348,7 +353,7 @@ Two consequences worth knowing before you go looking for a leak:
 
 ---
 
-## SceneView 4.14.x to 4.15.1 (iOS) — native Apple camera modes added to `CameraControlMode`
+## SceneView 4.14.x to 4.15.1 (iOS, end of life) — native Apple camera modes added to `CameraControlMode`
 
 ### Three new `CameraControlMode` cases — `.none`, `.tilt`, `.dolly`
 
@@ -439,7 +444,7 @@ pays the round-trip until destroy fires.
 
 ---
 
-## SceneView 4.3.x to 4.4.0 (iOS) — true camera motion + skybox renders + mirror retired
+## SceneView 4.3.x to 4.4.0 (iOS, end of life) — true camera motion + skybox renders + mirror retired
 
 ### `Environment.showSkybox = true` now actually paints the HDR as background
 
@@ -532,7 +537,7 @@ credit from [@radcli14](https://github.com/radcli14)'s
 
 ---
 
-## SceneView 4.2.x to 4.3.0 (iOS) — silent-stub modes now active
+## SceneView 4.2.x to 4.3.0 (iOS, end of life) — silent-stub modes now active
 
 ### `.cameraControls(.pan)` and `.cameraControls(.firstPerson)` no longer silently orbit
 
@@ -840,6 +845,91 @@ entity.onTap { print("Tapped!") }
 
 ---
 
+## SceneView 3.1.x to 3.2.x
+
+### New node types (non-breaking)
+
+v3.2.0 adds 8 new node composables in `SceneScope`. No migration required — these are additive.
+
+| Node | Purpose |
+|---|---|
+| `PhysicsNode` | Rigid body simulation (gravity, floor collision, sleep) |
+| `DynamicSkyNode` | Time-of-day sun positioning and coloring |
+| `FogNode` | Atmospheric fog (density, height, color) |
+| `ReflectionProbeNode` | Local/global IBL override zones |
+| `LineNode` | Single line segment between two points |
+| `PathNode` | Polyline through ordered points |
+| `BillboardNode` | Camera-facing image quad |
+| `TextNode` | Camera-facing text label |
+
+### Dependency management change
+
+Sample apps now use the Gradle version catalog (`libs.*`) instead of hardcoded versions.
+If you copied a sample `build.gradle` as a starting point, update your dependencies:
+
+```kotlin
+// Before (hardcoded)
+implementation "androidx.compose.ui:ui:1.10.5"
+implementation "androidx.compose.material3:material3:1.3.2"
+
+// After (version catalog)
+implementation libs.androidx.compose.ui
+implementation libs.androidx.compose.material3
+```
+
+Or if you're not using a version catalog, bump to the latest versions listed in
+`gradle/libs.versions.toml`.
+
+### Edge-to-edge
+
+All sample activities now call `enableEdgeToEdge()` before `setContent {}`. If you're
+building on a sample, add it to your `onCreate`:
+
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    enableEdgeToEdge()
+    setContent { /* ... */ }
+}
+```
+
+### 16 KB page-size alignment (API 35+, required for Play Store)
+
+Google Play requires apps that target Android 15 (API 35) or higher to support 16 KB memory
+page sizes on 64-bit devices. **From February 1, 2027**, Play blocks the release of an app update
+that does not ([Android developer guide](https://developer.android.com/guide/practices/page-sizes)).
+
+SceneView's native dependencies are already built for it: Filament (1.77.3) and ARCore (1.57.0)
+ship 16 KB-aligned `.so` files. SceneView adds the AGP flag to its own library modules; your
+**app-level** `build.gradle` / `build.gradle.kts` should opt in too:
+
+```groovy
+// app/build.gradle (Groovy DSL)
+android {
+    experimentalProperties["android.nativeLibraryAlignmentPageSize"] = "16k"
+    // …
+}
+```
+
+```kotlin
+// app/build.gradle.kts (Kotlin DSL)
+android {
+    experimentalProperties["android.nativeLibraryAlignmentPageSize"] = "16k"
+    // …
+}
+```
+
+The flag handles packaging: it aligns the native libraries stored uncompressed in the APK/AAB.
+It cannot fix a library whose ELF `LOAD` segments were linked for 4 KB pages. Any other prebuilt
+`.so` your app ships must be rebuilt (NDK r28+, or `-Wl,-z,max-page-size=16384`) or replaced by a
+16 KB build from its vendor. Sceneform 1.23 and older are such libraries: they bundle Filament
+1.21 and an old ARCore.
+
+Check the result with Android Studio's APK Analyzer (its *Alignment* column), Google's
+`check_elf_alignment.sh`, or `zipalign -c -P 16 -v 4 app.apk`.
+
+---
+
 ## SceneView 2.x to 3.x
 
 SceneView 3.0 is a ground-up rewrite around Jetpack Compose. The core concepts are the same
@@ -848,7 +938,7 @@ walks through every breaking change with before/after examples.
 
 ---
 
-## 1. Dependency version
+### 1. Dependency version
 
 ```kotlin
 // Before
@@ -862,7 +952,7 @@ implementation("io.github.sceneview:arsceneview:4.79.0")
 
 ---
 
-## 2. `SceneView` — nodes move into the content block
+### 2. `SceneView` — nodes move into the content block
 
 The `childNodes` parameter is gone (`Scene(childNodes = …)` remains as a deprecated 2.x shim). Declare nodes directly inside the `SceneView { }` trailing lambda.
 
@@ -888,8 +978,7 @@ SceneView(
 val modelInstance = rememberModelInstance(modelLoader, "models/helmet.glb")
 
 SceneView(
-    modifier = Modifier.fillMaxSize(),
-    cameraManipulator = rememberCameraManipulator()
+    modifier = Modifier.fillMaxSize()
 ) {
     modelInstance?.let { instance ->
         ModelNode(modelInstance = instance, scaleToUnits = 1.0f)
@@ -908,7 +997,7 @@ Key differences:
 
 ---
 
-## 3. Node hierarchy — `NodeScope` replaces `addChildNode`
+### 3. Node hierarchy — `NodeScope` replaces `addChildNode`
 
 ```kotlin
 // Before — imperative parent/child wiring
@@ -931,7 +1020,7 @@ declared inside that lambda are automatically parented to the enclosing node.
 
 ---
 
-## 4. `ARSceneView` — AR nodes move into the content block
+### 4. `ARSceneView` — AR nodes move into the content block
 
 ```kotlin
 // Before
@@ -980,7 +1069,7 @@ the composition. When it is cleared, the node is removed and destroyed automatic
 
 ---
 
-## 5. Model loading — `rememberModelInstance` replaces synchronous creation
+### 5. Model loading — `rememberModelInstance` replaces synchronous creation
 
 ```kotlin
 // Before — blocking, called inside rememberNodes or init
@@ -996,7 +1085,7 @@ main thread, so it is both non-blocking and thread-safe.
 
 ---
 
-## 6. `SurfaceType` and `isOpaque` — a transparent background takes both
+### 6. `SurfaceType` and `isOpaque` — a transparent background takes both
 
 `surfaceType` picks the Android view that hosts the render; `isOpaque` still exists and decides
 whether the background is cleared to transparent. To see Compose content *behind* the scene, set
@@ -1016,7 +1105,7 @@ SceneView(surfaceType = SurfaceType.Surface)    // SurfaceView, opaque, best per
 
 ---
 
-## 7. `ViewNode` — Compose UI as a 3D surface
+### 7. `ViewNode` — Compose UI as a 3D surface
 
 `ViewNode` is now a first-class composable in `SceneScope`. It requires a `WindowManager`
 obtained with `rememberViewNodeManager()`.
@@ -1034,7 +1123,7 @@ SceneView {
 
 ---
 
-## 8. Activity / Fragment structure
+### 8. Activity / Fragment structure
 
 All samples (and the recommended app structure) have moved from Fragment + XML layout to a single
 `ComponentActivity` with `setContent { }`. There is no Fragment API in 3.0.
@@ -1064,7 +1153,7 @@ class MainActivity : ComponentActivity() {
 
 ---
 
-## 9. Sceneform / legacy Java classes
+### 9. Sceneform / legacy Java classes
 
 All classes that were still present under `com.google.ar.sceneform.*` and
 `io.github.sceneview.collision.*` as Java files have been converted to Kotlin. The class names
@@ -1075,7 +1164,7 @@ the imports continue to work. No action required.
 
 ---
 
-## Summary checklist
+### Summary checklist
 
 | Change | Action |
 |---|---|
@@ -1087,88 +1176,3 @@ the imports continue to work. No action required.
 | Transparent background | `surfaceType = SurfaceType.TextureSurface` **and** `isOpaque = false` |
 | Replace Fragment + XML layout | Use `ComponentActivity` + `setContent { }` |
 | Replace imperative `anchor` node wiring | Drive with `mutableStateOf<Anchor?>` |
-
----
-
-# v3.1.x → v3.2.x
-
-## New node types (non-breaking)
-
-v3.2.0 adds 8 new node composables in `SceneScope`. No migration required — these are additive.
-
-| Node | Purpose |
-|---|---|
-| `PhysicsNode` | Rigid body simulation (gravity, floor collision, sleep) |
-| `DynamicSkyNode` | Time-of-day sun positioning and coloring |
-| `FogNode` | Atmospheric fog (density, height, color) |
-| `ReflectionProbeNode` | Local/global IBL override zones |
-| `LineNode` | Single line segment between two points |
-| `PathNode` | Polyline through ordered points |
-| `BillboardNode` | Camera-facing image quad |
-| `TextNode` | Camera-facing text label |
-
-## Dependency management change
-
-Sample apps now use the Gradle version catalog (`libs.*`) instead of hardcoded versions.
-If you copied a sample `build.gradle` as a starting point, update your dependencies:
-
-```kotlin
-// Before (hardcoded)
-implementation "androidx.compose.ui:ui:1.10.5"
-implementation "androidx.compose.material3:material3:1.3.2"
-
-// After (version catalog)
-implementation libs.androidx.compose.ui
-implementation libs.androidx.compose.material3
-```
-
-Or if you're not using a version catalog, bump to the latest versions listed in
-`gradle/libs.versions.toml`.
-
-## Edge-to-edge
-
-All sample activities now call `enableEdgeToEdge()` before `setContent {}`. If you're
-building on a sample, add it to your `onCreate`:
-
-```kotlin
-override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
-    enableEdgeToEdge()
-    setContent { /* ... */ }
-}
-```
-
-## 16 KB page-size alignment (API 35+, required for Play Store)
-
-Google Play requires apps that target Android 15 (API 35) or higher to support 16 KB memory
-page sizes on 64-bit devices. **From February 1, 2027**, Play blocks the release of an app update
-that does not ([Android developer guide](https://developer.android.com/guide/practices/page-sizes)).
-
-SceneView's native dependencies are already built for it: Filament (1.77.3) and ARCore (1.57.0)
-ship 16 KB-aligned `.so` files. SceneView adds the AGP flag to its own library modules; your
-**app-level** `build.gradle` / `build.gradle.kts` should opt in too:
-
-```groovy
-// app/build.gradle (Groovy DSL)
-android {
-    experimentalProperties["android.nativeLibraryAlignmentPageSize"] = "16k"
-    // …
-}
-```
-
-```kotlin
-// app/build.gradle.kts (Kotlin DSL)
-android {
-    experimentalProperties["android.nativeLibraryAlignmentPageSize"] = "16k"
-    // …
-}
-```
-
-The flag handles packaging: it aligns the native libraries stored uncompressed in the APK/AAB.
-It cannot fix a library whose ELF `LOAD` segments were linked for 4 KB pages. Any other prebuilt
-`.so` your app ships must be rebuilt (NDK r28+, or `-Wl,-z,max-page-size=16384`) or replaced by a
-16 KB build from its vendor. Sceneform 1.23 and older are such libraries: they bundle Filament
-1.21 and an old ARCore.
-
-Check the result with Android Studio's APK Analyzer (its *Alignment* column), Google's
-`check_elf_alignment.sh`, or `zipalign -c -P 16 -v 4 app.apk`.

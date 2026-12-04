@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.14.x - SceneView</title>
-      
-    
+    <title>SceneView 4.14.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2118,17 +2115,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2157,12 +2143,10 @@
 <h2 id="v4140-2026-05-21">v4.14.0 — 2026-05-21<a class="headerlink" href="#v4140-2026-05-21" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
-<li>AR Record interpretation: new <code>ARRecordInterpreter</code> (+ <code>rememberARRecordInterpreter</code>) folds every frame of a replayed AR Record dataset into an <code>ARRecordInterpretation</code> — camera trajectory length &amp; extent, tracked-frame ratio with a per-<code>TrackingFailureReason</code> breakdown, and discovered plane count &amp; area — turning a record/playback session into a quantified, CI-assertable tracking-quality report.</li>
-<li>Play Store CI observability.</li>
 <li>People Occlusion.</li>
 <li>Collaborative AR — multi-user sessions.</li>
 <li>In-app feedback.</li>
-<li>In-app feedback — screen + mic recording (1C).</li>
+<li>In-app feedback — screen + mic recording (1C): the Android demo app captures a screen recording with microphone audio via <code>MediaProjection</code> and a <code>mediaProjection</code> foreground service, demuxes the AAC audio track into a standalone file for server-side transcription, and shows a review screen (duration, optional note, record-again / send) before the recording is submitted.</li>
 <li>In-app feedback — upload &amp; context capture (1D): the Android demo app uploads each feedback submission as a multipart <code>POST</code> to the feedback worker, with a determinate progress bar and graceful retry on failure.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
@@ -2178,12 +2162,6 @@
 <li>In-app feedback (Android demo): hardened the screen-recording feedback feature after a review — capped the recording so a long clip can no longer 413, added an in-demo feedback entry point, fixed the demo-id context key, made the upload error messages specific, and survived process death mid-flow.</li>
 <li>feedback-worker: closed security + correctness blockers from review — enforce the 30 MB upload cap before buffering the body (streaming guard + <code>Content-Length</code> validation), SHA-256 IP hashing in the rate limiter, fenced-code Markdown rendering of user text/transcripts on the public issue, base64 Whisper input verified + multi-MB-safe, orphaned-R2 cleanup on D1 failure, incremental retention cron, cached GitHub installation token, and admin-token brute-force rate limiting.</li>
 <li>Honest capability badges for the Flutter/RN bridges.</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Device-QA screen recording moved to the host-side emulator console.</li>
-<li>Android demo QA — emulator boot snapshots.</li>
-<li>Device-QA: the Android leg now screen-records each run via host-side <code>adb emu screenrecord</code>, completing cross-platform parity with the iOS (<code>simctl io recordVideo</code>) and web (Playwright <code>page.screencast</code>) legs.</li>
 </ul>
 
 

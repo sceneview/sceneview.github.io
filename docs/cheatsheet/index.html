@@ -29,11 +29,8 @@
     
   
 
-    
-      
-        <title>API Cheatsheet — SceneView Android - SceneView</title>
-      
-    
+    <title>API Cheatsheet — SceneView Android</title>
+
     
       <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -803,10 +800,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#apple-platforms" class="md-nav__link">
+  <a href="#apple-flutter-and-react-native" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Apple platforms
+        Apple, Flutter and React Native
       
     </span>
   </a>
@@ -2624,10 +2621,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#apple-platforms" class="md-nav__link">
+  <a href="#apple-flutter-and-react-native" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Apple platforms
+        Apple, Flutter and React Native
       
     </span>
   </a>
@@ -2684,7 +2681,7 @@
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">        </span><span class="o">?:</span><span class="w"> </span><span class="n">createEnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">)</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">}</span>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="kd">val</span><span class="w"> </span><span class="nv">cameraManipulator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCameraManipulator</span><span class="p">()</span><span class="w">  </span><span class="c1">// flicks coast; inertia = Inertia.None stops dead</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="kd">val</span><span class="w"> </span><span class="nv">cameraManipulator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCameraManipulator</span><span class="p">()</span><span class="w">  </span><span class="c1">// optional: SceneView orbits by default; pass one to tune it (inertia = Inertia.None stops dead)</span>
 </span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="kd">val</span><span class="w"> </span><span class="nv">mainLight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberMainLightNode</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">intensity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">100</span><span class="n">_000f</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="kd">val</span><span class="w"> </span><span class="nv">cameraNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCameraNode</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="m">2f</span><span class="p">,</span><span class="w"> </span><span class="m">5f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="kd">val</span><span class="w"> </span><span class="nv">viewNodeManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberViewNodeManager</span><span class="p">()</span>
@@ -2702,7 +2699,7 @@ double-tap zoom. Keep a display-only subject non-editable if dragging it should 
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="n">cameraManipulator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cameraManipulator</span><span class="p">,</span><span class="w">    </span><span class="c1">// orbit/pan/zoom</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="n">cameraManipulator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cameraManipulator</span><span class="p">,</span><span class="w">    </span><span class="c1">// optional, orbit/pan/zoom by default; null turns gestures off</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="n">cameraNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cameraNode</span><span class="p">,</span><span class="w">                  </span><span class="c1">// OR fixed camera</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="n">environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">env</span><span class="p">,</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="n">mainLightNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mainLight</span><span class="p">,</span>
@@ -3262,8 +3259,8 @@ each using the platform-native audio / vibration backend:</p>
 <p>See <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">end-of-life policy</a> and the retained <a href="/docs/end-of-life/">Apple API Cheatsheet</a>
 for the iOS maturity detail.</p>
 <hr />
-<h2 id="apple-platforms">Apple platforms<a class="headerlink" href="#apple-platforms" title="Permanent link">&para;</a></h2>
-<p>Building for iOS, macOS, or visionOS? See <a href="https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md">end-of-life policy</a> and the retained <a href="/docs/end-of-life/">Apple API Cheatsheet</a>.</p>
+<h2 id="apple-flutter-and-react-native">Apple, Flutter and React Native<a class="headerlink" href="#apple-flutter-and-react-native" title="Permanent link">&para;</a></h2>
+<p>End of life at 4.68.0: see <a href="../end-of-life/">End of life</a>, which keeps the retained Apple API cheatsheet.</p>
 
 
 

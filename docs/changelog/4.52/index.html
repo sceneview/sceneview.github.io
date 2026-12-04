@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.52.x - SceneView</title>
-      
-    
+    <title>SceneView 4.52.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2166,16 +2163,17 @@
 <li>iOS demo app: AR funnel analytics.</li>
 <li>iOS demo app: Contact Shadow Preview.</li>
 <li>iOS demo: Secondary Camera (PiP).</li>
-<li>Android demo. : Cosmos's Star scene gains a Spacetime view.</li>
+<li>Android demo: Cosmos's Star scene gains a Spacetime view.</li>
 <li>iOS demo app: Cosmos Spacetime mode.</li>
 <li>iOS demo app: see what's new on Home.</li>
 <li>iOS demo app: a What's new sheet with the release notes.</li>
 <li>Demo app: new and updated demos are marked on Home.</li>
-<li>SceneViewSwift.</li>
+<li>SceneViewSwift: monocular ML depth for iPhones without LiDAR. <code>ARSceneView(...).depthSource(.ml(estimator))</code> (or <code>.auto(ml:)</code>, LiDAR first) turns the camera image into a metric <code>ARDepthFrame</code> with <code>source ==.ml</code> at up to 5 Hz by default (Android's <code>targetHz</code>) off the main thread.</li>
 <li>SceneViewDepthML. (new, separate product): <code>DepthAnythingV2Estimator</code> runs Depth Anything V2 Small (Apache-2.0, Apple's Core ML conversion, 8-bit weights) on the Neural Engine.</li>
-<li>arsceneview. : <code>ArDepthFrame</code> (metric depth in millimetres, with confidence, intrinsics, camera pose and a <code>source</code>: <code>ArDepthFrame.Source.Native</code> or <code>Ml</code>, the same cases as iOS <code>ARDepthFrame.Source</code>) and <code>MlDepthSession</code>.</li>
+<li>iOS demo: new Depth Visualization screen.</li>
+<li>arsceneview: <code>ArDepthFrame</code> (metric depth in millimetres, with confidence, intrinsics, camera pose and a <code>source</code>: <code>ArDepthFrame.Source.Native</code> or <code>Ml</code>, the same cases as iOS <code>ARDepthFrame.Source</code>) and <code>MlDepthSession</code>.</li>
 <li>arsceneview-depth-ml. (new module, not published yet): <code>DepthAnythingV2Estimator</code> runs Depth Anything V2 Small (Apache-2.0) on LiteRT, on CPU or GPU.</li>
-<li>Android demo. : the Depth Visualization demo gains an ARCore | ML pill.</li>
+<li>Android demo: the Depth Visualization demo gains an ARCore | ML pill.</li>
 <li>Scan-health dashboard and default layout in the Rerun sidecar.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
@@ -2187,7 +2185,7 @@
 <li>Demo apps: eight more demos get a preview image that shows the real demo.</li>
 <li>The demo APKs attached to GitHub Releases are now signed with one stable key.</li>
 <li>iOS and macOS demo app: usage statistics and crash reports now wait for your consent in the EEA, the UK and Switzerland.</li>
-<li>Breaking (source): StreetscapeGeometryNode.meshNode is now MeshNode?.</li>
+<li>Breaking (source): StreetscapeGeometryNode.meshNode is now MeshNode?: StreetscapeGeometryNode.meshNode is now MeshNode?.</li>
 <li>The Claude Code plugin now ships the three SceneView skills.</li>
 <li>iOS: SceneReconstructionNode.enableReconstruction no longer draws RealityKit's.showSceneUnderstanding debug wireframe.</li>
 <li>Android demo app: readable native crash reports.</li>
@@ -2198,9 +2196,9 @@
 <ul>
 <li>Node.worldQuaternion is exact under a non-uniformly scaled ancestor.</li>
 <li>iOS: the camera coast and auto-rotation keep their speed at low frame rates.</li>
-<li>Android. : <code>ARCoachingOverlay</code> is now a coaching card instead of a 96 dp glyph with a one-word caption.</li>
+<li>Android: <code>ARCoachingOverlay</code> is now a coaching card instead of a 96 dp glyph with a one-word caption.</li>
 <li>Android demo: Back during a cold deep-link load returns to Home.</li>
-<li>Android. : HDR environments no longer freeze the screen while they decode. <code>loadHDREnvironment</code> and <code>rememberHDREnvironment</code> now read and decode the <code>.hdr</code> file on a background thread.</li>
+<li>Android: HDR environments no longer freeze the screen while they decode. <code>loadHDREnvironment</code> and <code>rememberHDREnvironment</code> now read and decode the <code>.hdr</code> file on a background thread.</li>
 <li>iOS demo: Body Tracking starts on a supported iPhone.</li>
 <li>Wall placement now finds plain painted walls.</li>
 <li>AR placement: gestures now work the way Google Scene Viewer and AR Quick Look do.</li>
@@ -2215,12 +2213,13 @@
 <li>Android demo: Real size puts the room's floor on your floor.</li>
 <li>Android demo app: notifications could stop after turning them off and quickly back on.</li>
 <li>iOS Simulator: a SceneView laid over another one showed stale frames.</li>
-<li>Android demo.</li>
 <li>iOS demo: the Cosmos Spacetime transition waits visibly and starts from the live camera.</li>
 <li>Android demo app: usage statistics and crash reports now wait for consent in the EEA, the UK and Switzerland.</li>
-<li>Android. : <code>destroy</code> is now a no-op on an already destroyed node for every node type.</li>
-<li>Android. : the ML Object Label demo keys its labels on their anchor.</li>
-<li>AR Scene Geometry no longer aborts with "AABB can't be empty".</li>
+<li>Android: <code>Frame.cameraImage</code> now returns <code>null</code> instead of throwing when ARCore has no image to give.</li>
+<li>Android: a full CPU image pool now returns <code>null</code> to the caller instead of throwing, which can hide an image leak on the caller's side (every acquired <code>Image</code> must be closed).</li>
+<li>Android: <code>destroy</code> is now a no-op on an already destroyed node for every node type.</li>
+<li>Android: the ML Object Label demo keys its labels on their anchor.</li>
+<li>AR Scene Geometry no longer aborts with "AABB can't be empty": <code>StreetscapeGeometryNode</code> now computes its bounding box from the mesh vertices, builds no renderable for an empty mesh and rebuilds it when ARCore changes the geometry.</li>
 <li>PlaneRendererV2 no longer leaks MaterialInstances or churns merged planes.</li>
 <li>Plugin guidance now uses only public tools.</li>
 <li>iOS: SceneReconstructionNode.enableReconstruction no longer replaces the AR session.</li>
@@ -2229,7 +2228,6 @@
 <li>iOS demo notifications no longer contact Firebase after a denied permission prompt, and unfinished opt-outs resume on the next return to the app.</li>
 <li>Security: npm dependency advisories patched across the JavaScript packages.</li>
 <li>The macOS demo is submitted for App Store review on every release.</li>
-<li>App Store CI: a deferred macOS submission no longer claims the catch-up workflow will submit it, and the Mac "What's New" comes from its own release_notes_macos.txt (falling back to the iOS notes without their AR paragraphs) ( follow-up).</li>
 <li>Android: removing an ImageNode, BillboardNode or TextNode from a live scene no longer aborts the app.</li>
 <li>The Rerun sidecar works again with current rerun-sdk.</li>
 </ul>

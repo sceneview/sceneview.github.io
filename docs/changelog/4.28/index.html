@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.28.x - SceneView</title>
-      
-    
+    <title>SceneView 4.28.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2086,17 +2083,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Added
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#changed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2155,10 +2141,6 @@
 <p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/blob/main/CHANGELOG.md">Full release notes on GitHub</a></p>
 <p>Highlights of each release. The full notes on GitHub list every change and pull request.</p>
 <h2 id="v4280-2026-08-10">v4.28.0 — 2026-08-10<a class="headerlink" href="#v4280-2026-08-10" title="Permanent link">&para;</a></h2>
-<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
-<ul>
-<li>A release that ships a breaking change can no longer be tagged as a patch.</li>
-</ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Flutter: SceneView / ARSceneView now claim taps on Android too.</li>
@@ -2166,7 +2148,6 @@
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>glTF/GLB models whose textures are WebP-encoded (<code>EXT_texture_webp</code>) now load with their textures on Android.</li>
-<li>A CI job on the self-hosted runner no longer makes the local pre-push gate accuse your code.</li>
 <li>A killed test task is no longer reported as a test failure.</li>
 <li>Flutter demo: the iOS 3D viewer now builds and renders.</li>
 <li>flutter_sceneview's declared iOS minimum moves 17.0 → 18.0.</li>
@@ -2198,7 +2179,6 @@
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Continued the provenance cleanup started in : the branding audit, the branding README favicon entry and the MkDocs stylesheet now credit the SceneView design system (<code>DESIGN.md</code>) for palette and token <em>values</em> instead of the tool that once produced them.</li>
 <li>The React Native <code>onTap</code> "iOS is unverified" caveat pointed readers at [], which tracks moving the module from SwiftPM to the root podspec — a different problem.</li>
 </ul>
 

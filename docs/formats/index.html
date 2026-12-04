@@ -29,11 +29,8 @@
     
   
 
-    
-      
-        <title>3D model formats in SceneView — glTF, GLB, USDZ, OBJ, STL, PLY, 3MF - SceneView</title>
-      
-    
+    <title>3D model formats in SceneView — glTF, GLB, USDZ, OBJ, STL, PLY, 3MF</title>
+
     
       <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2316,7 +2313,7 @@
 
 
 <h1 id="model-formats">Model Formats<a class="headerlink" href="#model-formats" title="Permanent link">&para;</a></h1>
-<p>Android (Jetpack Compose), web, and Compose Multiplatform desktop are maintained. Android is Stable; web and desktop are Alpha.</p>
+<p>Android (Jetpack Compose), Android TV, web, and Compose Multiplatform desktop are maintained. Android is Stable; Android TV, web and desktop are Alpha.</p>
 <p>SceneView loads a model from a path, a URI or a byte buffer. <strong>The format is detected from
 the bytes, not from the file name</strong> — a file shared into your app with no extension and a
 <code>application/octet-stream</code> MIME type still opens.</p>
@@ -2364,7 +2361,7 @@ the bytes, not from the file name</strong> — a file shared into your app with 
 <td data-label="Format"><strong>3MF</strong></td>
 <td data-label="Extensions"><code>.<wbr>3mf</code></td>
 <td data-label="Where it works">Android · Apple</td>
-<td data-label="Notes">Android converts to GLB in memory (parser in <code>sceneview-core</code>, Kotlin Multiplatform); Apple parses it in <code>SceneViewSwift</code>. Declared units are honoured on both.</td>
+<td data-label="Notes">Android converts to GLB in memory (parser in <code>sceneview-core</code>, Kotlin Multiplatform); Apple parses it in <code>SceneViewSwift</code>. Declared units are honoured on both. On the web, the <code>sceneview-web</code> package does not load 3MF; the <a href="https://sceneview.dev/view.html">3D viewer</a> and the Playground convert it to GLB with <code>sceneview-core</code> first.</td>
 </tr>
 </tbody>
 </table>

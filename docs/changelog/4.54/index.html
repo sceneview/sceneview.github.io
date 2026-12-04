@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.54.x - SceneView</title>
-      
-    
+    <title>SceneView 4.54.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2146,7 +2143,6 @@
 <h2 id="v4540-2026-10-10">v4.54.0 — 2026-10-10<a class="headerlink" href="#v4540-2026-10-10" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The project's funding manifest is published.</li>
 <li>A website page shows what a room scan is good for.</li>
 <li>The Android demo's About screen lists the other apps built with SceneView.</li>
 <li>The iOS demo's About screen lists the other apps built with SceneView.</li>
@@ -2157,7 +2153,6 @@
 <li>Android demo freshness guards accept the next release.</li>
 <li>Website and README: a sponsors page lists the sponsor tiers.</li>
 <li>The Custom GPT knowledge file matches the current API.</li>
-<li>A 2.x maintenance release no longer starts a website deploy.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2170,7 +2165,7 @@
 <li>An index update uploads the index values.</li>
 <li>Breaking — GeometryNode constructor: the primary constructor adds <code>mergePrimitives: Boolean</code> after <code>builderApply</code>.</li>
 <li>Breaking — a node owns the geometry it is bound to: <code>RenderableNode.setGeometry(other)</code> now destroys the geometry it replaces once no other node references it; binding that geometry again throws <code>IllegalStateException</code>.</li>
-<li>Breaking — custom primitive offsets are rejected.</li>
+<li>Breaking — custom primitive offsets are rejected: passing <code>GeometryNode</code> <code>primitivesOffsets</code> that are neither the geometry's own nor one range covering every index throws <code>IllegalArgumentException</code>, since such a layout cannot follow a topology change.</li>
 <li>Breaking — glTF renderables can be rebuilt: <code>setGeometry</code> on a <code>ModelNode</code> renderable with a geometry whose primitive count differs from the glTF mesh's now rebuilds the Filament renderable instead of leaving the extra primitives undrawn.</li>
 <li>Breaking — degenerate geometry throws instead of aborting: building or updating a <code>Geometry</code> with no vertex, or a <code>Path</code> with fewer than 2 points (<code>Path.getVertices</code> included), throws <code>IllegalArgumentException</code>.</li>
 <li><code>Geometry.vertexBuffer</code> and <code>indexBuffer</code> are now properties with private setters: read them again after a topology change.</li>

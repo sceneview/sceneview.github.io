@@ -7,6 +7,7 @@ Choose your target to install SceneView and render a first model.
 | Android — Jetpack Compose, Filament and ARCore | Stable | [Android quickstart](quickstart.md) |
 | Web — Filament.js, WebGL2 and WebAssembly | Alpha | [Web quickstart](quickstart-web.md) |
 | Compose Multiplatform desktop — Filament | Alpha | [Desktop viewer](compose-multiplatform.md) |
+| Android TV — Compose for TV and Filament | Alpha | [TV quickstart](quickstart-tv.md) |
 
 ## Build and debug
 

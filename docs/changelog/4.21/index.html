@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.21.x - SceneView</title>
-      
-    
+    <title>SceneView 4.21.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2096,17 +2093,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2186,32 +2172,23 @@
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>ShadowReceiverPlaneNode</code>: the invisible shadow-catcher quad was touchable and won first-hit touch resolution over anything behind it — taps and drags starting on a floor covered by a shadow catcher were silently swallowed (placed models undraggable, floor taps dead).</li>
-<li>arsceneview. : fixed a <code>NullPointerException</code> crash on real devices the instant an ARCore plane was detected with <code>PlacementScene(groundShadows = true)</code> (, regression in 4.21.0, root-caused via the AR device-QA leg failure ).</li>
-<li>sceneview. : <code>ModelNode.centerOrigin</code> now actually aligns the model's bounding box with the node origin.</li>
-<li>arsceneview.</li>
-<li>device-qa (CI).</li>
-<li>web-demo (tests).</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>device-qa (iOS leg).</li>
-<li>device-qa (Maestro pin).</li>
-<li>device-qa (iOS leg).</li>
+<li>arsceneview: fixed a <code>NullPointerException</code> crash on real devices the instant an ARCore plane was detected with <code>PlacementScene(groundShadows = true)</code> (, regression in 4.21.0, root-caused via the AR device-QA leg failure ).</li>
+<li>sceneview: <code>ModelNode.centerOrigin</code> now actually aligns the model's bounding box with the node origin.</li>
+<li>web-demo (tests): the WebXR Playwright specs false-failed from the day <code>iwer</code> 2.3.0 shipped (2026-07-09).</li>
 </ul>
 <h2 id="v4210-consumer-grade-ar-placement-web-node-scene-graph-2026-07-07">v4.21.0 — Consumer-grade AR placement + Web node scene-graph (2026-07-07)<a class="headerlink" href="#v4210-consumer-grade-ar-placement-web-node-scene-graph-2026-07-07" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
-<li>sceneview-web.</li>
-<li>sceneview-web.</li>
-<li>sceneview-web.</li>
+<li>sceneview-web: retained-mode <code>Node</code> transform graph (Kotlin/JS API, slice 1 of ).</li>
+<li>Web: first exported plain-JS scene-graph surface.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>arsceneview. : <code>PlacementScene</code> gains a consumer-grade placement UX.</li>
+<li>arsceneview: <code>PlacementScene</code> gains a consumer-grade placement UX.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
-<li>sceneview-web. : documented the exported plain-JS node surface ( P6).</li>
+<li>sceneview-web: documented the exported plain-JS node surface ( P6).</li>
 </ul>
 
 

@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.27.x - SceneView</title>
-      
-    
+    <title>SceneView 4.27.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2119,17 +2116,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2201,7 +2187,6 @@
 <li>Docs: the iOS model-viewer recipe now renders its model.</li>
 <li>flutter_sceneview publishes to pub.dev again, and cannot fail silently.</li>
 <li>A large release no longer ships notes cut off mid-sentence.</li>
-<li>The PR review workflow no longer reports its own edits as defects, and can no longer make them.</li>
 <li>sceneview-compose no longer reads model assets on the main thread.</li>
 <li>SceneViewerSpec (iOS) now compares by value, and its model bytes by content.</li>
 <li>The neutral fallback environment is no longer built for scenes that cannot use it.</li>
@@ -2209,7 +2194,6 @@
 <li>onError is now always called on the main thread.</li>
 <li>The pre-push gate no longer blames your code for a dead Gradle daemon.</li>
 <li>The same gate could also pass while comparing no screenshot at all.</li>
-<li>The CI leg that actually gates merge had the same false green.</li>
 <li>React Native (iOS): the pod install of a host app no longer fails on this module's podspec.</li>
 <li>A tap on a model now reports the model on iOS, not a mesh inside it.</li>
 <li>nodeName no longer leaks a URL's query string.</li>
@@ -2220,13 +2204,9 @@
 <li>The Flutter README's pub.dev install snippet is checked but deliberately never bumped.</li>
 <li>The Flutter README's naming note called this project's own old package a third-party upload.</li>
 <li>The Flutter README's rename note named the wrong tag.</li>
-<li>The React Native Android bridge is compiled by CI, for the first time.</li>
 <li>The React Native Android module could not be built standalone at all.</li>
-<li>The React Native bridge's TypeScript is now actually linted, type-checked and tested — by CI, not by a script that could never run.</li>
-<li>That new CI job cannot report coverage it did not compute.</li>
 <li>Kept React a value import in the RN bridge and its example.</li>
 <li>Fork pull requests no longer route to the self-hosted macOS runner.</li>
-<li>flutter_lints now actually runs on the published Flutter plugin, and a warning in it reddens CI.</li>
 <li>bytesFileExtension is validated before it reaches the filesystem.</li>
 <li>setEnvironment on the Flutter plugin and environment on the React Native component were silently inert on iOS.</li>
 <li>Entity tap and every NodeGesture handler never fired on iOS.</li>
@@ -2234,17 +2214,9 @@
 <li>ModelNode.load(from:) had no size ceiling.</li>
 <li>ModelSource's format documentation was wrong about iOS.</li>
 </ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>iOS demo: an opt-in measurement rig for the intermittent black viewport of.</li>
-<li>Kotlin/Native unit tests now actually run in CI.</li>
-<li>The four demo_list_ screenshot goldens are compared by a test again.</li>
-<li>The React Native iOS bridge is now type-checked against the real React API, not a hand-written stub.</li>
-</ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>sceneview-compose</code> is now documented in the <code>sceneview</code> agent skill, with the scope boundary (viewer subset, no AR), the <code>ModelSource</code> rules and the per-platform status — a published module absent from the skills is a module future AI sessions do not know exists.</li>
-<li>The <code>sceneview-compose</code> detekt reports are now uploaded as CI artifacts alongside the other three library modules; the step already ran the module but discarded its reports.</li>
 <li>The React Native docs now say that the 0, 0, 0 "hit nothing" tap is Android-only.</li>
 <li>The Flutter plugin README now documents its SwiftPM tag coupling.</li>
 <li>sceneViewerModelFileName no longer presents its Kotlin↔Swift divergences as a closed set of two.</li>

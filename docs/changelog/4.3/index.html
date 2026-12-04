@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.3.x - SceneView</title>
-      
-    
+    <title>SceneView 4.3.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2312,17 +2309,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2545,43 +2531,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#documented" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Documented
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#closed-without-code" class="md-nav__link">
     <span class="md-ellipsis">
       
         Closed without code
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#tests_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ci" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CI
       
     </span>
   </a>
@@ -2674,8 +2627,8 @@
 <h2 id="v432-sketchfab-streaming-complete-ios-key-demoscaffold-v2-apk-slim-2026-05-14">v4.3.2 — Sketchfab streaming complete + iOS key + DemoScaffold v2 + APK slim (2026-05-14)<a class="headerlink" href="#v432-sketchfab-streaming-complete-ios-key-demoscaffold-v2-apk-slim-2026-05-14" title="Permanent link">&para;</a></h2>
 <h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Resolved version before fix. : <code>4.5.6</code> → after fix: <code>5.8.0</code>.</li>
-<li>Severity. : moderate (CVSS 6.1).</li>
+<li>Resolved version before fix: <code>4.5.6</code> → after fix: <code>5.8.0</code>.</li>
+<li>Severity: moderate (CVSS 6.1).</li>
 </ul>
 <h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2692,7 +2645,6 @@
 <ul>
 <li>Default state. Bundled helmet, same as before.</li>
 <li>Tap "Surprise me".</li>
-<li>No-key build. The FAB is hidden when <code>SketchfabConfig.apiKey == null</code> (App Store / no-secret CI builds) — silently falling back to the same helmet would mislead users about the demo's capability.</li>
 <li>Failure modes are silent. A 4xx / 5xx / empty-results path keeps the helmet on screen rather than going black.</li>
 </ul>
 <h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
@@ -2703,12 +2655,6 @@
 <h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
 <ul>
 <li>SketchfabConfig.swift read the key via ProcessInfo.processInfo.environment["SKETCHFAB_API_KEY"].</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>sceneview/src/androidTest/.../RenderQualityComposeTest.kt.</li>
-<li>sceneview/src/androidTest/.../node/CameraNodeLifecycleTest.kt.</li>
-<li>arsceneview/src/androidTest/.../light/LightEstimatorConcurrentDestroyTest.kt.</li>
 </ul>
 <h2 id="v431-ci-hardening-ios-ar-lightslot-parity-i18n-migration-2026-05-14">v4.3.1 — CI hardening + iOS AR LightSlot parity + i18n migration (2026-05-14)<a class="headerlink" href="#v431-ci-hardening-ios-ar-lightslot-parity-i18n-migration-2026-05-14" title="Permanent link">&para;</a></h2>
 <h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
@@ -2730,15 +2676,14 @@
 </ul>
 <h3 id="fixed_8">Fixed<a class="headerlink" href="#fixed_8" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Fix. : collapse the <code>android --no-metrics run …</code> invocation onto a single physical line, matching the documented per-line slicing rule already followed by the <code>attempts=0; while …; done</code> loop above it.</li>
-<li>Validator extension.</li>
-<li>Backwards compatibility. : <code>run:</code> blocks (which GitHub Actions defaults to <code>bash -e {0}</code>, executed as one script) are untouched; backslash continuations remain valid there.</li>
+<li>Fix: collapse the <code>android --no-metrics run …</code> invocation onto a single physical line, matching the documented per-line slicing rule already followed by the <code>attempts=0; while …; done</code> loop above it.</li>
+<li>Backwards compatibility: <code>run:</code> blocks (which GitHub Actions defaults to <code>bash -e {0}</code>, executed as one script) are untouched; backslash continuations remain valid there.</li>
 </ul>
 <h3 id="fixed_9">Fixed<a class="headerlink" href="#fixed_9" title="Permanent link">&para;</a></h3>
 <ul>
 <li>DemoEntry data class refactor. — <code>title: String, subtitle: String</code> → <code>@StringRes titleRes: Int, @StringRes subtitleRes: Int</code>.</li>
 <li>39 per-demo DemoScaffold(title = "…") callsites.</li>
-<li>Top-level UI surfaces migrated.</li>
+<li>Top-level UI surfaces migrated: <code>RootScreen.kt</code> (4 tab labels, About-tab 6 cards + hero tagline + footer + Star CTA), <code>ArViewTab.kt</code> (full launcher screen.</li>
 <li>strings.xml expanded from 164 → 270+ keys, covering every public-facing UI string in the priority surfaces.</li>
 <li>Locale-flip verified end-to-end.</li>
 <li>Existing legacy keys preserved. (e.g. <code>demo_lighting</code>, <code>demo_geometry</code>, etc.) for backwards compatibility with any external consumer holding refs to them.</li>
@@ -2757,25 +2702,25 @@
 <li>Typed error mapping.</li>
 <li>ARRecorder.remembered factory. — mirrors Android's <code>rememberARRecorder</code> for code-generation symmetry.</li>
 <li>ARRecorder.saveToPhotoLibrary(_:) static helper.</li>
-<li>What's recorded. : screen pixels only (NOT ARSession state).</li>
+<li>What's recorded: screen pixels only (NOT ARSession state).</li>
 </ul>
 <h3 id="added_8">Added<a class="headerlink" href="#added_8" title="Permanent link">&para;</a></h3>
 <ul>
-<li>.pan. : drag translates the orbit <code>target</code> along the camera-aligned right + up vectors (the scene appears to slide), pinch keeps dollying.</li>
-<li>.firstPerson. : drag rotates the view, no orbit translation; pinch adjusts the perspective camera's <code>fieldOfViewInDegrees</code> — mirrors Android <code>FovZoomCameraManipulator</code> (range <code>10°..120°</code>, default <code>60°</code>).</li>
-<li>Mode picker in iOS demo. : <code>CameraControlsDemo</code> gets a 3-way <code>Picker</code> segment so the v4.3.0 wiring can be felt at a glance.</li>
+<li>.pan: drag translates the orbit <code>target</code> along the camera-aligned right + up vectors (the scene appears to slide), pinch keeps dollying.</li>
+<li>.firstPerson: drag rotates the view, no orbit translation; pinch adjusts the perspective camera's <code>fieldOfViewInDegrees</code> — mirrors Android <code>FovZoomCameraManipulator</code> (range <code>10°..120°</code>, default <code>60°</code>).</li>
+<li>Mode picker in iOS demo: <code>CameraControlsDemo</code> gets a 3-way <code>Picker</code> segment so the v4.3.0 wiring can be felt at a glance.</li>
 </ul>
 <h3 id="added_9">Added<a class="headerlink" href="#added_9" title="Permanent link">&para;</a></h3>
 <ul>
 <li>.autoCenterContent(_ enabled: Bool) modifier. (default <code>true</code>).</li>
-<li>iOS-only vs Android. : Android achieves the same via per-demo <code>ModelNode(centerOrigin = Position.ZERO)</code>.</li>
+<li>iOS-only vs Android: Android achieves the same via per-demo <code>ModelNode(centerOrigin = Position.ZERO)</code>.</li>
 </ul>
 <h3 id="breaking">⚠️ BREAKING<a class="headerlink" href="#breaking" title="Permanent link">&para;</a></h3>
 <ul>
-<li>IBL intensity (3D + AR).</li>
-<li>AR camera exposure (ARDefaultCameraNode).</li>
-<li>AR IBL specular filter default. : <code>environmentalHdrSpecularFilter = false</code> → <code>true</code> ( via <a href="https://github.com/sceneview/sceneview/pull/1086"></a>).</li>
-<li>AR Config.LightEstimationMode default. : ARCore's stock <code>AMBIENT_INTENSITY</code> → <code>ENVIRONMENTAL_HDR</code> ( acceptance, CORR-A).</li>
+<li>IBL intensity (3D + AR): Filament hardcoded ~30 000 → <code>DEFAULT_IBL_INTENSITY = 10 000</code> lux (, <a href="https://github.com/sceneview/sceneview/pull/1079"></a> + <a href="https://github.com/sceneview/sceneview/pull/1088"></a> for the AR cross-fix).</li>
+<li>AR camera exposure (ARDefaultCameraNode): f/16 1/125 ISO 100 (EV 15, sunny-16) → f/12 1/200 ISO 200 (~1 stop brighter) ( via <a href="https://github.com/sceneview/sceneview/pull/1088"></a>).</li>
+<li>AR IBL specular filter default: <code>environmentalHdrSpecularFilter = false</code> → <code>true</code> ( via <a href="https://github.com/sceneview/sceneview/pull/1086"></a>).</li>
+<li>AR Config.LightEstimationMode default: ARCore's stock <code>AMBIENT_INTENSITY</code> → <code>ENVIRONMENTAL_HDR</code> ( acceptance, CORR-A).</li>
 <li>AR ARSceneView two-light defaults.</li>
 <li>SceneView(isOpaque = false) is now actually transparent.</li>
 </ul>
@@ -2787,7 +2732,6 @@
 <li>🚨 SH coefficient swap on bands y20 / y21.</li>
 <li>LightEstimator double-closed ARCore Image objects in cubemap callback.</li>
 <li>LightEstimator robustness — 3 follow-ups to /.</li>
-<li>AR cleanup batch — 4 follow-ups to CORR-B and post-merge audit of /.</li>
 </ul>
 <h3 id="fixed_11">Fixed<a class="headerlink" href="#fixed_11" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2826,27 +2770,9 @@
 <li>ExploreTabScreen partial-success path.</li>
 <li>DeepLinkRouterTest.kt JVM compile. — pre-existing breakage since <code>2556c467</code> (4-arg <code>DemoEntry</code> ctor lost when <code>icon</code> field was added).</li>
 </ul>
-<h3 id="documented">Documented<a class="headerlink" href="#documented" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Filament runtime ↔.filamat ABI invariant. in <code>CONTRIBUTING.md</code>: the v4.1.0 → v4.1.1 hotfix lesson, the 12 blob list, the matc recompile recipe.</li>
-</ul>
 <h3 id="closed-without-code">Closed without code<a class="headerlink" href="#closed-without-code" title="Permanent link">&para;</a></h3>
 <ul>
 <li>iOS parity v4.2.0 umbrella — SHIPPED end-to-end; deferred items split into focused / / / /.</li>
-</ul>
-<h3 id="tests_1">Tests<a class="headerlink" href="#tests_1" title="Permanent link">&para;</a></h3>
-<ul>
-<li>BoxTest.kt. — 5 new methods (1 perpendicular + 4 parallel-branch on x and z axes) pin <code>Box.rayIntersection</code> correct behaviour for thin-slab boxes.</li>
-<li>MeshColliderTest.kt. — 5 new methods pin the twin parallel-ray epsilon fix in <code>MeshCollider.AABB.rayIntersection</code> across x and z axes.</li>
-<li>SceneFactoriesTest.kt.</li>
-<li>ARDefaultCameraNodeTest.kt.</li>
-<li>RenderQualityLaunchedEffectTest.kt. (new file) — pins the <code>LaunchedEffect(view, renderQuality)</code> re-keying contract via a 25-line JVM simulator.</li>
-</ul>
-<h3 id="ci">CI<a class="headerlink" href="#ci" title="Permanent link">&para;</a></h3>
-<ul>
-<li>publish-api-docs now gates create-release.</li>
-<li>Composite actions for JDK + MCP setup.</li>
-<li>Render-tests sharding.</li>
 </ul>
 
 

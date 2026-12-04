@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.35.x - SceneView</title>
-      
-    
+    <title>SceneView 4.35.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2130,17 +2127,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2211,7 +2197,6 @@
 <li>The Android demo's Materials section is rebuilt as a lit PBR studio.</li>
 <li>Rebuilt the demo app's Lighting and Lighting Lab screens from scratch, split by role over one shared stage: Lighting is the showcase — three rigs (image-based, three-point studio, dynamic sun) with a chrome and a matte probe ball that make a light move readable — and Lighting Lab is the workbench, its five tabs replaced by a single frame where exposure, environment intensity and rotation, sky, local reflection probe, SSAO, fog, MSAA, FXAA and dithering are all live at once.</li>
 <li>The Android demo's Camera &amp; Gestures screen is rebuilt from scratch — one stage, one camera, and every camera capability expressed as something you do to it.</li>
-<li>The Play Store and App Store listings for the demo app now say what the app opens, and show it.</li>
 <li>The two listings carry a new captioned set of screenshots.</li>
 <li>The AR screenshot now shows the app, not just a room.</li>
 <li>The placement-scene demo is now "One-Call AR", and says what it demonstrates before the camera opens.</li>
@@ -2233,9 +2218,7 @@
 <li>A QA launch (--ez qa_mode true) no longer lands on the "What's new" sheet.</li>
 <li>./gradlew :samples:android-demo:detekt no longer fails Gradle's task-ordering validation.</li>
 <li>Web: LightManager.setShadowOptions and LightManager$Builder.shadowOptions no longer throw UnboundTypeError with the bundled Filament.js.</li>
-<li>The Play Store and App Store listings now lead with the helmet the app really renders.</li>
 <li>The Flutter demo's pubspec.lock now records flutter_sceneview at the plugin's current version.</li>
-<li>The demo's release bundle builds again under AGP 9; the Play Internal deploy on main was broken since the AGP 9 move.</li>
 <li>The iOS demo's home cards now show the helmet the app really loads.</li>
 <li>A model authored away from the origin is now framed where it actually is, not where it was measured.</li>
 <li>An opened file reached the AR placement picker labelled opened-model.</li>
@@ -2249,7 +2232,6 @@
 <li>Leaving a screen while a model was still loading could kill the process.</li>
 <li>A 3MF, STL, PLY or OBJ that declares no colour now renders as a lit, shaded, neutral grey instead of a blown-out white solid wearing a bloom halo.</li>
 <li>Nine demo render goldens still showed the retired demo chrome.</li>
-<li>The demo-render-goldens CI leg had never compared a single golden, and reported green for it.</li>
 <li>A hidden node can no longer leak a visible child, and the AR reticle no longer flashes at the world origin.</li>
 <li>A tap in PlacementScene now always places something once the camera is tracking.</li>
 <li>The Augmented Faces mesh is visible again, and it is lit.</li>
@@ -2266,15 +2248,9 @@
 <li>sceneview-mcp no longer sells a Pro tier.</li>
 <li>The dead mcp-gateway/ pricing dashboard and Cloudflare Worker are removed.</li>
 </ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Five rebuilt demos have a render golden again.</li>
-<li>The Android device-QA flow waits for real pixels before it interacts, and asserts them before it captures.</li>
-</ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Every public surface now says what SceneView actually ships: 3MF, and the ChatGPT / Codex plugin.</li>
-<li>Play Store and App Store listings rewritten against the shipped app.</li>
 </ul>
 
 

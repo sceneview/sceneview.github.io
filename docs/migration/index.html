@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Migration guides for SceneView: 3.6.x to 4.0.0 Rerun integration, 3.5.x to 3.6.0 API simplification, and 2.x to 3.x full rewrite.">
+        <meta name="description" content="Upgrade SceneView: what to read from 2.x, 3.x, an older 4.x release, Sceneform or an end-of-life platform, then the release-to-release notes, newest first.">
       
       
       
@@ -29,11 +29,8 @@
     
   
 
-    
-      
-        <title>Migration Guide - SceneView</title>
-      
-    
+    <title>Migration Guide — SceneView</title>
+
     
       <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -77,12 +74,12 @@
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Migration guides for SceneView: 3.6.x to 4.0.0 Rerun integration, 3.5.x to 3.6.0 API simplification, and 2.x to 3.x full rewrite.", "headline": "Migration Guide", "inLanguage": "en", "url": "https://sceneview.dev/docs/migration/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Upgrade SceneView: what to read from 2.x, 3.x, an older 4.x release, Sceneform or an end-of-life platform, then the release-to-release notes, newest first.", "headline": "Migration Guide", "inLanguage": "en", "url": "https://sceneview.dev/docs/migration/"}]}</script>
 
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Migration Guide - SceneView" />
-<meta property="og:description" content="Migration guides for SceneView: 3.6.x to 4.0.0 Rerun integration, 3.5.x to 3.6.0 API simplification, and 2.x to 3.x full rewrite." />
+<meta property="og:description" content="Upgrade SceneView: what to read from 2.x, 3.x, an older 4.x release, Sceneform or an end-of-life platform, then the release-to-release notes, newest first." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/migration.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -90,7 +87,7 @@
 <meta property="og:url" content="https://sceneview.dev/docs/migration/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="Migration Guide - SceneView" />
-<meta property="twitter:description" content="Migration guides for SceneView: 3.6.x to 4.0.0 Rerun integration, 3.5.x to 3.6.0 API simplification, and 2.x to 3.x full rewrite." />
+<meta property="twitter:description" content="Upgrade SceneView: what to read from 2.x, 3.x, an older 4.x release, Sceneform or an end-of-life platform, then the release-to-release notes, newest first." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/migration.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/migration.md">
 </head>
@@ -2027,10 +2024,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#android-camera-permission-recovery-settingswithrequest" class="md-nav__link">
+  <a href="#sceneview-469x-to-4700-android-camera-permission-recovery-settingswithrequest" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Android camera permission recovery — SettingsWithRequest
+        SceneView 4.69.x to 4.70.0 (Android) — camera permission recovery SettingsWithRequest
       
     </span>
   </a>
@@ -2149,15 +2146,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sceneview-414x-to-4151-ios-native-apple-camera-modes-added-to-cameracontrolmode" class="md-nav__link">
+  <a href="#sceneview-414x-to-4151-ios-end-of-life-native-apple-camera-modes-added-to-cameracontrolmode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SceneView 4.14.x to 4.15.1 (iOS) — native Apple camera modes added to CameraControlMode
+        SceneView 4.14.x to 4.15.1 (iOS, end of life) — native Apple camera modes added to CameraControlMode
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="SceneView 4.14.x to 4.15.1 (iOS) — native Apple camera modes added to CameraControlMode">
+    <nav class="md-nav" aria-label="SceneView 4.14.x to 4.15.1 (iOS, end of life) — native Apple camera modes added to CameraControlMode">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2205,15 +2202,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sceneview-43x-to-440-ios-true-camera-motion-skybox-renders-mirror-retired" class="md-nav__link">
+  <a href="#sceneview-43x-to-440-ios-end-of-life-true-camera-motion-skybox-renders-mirror-retired" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SceneView 4.3.x to 4.4.0 (iOS) — true camera motion + skybox renders + mirror retired
+        SceneView 4.3.x to 4.4.0 (iOS, end of life) — true camera motion + skybox renders + mirror retired
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="SceneView 4.3.x to 4.4.0 (iOS) — true camera motion + skybox renders + mirror retired">
+    <nav class="md-nav" aria-label="SceneView 4.3.x to 4.4.0 (iOS, end of life) — true camera motion + skybox renders + mirror retired">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2288,15 +2285,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sceneview-42x-to-430-ios-silent-stub-modes-now-active" class="md-nav__link">
+  <a href="#sceneview-42x-to-430-ios-end-of-life-silent-stub-modes-now-active" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SceneView 4.2.x to 4.3.0 (iOS) — silent-stub modes now active
+        SceneView 4.2.x to 4.3.0 (iOS, end of life) — silent-stub modes now active
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="SceneView 4.2.x to 4.3.0 (iOS) — silent-stub modes now active">
+    <nav class="md-nav" aria-label="SceneView 4.2.x to 4.3.0 (iOS, end of life) — silent-stub modes now active">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2493,6 +2490,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sceneview-31x-to-32x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SceneView 3.1.x to 3.2.x
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SceneView 3.1.x to 3.2.x">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-node-types-non-breaking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New node types (non-breaking)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependency-management-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency management change
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edge-to-edge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edge-to-edge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-kb-page-size-alignment-api-35-required-for-play-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16 KB page-size alignment (API 35+, required for Play Store)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sceneview-2x-to-3x" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2501,9 +2559,10 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
+    <nav class="md-nav" aria-label="SceneView 2.x to 3.x">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#1-dependency-version" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2513,8 +2572,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#2-sceneview-nodes-move-into-the-content-block" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2524,8 +2583,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#3-node-hierarchy-nodescope-replaces-addchildnode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2535,8 +2594,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#4-arsceneview-ar-nodes-move-into-the-content-block" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2546,8 +2605,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#5-model-loading-remembermodelinstance-replaces-synchronous-creation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2557,8 +2616,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#6-surfacetype-and-isopaque-a-transparent-background-takes-both" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2568,8 +2627,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#7-viewnode-compose-ui-as-a-3d-surface" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2579,8 +2638,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#8-activity-fragment-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2590,8 +2649,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#9-sceneform-legacy-java-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2601,8 +2660,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#summary-checklist" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2610,6 +2669,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2712,10 +2776,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#android-camera-permission-recovery-settingswithrequest" class="md-nav__link">
+  <a href="#sceneview-469x-to-4700-android-camera-permission-recovery-settingswithrequest" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Android camera permission recovery — SettingsWithRequest
+        SceneView 4.69.x to 4.70.0 (Android) — camera permission recovery SettingsWithRequest
       
     </span>
   </a>
@@ -2834,15 +2898,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sceneview-414x-to-4151-ios-native-apple-camera-modes-added-to-cameracontrolmode" class="md-nav__link">
+  <a href="#sceneview-414x-to-4151-ios-end-of-life-native-apple-camera-modes-added-to-cameracontrolmode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SceneView 4.14.x to 4.15.1 (iOS) — native Apple camera modes added to CameraControlMode
+        SceneView 4.14.x to 4.15.1 (iOS, end of life) — native Apple camera modes added to CameraControlMode
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="SceneView 4.14.x to 4.15.1 (iOS) — native Apple camera modes added to CameraControlMode">
+    <nav class="md-nav" aria-label="SceneView 4.14.x to 4.15.1 (iOS, end of life) — native Apple camera modes added to CameraControlMode">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2890,15 +2954,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sceneview-43x-to-440-ios-true-camera-motion-skybox-renders-mirror-retired" class="md-nav__link">
+  <a href="#sceneview-43x-to-440-ios-end-of-life-true-camera-motion-skybox-renders-mirror-retired" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SceneView 4.3.x to 4.4.0 (iOS) — true camera motion + skybox renders + mirror retired
+        SceneView 4.3.x to 4.4.0 (iOS, end of life) — true camera motion + skybox renders + mirror retired
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="SceneView 4.3.x to 4.4.0 (iOS) — true camera motion + skybox renders + mirror retired">
+    <nav class="md-nav" aria-label="SceneView 4.3.x to 4.4.0 (iOS, end of life) — true camera motion + skybox renders + mirror retired">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2973,15 +3037,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sceneview-42x-to-430-ios-silent-stub-modes-now-active" class="md-nav__link">
+  <a href="#sceneview-42x-to-430-ios-end-of-life-silent-stub-modes-now-active" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SceneView 4.2.x to 4.3.0 (iOS) — silent-stub modes now active
+        SceneView 4.2.x to 4.3.0 (iOS, end of life) — silent-stub modes now active
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="SceneView 4.2.x to 4.3.0 (iOS) — silent-stub modes now active">
+    <nav class="md-nav" aria-label="SceneView 4.2.x to 4.3.0 (iOS, end of life) — silent-stub modes now active">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3178,6 +3242,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sceneview-31x-to-32x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SceneView 3.1.x to 3.2.x
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SceneView 3.1.x to 3.2.x">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-node-types-non-breaking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New node types (non-breaking)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependency-management-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency management change
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edge-to-edge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edge-to-edge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-kb-page-size-alignment-api-35-required-for-play-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16 KB page-size alignment (API 35+, required for Play Store)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sceneview-2x-to-3x" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3186,9 +3311,10 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
+    <nav class="md-nav" aria-label="SceneView 2.x to 3.x">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#1-dependency-version" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3198,8 +3324,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#2-sceneview-nodes-move-into-the-content-block" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3209,8 +3335,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#3-node-hierarchy-nodescope-replaces-addchildnode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3220,8 +3346,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#4-arsceneview-ar-nodes-move-into-the-content-block" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3231,8 +3357,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#5-model-loading-remembermodelinstance-replaces-synchronous-creation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3242,8 +3368,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#6-surfacetype-and-isopaque-a-transparent-background-takes-both" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3253,8 +3379,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#7-viewnode-compose-ui-as-a-3d-surface" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3264,8 +3390,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#8-activity-fragment-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3275,8 +3401,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#9-sceneform-legacy-java-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3286,8 +3412,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#summary-checklist" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3295,6 +3421,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3324,16 +3455,40 @@
 
 
 <h1 id="migration-guide">Migration Guide<a class="headerlink" href="#migration-guide" title="Permanent link">&para;</a></h1>
-<p>For SceneView 2.x or 3.x, upgrade to the current <strong>4.79.0</strong> release.
-Follow <a href="../upgrading-from-2-3/">Upgrading from 2.3.x</a> for the API replacements and
-build requirements. Do not install an intermediate 3.x release.</p>
+<p>Upgrade straight to the current <strong>4.79.0</strong> release. Find where you come from:</p>
+<table class="stacked-table">
+<thead>
+<tr>
+<th data-label="You come from">You come from</th>
+<th data-label="Read">Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="You come from">SceneView 2.x or 3.x</td>
+<td data-label="Read"><a href="../upgrading-from-2-3/">Upgrading from 2.3.x</a>: API replacements and build requirements. Do not install an intermediate 3.x release.</td>
+</tr>
+<tr>
+<td data-label="You come from">An older 4.x release</td>
+<td data-label="Read">The sections below between your version and the current one, newest first.</td>
+</tr>
+<tr>
+<td data-label="You come from">Sceneform</td>
+<td data-label="Read"><a href="../sceneform-replacement/">Sceneform replacement</a></td>
+</tr>
+<tr>
+<td data-label="You come from">SceneViewSwift, <code>flutter_sceneview</code> or <code>@sceneview-sdk/<wbr>react-native</code></td>
+<td data-label="Read"><a href="../end-of-life/">End of life</a>: these packages stopped at 4.68.0.</td>
+</tr>
+</tbody>
+</table>
 <p>The sections below are historical release-to-release notes, newest first. The
 2.x-to-3.x section explains the original Compose transition; apply those API changes
 while targeting the current 4.x dependency.</p>
 <p>SceneView is open source and maintained by its community. If your app ships with it, you can
 support the project on <a href="https://opencollective.com/sceneview">Open Collective</a>.</p>
 <hr />
-<h2 id="android-camera-permission-recovery-settingswithrequest">Android camera permission recovery — <code>SettingsWithRequest</code><a class="headerlink" href="#android-camera-permission-recovery-settingswithrequest" title="Permanent link">&para;</a></h2>
+<h2 id="sceneview-469x-to-4700-android-camera-permission-recovery-settingswithrequest">SceneView 4.69.x to 4.70.0 (Android) — camera permission recovery <code>SettingsWithRequest</code><a class="headerlink" href="#sceneview-469x-to-4700-android-camera-permission-recovery-settingswithrequest" title="Permanent link">&para;</a></h2>
 <p>Replace <code>ARCameraPermissionRecovery.RequestWithSettings</code> (4.69.6 and 4.69.7) with
 <code>ARCameraPermissionRecovery.SettingsWithRequest</code>. Settings remains the primary action and
 another permission request remains the secondary action. The old name is a deprecated alias
@@ -3664,7 +3819,7 @@ frame — it runs ahead of the GPU submit, not after it.</p>
   your code.</li>
 </ul>
 <hr />
-<h2 id="sceneview-414x-to-4151-ios-native-apple-camera-modes-added-to-cameracontrolmode">SceneView 4.14.x to 4.15.1 (iOS) — native Apple camera modes added to <code>CameraControlMode</code><a class="headerlink" href="#sceneview-414x-to-4151-ios-native-apple-camera-modes-added-to-cameracontrolmode" title="Permanent link">&para;</a></h2>
+<h2 id="sceneview-414x-to-4151-ios-end-of-life-native-apple-camera-modes-added-to-cameracontrolmode">SceneView 4.14.x to 4.15.1 (iOS, end of life) — native Apple camera modes added to <code>CameraControlMode</code><a class="headerlink" href="#sceneview-414x-to-4151-ios-end-of-life-native-apple-camera-modes-added-to-cameracontrolmode" title="Permanent link">&para;</a></h2>
 <h3 id="three-new-cameracontrolmode-cases-none-tilt-dolly">Three new <code>CameraControlMode</code> cases — <code>.none</code>, <code>.tilt</code>, <code>.dolly</code><a class="headerlink" href="#three-new-cameracontrolmode-cases-none-tilt-dolly" title="Permanent link">&para;</a></h3>
 <p><code>CameraControlMode</code> now exposes three <strong>native Apple</strong> cases that delegate to
 <code>realityViewCameraControls(_:)</code> introduced in iOS 18 / macOS 15:</p>
@@ -3756,7 +3911,7 @@ node's own <code>destroy()</code> lifecycle still calls <code>cancelHost()</code
 app that doesn't cancel explicitly still cleans up on scene disposal — but it
 pays the round-trip until destroy fires.</p>
 <hr />
-<h2 id="sceneview-43x-to-440-ios-true-camera-motion-skybox-renders-mirror-retired">SceneView 4.3.x to 4.4.0 (iOS) — true camera motion + skybox renders + mirror retired<a class="headerlink" href="#sceneview-43x-to-440-ios-true-camera-motion-skybox-renders-mirror-retired" title="Permanent link">&para;</a></h2>
+<h2 id="sceneview-43x-to-440-ios-end-of-life-true-camera-motion-skybox-renders-mirror-retired">SceneView 4.3.x to 4.4.0 (iOS, end of life) — true camera motion + skybox renders + mirror retired<a class="headerlink" href="#sceneview-43x-to-440-ios-end-of-life-true-camera-motion-skybox-renders-mirror-retired" title="Permanent link">&para;</a></h2>
 <h3 id="environmentshowskybox-true-now-actually-paints-the-hdr-as-background"><code>Environment.showSkybox = true</code> now actually paints the HDR as background<a class="headerlink" href="#environmentshowskybox-true-now-actually-paints-the-hdr-as-background" title="Permanent link">&para;</a></h3>
 <p>Pre-v4.4.0 the flag set up IBL lighting from the HDR but never rendered the HDR
 as the scene background — the void stayed neutral. v4.4.0 wires the HDR resource
@@ -3830,7 +3985,7 @@ itself is reset to <code>60</code> so the next entry starts fresh.</p>
 credit from <a href="https://github.com/radcli14">@radcli14</a>'s
 <a href="https://github.com/sceneview/sceneview-swift/pull/1">sceneview-swift PR #1</a>.</p>
 <hr />
-<h2 id="sceneview-42x-to-430-ios-silent-stub-modes-now-active">SceneView 4.2.x to 4.3.0 (iOS) — silent-stub modes now active<a class="headerlink" href="#sceneview-42x-to-430-ios-silent-stub-modes-now-active" title="Permanent link">&para;</a></h2>
+<h2 id="sceneview-42x-to-430-ios-end-of-life-silent-stub-modes-now-active">SceneView 4.2.x to 4.3.0 (iOS, end of life) — silent-stub modes now active<a class="headerlink" href="#sceneview-42x-to-430-ios-end-of-life-silent-stub-modes-now-active" title="Permanent link">&para;</a></h2>
 <h3 id="cameracontrolspan-and-cameracontrolsfirstperson-no-longer-silently-orbit"><code>.cameraControls(.pan)</code> and <code>.cameraControls(.firstPerson)</code> no longer silently orbit<a class="headerlink" href="#cameracontrolspan-and-cameracontrolsfirstperson-no-longer-silently-orbit" title="Permanent link">&para;</a></h3>
 <p>In v4.2.0 these two modes existed in the enum but <code>applyCamera()</code> ignored
 them — they produced orbit behaviour at runtime. v4.3.0 wires them to
@@ -4062,240 +4217,8 @@ Entity fluent extensions are available for cleaner syntax:</p>
 </span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="w">       </span><span class="p">.</span><span class="n">onDrag</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">translation</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">entity</span><span class="p">.</span><span class="n">position</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">translation</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
 <hr />
-<h2 id="sceneview-2x-to-3x">SceneView 2.x to 3.x<a class="headerlink" href="#sceneview-2x-to-3x" title="Permanent link">&para;</a></h2>
-<p>SceneView 3.0 is a ground-up rewrite around Jetpack Compose. The core concepts are the same
-(Filament engine, ARCore session, node graph), but the API is fully Compose-native. This guide
-walks through every breaking change with before/after examples.</p>
-<hr />
-<h2 id="1-dependency-version">1. Dependency version<a class="headerlink" href="#1-dependency-version" title="Permanent link">&para;</a></h2>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1">// Before</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:2.3.0"</span><span class="p">)</span>
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:2.3.0"</span><span class="p">)</span>
-</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>
-</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="c1">// After</span>
-</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:4.79.0"</span><span class="p">)</span>
-</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:4.79.0"</span><span class="p">)</span>
-</span></code></pre></div>
-<hr />
-<h2 id="2-sceneview-nodes-move-into-the-content-block">2. <code>SceneView</code> — nodes move into the content block<a class="headerlink" href="#2-sceneview-nodes-move-into-the-content-block" title="Permanent link">&para;</a></h2>
-<p>The <code>childNodes</code> parameter is gone (<code>Scene(childNodes = …)</code> remains as a deprecated 2.x shim). Declare nodes directly inside the <code>SceneView { }</code> trailing lambda.</p>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="c1">// Before — nodes passed as a list</span>
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="n">SceneView</span><span class="p">(</span>
-</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
-</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">    </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
-</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="w">    </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
-</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="w">    </span><span class="n">childNodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberNodes</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="w">        </span><span class="n">add</span><span class="p">(</span>
-</span><span id="__span-26-8"><a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="w">            </span><span class="n">ModelNode</span><span class="p">(</span>
-</span><span id="__span-26-9"><a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="w">                </span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">.</span><span class="na">createModelInstance</span><span class="p">(</span><span class="s">"models/helmet.glb"</span><span class="p">),</span>
-</span><span id="__span-26-10"><a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a><span class="w">                </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span>
-</span><span id="__span-26-11"><a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a><span class="w">            </span><span class="p">)</span>
-</span><span id="__span-26-12"><a id="__codelineno-26-12" name="__codelineno-26-12" href="#__codelineno-26-12"></a><span class="w">        </span><span class="p">)</span>
-</span><span id="__span-26-13"><a id="__codelineno-26-13" name="__codelineno-26-13" href="#__codelineno-26-13"></a><span class="w">        </span><span class="n">add</span><span class="p">(</span><span class="n">CylinderNode</span><span class="p">(</span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.1f</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="p">))</span>
-</span><span id="__span-26-14"><a id="__codelineno-26-14" name="__codelineno-26-14" href="#__codelineno-26-14"></a><span class="w">    </span><span class="p">},</span>
-</span><span id="__span-26-15"><a id="__codelineno-26-15" name="__codelineno-26-15" href="#__codelineno-26-15"></a><span class="w">    </span><span class="n">cameraManipulator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCameraManipulator</span><span class="p">()</span>
-</span><span id="__span-26-16"><a id="__codelineno-26-16" name="__codelineno-26-16" href="#__codelineno-26-16"></a><span class="p">)</span>
-</span><span id="__span-26-17"><a id="__codelineno-26-17" name="__codelineno-26-17" href="#__codelineno-26-17"></a>
-</span><span id="__span-26-18"><a id="__codelineno-26-18" name="__codelineno-26-18" href="#__codelineno-26-18"></a><span class="c1">// After — nodes declared as composables in the DSL</span>
-</span><span id="__span-26-19"><a id="__codelineno-26-19" name="__codelineno-26-19" href="#__codelineno-26-19"></a><span class="kd">val</span><span class="w"> </span><span class="nv">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/helmet.glb"</span><span class="p">)</span>
-</span><span id="__span-26-20"><a id="__codelineno-26-20" name="__codelineno-26-20" href="#__codelineno-26-20"></a>
-</span><span id="__span-26-21"><a id="__codelineno-26-21" name="__codelineno-26-21" href="#__codelineno-26-21"></a><span class="n">SceneView</span><span class="p">(</span>
-</span><span id="__span-26-22"><a id="__codelineno-26-22" name="__codelineno-26-22" href="#__codelineno-26-22"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
-</span><span id="__span-26-23"><a id="__codelineno-26-23" name="__codelineno-26-23" href="#__codelineno-26-23"></a><span class="w">    </span><span class="n">cameraManipulator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCameraManipulator</span><span class="p">()</span>
-</span><span id="__span-26-24"><a id="__codelineno-26-24" name="__codelineno-26-24" href="#__codelineno-26-24"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-26-25"><a id="__codelineno-26-25" name="__codelineno-26-25" href="#__codelineno-26-25"></a><span class="w">    </span><span class="n">modelInstance</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">instance</span><span class="w"> </span><span class="o">-&gt;</span>
-</span><span id="__span-26-26"><a id="__codelineno-26-26" name="__codelineno-26-26" href="#__codelineno-26-26"></a><span class="w">        </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">instance</span><span class="p">,</span><span class="w"> </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="p">)</span>
-</span><span id="__span-26-27"><a id="__codelineno-26-27" name="__codelineno-26-27" href="#__codelineno-26-27"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-26-28"><a id="__codelineno-26-28" name="__codelineno-26-28" href="#__codelineno-26-28"></a><span class="w">    </span><span class="n">CylinderNode</span><span class="p">(</span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.1f</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="p">)</span>
-</span><span id="__span-26-29"><a id="__codelineno-26-29" name="__codelineno-26-29" href="#__codelineno-26-29"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>Key differences:</p>
-<ul>
-<li><code>engine</code> and <code>modelLoader</code> parameters have sensible defaults — you only need to provide them
-  explicitly if you're sharing resources across multiple scenes.</li>
-<li><code>rememberModelInstance</code> is async and returns <code>null</code> while loading. Use <code>?.let { }</code> to show the
-  node only when ready. It triggers recomposition automatically.</li>
-<li>No more <code>add()</code> calls. The Compose runtime manages the node lifecycle.</li>
-</ul>
-<hr />
-<h2 id="3-node-hierarchy-nodescope-replaces-addchildnode">3. Node hierarchy — <code>NodeScope</code> replaces <code>addChildNode</code><a class="headerlink" href="#3-node-hierarchy-nodescope-replaces-addchildnode" title="Permanent link">&para;</a></h2>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1">// Before — imperative parent/child wiring</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">parentNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Node</span><span class="p">(</span><span class="n">engine</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">    </span><span class="n">addChildNode</span><span class="p">(</span>
-</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">        </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">helmet</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">            </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.1f</span><span class="p">)</span>
-</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="w">    </span><span class="p">)</span>
-</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="p">}</span>
-</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>
-</span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="c1">// After — declarative nesting via NodeScope</span>
-</span><span id="__span-27-11"><a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="n">Node</span><span class="p">(</span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.0f</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// trailing lambda opens a NodeScope</span>
-</span><span id="__span-27-12"><a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a><span class="w">    </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">helmet</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.1f</span><span class="p">))</span>
-</span><span id="__span-27-13"><a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>Every node composable in <code>SceneScope</code> accepts an optional <code>content</code> trailing lambda. Nodes
-declared inside that lambda are automatically parented to the enclosing node.</p>
-<hr />
-<h2 id="4-arsceneview-ar-nodes-move-into-the-content-block">4. <code>ARSceneView</code> — AR nodes move into the content block<a class="headerlink" href="#4-arsceneview-ar-nodes-move-into-the-content-block" title="Permanent link">&para;</a></h2>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="c1">// Before</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="kd">var</span><span class="w"> </span><span class="nv">anchor</span><span class="p">:</span><span class="w"> </span><span class="n">Anchor?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="n">ARSceneView</span><span class="p">(</span>
-</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
-</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="w">    </span><span class="n">childNodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberNodes</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* populated imperatively in onSessionUpdated */</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="w">    </span><span class="n">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">-&gt;</span>
-</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">anchor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="w">            </span><span class="n">anchor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">frame</span><span class="p">.</span><span class="na">hitTest</span><span class="p">(</span><span class="n">centerX</span><span class="p">,</span><span class="w"> </span><span class="n">centerY</span><span class="p">)</span>
-</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a><span class="w">                </span><span class="p">.</span><span class="na">firstOrNull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">trackable</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">Plane</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a><span class="w">                </span><span class="o">?.</span><span class="na">createAnchor</span><span class="p">()</span>
-</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a><span class="w">                </span><span class="o">?.</span><span class="na">also</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">-&gt;</span>
-</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a><span class="w">                    </span><span class="n">childNodes</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">AnchorNode</span><span class="p">(</span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-28-14"><a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a><span class="w">                        </span><span class="n">addChildNode</span><span class="p">(</span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">helmet</span><span class="p">))</span>
-</span><span id="__span-28-15"><a id="__codelineno-28-15" name="__codelineno-28-15" href="#__codelineno-28-15"></a><span class="w">                    </span><span class="p">})</span>
-</span><span id="__span-28-16"><a id="__codelineno-28-16" name="__codelineno-28-16" href="#__codelineno-28-16"></a><span class="w">                </span><span class="p">}</span>
-</span><span id="__span-28-17"><a id="__codelineno-28-17" name="__codelineno-28-17" href="#__codelineno-28-17"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-28-18"><a id="__codelineno-28-18" name="__codelineno-28-18" href="#__codelineno-28-18"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-28-19"><a id="__codelineno-28-19" name="__codelineno-28-19" href="#__codelineno-28-19"></a><span class="p">)</span>
-</span><span id="__span-28-20"><a id="__codelineno-28-20" name="__codelineno-28-20" href="#__codelineno-28-20"></a>
-</span><span id="__span-28-21"><a id="__codelineno-28-21" name="__codelineno-28-21" href="#__codelineno-28-21"></a><span class="c1">// After — state drives composition</span>
-</span><span id="__span-28-22"><a id="__codelineno-28-22" name="__codelineno-28-22" href="#__codelineno-28-22"></a><span class="kd">var</span><span class="w"> </span><span class="nv">anchor</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="o">&lt;</span><span class="n">Anchor?</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-28-23"><a id="__codelineno-28-23" name="__codelineno-28-23" href="#__codelineno-28-23"></a>
-</span><span id="__span-28-24"><a id="__codelineno-28-24" name="__codelineno-28-24" href="#__codelineno-28-24"></a><span class="n">ARSceneView</span><span class="p">(</span>
-</span><span id="__span-28-25"><a id="__codelineno-28-25" name="__codelineno-28-25" href="#__codelineno-28-25"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
-</span><span id="__span-28-26"><a id="__codelineno-28-26" name="__codelineno-28-26" href="#__codelineno-28-26"></a><span class="w">    </span><span class="n">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">-&gt;</span>
-</span><span id="__span-28-27"><a id="__codelineno-28-27" name="__codelineno-28-27" href="#__codelineno-28-27"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">anchor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-28-28"><a id="__codelineno-28-28" name="__codelineno-28-28" href="#__codelineno-28-28"></a><span class="w">            </span><span class="n">anchor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">frame</span><span class="p">.</span><span class="na">getUpdatedPlanes</span><span class="p">()</span>
-</span><span id="__span-28-29"><a id="__codelineno-28-29" name="__codelineno-28-29" href="#__codelineno-28-29"></a><span class="w">                </span><span class="p">.</span><span class="na">firstOrNull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Plane</span><span class="p">.</span><span class="na">Type</span><span class="p">.</span><span class="na">HORIZONTAL_UPWARD_FACING</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-28-30"><a id="__codelineno-28-30" name="__codelineno-28-30" href="#__codelineno-28-30"></a><span class="w">                </span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">createAnchorOrNull</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">centerPose</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-28-31"><a id="__codelineno-28-31" name="__codelineno-28-31" href="#__codelineno-28-31"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-28-32"><a id="__codelineno-28-32" name="__codelineno-28-32" href="#__codelineno-28-32"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-28-33"><a id="__codelineno-28-33" name="__codelineno-28-33" href="#__codelineno-28-33"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-28-34"><a id="__codelineno-28-34" name="__codelineno-28-34" href="#__codelineno-28-34"></a><span class="w">    </span><span class="n">anchor</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">-&gt;</span>
-</span><span id="__span-28-35"><a id="__codelineno-28-35" name="__codelineno-28-35" href="#__codelineno-28-35"></a><span class="w">        </span><span class="n">AnchorNode</span><span class="p">(</span><span class="n">anchor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-28-36"><a id="__codelineno-28-36" name="__codelineno-28-36" href="#__codelineno-28-36"></a><span class="w">            </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">helmet</span><span class="p">,</span><span class="w"> </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.5f</span><span class="p">)</span>
-</span><span id="__span-28-37"><a id="__codelineno-28-37" name="__codelineno-28-37" href="#__codelineno-28-37"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-28-38"><a id="__codelineno-28-38" name="__codelineno-28-38" href="#__codelineno-28-38"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-28-39"><a id="__codelineno-28-39" name="__codelineno-28-39" href="#__codelineno-28-39"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>The anchor state variable drives everything. When <code>anchor</code> becomes non-null, <code>AnchorNode</code> enters
-the composition. When it is cleared, the node is removed and destroyed automatically.</p>
-<hr />
-<h2 id="5-model-loading-remembermodelinstance-replaces-synchronous-creation">5. Model loading — <code>rememberModelInstance</code> replaces synchronous creation<a class="headerlink" href="#5-model-loading-remembermodelinstance-replaces-synchronous-creation" title="Permanent link">&para;</a></h2>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="c1">// Before — blocking, called inside rememberNodes or init</span>
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">.</span><span class="na">createModelInstance</span><span class="p">(</span><span class="s">"models/helmet.glb"</span><span class="p">)</span>
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>
-</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="c1">// After — async, null while loading</span>
-</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="kd">val</span><span class="w"> </span><span class="nv">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/helmet.glb"</span><span class="p">)</span>
-</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="c1">// instance is null until the file is loaded, then recomposition fires</span>
-</span></code></pre></div>
-<p><code>rememberModelInstance</code> reads the file on <code>Dispatchers.IO</code> and creates the Filament asset on the
-main thread, so it is both non-blocking and thread-safe.</p>
-<hr />
-<h2 id="6-surfacetype-and-isopaque-a-transparent-background-takes-both">6. <code>SurfaceType</code> and <code>isOpaque</code> — a transparent background takes both<a class="headerlink" href="#6-surfacetype-and-isopaque-a-transparent-background-takes-both" title="Permanent link">&para;</a></h2>
-<p><code>surfaceType</code> picks the Android view that hosts the render; <code>isOpaque</code> still exists and decides
-whether the background is cleared to transparent. To see Compose content <em>behind</em> the scene, set
-both, and use an environment without a skybox:</p>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">SceneView</span><span class="p">(</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="n">surfaceType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SurfaceType</span><span class="p">.</span><span class="na">TextureSurface</span><span class="p">,</span><span class="w">   </span><span class="c1">// TextureView: composited with the Compose layers</span>
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">    </span><span class="n">isOpaque</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">                           </span><span class="c1">// translucent blend mode, clear alpha 0</span>
-</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="w">    </span><span class="n">environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">,</span><span class="w"> </span><span class="n">isOpaque</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span><span class="w"> </span><span class="c1">// no skybox</span>
-</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="p">)</span>
-</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>
-</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="n">SceneView</span><span class="p">(</span><span class="n">surfaceType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SurfaceType</span><span class="p">.</span><span class="na">Surface</span><span class="p">)</span><span class="w">    </span><span class="c1">// SurfaceView, opaque, best performance (default)</span>
-</span></code></pre></div>
-<p><code>TextureSurface</code> alone still renders an opaque black background.</p>
-<hr />
-<h2 id="7-viewnode-compose-ui-as-a-3d-surface">7. <code>ViewNode</code> — Compose UI as a 3D surface<a class="headerlink" href="#7-viewnode-compose-ui-as-a-3d-surface" title="Permanent link">&para;</a></h2>
-<p><code>ViewNode</code> is now a first-class composable in <code>SceneScope</code>. It requires a <code>WindowManager</code>
-obtained with <code>rememberViewNodeManager()</code>.</p>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="c1">// After</span>
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">windowManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberViewNodeManager</span><span class="p">()</span>
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>
-</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="n">SceneView</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="w">    </span><span class="n">ViewNode</span><span class="p">(</span><span class="n">windowManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">windowManager</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a><span class="w">        </span><span class="n">Card</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Hello from 3D!"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-31-8"><a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a><span class="p">}</span>
-</span></code></pre></div>
-<hr />
-<h2 id="8-activity-fragment-structure">8. Activity / Fragment structure<a class="headerlink" href="#8-activity-fragment-structure" title="Permanent link">&para;</a></h2>
-<p>All samples (and the recommended app structure) have moved from Fragment + XML layout to a single
-<code>ComponentActivity</code> with <code>setContent { }</code>. There is no Fragment API in 3.0.</p>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="c1">// Before — Fragment with layout inflation</span>
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="kd">class</span><span class="w"> </span><span class="nc">MainFragment</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Fragment</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreateView</span><span class="p">(...)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">layoutInflater</span><span class="p">.</span><span class="na">inflate</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">layout</span><span class="p">.</span><span class="na">fragment_main</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
-</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onViewCreated</span><span class="p">(</span><span class="n">view</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">sceneView</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">view</span><span class="p">.</span><span class="na">findViewById</span><span class="o">&lt;</span><span class="n">ARSceneView</span><span class="o">&gt;</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">id</span><span class="p">.</span><span class="na">sceneView</span><span class="p">)</span>
-</span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="w">        </span><span class="n">sceneView</span><span class="p">.</span><span class="na">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-32-7"><a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-32-8"><a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="p">}</span>
-</span><span id="__span-32-9"><a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a>
-</span><span id="__span-32-10"><a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a><span class="c1">// After — Activity with Compose</span>
-</span><span id="__span-32-11"><a id="__codelineno-32-11" name="__codelineno-32-11" href="#__codelineno-32-11"></a><span class="kd">class</span><span class="w"> </span><span class="nc">MainActivity</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ComponentActivity</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-32-12"><a id="__codelineno-32-12" name="__codelineno-32-12" href="#__codelineno-32-12"></a><span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span><span class="w"> </span><span class="n">Bundle?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-32-13"><a id="__codelineno-32-13" name="__codelineno-32-13" href="#__codelineno-32-13"></a><span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
-</span><span id="__span-32-14"><a id="__codelineno-32-14" name="__codelineno-32-14" href="#__codelineno-32-14"></a><span class="w">        </span><span class="n">setContent</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-32-15"><a id="__codelineno-32-15" name="__codelineno-32-15" href="#__codelineno-32-15"></a><span class="w">            </span><span class="n">ARSceneView</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-32-16"><a id="__codelineno-32-16" name="__codelineno-32-16" href="#__codelineno-32-16"></a><span class="w">                </span><span class="c1">// AR content here</span>
-</span><span id="__span-32-17"><a id="__codelineno-32-17" name="__codelineno-32-17" href="#__codelineno-32-17"></a><span class="w">            </span><span class="p">}</span>
-</span><span id="__span-32-18"><a id="__codelineno-32-18" name="__codelineno-32-18" href="#__codelineno-32-18"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-32-19"><a id="__codelineno-32-19" name="__codelineno-32-19" href="#__codelineno-32-19"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-32-20"><a id="__codelineno-32-20" name="__codelineno-32-20" href="#__codelineno-32-20"></a><span class="p">}</span>
-</span></code></pre></div>
-<hr />
-<h2 id="9-sceneform-legacy-java-classes">9. Sceneform / legacy Java classes<a class="headerlink" href="#9-sceneform-legacy-java-classes" title="Permanent link">&para;</a></h2>
-<p>All classes that were still present under <code>com.google.ar.sceneform.*</code> and
-<code>io.github.sceneview.collision.*</code> as Java files have been converted to Kotlin. The class names
-and package paths are unchanged — only the file extension changes from <code>.java</code> to <code>.kt</code>.</p>
-<p>If you were importing these classes directly (e.g. <code>com.google.ar.sceneform.rendering.Color</code>),
-the imports continue to work. No action required.</p>
-<hr />
-<h2 id="summary-checklist">Summary checklist<a class="headerlink" href="#summary-checklist" title="Permanent link">&para;</a></h2>
-<table class="stacked-table">
-<thead>
-<tr>
-<th data-label="Change">Change</th>
-<th data-label="Action">Action</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td data-label="Change">Bump dependency to <code>4.<wbr>0.<wbr>0</code></td>
-<td data-label="Action">Update <code>build.<wbr>gradle</code></td>
-</tr>
-<tr>
-<td data-label="Change">Remove <code>childNodes =<wbr> rememberNodes { }</code></td>
-<td data-label="Action">Move node declarations into <code>SceneView { }</code></td>
-</tr>
-<tr>
-<td data-label="Change">Replace <code>add(<wbr>ModelNode(<wbr>.<wbr>.<wbr>.<wbr>))</code></td>
-<td data-label="Action">Use <code>ModelNode(<wbr>.<wbr>.<wbr>.<wbr>)</code> composable directly</td>
-</tr>
-<tr>
-<td data-label="Change">Replace <code>addChildNode(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
-<td data-label="Action">Use nested <code>NodeScope</code> content lambda</td>
-</tr>
-<tr>
-<td data-label="Change">Replace <code>modelLoader.<wbr>createModelInstance(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
-<td data-label="Action">Use <code>rememberModelInstance(<wbr>modelLoader,<wbr> path)</code></td>
-</tr>
-<tr>
-<td data-label="Change">Transparent background</td>
-<td data-label="Action"><code>surfaceType =<wbr> SurfaceType.<wbr>TextureSurface</code> <strong>and</strong> <code>isOpaque =<wbr> false</code></td>
-</tr>
-<tr>
-<td data-label="Change">Replace Fragment + XML layout</td>
-<td data-label="Action">Use <code>ComponentActivity</code> + <code>setContent { }</code></td>
-</tr>
-<tr>
-<td data-label="Change">Replace imperative <code>anchor</code> node wiring</td>
-<td data-label="Action">Drive with <code>mutableStateOf&lt;Anchor?&gt;</code></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h1 id="v31x-v32x">v3.1.x → v3.2.x<a class="headerlink" href="#v31x-v32x" title="Permanent link">&para;</a></h1>
-<h2 id="new-node-types-non-breaking">New node types (non-breaking)<a class="headerlink" href="#new-node-types-non-breaking" title="Permanent link">&para;</a></h2>
+<h2 id="sceneview-31x-to-32x">SceneView 3.1.x to 3.2.x<a class="headerlink" href="#sceneview-31x-to-32x" title="Permanent link">&para;</a></h2>
+<h3 id="new-node-types-non-breaking">New node types (non-breaking)<a class="headerlink" href="#new-node-types-non-breaking" title="Permanent link">&para;</a></h3>
 <p>v3.2.0 adds 8 new node composables in <code>SceneScope</code>. No migration required — these are additive.</p>
 <table class="stacked-table">
 <thead>
@@ -4339,46 +4262,46 @@ the imports continue to work. No action required.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="dependency-management-change">Dependency management change<a class="headerlink" href="#dependency-management-change" title="Permanent link">&para;</a></h2>
+<h3 id="dependency-management-change">Dependency management change<a class="headerlink" href="#dependency-management-change" title="Permanent link">&para;</a></h3>
 <p>Sample apps now use the Gradle version catalog (<code>libs.*</code>) instead of hardcoded versions.
 If you copied a sample <code>build.gradle</code> as a starting point, update your dependencies:</p>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="c1">// Before (hardcoded)</span>
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="n">implementation</span><span class="w"> </span><span class="s">"androidx.compose.ui:ui:1.10.5"</span>
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="n">implementation</span><span class="w"> </span><span class="s">"androidx.compose.material3:material3:1.3.2"</span>
-</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>
-</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="c1">// After (version catalog)</span>
-</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="n">implementation</span><span class="w"> </span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">ui</span>
-</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a><span class="n">implementation</span><span class="w"> </span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">material3</span>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1">// Before (hardcoded)</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">implementation</span><span class="w"> </span><span class="s">"androidx.compose.ui:ui:1.10.5"</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="n">implementation</span><span class="w"> </span><span class="s">"androidx.compose.material3:material3:1.3.2"</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="c1">// After (version catalog)</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="n">implementation</span><span class="w"> </span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">ui</span>
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="n">implementation</span><span class="w"> </span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">material3</span>
 </span></code></pre></div>
 <p>Or if you're not using a version catalog, bump to the latest versions listed in
 <code>gradle/libs.versions.toml</code>.</p>
-<h2 id="edge-to-edge">Edge-to-edge<a class="headerlink" href="#edge-to-edge" title="Permanent link">&para;</a></h2>
+<h3 id="edge-to-edge">Edge-to-edge<a class="headerlink" href="#edge-to-edge" title="Permanent link">&para;</a></h3>
 <p>All sample activities now call <code>enableEdgeToEdge()</code> before <code>setContent {}</code>. If you're
 building on a sample, add it to your <code>onCreate</code>:</p>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span><span class="w"> </span><span class="n">Bundle?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
-</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="n">enableEdgeToEdge</span><span class="p">()</span>
-</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="w">    </span><span class="n">setContent</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-34-5"><a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a><span class="p">}</span>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span><span class="w"> </span><span class="n">Bundle?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">    </span><span class="n">enableEdgeToEdge</span><span class="p">()</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">    </span><span class="n">setContent</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="p">}</span>
 </span></code></pre></div>
-<h2 id="16-kb-page-size-alignment-api-35-required-for-play-store">16 KB page-size alignment (API 35+, required for Play Store)<a class="headerlink" href="#16-kb-page-size-alignment-api-35-required-for-play-store" title="Permanent link">&para;</a></h2>
+<h3 id="16-kb-page-size-alignment-api-35-required-for-play-store">16 KB page-size alignment (API 35+, required for Play Store)<a class="headerlink" href="#16-kb-page-size-alignment-api-35-required-for-play-store" title="Permanent link">&para;</a></h3>
 <p>Google Play requires apps that target Android 15 (API 35) or higher to support 16 KB memory
 page sizes on 64-bit devices. <strong>From February 1, 2027</strong>, Play blocks the release of an app update
 that does not (<a href="https://developer.android.com/guide/practices/page-sizes">Android developer guide</a>).</p>
 <p>SceneView's native dependencies are already built for it: Filament (1.77.3) and ARCore (1.57.0)
 ship 16 KB-aligned <code>.so</code> files. SceneView adds the AGP flag to its own library modules; your
 <strong>app-level</strong> <code>build.gradle</code> / <code>build.gradle.kts</code> should opt in too:</p>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="c1">// app/build.gradle (Groovy DSL)</span>
-</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="n">android</span><span class="w"> </span><span class="o">{</span>
-</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">    </span><span class="n">experimentalProperties</span><span class="o">[</span><span class="s2">"android.nativeLibraryAlignmentPageSize"</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"16k"</span>
-</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="w">    </span><span class="c1">// …</span>
-</span><span id="__span-35-5"><a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a><span class="o">}</span>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1">// app/build.gradle (Groovy DSL)</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="n">android</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">    </span><span class="n">experimentalProperties</span><span class="o">[</span><span class="s2">"android.nativeLibraryAlignmentPageSize"</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"16k"</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">    </span><span class="c1">// …</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="o">}</span>
 </span></code></pre></div>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="c1">// app/build.gradle.kts (Kotlin DSL)</span>
-</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="n">android</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">    </span><span class="n">experimentalProperties</span><span class="o">[</span><span class="s">"android.nativeLibraryAlignmentPageSize"</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"16k"</span>
-</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="w">    </span><span class="c1">// …</span>
-</span><span id="__span-36-5"><a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a><span class="p">}</span>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="c1">// app/build.gradle.kts (Kotlin DSL)</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="n">android</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="n">experimentalProperties</span><span class="o">[</span><span class="s">"android.nativeLibraryAlignmentPageSize"</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"16k"</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">    </span><span class="c1">// …</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>The flag handles packaging: it aligns the native libraries stored uncompressed in the APK/AAB.
 It cannot fix a library whose ELF <code>LOAD</code> segments were linked for 4 KB pages. Any other prebuilt
@@ -4387,6 +4310,237 @@ It cannot fix a library whose ELF <code>LOAD</code> segments were linked for 4 K
 1.21 and an old ARCore.</p>
 <p>Check the result with Android Studio's APK Analyzer (its <em>Alignment</em> column), Google's
 <code>check_elf_alignment.sh</code>, or <code>zipalign -c -P 16 -v 4 app.apk</code>.</p>
+<hr />
+<h2 id="sceneview-2x-to-3x">SceneView 2.x to 3.x<a class="headerlink" href="#sceneview-2x-to-3x" title="Permanent link">&para;</a></h2>
+<p>SceneView 3.0 is a ground-up rewrite around Jetpack Compose. The core concepts are the same
+(Filament engine, ARCore session, node graph), but the API is fully Compose-native. This guide
+walks through every breaking change with before/after examples.</p>
+<hr />
+<h3 id="1-dependency-version">1. Dependency version<a class="headerlink" href="#1-dependency-version" title="Permanent link">&para;</a></h3>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="c1">// Before</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:2.3.0"</span><span class="p">)</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:2.3.0"</span><span class="p">)</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="c1">// After</span>
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:4.79.0"</span><span class="p">)</span>
+</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:4.79.0"</span><span class="p">)</span>
+</span></code></pre></div>
+<hr />
+<h3 id="2-sceneview-nodes-move-into-the-content-block">2. <code>SceneView</code> — nodes move into the content block<a class="headerlink" href="#2-sceneview-nodes-move-into-the-content-block" title="Permanent link">&para;</a></h3>
+<p>The <code>childNodes</code> parameter is gone (<code>Scene(childNodes = …)</code> remains as a deprecated 2.x shim). Declare nodes directly inside the <code>SceneView { }</code> trailing lambda.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="c1">// Before — nodes passed as a list</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="n">SceneView</span><span class="p">(</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="w">    </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="w">    </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
+</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="w">    </span><span class="n">childNodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberNodes</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="w">        </span><span class="n">add</span><span class="p">(</span>
+</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a><span class="w">            </span><span class="n">ModelNode</span><span class="p">(</span>
+</span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a><span class="w">                </span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">.</span><span class="na">createModelInstance</span><span class="p">(</span><span class="s">"models/helmet.glb"</span><span class="p">),</span>
+</span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="w">                </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span>
+</span><span id="__span-30-11"><a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a><span class="w">            </span><span class="p">)</span>
+</span><span id="__span-30-12"><a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a><span class="w">        </span><span class="p">)</span>
+</span><span id="__span-30-13"><a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a><span class="w">        </span><span class="n">add</span><span class="p">(</span><span class="n">CylinderNode</span><span class="p">(</span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.1f</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="p">))</span>
+</span><span id="__span-30-14"><a id="__codelineno-30-14" name="__codelineno-30-14" href="#__codelineno-30-14"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-30-15"><a id="__codelineno-30-15" name="__codelineno-30-15" href="#__codelineno-30-15"></a><span class="w">    </span><span class="n">cameraManipulator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCameraManipulator</span><span class="p">()</span>
+</span><span id="__span-30-16"><a id="__codelineno-30-16" name="__codelineno-30-16" href="#__codelineno-30-16"></a><span class="p">)</span>
+</span><span id="__span-30-17"><a id="__codelineno-30-17" name="__codelineno-30-17" href="#__codelineno-30-17"></a>
+</span><span id="__span-30-18"><a id="__codelineno-30-18" name="__codelineno-30-18" href="#__codelineno-30-18"></a><span class="c1">// After — nodes declared as composables in the DSL</span>
+</span><span id="__span-30-19"><a id="__codelineno-30-19" name="__codelineno-30-19" href="#__codelineno-30-19"></a><span class="kd">val</span><span class="w"> </span><span class="nv">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/helmet.glb"</span><span class="p">)</span>
+</span><span id="__span-30-20"><a id="__codelineno-30-20" name="__codelineno-30-20" href="#__codelineno-30-20"></a>
+</span><span id="__span-30-21"><a id="__codelineno-30-21" name="__codelineno-30-21" href="#__codelineno-30-21"></a><span class="n">SceneView</span><span class="p">(</span>
+</span><span id="__span-30-22"><a id="__codelineno-30-22" name="__codelineno-30-22" href="#__codelineno-30-22"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">()</span>
+</span><span id="__span-30-23"><a id="__codelineno-30-23" name="__codelineno-30-23" href="#__codelineno-30-23"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-30-24"><a id="__codelineno-30-24" name="__codelineno-30-24" href="#__codelineno-30-24"></a><span class="w">    </span><span class="n">modelInstance</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">instance</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-30-25"><a id="__codelineno-30-25" name="__codelineno-30-25" href="#__codelineno-30-25"></a><span class="w">        </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">instance</span><span class="p">,</span><span class="w"> </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="p">)</span>
+</span><span id="__span-30-26"><a id="__codelineno-30-26" name="__codelineno-30-26" href="#__codelineno-30-26"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-30-27"><a id="__codelineno-30-27" name="__codelineno-30-27" href="#__codelineno-30-27"></a><span class="w">    </span><span class="n">CylinderNode</span><span class="p">(</span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.1f</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="p">)</span>
+</span><span id="__span-30-28"><a id="__codelineno-30-28" name="__codelineno-30-28" href="#__codelineno-30-28"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Key differences:</p>
+<ul>
+<li><code>engine</code> and <code>modelLoader</code> parameters have sensible defaults — you only need to provide them
+  explicitly if you're sharing resources across multiple scenes.</li>
+<li><code>rememberModelInstance</code> is async and returns <code>null</code> while loading. Use <code>?.let { }</code> to show the
+  node only when ready. It triggers recomposition automatically.</li>
+<li>No more <code>add()</code> calls. The Compose runtime manages the node lifecycle.</li>
+</ul>
+<hr />
+<h3 id="3-node-hierarchy-nodescope-replaces-addchildnode">3. Node hierarchy — <code>NodeScope</code> replaces <code>addChildNode</code><a class="headerlink" href="#3-node-hierarchy-nodescope-replaces-addchildnode" title="Permanent link">&para;</a></h3>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="c1">// Before — imperative parent/child wiring</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">parentNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Node</span><span class="p">(</span><span class="n">engine</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">    </span><span class="n">addChildNode</span><span class="p">(</span>
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="w">        </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">helmet</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="w">            </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.1f</span><span class="p">)</span>
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="w">    </span><span class="p">)</span>
+</span><span id="__span-31-8"><a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a><span class="p">}</span>
+</span><span id="__span-31-9"><a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a>
+</span><span id="__span-31-10"><a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a><span class="c1">// After — declarative nesting via NodeScope</span>
+</span><span id="__span-31-11"><a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a><span class="n">Node</span><span class="p">(</span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.0f</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// trailing lambda opens a NodeScope</span>
+</span><span id="__span-31-12"><a id="__codelineno-31-12" name="__codelineno-31-12" href="#__codelineno-31-12"></a><span class="w">    </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">helmet</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.1f</span><span class="p">))</span>
+</span><span id="__span-31-13"><a id="__codelineno-31-13" name="__codelineno-31-13" href="#__codelineno-31-13"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Every node composable in <code>SceneScope</code> accepts an optional <code>content</code> trailing lambda. Nodes
+declared inside that lambda are automatically parented to the enclosing node.</p>
+<hr />
+<h3 id="4-arsceneview-ar-nodes-move-into-the-content-block">4. <code>ARSceneView</code> — AR nodes move into the content block<a class="headerlink" href="#4-arsceneview-ar-nodes-move-into-the-content-block" title="Permanent link">&para;</a></h3>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="c1">// Before</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="kd">var</span><span class="w"> </span><span class="nv">anchor</span><span class="p">:</span><span class="w"> </span><span class="n">Anchor?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="n">ARSceneView</span><span class="p">(</span>
+</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+</span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="w">    </span><span class="n">childNodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberNodes</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* populated imperatively in onSessionUpdated */</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-32-7"><a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="w">    </span><span class="n">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-32-8"><a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">anchor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-32-9"><a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a><span class="w">            </span><span class="n">anchor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">frame</span><span class="p">.</span><span class="na">hitTest</span><span class="p">(</span><span class="n">centerX</span><span class="p">,</span><span class="w"> </span><span class="n">centerY</span><span class="p">)</span>
+</span><span id="__span-32-10"><a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a><span class="w">                </span><span class="p">.</span><span class="na">firstOrNull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">trackable</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">Plane</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-32-11"><a id="__codelineno-32-11" name="__codelineno-32-11" href="#__codelineno-32-11"></a><span class="w">                </span><span class="o">?.</span><span class="na">createAnchor</span><span class="p">()</span>
+</span><span id="__span-32-12"><a id="__codelineno-32-12" name="__codelineno-32-12" href="#__codelineno-32-12"></a><span class="w">                </span><span class="o">?.</span><span class="na">also</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-32-13"><a id="__codelineno-32-13" name="__codelineno-32-13" href="#__codelineno-32-13"></a><span class="w">                    </span><span class="n">childNodes</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">AnchorNode</span><span class="p">(</span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-32-14"><a id="__codelineno-32-14" name="__codelineno-32-14" href="#__codelineno-32-14"></a><span class="w">                        </span><span class="n">addChildNode</span><span class="p">(</span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">helmet</span><span class="p">))</span>
+</span><span id="__span-32-15"><a id="__codelineno-32-15" name="__codelineno-32-15" href="#__codelineno-32-15"></a><span class="w">                    </span><span class="p">})</span>
+</span><span id="__span-32-16"><a id="__codelineno-32-16" name="__codelineno-32-16" href="#__codelineno-32-16"></a><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-32-17"><a id="__codelineno-32-17" name="__codelineno-32-17" href="#__codelineno-32-17"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-32-18"><a id="__codelineno-32-18" name="__codelineno-32-18" href="#__codelineno-32-18"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-32-19"><a id="__codelineno-32-19" name="__codelineno-32-19" href="#__codelineno-32-19"></a><span class="p">)</span>
+</span><span id="__span-32-20"><a id="__codelineno-32-20" name="__codelineno-32-20" href="#__codelineno-32-20"></a>
+</span><span id="__span-32-21"><a id="__codelineno-32-21" name="__codelineno-32-21" href="#__codelineno-32-21"></a><span class="c1">// After — state drives composition</span>
+</span><span id="__span-32-22"><a id="__codelineno-32-22" name="__codelineno-32-22" href="#__codelineno-32-22"></a><span class="kd">var</span><span class="w"> </span><span class="nv">anchor</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="o">&lt;</span><span class="n">Anchor?</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-32-23"><a id="__codelineno-32-23" name="__codelineno-32-23" href="#__codelineno-32-23"></a>
+</span><span id="__span-32-24"><a id="__codelineno-32-24" name="__codelineno-32-24" href="#__codelineno-32-24"></a><span class="n">ARSceneView</span><span class="p">(</span>
+</span><span id="__span-32-25"><a id="__codelineno-32-25" name="__codelineno-32-25" href="#__codelineno-32-25"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+</span><span id="__span-32-26"><a id="__codelineno-32-26" name="__codelineno-32-26" href="#__codelineno-32-26"></a><span class="w">    </span><span class="n">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-32-27"><a id="__codelineno-32-27" name="__codelineno-32-27" href="#__codelineno-32-27"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">anchor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-32-28"><a id="__codelineno-32-28" name="__codelineno-32-28" href="#__codelineno-32-28"></a><span class="w">            </span><span class="n">anchor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">frame</span><span class="p">.</span><span class="na">getUpdatedPlanes</span><span class="p">()</span>
+</span><span id="__span-32-29"><a id="__codelineno-32-29" name="__codelineno-32-29" href="#__codelineno-32-29"></a><span class="w">                </span><span class="p">.</span><span class="na">firstOrNull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Plane</span><span class="p">.</span><span class="na">Type</span><span class="p">.</span><span class="na">HORIZONTAL_UPWARD_FACING</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-32-30"><a id="__codelineno-32-30" name="__codelineno-32-30" href="#__codelineno-32-30"></a><span class="w">                </span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">createAnchorOrNull</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">centerPose</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-32-31"><a id="__codelineno-32-31" name="__codelineno-32-31" href="#__codelineno-32-31"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-32-32"><a id="__codelineno-32-32" name="__codelineno-32-32" href="#__codelineno-32-32"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-32-33"><a id="__codelineno-32-33" name="__codelineno-32-33" href="#__codelineno-32-33"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-32-34"><a id="__codelineno-32-34" name="__codelineno-32-34" href="#__codelineno-32-34"></a><span class="w">    </span><span class="n">anchor</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-32-35"><a id="__codelineno-32-35" name="__codelineno-32-35" href="#__codelineno-32-35"></a><span class="w">        </span><span class="n">AnchorNode</span><span class="p">(</span><span class="n">anchor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-32-36"><a id="__codelineno-32-36" name="__codelineno-32-36" href="#__codelineno-32-36"></a><span class="w">            </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">helmet</span><span class="p">,</span><span class="w"> </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.5f</span><span class="p">)</span>
+</span><span id="__span-32-37"><a id="__codelineno-32-37" name="__codelineno-32-37" href="#__codelineno-32-37"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-32-38"><a id="__codelineno-32-38" name="__codelineno-32-38" href="#__codelineno-32-38"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-32-39"><a id="__codelineno-32-39" name="__codelineno-32-39" href="#__codelineno-32-39"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>The anchor state variable drives everything. When <code>anchor</code> becomes non-null, <code>AnchorNode</code> enters
+the composition. When it is cleared, the node is removed and destroyed automatically.</p>
+<hr />
+<h3 id="5-model-loading-remembermodelinstance-replaces-synchronous-creation">5. Model loading — <code>rememberModelInstance</code> replaces synchronous creation<a class="headerlink" href="#5-model-loading-remembermodelinstance-replaces-synchronous-creation" title="Permanent link">&para;</a></h3>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="c1">// Before — blocking, called inside rememberNodes or init</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">.</span><span class="na">createModelInstance</span><span class="p">(</span><span class="s">"models/helmet.glb"</span><span class="p">)</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="c1">// After — async, null while loading</span>
+</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="kd">val</span><span class="w"> </span><span class="nv">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/helmet.glb"</span><span class="p">)</span>
+</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="c1">// instance is null until the file is loaded, then recomposition fires</span>
+</span></code></pre></div>
+<p><code>rememberModelInstance</code> reads the file on <code>Dispatchers.IO</code> and creates the Filament asset on the
+main thread, so it is both non-blocking and thread-safe.</p>
+<hr />
+<h3 id="6-surfacetype-and-isopaque-a-transparent-background-takes-both">6. <code>SurfaceType</code> and <code>isOpaque</code> — a transparent background takes both<a class="headerlink" href="#6-surfacetype-and-isopaque-a-transparent-background-takes-both" title="Permanent link">&para;</a></h3>
+<p><code>surfaceType</code> picks the Android view that hosts the render; <code>isOpaque</code> still exists and decides
+whether the background is cleared to transparent. To see Compose content <em>behind</em> the scene, set
+both, and use an environment without a skybox:</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">SceneView</span><span class="p">(</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="n">surfaceType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SurfaceType</span><span class="p">.</span><span class="na">TextureSurface</span><span class="p">,</span><span class="w">   </span><span class="c1">// TextureView: composited with the Compose layers</span>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="n">isOpaque</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">                           </span><span class="c1">// translucent blend mode, clear alpha 0</span>
+</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="w">    </span><span class="n">environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">,</span><span class="w"> </span><span class="n">isOpaque</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span><span class="w"> </span><span class="c1">// no skybox</span>
+</span><span id="__span-34-5"><a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a><span class="p">)</span>
+</span><span id="__span-34-6"><a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a>
+</span><span id="__span-34-7"><a id="__codelineno-34-7" name="__codelineno-34-7" href="#__codelineno-34-7"></a><span class="n">SceneView</span><span class="p">(</span><span class="n">surfaceType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SurfaceType</span><span class="p">.</span><span class="na">Surface</span><span class="p">)</span><span class="w">    </span><span class="c1">// SurfaceView, opaque, best performance (default)</span>
+</span></code></pre></div>
+<p><code>TextureSurface</code> alone still renders an opaque black background.</p>
+<hr />
+<h3 id="7-viewnode-compose-ui-as-a-3d-surface">7. <code>ViewNode</code> — Compose UI as a 3D surface<a class="headerlink" href="#7-viewnode-compose-ui-as-a-3d-surface" title="Permanent link">&para;</a></h3>
+<p><code>ViewNode</code> is now a first-class composable in <code>SceneScope</code>. It requires a <code>WindowManager</code>
+obtained with <code>rememberViewNodeManager()</code>.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="c1">// After</span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">windowManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberViewNodeManager</span><span class="p">()</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>
+</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="n">SceneView</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-35-5"><a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a><span class="w">    </span><span class="n">ViewNode</span><span class="p">(</span><span class="n">windowManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">windowManager</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-35-6"><a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a><span class="w">        </span><span class="n">Card</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Hello from 3D!"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-35-7"><a id="__codelineno-35-7" name="__codelineno-35-7" href="#__codelineno-35-7"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-35-8"><a id="__codelineno-35-8" name="__codelineno-35-8" href="#__codelineno-35-8"></a><span class="p">}</span>
+</span></code></pre></div>
+<hr />
+<h3 id="8-activity-fragment-structure">8. Activity / Fragment structure<a class="headerlink" href="#8-activity-fragment-structure" title="Permanent link">&para;</a></h3>
+<p>All samples (and the recommended app structure) have moved from Fragment + XML layout to a single
+<code>ComponentActivity</code> with <code>setContent { }</code>. There is no Fragment API in 3.0.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="c1">// Before — Fragment with layout inflation</span>
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="kd">class</span><span class="w"> </span><span class="nc">MainFragment</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Fragment</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreateView</span><span class="p">(...)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">layoutInflater</span><span class="p">.</span><span class="na">inflate</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">layout</span><span class="p">.</span><span class="na">fragment_main</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
+</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onViewCreated</span><span class="p">(</span><span class="n">view</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-36-5"><a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">sceneView</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">view</span><span class="p">.</span><span class="na">findViewById</span><span class="o">&lt;</span><span class="n">ARSceneView</span><span class="o">&gt;</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">id</span><span class="p">.</span><span class="na">sceneView</span><span class="p">)</span>
+</span><span id="__span-36-6"><a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a><span class="w">        </span><span class="n">sceneView</span><span class="p">.</span><span class="na">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-36-7"><a id="__codelineno-36-7" name="__codelineno-36-7" href="#__codelineno-36-7"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-36-8"><a id="__codelineno-36-8" name="__codelineno-36-8" href="#__codelineno-36-8"></a><span class="p">}</span>
+</span><span id="__span-36-9"><a id="__codelineno-36-9" name="__codelineno-36-9" href="#__codelineno-36-9"></a>
+</span><span id="__span-36-10"><a id="__codelineno-36-10" name="__codelineno-36-10" href="#__codelineno-36-10"></a><span class="c1">// After — Activity with Compose</span>
+</span><span id="__span-36-11"><a id="__codelineno-36-11" name="__codelineno-36-11" href="#__codelineno-36-11"></a><span class="kd">class</span><span class="w"> </span><span class="nc">MainActivity</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ComponentActivity</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-36-12"><a id="__codelineno-36-12" name="__codelineno-36-12" href="#__codelineno-36-12"></a><span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span><span class="w"> </span><span class="n">Bundle?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-36-13"><a id="__codelineno-36-13" name="__codelineno-36-13" href="#__codelineno-36-13"></a><span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
+</span><span id="__span-36-14"><a id="__codelineno-36-14" name="__codelineno-36-14" href="#__codelineno-36-14"></a><span class="w">        </span><span class="n">setContent</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-36-15"><a id="__codelineno-36-15" name="__codelineno-36-15" href="#__codelineno-36-15"></a><span class="w">            </span><span class="n">ARSceneView</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-36-16"><a id="__codelineno-36-16" name="__codelineno-36-16" href="#__codelineno-36-16"></a><span class="w">                </span><span class="c1">// AR content here</span>
+</span><span id="__span-36-17"><a id="__codelineno-36-17" name="__codelineno-36-17" href="#__codelineno-36-17"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-36-18"><a id="__codelineno-36-18" name="__codelineno-36-18" href="#__codelineno-36-18"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-36-19"><a id="__codelineno-36-19" name="__codelineno-36-19" href="#__codelineno-36-19"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-36-20"><a id="__codelineno-36-20" name="__codelineno-36-20" href="#__codelineno-36-20"></a><span class="p">}</span>
+</span></code></pre></div>
+<hr />
+<h3 id="9-sceneform-legacy-java-classes">9. Sceneform / legacy Java classes<a class="headerlink" href="#9-sceneform-legacy-java-classes" title="Permanent link">&para;</a></h3>
+<p>All classes that were still present under <code>com.google.ar.sceneform.*</code> and
+<code>io.github.sceneview.collision.*</code> as Java files have been converted to Kotlin. The class names
+and package paths are unchanged — only the file extension changes from <code>.java</code> to <code>.kt</code>.</p>
+<p>If you were importing these classes directly (e.g. <code>com.google.ar.sceneform.rendering.Color</code>),
+the imports continue to work. No action required.</p>
+<hr />
+<h3 id="summary-checklist">Summary checklist<a class="headerlink" href="#summary-checklist" title="Permanent link">&para;</a></h3>
+<table class="stacked-table">
+<thead>
+<tr>
+<th data-label="Change">Change</th>
+<th data-label="Action">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Change">Bump dependency to <code>4.<wbr>0.<wbr>0</code></td>
+<td data-label="Action">Update <code>build.<wbr>gradle</code></td>
+</tr>
+<tr>
+<td data-label="Change">Remove <code>childNodes =<wbr> rememberNodes { }</code></td>
+<td data-label="Action">Move node declarations into <code>SceneView { }</code></td>
+</tr>
+<tr>
+<td data-label="Change">Replace <code>add(<wbr>ModelNode(<wbr>.<wbr>.<wbr>.<wbr>))</code></td>
+<td data-label="Action">Use <code>ModelNode(<wbr>.<wbr>.<wbr>.<wbr>)</code> composable directly</td>
+</tr>
+<tr>
+<td data-label="Change">Replace <code>addChildNode(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
+<td data-label="Action">Use nested <code>NodeScope</code> content lambda</td>
+</tr>
+<tr>
+<td data-label="Change">Replace <code>modelLoader.<wbr>createModelInstance(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
+<td data-label="Action">Use <code>rememberModelInstance(<wbr>modelLoader,<wbr> path)</code></td>
+</tr>
+<tr>
+<td data-label="Change">Transparent background</td>
+<td data-label="Action"><code>surfaceType =<wbr> SurfaceType.<wbr>TextureSurface</code> <strong>and</strong> <code>isOpaque =<wbr> false</code></td>
+</tr>
+<tr>
+<td data-label="Change">Replace Fragment + XML layout</td>
+<td data-label="Action">Use <code>ComponentActivity</code> + <code>setContent { }</code></td>
+</tr>
+<tr>
+<td data-label="Change">Replace imperative <code>anchor</code> node wiring</td>
+<td data-label="Action">Drive with <code>mutableStateOf&lt;Anchor?&gt;</code></td>
+</tr>
+</tbody>
+</table>
 
 
 

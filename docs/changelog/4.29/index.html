@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.29.x - SceneView</title>
-      
-    
+    <title>SceneView 4.29.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2118,17 +2115,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2160,7 +2146,7 @@
 <li>SceneView(isRendering = false) parks the frame loop on an idle scene.</li>
 <li>The paused loop suspends rather than spins: it waits on the snapshot rather than polling on a timer, so an idle scene schedules no work at all instead of trading 60 GPU frames a second for 60 CPU wake-ups a second — and rendering resumes on the snapshot apply itself, not on the next poll tick. <code>SceneIsRenderingTest</code> discriminates the two on virtual time, which is the only way to tell them apart from the outside.</li>
 <li>The parameter is also forwarded by the deprecated <code>Scene</code> alias, and documented with the one thing that makes it easy to misuse: while it is <code>false</code> nothing is presented at all — a moved node, a camera change and a material edit all leave the last drawn frame on screen.</li>
-<li>Not ported to ARSceneView, on purpose.</li>
+<li>Not ported to ARSceneView, on purpose: a live camera feed is never idle, so there is no idle frame to skip. <code>SceneViewSwift</code> has no equivalent either.</li>
 <li>New Android demo <code>ar-measure</code> — tap points on the real world and read the distance between them in centimetres on a 3D label anchored at the segment midpoint.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
@@ -2170,28 +2156,13 @@
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The review workflow refused PRs that had never touched it.</li>
 <li>worldToView / worldToScreen now return null for points behind the camera instead of a mirrored pixel.</li>
 <li>A tapped node's name could publish a URL's credentials.</li>
 <li>React Native's 3D <code>SceneView.onTap</code> does fire on iOS.</li>
 <li>The same run measured the Flutter bridge back to back, against the same SceneViewSwift build, the same simulator and the same entity graph (11 entities, 1 collision shape, 9 input targets): 6 taps on the model resolved no entity, while the untargeted gesture arrived every time.</li>
 <li>The React Native demo now builds and runs on iOS for the first time.</li>
 <li>Play Store: the 7" and 10" tablet listings now show the same three screenshots as the phone listing (<code>model-viewer</code>, <code>dynamic-sky</code>, <code>multi-model</code>) instead of only the first two, and <code>model-viewer</code> is framed for the tablet portrait aspect rather than at the phone distance.</li>
-<li>The weekly community-metrics PR no longer carries <code>[skip ci]</code> in its commit subject. <code>CI Gate</code> is the single required context on <code>main</code> and a skipped run never reports it, so <code>gh pr merge --auto</code> waited on a check that could never arrive — sat open in that state with a body promising it would "merge itself once CI Gate reports green", and needed an admin merge.</li>
 <li>A fork PR could show a green review check nobody had read.</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>DemoRenderingScreenshotTest</code> now actually guards against visual regressions.</li>
-<li>The harness refuses the states that produced those baselines: a committed golden with a flat SceneView band fails as <code>DEGENERATE</code>, a capture whose viewport never rendered fails instead of being recorded, and the run waits for the <code>qa_mode</code> badge so a splash screen can never be captured as the demo.</li>
-<li>Screenshot captures are pinned to light mode, so a device left in dark mode no longer reddens the whole suite with a ~50 % pixel diff that says nothing about rendering.</li>
-<li>Demos that load a <code>.glb</code> now settle for 14 s: a loaded skybox reads as "rendered" while the model is still missing, which the content probe cannot detect.</li>
-<li>Debug-artifact writes can no longer mask a verdict. <code>saveToDeviceForReview</code> threw <code>FileNotFoundException: EACCES</code> from inside the failure path, replacing six real assertions with filesystem errors; it is now best-effort and reports where it landed.</li>
-<li>The bridges' Android Kotlin now has unit tests, and CI proves they ran.</li>
-<li><code>DemoRenderingScreenshotTest</code> validates each demo slug against a lower-kebab pattern before it reaches the shell command that launches the demo, and waits on the qa_mode pill's full text (<code>QA ×</code>) rather than the bare substring <code>QA</code>, which demo copy and control labels can also contain.</li>
-<li>Everything the local gate deliberately does not cover — network, Gradle-bound, device-bound and Checks-API-bound CI steps — is now listed with its reason in a <code>CI-PARITY LEGS</code> comment block in the script, so "not covered here" is distinguishable from "covered".</li>
-<li>The same <code>grep -c … || echo</code> defect had a second, worse symptom in the same script: <code>TOTAL=$((TOTAL + N))</code> on <code>0\n0</code> is a shell <em>syntax</em> error, which under <code>set -e</code> kills the enclosing <code>if [ -n "$CHANGED_KT" ]</code> block.</li>
-<li>A lost checkout no longer reports 40 false gate failures in repo-hygiene.</li>
 </ul>
 
 

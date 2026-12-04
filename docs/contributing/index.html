@@ -29,11 +29,8 @@
     
   
 
-    
-      
-        <title>Contribute - SceneView</title>
-      
-    
+    <title>Contribute — SceneView</title>
+
     
       <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2177,17 +2174,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#changing-the-apple-platform-floor" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changing the Apple platform floor
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#adding-a-demo-to-samplesandroid-demo" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2724,17 +2710,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#changing-the-apple-platform-floor" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changing the Apple platform floor
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#adding-a-demo-to-samplesandroid-demo" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3231,7 +3206,7 @@ in the most detail.</p>
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Where that JSON lives, and what its keys are called, differs per client — per-tool setup
-is in <a href="https://github.com/sceneview/sceneview/blob/main/docs/docs/ai-development.md">docs/docs/ai-development.md</a>.</p>
+is in <a href="https://sceneview.dev/docs/ai-agents/">AI coding agent setup</a>.</p>
 <h3 id="slash-commands">Slash commands<a class="headerlink" href="#slash-commands" title="Permanent link">&para;</a></h3>
 <p>Slash commands are a Claude Code feature, so this section is specific to it. Working in
 the repo with another assistant? <code>AGENTS.md</code> describes the same workflows in prose — ask
@@ -3286,15 +3261,6 @@ releases stay with the lead session.</p>
 <li><strong>Keep commits clean.</strong> Squash fixups before requesting review.</li>
 </ol>
 <p>Contributions to any part of the project are welcome — Android (<code>sceneview/</code>, <code>arsceneview/</code>), iOS (<code>SceneViewSwift/</code>), shared KMP core (<code>sceneview-core/</code>), samples, documentation, or the MCP server.</p>
-<h3 id="changing-the-apple-platform-floor">Changing the Apple platform floor<a class="headerlink" href="#changing-the-apple-platform-floor" title="Permanent link">&para;</a></h3>
-<p><code>SceneViewSwift/Package.swift</code> is the only <em>enforced</em> statement of the iOS / macOS /
-visionOS minimum; the three podspecs, the root <code>Package.swift</code>, the README badges, the
-docs site, <code>llms.txt</code>, the MCP guides and the demo's About screen all repeat it as prose.
-When you move the floor, run
-<a href="https://github.com/sceneview/sceneview/blob/main/.claude/scripts/check-ios-floor.sh"><code>.claude/scripts/check-ios-floor.sh</code></a> — it reads
-the manifest and lists every podspec and doc line that still names the old version
-(exit 1 on drift). It runs offline in under a second; nothing in CI runs it for you
-(#3046).</p>
 <h3 id="adding-a-demo-to-samplesandroid-demo">Adding a demo to <code>samples/android-demo</code><a class="headerlink" href="#adding-a-demo-to-samplesandroid-demo" title="Permanent link">&para;</a></h3>
 <p>The Android demo app uses an <strong>append-only fragment registry</strong> so that two
 parallel PRs adding two different demos never conflict on a shared file

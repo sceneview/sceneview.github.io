@@ -29,11 +29,8 @@
     
   
 
-    
-      
-        <title>Android XR - SceneView</title>
-      
-    
+    <title>Android XR — SceneView</title>
+
     
       <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2539,15 +2536,18 @@
 
 <h1 id="android-xr-integration">Android XR Integration<a class="headerlink" href="#android-xr-integration" title="Permanent link">&para;</a></h1>
 <div class="admonition warning">
-<p class="admonition-title">Status: Planned / Experimental</p>
-<p>Android XR support is planned. The Jetpack XR SDK is in <strong>beta</strong> (not yet stable).
-APIs may change. This page documents the integration strategy for SceneView + Android XR.</p>
+<p class="admonition-title">Status: preview, opt-in</p>
+<p>SceneView ships hand and face tracking for Android XR in <code>io.github.sceneview.ar.xr</code>, built against
+<code>androidx.xr.arcore:arcore:1.1.0-alpha02</code> as a <code>compileOnly</code> dependency: add it to your app to use them.
+Unit tests cover these nodes and the Android demo has a face tracking screen. The spatial panel
+integration below is a strategy, not a shipped API. Jetpack XR itself is not stable yet.</p>
 </div>
 <h2 id="what-is-android-xr">What is Android XR?<a class="headerlink" href="#what-is-android-xr" title="Permanent link">&para;</a></h2>
 <p>Android XR is Google's platform for XR headsets (like Samsung Project Moohan) and AI glasses.
 It extends the Android platform with spatial capabilities: 3D scene graphs, passthrough AR,
 spatial audio, hand tracking, and immersive environments.</p>
-<p>The developer toolkit is the <strong>Jetpack XR SDK</strong>, which includes:</p>
+<p>The developer toolkit is the <strong>Jetpack XR SDK</strong>. SceneView itself only uses ARCore for XR; the other
+libraries are for your own XR app:</p>
 <table class="stacked-table">
 <thead>
 <tr>
@@ -2570,7 +2570,7 @@ spatial audio, hand tracking, and immersive environments.</p>
 <tr>
 <td data-label="Library"><strong>ARCore for XR</strong></td>
 <td data-label="Purpose">Planes, anchors, hand tracking</td>
-<td data-label="Artifact"><code>androidx.<wbr>xr.<wbr>arcore:<wbr>arcore:<wbr>1.<wbr>0.<wbr>0-beta02</code></td>
+<td data-label="Artifact"><code>androidx.<wbr>xr.<wbr>arcore:<wbr>arcore:<wbr>1.<wbr>1.<wbr>0-alpha02</code> (the version SceneView compiles against)</td>
 </tr>
 <tr>
 <td data-label="Library"><strong>XR Runtime</strong></td>
@@ -2606,7 +2606,7 @@ in XR space.</p>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="c1">// SceneView</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:4.79.0"</span><span class="p">)</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="c1">// Jetpack XR</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="c1">// Jetpack XR, for your own XR app (SceneView does not depend on these)</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.scenecore:scenecore:1.0.0-beta02"</span><span class="p">)</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.compose:compose:1.0.0-beta01"</span><span class="p">)</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">}</span>
@@ -2958,10 +2958,10 @@ creates it for you (read it with <code>LocalSession.current</code>, or check
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="c1">// — or for AR —</span>
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:4.79.0"</span><span class="p">)</span>
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="c1">// Jetpack XR SDK</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="c1">// Jetpack XR SDK, for your own XR app (SceneView does not depend on SceneCore or Compose for XR)</span>
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.scenecore:scenecore:1.0.0-beta02"</span><span class="p">)</span>
 </span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.compose:compose:1.0.0-beta01"</span><span class="p">)</span>
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.arcore:arcore:1.0.0-beta02"</span><span class="p">)</span><span class="w">  </span><span class="c1">// optional: spatial anchors, planes</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.arcore:arcore:1.1.0-alpha02"</span><span class="p">)</span><span class="w">  </span><span class="c1">// optional: spatial anchors, planes</span>
 </span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="p">}</span>
 </span></code></pre></div>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">// settings.gradle.kts — ensure Google's Maven repo</span>

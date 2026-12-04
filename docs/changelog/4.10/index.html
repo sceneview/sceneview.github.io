@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.10.x - SceneView</title>
-      
-    
+    <title>SceneView 4.10.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2119,17 +2116,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2185,34 +2171,18 @@
 <li>React Native: bumped the iOS bridge podspec <code>SceneViewSwift</code> dependency from the year-old <code>~&gt; 3.4</code> pin to <code>~&gt; 4.9</code>, matching the published SPM tag the bridge code already targets.</li>
 <li>iOS test build: AugmentedImageNodeTests.swift failed to compile under the iOS 26.2 SDK.</li>
 <li>iOS: detected ARKit planes now render as a subtle translucent overlay instead of an opaque bright-green debug fill that obscured the camera feed.</li>
-<li>Device-QA Android leg no longer hangs silently in CI.</li>
 <li>Device-QA Android leg no longer aborts at Maestro flow-parse time.</li>
 <li>Device-QA web leg — Geometry catalog test split per primitive.</li>
-<li>Device-QA web leg no longer times out on GPU-less CI runners.</li>
 <li>web-demo: self-host the curated catalog GLB models and the IBL environment, and screenshot-sample the canvas in the Playwright suite, so the browser viewer renders and the device-QA suite passes.</li>
 <li>iOS demo: resolved Swift 6 concurrency warnings — the <code>OrbitalARDemo</code> and <code>DoublePendulumDemo</code> per-frame timer closures now hop onto the main actor before touching main-actor-isolated scene state, fixing real data-race risks. <code>DemoDeepLinkRegistry.destination(for:)</code> is now <code>@MainActor</code>-isolated, and <code>SceneViewDemoApp</code> adopts the modern two-parameter <code>onChange(of:)</code> signature.</li>
 <li>Web demo: self-host the Filament/SceneView engine.</li>
 <li>Auto-fit camera framing is now reachable, and Android multi-model framing no longer bunches in the corner: the auto-fit API (<code>SceneAutoFitState</code>, <code>frameToContent</code>, <code>frameToBounds</code>) shipped with no caller — <code>SceneView</code> now exposes an <code>autoFitContent</code> parameter that drives it, moving the camera so the content fills the viewport regardless of the model's intrinsic glTF size.</li>
 <li>Web: guard <code>SceneView.loadModel</code> against a use-after-free — a reloaded or destroyed model's pending <code>loadResources</code> callback no longer touches the freed <code>FilamentAsset</code>.</li>
 <li>assets/catalog.json synced with bundled demo assets.</li>
-<li>Device-QA AR leg no longer fails with a shell syntax error on its first CI run.</li>
 <li>EngineDestroyQueue no longer resurrects a queue after engine teardown.</li>
-<li>Web demo IBL no longer 404s on subpath deploys.</li>
-<li>Device-QA Android leg — CI emulator stability.</li>
-<li>Daily Maintenance workflow now actually fires on its cron schedule.</li>
 <li>Frame-deferred GPU texture destroy queue.</li>
 <li>DynamicSky demo now holds a "Loading helmet…" scrim until its model is ready, matching every other helmet-loading demo so no demo opens on a bare scene.</li>
 <li>iOS demo: the Samples-tab full-screen demo cover now has an explicit Close button so a demo opened from the Samples list can always be dismissed back to the list.</li>
-<li>Play Store deploy now self-heals a corrupt release AAB.</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>device-QA: wire the AR replay leg into CI.</li>
-<li>Device-QA CI: prebuild the android-demo APK in a separate cached <code>build-android-apk</code> job and install the artifact in the emulator legs (no cold build on the 2-core emulator runner); the release gate now grades <code>continue-on-error</code> legs — a red advisory leg (android/ar) surfaces as a WARN instead of being silent or hard-blocking.</li>
-<li>Device QA workflow: <code>workflow_dispatch</code> (release-gate) runs now get a unique, non-cancellable concurrency group keyed on <code>github.run_id</code>, so a subsequent push to <code>main</code> can no longer cancel an in-progress release-gate Device QA run.</li>
-<li>iOS device-QA now screen-records each run.</li>
-<li>Web QA: pass --enable-unsafe-swiftshader to the Playwright Chromium runner.</li>
-<li>Web device-QA now screen-records every test.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>

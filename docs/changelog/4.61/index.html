@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.61.x - SceneView</title>
-      
-    
+    <title>SceneView 4.61.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2172,8 +2169,8 @@
 <li>Android AR: rememberHostLifecycle, opt-in, keeps the camera live while an AR screen animates in and out of a NavHost.</li>
 <li>Demo app: Room Scan keeps sharper room photos.</li>
 <li>Demo app: full screen now re-frames the 3D view.</li>
-<li>3D Scan (Android demo). : a room's walls appear live as they are recognised, with one room gauge, a working/paused/stuck state that names the real cause, and arrows to the next wall to scan.</li>
-<li>3D Scan (demo). : the finished model is clean.</li>
+<li>3D Scan (Android demo): a room's walls appear live as they are recognised, with one room gauge, a working/paused/stuck state that names the real cause, and arrows to the next wall to scan.</li>
+<li>3D Scan (demo): the finished model is clean.</li>
 <li>Demo app: 3D Scan recognises doors, windows and furniture.</li>
 <li>Demo — Measure reads doors, windows, volume and the room plan.</li>
 <li>Room scans: the nearest wall and the nearest door or window to a pose.</li>
@@ -2201,11 +2198,11 @@
 <li>Demo app: ML Object Label places each label from where the camera was when the object was seen.</li>
 <li>On iOS, a paused 3D Scan replay now holds its camera still.</li>
 <li>iOS demo: preserve dense clouds in Rerun recordings.</li>
-<li>ARSceneView. : nothing flashes where the camera is about to appear any more.</li>
+<li>ARSceneView: nothing flashes where the camera is about to appear any more.</li>
 <li>The dollhouse's 3D view keeps the room clear of the chrome on a phone held sideways.</li>
 <li>Website home page steady on phones.</li>
 <li>Plane Lifecycle and Surfaces: "Couldn't start AR" keeps its "Try again", on the stage ground.</li>
-<li>android-demo — 3D Scan. : a <code>.svscan</code> opened again through "Open in SceneView" keeps the title it was saved with ("Object · Oct 19, 12:16 PM"), instead of its file name, whose colons were replaced ("12-16 PM").</li>
+<li>android-demo — 3D Scan: a <code>.svscan</code> opened again through "Open in SceneView" keeps the title it was saved with ("Object · Oct 19, 12:16 PM"), instead of its file name, whose colons were replaced ("12-16 PM").</li>
 <li>Demo app: tapping an object in a 3D Scan replay picks what is under the finger.</li>
 <li>3D Scan planes paint only what the photos saw.</li>
 <li>iOS demo: a.rrd exported on iOS opens with the same layout as Android's and ends with the index footer.</li>
@@ -2214,17 +2211,17 @@
 <li>3D Scan's live controls do what they look like.</li>
 <li>Demo — 3D Scan save. Tapping stop no longer cuts from the camera's view to the saving orbit: the orbit sets out from the phone's own eye and lens, then eases onto its slow turn round the cloud.</li>
 <li>Demo — 3D Scan result. A room's walls are no longer cut off when a noisy scan fills the mesh budget: the room is meshed whole, at a coarser grain, instead of losing the walls scanned last.</li>
-<li>3D Scan (demo). : the export sheet only offers the floor-plan PDF when there is a plan.</li>
-<li>3D Scan (demo). : the Dollhouse chip says "Scale 1:40" instead of a bare "1:40", which read as a duration.</li>
-<li>ARSceneView. : <code>AutoPlacementState.floorHeight</code> gives the lowest tracked upward-facing plane, so content can stand on the floor.</li>
-<li>3D Scan (demo). : 3D Scan no longer throws away every depth image a Pixel 4a stamps a hair (up to 2 ms) after its camera frame.</li>
+<li>3D Scan (demo): the export sheet only offers the floor-plan PDF when there is a plan.</li>
+<li>3D Scan (demo): the Dollhouse chip says "Scale 1:40" instead of a bare "1:40", which read as a duration.</li>
+<li>ARSceneView: <code>AutoPlacementState.floorHeight</code> gives the lowest tracked upward-facing plane, so content can stand on the floor.</li>
+<li>3D Scan (demo): 3D Scan no longer throws away every depth image a Pixel 4a stamps a hair (up to 2 ms) after its camera frame.</li>
 <li>3D Scan's "What are you scanning?" keeps its start button in place.</li>
-<li>ARSceneView / Demo. : a placed room stays where it was set down, and resizes in every mode.</li>
+<li>ARSceneView / Demo: a placed room stays where it was set down, and resizes in every mode.</li>
 <li>3D Scan says one floor-covered figure everywhere.</li>
 <li>3D Scan's save orbit no longer flashes giant white squares when the camera passes close to the scanned cloud.</li>
 <li>3D Scan's save orbit rises above the scanned room instead of flying through it.</li>
 <li>Demo app: 3D Scan's live screen does less work per frame.</li>
-<li>3D Scan. : the live cloud's overlay view is drawn at ARCore's camera rate (30 fps) instead of the display's, so a mid-range phone no longer renders and swaps a second Filament view for frames whose picture has not changed.</li>
+<li>3D Scan: the live cloud's overlay view is drawn at ARCore's camera rate (30 fps) instead of the display's, so a mid-range phone no longer renders and swaps a second Filament view for frames whose picture has not changed.</li>
 <li>Telemetry worker: the read endpoints fail closed without STATS_TOKEN.</li>
 <li>arsceneview no longer breaks an app's minified release build.</li>
 <li>A failed ModelLoader.loadAsync no longer crashes the app or stops the loader, and clear no longer ends it.</li>

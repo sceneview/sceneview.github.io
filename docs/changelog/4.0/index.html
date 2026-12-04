@@ -25,11 +25,8 @@
     
   
 
-    
-      
-        <title>SceneView 4.0.x - SceneView</title>
-      
-    
+    <title>SceneView 4.0.x</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -2274,17 +2271,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#internal" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Internal
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#whats-still-in-flight-from-v406-unchanged" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2308,23 +2294,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="v4.0.6 — Streetscape Geometry / Geospatial enabled in production (2026-05-06)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#internal_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Internal
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2396,17 +2365,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#internal_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Internal
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#follow-up-issues-filed-during-the-rebase-rescue" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2457,32 +2415,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#improved_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Improved
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#fixed_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#internal_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Internal
       
     </span>
   </a>
@@ -2551,21 +2487,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#improved_2" class="md-nav__link">
+  <a href="#improved_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Improved
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#internal_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Internal
       
     </span>
   </a>
@@ -2601,18 +2526,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#improved_3" class="md-nav__link">
+  <a href="#improved_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Improved
@@ -2623,7 +2537,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#improved_4" class="md-nav__link">
+  <a href="#improved_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Improved
@@ -2695,17 +2609,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2760,28 +2663,6 @@
     <span class="md-ellipsis">
       
         New
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fixes_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#tests_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tests
       
     </span>
   </a>
@@ -2885,21 +2766,12 @@
 <ul>
 <li><code>ARStreetscapeDemo</code> and <code>ARCloudAnchorDemo</code> now read <code>com.google.android.ar.API_KEY</code> from the manifest at runtime (via <code>PackageManager.GET_META_DATA</code>) and surface a precise "ARCore Cloud API key not configured — see STREETSCAPE_SETUP.md" banner instead of letting the user wait on "Looking for streetscape geometry…" forever or seeing a cryptic <code>ERROR_NOT_AUTHORIZED</code> after a tap.</li>
 </ul>
-<h3 id="internal">Internal<a class="headerlink" href="#internal" title="Permanent link">&para;</a></h3>
-<ul>
-<li>8 Dependabot ip-address moderate alerts cleared via <code>npm audit fix</code> across 8 lockfiles (commit <code>a155966b</code>).</li>
-<li>iOS bundle 362 → 363, <code>MARKETING_VERSION</code> 4.0.6 → 4.0.7.</li>
-</ul>
 <h3 id="whats-still-in-flight-from-v406-unchanged">What's still in flight from v4.0.6 (unchanged)<a class="headerlink" href="#whats-still-in-flight-from-v406-unchanged" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Apple TestFlight processing v4.0.6 build 362 (auto-submit pending Apple review).</li>
-<li>Play Store production track for v4.0.6 (Google review pending).</li>
 </ul>
 <h2 id="v406-streetscape-geometry-geospatial-enabled-in-production-2026-05-06">v4.0.6 — Streetscape Geometry / Geospatial enabled in production (2026-05-06)<a class="headerlink" href="#v406-streetscape-geometry-geospatial-enabled-in-production-2026-05-06" title="Permanent link">&para;</a></h2>
-<h3 id="internal_1">Internal<a class="headerlink" href="#internal_1" title="Permanent link">&para;</a></h3>
-<ul>
-<li>iOS <code>MARKETING_VERSION</code> 4.0.5 → 4.0.6, <code>CURRENT_PROJECT_VERSION</code> 361 → 362 (TestFlight cumulative bundle counter).</li>
-</ul>
+<p><strong>Status:</strong> stable.</p>
 <h2 id="v405-hotfix-android-demo-compile-ios-bundle-bump-2026-05-06">v4.0.5 — hotfix: android-demo compile + iOS bundle bump (2026-05-06)<a class="headerlink" href="#v405-hotfix-android-demo-compile-ios-bundle-bump-2026-05-06" title="Permanent link">&para;</a></h2>
 <p><strong>Status:</strong> stable.</p>
 <h2 id="v404-pixel-9-review-fixes-library-hardening-2026-05-06">v4.0.4 — Pixel 9 review fixes + library hardening (2026-05-06)<a class="headerlink" href="#v404-pixel-9-review-fixes-library-hardening-2026-05-06" title="Permanent link">&para;</a></h2>
@@ -2929,12 +2801,6 @@
 <li><code>Engine.kt</code> <code>safeDestroy*</code> helpers retain <code>runCatching</code> wrapping (the rebase-rescue PR initially stripped it; restored to avoid ABI break for v4.0.x consumers — see commit message <code>fd1d820e</code>).</li>
 <li><code>ImageNode.destroy</code> deliberate <code>Texture</code> retention now documented in a public KDoc with the recommended <code>bitmap = newBitmap</code> recycling pattern.</li>
 </ul>
-<h3 id="internal_2">Internal<a class="headerlink" href="#internal_2" title="Permanent link">&para;</a></h3>
-<ul>
-<li>14 new JVM tests (<code>CameraGestureMathTest</code>).</li>
-<li>Roborazzi screenshot tests stay <code>@Ignore</code>'d (DemoListScreen renderer change tracked separately).</li>
-<li>gradle test deps bumped: robolectric 4.14.1 → 4.16.1, roborazzi 1.43.0 → 1.60.0; new androidxTestExtJunit + androidxTestUiAutomator for instrumented coverage.</li>
-</ul>
 <h3 id="follow-up-issues-filed-during-the-rebase-rescue">Follow-up issues filed during the rebase rescue<a class="headerlink" href="#follow-up-issues-filed-during-the-rebase-rescue" title="Permanent link">&para;</a></h3>
 <ul>
 <li>: cache <code>SurfaceOrientation</code> in <code>AugmentedFaceNode.computeTangents</code> (~30 Hz JNI alloc on hot path).</li>
@@ -2948,19 +2814,9 @@
 <ul>
 <li>iOS Universal Links: <code>SceneViewDemo.entitlements</code> now declares <code>applinks:sceneview.github.io</code> (Associated Domains capability).</li>
 </ul>
-<h3 id="improved_1">Improved<a class="headerlink" href="#improved_1" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Push to <code>main</code> → AAB uploaded to the Play Store internal track only (snapshot for dogfooding) (12f3a5ab).</li>
-<li>Tag <code>v[0-9]+.[0-9]+.[0-9]+</code> (this release) → AAB uploaded to internal + production in parallel (canary pattern).</li>
-<li>A real release no longer requires a manual Play Console step — once green CI on the tag, the production review is auto-submitted.</li>
-</ul>
 <h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>AboutTab</code> was hard-coding <code>"v4.0.0-rc.1"</code>; now reads <code>BuildConfig.VERSION_NAME</code> so the published build always shows the truthful version (f516387f).</li>
-</ul>
-<h3 id="internal_3">Internal<a class="headerlink" href="#internal_3" title="Permanent link">&para;</a></h3>
-<ul>
-<li>11 commits in this release, all on <code>main</code>.</li>
 </ul>
 <h2 id="v402-crash-hardening-reactive-viewnode-props-2026-05-06">v4.0.2 — Crash hardening &amp; reactive ViewNode props (2026-05-06)<a class="headerlink" href="#v402-crash-hardening-reactive-viewnode-props-2026-05-06" title="Permanent link">&para;</a></h2>
 <h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
@@ -2981,14 +2837,10 @@
 <ul>
 <li>0 open Dependabot alerts at the time of this entry.</li>
 </ul>
-<h3 id="improved_2">Improved<a class="headerlink" href="#improved_2" title="Permanent link">&para;</a></h3>
+<h3 id="improved_1">Improved<a class="headerlink" href="#improved_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>roborazzi</code> 1.43.0 → 1.60.0.</li>
 <li><code>dev.romainguy:kotlin-math</code> reference in <code>llms.txt</code> synced to 1.8.0 across all 4 copies (root, website, well-known, bundled MCP) — AI consumers no longer suggest the outdated 1.6.0 dependency ( follow-up, ).</li>
-</ul>
-<h3 id="internal_4">Internal<a class="headerlink" href="#internal_4" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Render tests on SwiftShader CI remain <code>@Ignore</code>'d — <code>Filament.capturePixels</code> still crashes the emulator.</li>
 </ul>
 <h2 id="v401-swift-geometry-primitives-filament-1710-hub-mcp-v030">v4.0.1 — Swift Geometry Primitives, Filament 1.71.0, Hub MCP v0.3.0<a class="headerlink" href="#v401-swift-geometry-primitives-filament-1710-hub-mcp-v030" title="Permanent link">&para;</a></h2>
 <h3 id="new_3">New<a class="headerlink" href="#new_3" title="Permanent link">&para;</a></h3>
@@ -2996,17 +2848,13 @@
 <li><code>torus</code> and <code>capsule</code> added to <code>SceneViewSwift</code> geometry API, matching the Android/KMP surface.</li>
 <li><code>ConeNode</code>, <code>TorusNode</code>, <code>CapsuleNode</code> documented in docs/nodes.md.</li>
 </ul>
-<h3 id="fixed_8">Fixed<a class="headerlink" href="#fixed_8" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Recompiled 6 <code>.filamat</code> materials for Filament 1.71.0 (closes ).</li>
-</ul>
-<h3 id="improved_3">Improved<a class="headerlink" href="#improved_3" title="Permanent link">&para;</a></h3>
+<h3 id="improved_2">Improved<a class="headerlink" href="#improved_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>78 tools across 11 bridge-API MCPs (up from 52).</li>
 <li><code>gaming-3d-mcp</code> and <code>interior-design-3d-mcp</code> <code>files[]</code> glob fix — tarball no longer ships incomplete.</li>
 <li>FREE_TOOLS count corrected (14 → 23).</li>
 </ul>
-<h3 id="improved_4">Improved<a class="headerlink" href="#improved_4" title="Permanent link">&para;</a></h3>
+<h3 id="improved_3">Improved<a class="headerlink" href="#improved_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Layout and <code>scaleToUnits</code> tuned across all 24 Android demo scenes for better camera framing.</li>
 <li>PhysicsDemo layout refined for Pixel 9 QA.</li>
@@ -3034,15 +2882,7 @@
 <h3 id="fixes">Fixes<a class="headerlink" href="#fixes" title="Permanent link">&para;</a></h3>
 <ul>
 <li>NodeAnimator: <code>NodeAnimator</code> now writes animated values back to the target <code>Node</code>'s transform fields on every frame, fixing silent no-op animations that computed but discarded results.</li>
-<li>Render tests: Fixed intermittent SwiftShader JVM crashes in CI by sharing a single <code>Engine</code> instance per test class.</li>
 <li>AR camera exposure: Added <code>cameraExposure</code> parameter to <code>ARSceneView</code> composable.</li>
-</ul>
-<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
-<ul>
-<li>16 new JVM tests in <code>arsceneview</code> (Rerun wire format + socket integration).</li>
-<li>12 new Swift tests in <code>SceneViewSwiftTests</code> (cross-platform wire-format parity).</li>
-<li>90+ new unit tests across <code>sceneview</code> and <code>arsceneview</code>.</li>
-<li>168 gateway/hub tests.</li>
 </ul>
 <h3 id="dependencies">Dependencies<a class="headerlink" href="#dependencies" title="Permanent link">&para;</a></h3>
 <ul>
@@ -3055,6 +2895,7 @@
 <li>Android: new <code>io.github.sceneview.ar.rerun.RerunBridge</code> + <code>rememberRerunBridge</code> composable helper.</li>
 <li>iOS: new <code>SceneViewSwift.RerunBridge</code> (<code>@ObservableObject</code> with <code>@Published eventCount</code>), <code>Network.framework</code> <code>NWConnection</code> on a dedicated utility queue.</li>
 <li>Wire format: 5 event types (<code>camera_pose</code>, <code>plane</code>, <code>point_cloud</code>, <code>anchor</code>, <code>hit_result</code>), byte-identical output from Kotlin and Swift (enforced by 24 golden-string tests, 12 per platform).</li>
+<li>Playground: new "AR Debug (Rerun)" example in the <code>ar-spatial</code> category.</li>
 </ul>
 <h3 id="new_8">New<a class="headerlink" href="#new_8" title="Permanent link">&para;</a></h3>
 <ul>
@@ -3066,17 +2907,6 @@
 <h3 id="new_9">New<a class="headerlink" href="#new_9" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added <code>cameraExposure</code> parameter to <code>ARSceneView</code> composable, allowing developers to programmatically control the camera exposure applied to the AR scene.</li>
-</ul>
-<h3 id="fixes_1">Fixes<a class="headerlink" href="#fixes_1" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Render tests.: Fixed intermittent SwiftShader JVM crashes in CI by sharing a single <code>Engine</code> instance per test class instead of creating and tearing down one per test method.</li>
-</ul>
-<h3 id="tests_1">Tests<a class="headerlink" href="#tests_1" title="Permanent link">&para;</a></h3>
-<ul>
-<li>16 new JVM tests in <code>arsceneview</code> (12 golden-JSON for <code>RerunWireFormat</code>, 4 socket integration for <code>RerunBridge</code> with a mock <code>ServerSocket</code>).</li>
-<li>12 new Swift tests in <code>SceneViewSwiftTests</code> — identical golden strings, enforcing cross-platform wire-format parity at build time.</li>
-<li>90+ new unit tests across <code>sceneview</code> and <code>arsceneview</code> modules.</li>
-<li>Full suite validation:.</li>
 </ul>
 
 
