@@ -4383,6 +4383,12 @@ re-orients itself every frame. It faces the camera only when given a <code>camer
   stays toward world <code>+Y</code>: it yaws and pitches, and never rolls.</li>
 <li><strong>Yaw only</strong>, for an upright sign: report the camera levelled with the node,
   <code>{ cameraNode.worldPosition.copy(y = signHeight) }</code>.</li>
+<li><strong>Parallel to the screen</strong>, for a card off the view axis that must stay a rectangle (facing the
+  eye shows it as a parallelogram, <a href="https://github.com/sceneview/sceneview/issues/4396">#4396</a>):
+  report a point offset from the node the way the camera is offset from what it looks at,
+  <code>{ node.worldPosition + (cameraNode.worldPosition - target) }</code>, with <code>target</code> the camera's
+  orbit or look-at target. Facing the eye suits a label near the view centre that should turn
+  toward the viewer.</li>
 <li><strong>It follows the camera, the node and its parent.</strong> A label on a turntable keeps facing you.</li>
 <li><strong>It follows recomposition.</strong> Swap the provider, or pass <code>null</code> to stop turning: the node stays
   as it was last turned. The node class exposes the same thing as a <code>cameraPositionProvider</code>
