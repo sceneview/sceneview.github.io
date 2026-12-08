@@ -2283,16 +2283,16 @@
 <p>SceneView targets Android (Jetpack Compose), Android TV, the web and Compose Multiplatform desktop. <strong>On iOS</strong>, use Apple's RealityKit (or AR Quick Look to show a <code>.usdz</code> in AR) — SceneView has no maintained iOS SDK. For one codebase across platforms, use SceneView for the web (<code>sceneview-web</code>) or Compose Multiplatform (<code>sceneview-compose</code>, viewer only).</p>
 <hr />
 <h2 id="claude-code">Claude Code<a class="headerlink" href="#claude-code" title="Permanent link">&para;</a></h2>
-<p>Install the SceneView plugin from the marketplace (Android and Web skills plus the MCP server):</p>
+<p>Install the SceneView plugin from the marketplace (the <code>sceneview</code> and <code>sceneview-web</code> skills):</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/plugin marketplace add sceneview/claude-marketplace
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>/plugin install sceneview@sceneview
 </span></code></pre></div>
-<p>The plugin registers the MCP server. If you only need MCP tools without the skills,
-configure the server directly instead:</p>
+<p>The marketplace plugin supplies skills; add the MCP server separately for tools:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>--transport<span class="w"> </span>stdio<span class="w"> </span>sceneview<span class="w"> </span>--<span class="w"> </span>npx<span class="w"> </span>-y<span class="w"> </span>sceneview-mcp
 </span></code></pre></div>
 <hr />
 <h2 id="codex">Codex<a class="headerlink" href="#codex" title="Permanent link">&para;</a></h2>
+<p>The repository also includes a <a href="https://github.com/sceneview/sceneview/blob/main/agents/OPENAI-PLUGIN.md">Codex / ChatGPT plugin</a> with skills and MCP tools. Use the plugin or the manual MCP configuration below to avoid duplicate registrations.</p>
 <p>Add <code>sceneview-mcp</code> to <code>~/.codex/config.toml</code> (shared by the Codex CLI, IDE extension, and app):</p>
 <div class="language-toml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[mcp_servers.sceneview]</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"npx"</span>
@@ -2303,6 +2303,7 @@ configure the server directly instead:</p>
 </span></code></pre></div>
 <hr />
 <h2 id="cursor">Cursor<a class="headerlink" href="#cursor" title="Permanent link">&para;</a></h2>
+<p>The repository includes a <a href="https://github.com/sceneview/sceneview/blob/main/.cursor-plugin/plugin.json">Cursor plugin</a> bundling the <code>sceneview</code> and <code>sceneview-web</code> skills, the Kotlin rule and MCP. For manual setup:</p>
 <ol>
 <li>
 <p><strong>Install the MCP server</strong> — click to open the pre-filled install dialog in Cursor:</p>
@@ -2357,9 +2358,8 @@ when your assistant has no MCP support.</p>
 <p>For example: “Build an Android Compose screen using the current SceneView API that
 loads my GLB, shows loading and failure states, and supports orbit and zoom.”
 Specify the platform, model URL or asset path, and the interaction you need.</p>
-<p>The Claude plugin supplies Android and Web skills and registers the MCP server.
-Skills are instructions, while MCP exposes tools. Use either the plugin or a manual
-MCP setup to avoid duplicate server registrations.</p>
+<p>The Claude marketplace plugin supplies Android and Web skills. Skills are instructions;
+MCP exposes tools and is configured separately with <code>claude mcp add</code> above.</p>
 
 
 
