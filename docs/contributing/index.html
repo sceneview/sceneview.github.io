@@ -3299,11 +3299,8 @@ your checkout:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>codex<span class="w"> </span>plugin<span class="w"> </span>marketplace<span class="w"> </span>add<span class="w"> </span>.
 </span></code></pre></div>
 <p><a href="https://github.com/sceneview/sceneview/blob/main/AGENTS.md">AGENTS.md</a> carries the rules a delegated Codex session must respect — it
-implements, investigates and critiques, but does not own version control. Maintainers
-delegate through <code>.claude/scripts/codex-delegate.sh</code> (<code>ask</code> · <code>review</code> ·
-<code>implement --new-worktree</code>) rather than a raw <code>codex</code> invocation, so a delegation always
-lands in its own worktree with the repository conventions attached. Commits, merges and
-releases stay with the lead session.</p>
+implements, investigates and critiques, but does not own version control: commits,
+merges and releases stay with the maintainers.</p>
 <hr />
 <h2 id="pull-request-guidelines">Pull request guidelines<a class="headerlink" href="#pull-request-guidelines" title="Permanent link">&para;</a></h2>
 <ol>
