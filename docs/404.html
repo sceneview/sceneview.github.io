@@ -56,10 +56,50 @@
   
 
 
-  
-  
-
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-HX1JWGSMTH"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-HX1JWGSMTH",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-HX1JWGSMTH",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  <script src="/assets/analytics.js"></script>
+<script id="__analytics">
+function __md_analytics() {
+  var property = "G-HX1JWGSMTH";
+  function emit() {
+    if (typeof window.gtag === "function") {
+      window.gtag.apply(window, arguments);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    if (document.forms.search && document.forms.search.query) {
+      document.forms.search.query.addEventListener("blur", function () {
+        if (this.value) emit("event", "search", { search_term: this.value });
+      });
+    }
+    if (typeof document$ !== "undefined" && document$.subscribe) {
+      document$.subscribe(function () {
+        var feedback = document.forms.feedback;
+        if (typeof feedback === "undefined") return;
+        for (var btn of feedback.querySelectorAll("[type=submit]")) {
+          btn.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            var page = document.location.pathname;
+            var data = this.getAttribute("data-md-value");
+            emit("event", "feedback", { page: page, data: data });
+            feedback.firstElementChild.disabled = true;
+            var note = feedback.querySelector(".md-feedback__note [data-md-value='" + data + "']");
+            if (note) note.hidden = false;
+          });
+        }
+        feedback.hidden = false;
+      });
+    }
+    if (typeof location$ !== "undefined" && location$.subscribe) {
+      location$.subscribe(function (loc) {
+        emit("config", property, {
+          page_path: loc.pathname,
+          page_location: (loc.origin || window.location.origin) + loc.pathname
+        });
+      });
+    }
+  });
+}
+</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
