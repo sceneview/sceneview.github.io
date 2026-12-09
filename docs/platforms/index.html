@@ -2405,7 +2405,7 @@ until it does. See <a href="../compose-multiplatform/">Compose Multiplatform</a>
 <h2 id="web">Web<a class="headerlink" href="#web" title="Permanent link">&para;</a></h2>
 <p>SceneView Web uses <strong>Filament.js</strong> -- the same Filament rendering engine as Android, compiled to WebAssembly for browsers (WebGL2).</p>
 <ul>
-<li><strong>Rendering</strong>: Same PBR quality as Android</li>
+<li><strong>Rendering</strong>: Filament PBR; the web runtime pins an older Filament.js release than Android, so results can differ</li>
 <li><strong>WebXR</strong>: not in the published <code>sceneview-web</code> npm package yet. The web demo offers experimental Enter AR / Enter VR controls on supported browsers and devices; embedded orbit viewers do not expose session controls.</li>
 <li><strong>Format</strong>: glTF 2.0 / GLB (same as Android)</li>
 <li><strong>Install</strong>: two script tags, Filament.js then the <code>sceneview-web</code> browser bundle (both on jsDelivr)</li>

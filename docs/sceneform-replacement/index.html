@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Google archived Sceneform in 2021. SceneView is its maintained, Compose-native successor on ARCore and Filament: the Gradle dependency, a minimal tap-to-place AR screen, and the Sceneform to SceneView class mapping.">
+        <meta name="description" content="Google archived Sceneform in 2020. SceneView is its maintained, Compose-native successor on ARCore and Filament: the Gradle dependency, a minimal tap-to-place AR screen, and the Sceneform to SceneView class mapping.">
       
       
       
@@ -114,12 +114,12 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Google archived Sceneform in 2021. SceneView is its maintained, Compose-native successor on ARCore and Filament: the Gradle dependency, a minimal tap-to-place AR screen, and the Sceneform to SceneView class mapping.", "headline": "Sceneform replacement \u2014 move from Sceneform to SceneView", "inLanguage": "en", "url": "https://sceneview.dev/docs/sceneform-replacement/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Google archived Sceneform in 2020. SceneView is its maintained, Compose-native successor on ARCore and Filament: the Gradle dependency, a minimal tap-to-place AR screen, and the Sceneform to SceneView class mapping.", "headline": "Sceneform replacement \u2014 move from Sceneform to SceneView", "inLanguage": "en", "url": "https://sceneview.dev/docs/sceneform-replacement/"}]}</script>
 
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Sceneform replacement — move from Sceneform to SceneView - SceneView" />
-<meta property="og:description" content="Google archived Sceneform in 2021. SceneView is its maintained, Compose-native successor on ARCore and Filament: the Gradle dependency, a minimal tap-to-place AR screen, and the Sceneform to SceneView class mapping." />
+<meta property="og:description" content="Google archived Sceneform in 2020. SceneView is its maintained, Compose-native successor on ARCore and Filament: the Gradle dependency, a minimal tap-to-place AR screen, and the Sceneform to SceneView class mapping." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/sceneform-replacement.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -127,7 +127,7 @@ function __md_analytics() {
 <meta property="og:url" content="https://sceneview.dev/docs/sceneform-replacement/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="Sceneform replacement — move from Sceneform to SceneView - SceneView" />
-<meta property="twitter:description" content="Google archived Sceneform in 2021. SceneView is its maintained, Compose-native successor on ARCore and Filament: the Gradle dependency, a minimal tap-to-place AR screen, and the Sceneform to SceneView class mapping." />
+<meta property="twitter:description" content="Google archived Sceneform in 2020. SceneView is its maintained, Compose-native successor on ARCore and Filament: the Gradle dependency, a minimal tap-to-place AR screen, and the Sceneform to SceneView class mapping." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/sceneform-replacement.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/sceneform-replacement.md">
 </head>
@@ -2344,15 +2344,15 @@ function __md_analytics() {
 
 
 <h1 id="sceneform-replacement-sceneview">Sceneform replacement: SceneView<a class="headerlink" href="#sceneform-replacement-sceneview" title="Permanent link">&para;</a></h1>
-<p><strong>Google archived Sceneform in 2021 and ships no replacement renderer for ARCore.</strong> SceneView is
+<p><strong>Google archived Sceneform in 2020 and ships no replacement renderer for ARCore.</strong> SceneView is
 the maintained successor: it started as the community continuation of Sceneform, was rewritten
 as a Compose-native library, and keeps the same job (ARCore for tracking, a real-time renderer
 for the model), with Google
 <a href="https://github.com/google/filament">Filament</a> as the renderer and Jetpack Compose as the API.
 Models are standard glTF (<code>.glb</code> / <code>.gltf</code>) instead of <code>.sfb</code>.</p>
 <p>SceneView is open source (Apache 2.0) and ships in apps on Google Play such as the
-Volkswagen, Audi, Porsche and CUPRA apps, Philips Hue, Medal and IKEA. Lenskart ships
-<a href="https://github.com/sceneview/sceneform-android">Sceneform Maintained</a>, SceneView's predecessor.</p>
+Volkswagen, Audi, Porsche and CUPRA apps, Philips Hue, Medal and IKEA.
+<a href="https://github.com/sceneview/sceneform-android">Sceneform Maintained</a> is SceneView's predecessor.</p>
 <h2 id="dependency">Dependency<a class="headerlink" href="#dependency" title="Permanent link">&para;</a></h2>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">// app/build.gradle.kts</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>

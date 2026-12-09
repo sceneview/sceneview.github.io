@@ -1403,10 +1403,10 @@ function __md_analytics() {
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#e-commerce-product-viewer-in-10-lines" class="md-nav__link">
+  <a href="#e-commerce-a-product-viewer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        E-commerce: product viewer in 10 lines
+        E-commerce: a product viewer
       
     </span>
   </a>
@@ -1463,10 +1463,10 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-numbers" class="md-nav__link">
+  <a href="#at-a-glance" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The numbers
+        At a glance
       
     </span>
   </a>
@@ -2514,10 +2514,10 @@ function __md_analytics() {
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#e-commerce-product-viewer-in-10-lines" class="md-nav__link">
+  <a href="#e-commerce-a-product-viewer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        E-commerce: product viewer in 10 lines
+        E-commerce: a product viewer
       
     </span>
   </a>
@@ -2574,10 +2574,10 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-numbers" class="md-nav__link">
+  <a href="#at-a-glance" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The numbers
+        At a glance
       
     </span>
   </a>
@@ -2655,8 +2655,8 @@ are maintained; Android XR is an opt-in preview (hand and face tracking), outsid
 visionOS), Flutter and React Native are end of life at 4.68.0, with no new releases.</p>
 <h3 id="ai-assisted-development">AI-assisted development<a class="headerlink" href="#ai-assisted-development" title="Permanent link">&para;</a></h3>
 <p>SceneView ships with an MCP server (<code>sceneview-mcp</code>) and a machine-readable <code>llms.txt</code> API
-reference. An assistant connected to the server can read the current API instead of
-guessing it from older versions.</p>
+reference. Assistants that use them work from the current API, and the server's
+<code>validate_code</code> tool flags outdated patterns before you run the code.</p>
 <hr />
 <h2 id="composable-node-types">Composable node types<a class="headerlink" href="#composable-node-types" title="Permanent link">&para;</a></h2>
 <table class="stacked-table">
@@ -2711,14 +2711,13 @@ guessing it from older versions.</p>
 </table>
 <hr />
 <h2 id="production-rendering-google-filament">Production rendering — Google Filament<a class="headerlink" href="#production-rendering-google-filament" title="Permanent link">&para;</a></h2>
-<p>Built on <a href="https://github.com/google/filament">Filament</a>, the same physically-based
-rendering engine used inside Google Search and Google Play Store.</p>
+<p>Built on <a href="https://github.com/google/filament">Filament</a>, Google's open-source
+physically-based rendering engine.</p>
 <ul>
 <li>Physically-based rendering (PBR) with metallic/roughness workflow</li>
 <li>HDR environment lighting (IBL) from <code>.hdr</code> and <code>.ktx</code> files</li>
 <li>Dynamic shadows, reflections, ambient occlusion</li>
 <li>Post-processing: bloom, depth-of-field, SSAO, fog</li>
-<li>60fps on mid-range devices</li>
 </ul>
 <hr />
 <h2 id="full-arcore-integration">Full ARCore integration<a class="headerlink" href="#full-arcore-integration" title="Permanent link">&para;</a></h2>
@@ -2757,7 +2756,7 @@ rendering engine used inside Google Search and Google Play Store.</p>
 </ul>
 <hr />
 <h2 id="real-world-use-cases">Real-world use cases<a class="headerlink" href="#real-world-use-cases" title="Permanent link">&para;</a></h2>
-<h3 id="e-commerce-product-viewer-in-10-lines">E-commerce: product viewer in 10 lines<a class="headerlink" href="#e-commerce-product-viewer-in-10-lines" title="Permanent link">&para;</a></h3>
+<h3 id="e-commerce-a-product-viewer">E-commerce: a product viewer<a class="headerlink" href="#e-commerce-a-product-viewer" title="Permanent link">&para;</a></h3>
 <p>Replace a static <code>Image()</code> with a <code>SceneView {}</code> on your product detail page:</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEngine</span><span class="p">()</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
@@ -2785,7 +2784,7 @@ the visualization reacts instantly.</p>
 <p><code>AugmentedFaceNode</code> for face filters and effects. Apply materials to the face mesh,
 attach 3D objects to landmarks. Front-camera AR.</p>
 <hr />
-<h2 id="the-numbers">The numbers<a class="headerlink" href="#the-numbers" title="Permanent link">&para;</a></h2>
+<h2 id="at-a-glance">At a glance<a class="headerlink" href="#at-a-glance" title="Permanent link">&para;</a></h2>
 <table class="stacked-table">
 <thead>
 <tr>
@@ -2795,16 +2794,12 @@ attach 3D objects to landmarks. Front-camera AR.</p>
 </thead>
 <tbody>
 <tr>
-<td data-label="Metric"><strong>Node types</strong></td>
-<td data-label="Value">Composable scene nodes</td>
-</tr>
-<tr>
 <td data-label="Metric"><strong>Rendering</strong></td>
-<td data-label="Value">Google Filament — PBR, 60fps mobile</td>
+<td data-label="Value">Google Filament — PBR</td>
 </tr>
 <tr>
 <td data-label="Metric"><strong>AR backend</strong></td>
-<td data-label="Value">ARCore — latest features</td>
+<td data-label="Value">ARCore</td>
 </tr>
 <tr>
 <td data-label="Metric"><strong>Platforms</strong></td>
@@ -2820,11 +2815,7 @@ attach 3D objects to landmarks. Front-camera AR.</p>
 </tr>
 <tr>
 <td data-label="Metric"><strong>AR placement</strong></td>
-<td data-label="Value">~15 lines of Kotlin</td>
-</tr>
-<tr>
-<td data-label="Metric"><strong>APK size impact</strong></td>
-<td data-label="Value">~5 MB</td>
+<td data-label="Value">About 20 lines of Kotlin (above)</td>
 </tr>
 <tr>
 <td data-label="Metric"><strong>License</strong></td>

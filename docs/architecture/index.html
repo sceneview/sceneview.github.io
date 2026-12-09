@@ -2597,8 +2597,9 @@ from your Kotlin code all the way down to the GPU.</p>
 <code>sceneview-core</code> via Kotlin Multiplatform.</p>
 <hr />
 <h2 id="the-layer-cake">The layer cake<a class="headerlink" href="#the-layer-cake" title="Permanent link">&para;</a></h2>
-<p>SceneView is a stack of five layers.  Each layer only talks to the one directly below it,
-keeping responsibilities clean and dependencies one-directional.</p>
+<p>SceneView is organised in layers: your app, the SceneView composables, the <code>SceneNodeManager</code>
+bridge and the Filament renderer, with ARCore alongside Filament for AR and <code>sceneview-core</code>
+underneath for shared math, collision and geometry.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Jetpack Compose UI
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  SceneView / ARSceneView
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    SceneScope: composable nodes
@@ -2633,7 +2634,11 @@ keeping responsibilities clean and dependencies one-directional.</p>
 </tr>
 <tr>
 <td data-label="Layer"><strong>ARCore</strong></td>
-<td data-label="Role">Google's AR SDK. Provides camera pose, plane detection, anchors, image tracking, and light estimation. Only linked by the <code>arsceneview</code> module.</td>
+<td data-label="Role">Google's AR SDK. Provides camera pose, plane detection, anchors, image tracking, and light estimation. Only linked by the <code>arsceneview</code> module, which uses it alongside Filament.</td>
+</tr>
+<tr>
+<td data-label="Layer"><strong>sceneview-core</strong></td>
+<td data-label="Role">Kotlin Multiplatform module with the shared math, collision and geometry.</td>
 </tr>
 </tbody>
 </table>
@@ -2725,22 +2730,26 @@ coroutine will cause a native crash (SIGABRT).</p>
 </ul>
 <p><strong><code>rememberModelInstance</code></strong> demonstrates the correct pattern:</p>
 <ol>
-<li><code>produceState</code> launches on the main thread's coroutine context.</li>
-<li>File bytes are read on <code>Dispatchers.IO</code> via <code>withContext</code>.</li>
-<li>Execution returns to <code>Main</code>, where <code>modelLoader.createModelInstance(buffer)</code> calls
-   Filament's <code>AssetLoader</code> through JNI -- safely on the main thread.</li>
+<li><code>produceState</code> launches on the main thread's coroutine context, keyed on the loader and
+   the file location.</li>
+<li>The suspend <code>modelLoader.loadModelInstance(fileLocation)</code> reads the bytes on
+   <code>Dispatchers.IO</code>, converts other formats off the main thread, and makes the Filament
+   <code>AssetLoader</code> calls back on <code>Main</code>.</li>
+<li>A <code>DisposableEffect</code> destroys the model when the key changes or the composable leaves the
+   composition.</li>
 </ol>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nd">@Composable</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">:</span><span class="w"> </span><span class="n">ModelLoader</span><span class="p">,</span><span class="w"> </span><span class="n">assetFileLocation</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">ModelInstance?</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">produceState</span><span class="o">&lt;</span><span class="n">ModelInstance?</span><span class="o">&gt;</span><span class="p">(</span><span class="n">initialValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="n">assetFileLocation</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">            </span><span class="n">context</span><span class="p">.</span><span class="na">assets</span><span class="p">.</span><span class="na">readBuffer</span><span class="p">(</span><span class="n">assetFileLocation</span><span class="p">)</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="nd">@produceState</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">        </span><span class="c1">// Back on Main -- safe for Filament JNI</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">        </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">.</span><span class="na">createModelInstance</span><span class="p">(</span><span class="n">buffer</span><span class="p">)</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="p">}.</span><span class="na">value</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="p">}</span>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">// Simplified from SceneView.kt: the real overloads also take a ModelUnit and a resource resolver</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nd">@Composable</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">:</span><span class="w"> </span><span class="n">ModelLoader</span><span class="p">,</span><span class="w"> </span><span class="n">fileLocation</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">ModelInstance?</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">produceState</span><span class="o">&lt;</span><span class="n">ModelInstance?</span><span class="o">&gt;</span><span class="p">(</span><span class="n">initialValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="n">fileLocation</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">        </span><span class="c1">// Bytes on IO, conversion off Main, Filament JNI back on Main</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">        </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">.</span><span class="na">loadModelInstance</span><span class="p">(</span><span class="n">fileLocation</span><span class="p">)</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="p">}.</span><span class="na">value</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="n">DisposableEffect</span><span class="p">(</span><span class="n">instance</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">        </span><span class="n">onDispose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">instance</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">.</span><span class="na">destroyModel</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">model</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">instance</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="p">}</span>
 </span></code></pre></div>
 <p><strong>The render loop</strong> runs on <code>Main</code> via Compose's <code>withFrameNanos</code>, which is backed by
 <code>Choreographer</code> frame callbacks. Under the default <code>FrameRatePolicy.OnDemand</code> it has two halves —

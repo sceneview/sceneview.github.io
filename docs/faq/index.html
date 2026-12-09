@@ -2906,9 +2906,9 @@ function __md_analytics() {
 <h3 id="is-it-free">Is it free?<a class="headerlink" href="#is-it-free" title="Permanent link">&para;</a></h3>
 <p>Yes. SceneView is open source under the <a href="https://github.com/sceneview/sceneview/blob/main/LICENSE">Apache 2.0 license</a>. Free for personal and commercial use.</p>
 <h3 id="whats-the-relationship-to-sceneform">What's the relationship to Sceneform?<a class="headerlink" href="#whats-the-relationship-to-sceneform" title="Permanent link">&para;</a></h3>
-<p>Google created Sceneform and archived it in 2021. SceneView started as a community continuation, then was completely rewritten in v3.0 as a Compose-native library. It's not a fork — it's a new codebase.</p>
+<p>Google created Sceneform and archived it in 2020. SceneView started as a community continuation, then was completely rewritten in v3.0 as a Compose-native library. It's not a fork — it's a new codebase.</p>
 <h3 id="what-android-versions-are-supported">What Android versions are supported?<a class="headerlink" href="#what-android-versions-are-supported" title="Permanent link">&para;</a></h3>
-<p><strong>Min SDK 24</strong> (Android 7.0). This covers 99%+ of active devices.</p>
+<p><strong>Min SDK 24</strong> (Android 7.0).</p>
 <hr />
 <h2 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
 <h3 id="do-i-need-to-install-the-ndk">Do I need to install the NDK?<a class="headerlink" href="#do-i-need-to-install-the-ndk" title="Permanent link">&para;</a></h3>
@@ -3030,9 +3030,9 @@ the end of every drag and pinch, and returning <code>true</code> there swallows 
 <hr />
 <h2 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h2>
 <h3 id="what-fps-should-i-expect">What FPS should I expect?<a class="headerlink" href="#what-fps-should-i-expect" title="Permanent link">&para;</a></h3>
-<p>60fps on mid-range devices (2020+) with typical scenes (1-3 models, 1 light, HDR environment). Complex scenes with many models or post-processing effects may need optimization.</p>
+<p>Frame rate depends on the device, the models and the effects you enable. Profile on your target devices; see the <a href="../performance/">Performance guide</a>.</p>
 <h3 id="how-much-does-sceneview-add-to-apk-size">How much does SceneView add to APK size?<a class="headerlink" href="#how-much-does-sceneview-add-to-apk-size" title="Permanent link">&para;</a></h3>
-<p>Approximately <strong>5 MB</strong> (native Filament libraries + Kotlin code). ARSceneView adds ARCore (~1 MB extra, shared with Play Services).</p>
+<p>The size depends on the ABIs you ship; measure it with Android Studio's APK Analyzer. AR features also need the Google Play Services for AR app on the device.</p>
 <h3 id="can-i-share-the-engine-across-screens">Can I share the Engine across screens?<a class="headerlink" href="#can-i-share-the-engine-across-screens" title="Permanent link">&para;</a></h3>
 <p><code>rememberEngine()</code> already shares a single process-wide Filament <code>Engine</code> by default across all <code>SceneView</code> / <code>ARSceneView</code> screens and keeps it alive across transitions. You only need to hoist <code>engine</code> (e.g., via <code>CompositionLocal</code>) if you also want to share loaders/resources explicitly or use a custom engine factory.</p>
 <hr />

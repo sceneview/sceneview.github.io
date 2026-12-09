@@ -685,15 +685,15 @@ function __md_analytics() {
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#3mf-the-format-ai-print-flows-emit" class="md-nav__link">
+  <a href="#3mf-3d-print-packages" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3MF — the format AI print flows emit
+        3MF — 3D-print packages
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3MF — the format AI print flows emit">
+    <nav class="md-nav" aria-label="3MF — 3D-print packages">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2248,15 +2248,15 @@ function __md_analytics() {
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#3mf-the-format-ai-print-flows-emit" class="md-nav__link">
+  <a href="#3mf-3d-print-packages" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3MF — the format AI print flows emit
+        3MF — 3D-print packages
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3MF — the format AI print flows emit">
+    <nav class="md-nav" aria-label="3MF — 3D-print packages">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2412,12 +2412,11 @@ the bytes, not from the file name</strong> — a file shared into your app with 
 extension second, and <code>MeshAsset.load(contentsOf:)</code> opens the STL / OBJ / PLY / 3MF files.</p>
 <hr />
 <p>Apple, Flutter and React Native support describes their final release: these platforms are <a href="../end-of-life/">end of life</a>.</p>
-<h2 id="3mf-the-format-ai-print-flows-emit">3MF — the format AI print flows emit<a class="headerlink" href="#3mf-the-format-ai-print-flows-emit" title="Permanent link">&para;</a></h2>
-<p>Ask ChatGPT for a 3D print from a drawing and it hands back a <code>.3mf</code>: an OPC/ZIP package
+<h2 id="3mf-3d-print-packages">3MF — 3D-print packages<a class="headerlink" href="#3mf-3d-print-packages" title="Permanent link">&para;</a></h2>
+<p>3MF is a 3D-printing package format that slicers save and open: an OPC/ZIP package
 whose <code>3D/3dmodel.model</code> part is XML, with <code>&lt;vertices&gt;</code>, <code>&lt;triangles&gt;</code>, <code>&lt;components&gt;</code> and a
-<code>&lt;build&gt;</code> plate, in millimetres and Z-up. It is what every slicer and every image-to-print
-flow produces — and until SceneView read it, no Android app opened one in 3D, let alone in
-AR.</p>
+<code>&lt;build&gt;</code> plate, in millimetres and Z-up. SceneView opens it on Android in 3D and in AR,
+with no conversion step on your side.</p>
 <h3 id="there-is-no-new-api">There is no new API<a class="headerlink" href="#there-is-no-new-api" title="Permanent link">&para;</a></h3>
 <p><code>ModelLoader</code> sniffs the payload by its ZIP magic and converts it to GLB before the bytes
 reach Filament, so every entry point you already use accepts a 3MF:</p>

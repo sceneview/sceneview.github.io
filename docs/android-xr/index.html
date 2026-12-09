@@ -1087,10 +1087,10 @@ function __md_analytics() {
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#approach-1-sceneview-inside-spatialpanel-recommended" class="md-nav__link">
+  <a href="#approach-1-sceneview-inside-spatialpanel-experimental-not-validated" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Approach 1: SceneView inside SpatialPanel (recommended)
+        Approach 1: SceneView inside SpatialPanel (experimental, not validated)
       
     </span>
   </a>
@@ -2393,10 +2393,10 @@ function __md_analytics() {
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#approach-1-sceneview-inside-spatialpanel-recommended" class="md-nav__link">
+  <a href="#approach-1-sceneview-inside-spatialpanel-experimental-not-validated" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Approach 1: SceneView inside SpatialPanel (recommended)
+        Approach 1: SceneView inside SpatialPanel (experimental, not validated)
       
     </span>
   </a>
@@ -2584,10 +2584,12 @@ function __md_analytics() {
 <code>androidx.xr.arcore:arcore:1.1.0-alpha02</code> as a <code>compileOnly</code> dependency: add it to your app to use them.
 Unit tests cover the runtime check and skeleton/mesh math, and the Android demo includes an
 Android XR preview screen (hand and face modes with static reference geometry on phones). The spatial panel
-integration below is a strategy, not a shipped API. Jetpack XR itself is not stable yet.</p>
+integration below is a strategy, not a shipped API, and has not been validated on the XR emulator or a
+headset yet. Jetpack SceneCore, ARCore for Jetpack XR and XR Runtime have stable releases, and Compose
+for XR has a release candidate; the SceneCore, Compose for XR and XR Runtime betas pinned below predate them.</p>
 </div>
 <h2 id="what-is-android-xr">What is Android XR?<a class="headerlink" href="#what-is-android-xr" title="Permanent link">&para;</a></h2>
-<p>Android XR is Google's platform for XR headsets (like Samsung Project Moohan) and AI glasses.
+<p>Android XR is Google's platform for XR headsets (like Samsung Galaxy XR) and AI glasses.
 It extends the Android platform with spatial capabilities: 3D scene graphs, passthrough AR,
 spatial audio, hand tracking, and immersive environments.</p>
 <p>The developer toolkit is the <strong>Jetpack XR SDK</strong>. SceneView itself only uses ARCore for XR; the other
@@ -2627,13 +2629,14 @@ libraries are for your own XR app:</p>
 <p>SceneView uses <strong>Filament</strong> as its 3D renderer on Android. Android XR uses its own
 scene graph (<strong>SceneCore</strong>) with entity types like <code>GltfModelEntity</code> and <code>PanelEntity</code>.</p>
 <p>The integration strategy is <strong>not</strong> to replace SceneView's renderer, but to embed
-SceneView's <code>SceneView {}</code> composable inside Android XR's spatial layout system. This means:</p>
+SceneView's <code>SceneView {}</code> composable inside Android XR's spatial layout system. The goal is that:</p>
 <ul>
 <li>SceneView renders 3D content via Filament inside a <code>SpatialPanel</code></li>
 <li>Android XR handles spatial positioning, passthrough, and device tracking</li>
 <li>SceneView's existing model loading, animation, and interaction APIs work unchanged</li>
 <li>ARCore for Jetpack XR provides spatial anchors and plane detection</li>
 </ul>
+<p>None of this has been validated yet (see <a href="#roadmap">Roadmap</a>, Phase 1).</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Android XR host (Jetpack XR SDK)
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  SpatialPanel
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    SceneView: experimental Filament viewport preview
@@ -2641,10 +2644,10 @@ SceneView's <code>SceneView {}</code> composable inside Android XR's spatial lay
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  ARCore for Jetpack XR: host-owned tracking session
 </span></code></pre></div>
 <h2 id="integration-strategy">Integration strategy<a class="headerlink" href="#integration-strategy" title="Permanent link">&para;</a></h2>
-<h3 id="approach-1-sceneview-inside-spatialpanel-recommended">Approach 1: SceneView inside SpatialPanel (recommended)<a class="headerlink" href="#approach-1-sceneview-inside-spatialpanel-recommended" title="Permanent link">&para;</a></h3>
-<p>Embed the existing <code>SceneView {}</code> composable inside a <code>SpatialPanel</code>. This gives you full
+<h3 id="approach-1-sceneview-inside-spatialpanel-experimental-not-validated">Approach 1: SceneView inside SpatialPanel (experimental, not validated)<a class="headerlink" href="#approach-1-sceneview-inside-spatialpanel-experimental-not-validated" title="Permanent link">&para;</a></h3>
+<p>Embed the existing <code>SceneView {}</code> composable inside a <code>SpatialPanel</code>. The aim is full
 SceneView capabilities (Filament rendering, model loading, physics, animation) positioned
-in XR space.</p>
+in XR space; this has not been validated on the XR emulator or a headset.</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">// build.gradle.kts</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="c1">// SceneView</span>
@@ -2947,7 +2950,7 @@ creates it for you (read it with <code>LocalSession.current</code>, or check
 </tbody>
 </table>
 <h2 id="what-sceneview-brings-to-android-xr">What SceneView brings to Android XR<a class="headerlink" href="#what-sceneview-brings-to-android-xr" title="Permanent link">&para;</a></h2>
-<p>Using SceneView inside Android XR provides advantages over SceneCore alone:</p>
+<p>What SceneView would add over SceneCore alone, once rendering inside a <code>SpatialPanel</code> is validated:</p>
 <table class="stacked-table">
 <thead>
 <tr>

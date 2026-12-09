@@ -2266,7 +2266,7 @@ does not become a headset renderer by placing it in an XR layout.</p>
 </table>
 <p>The bridge below is an <strong>experimental Filament viewport preview</strong>. It does not
 implement stereoscopic rendering, headset camera alignment or native SceneCore
-entities. Its API was inspected in 4.76.0; it has not been verified on a headset.</p>
+entities. It has not been tested on a headset.</p>
 <h2 id="shared-content-and-mobile-hosts">Shared content and mobile hosts<a class="headerlink" href="#shared-content-and-mobile-hosts" title="Permanent link">&para;</a></h2>
 <p>Use <code>implementation("io.github.sceneview:arsceneview:4.79.0")</code>, which includes
 3D. Follow the <a href="../../quickstart/">Android setup</a> for the toolchain and AR
@@ -2374,14 +2374,13 @@ supports XR or a session is active. Choose the mobile host on phones; enter the
 XR adapter only after the XR host has established a valid session. Keeping
 <code>Hand</code> signatures in the XR module avoids loading optional types in a phone-only
 APK.</p>
-<p>The tree also provides <code>SceneScope.XrHandNode</code> for joint-node geometry, but its
+<p>SceneView also provides <code>SceneScope.XrHandNode</code> for joint-node geometry, but its
 root is not automatically a palm anchor. Its wrapper updates on recomposition;
 the host must drive those updates. The explicit position adapter above avoids
 assuming that nesting a model under the hand root attaches it to the palm.</p>
-<p>Sources: <a href="https://github.com/sceneview/sceneview/blob/v4.76.0/arsceneview/src/main/java/io/github/sceneview/ar/xr/XrFeatures.kt">XrFeatures.kt</a>,
-<a href="https://github.com/sceneview/sceneview/blob/v4.76.0/arsceneview/src/main/java/io/github/sceneview/ar/xr/XrHandNode.kt">XrHandNode.kt</a>
-and <a href="https://github.com/sceneview/sceneview/blob/v4.76.0/arsceneview/src/main/java/io/github/sceneview/ar/xr/XrHandSkeleton.kt">XrHandSkeleton.kt</a>.
-All snippets were verified by source inspection at 4.76.0; none were compiled or run on a device.</p>
+<p>Sources: <a href="https://github.com/sceneview/sceneview/blob/main/arsceneview/src/main/java/io/github/sceneview/ar/xr/XrFeatures.kt">XrFeatures.kt</a>,
+<a href="https://github.com/sceneview/sceneview/blob/main/arsceneview/src/main/java/io/github/sceneview/ar/xr/XrHandNode.kt">XrHandNode.kt</a>
+and <a href="https://github.com/sceneview/sceneview/blob/main/arsceneview/src/main/java/io/github/sceneview/ar/xr/XrHandSkeleton.kt">XrHandSkeleton.kt</a>.</p>
 
 
 

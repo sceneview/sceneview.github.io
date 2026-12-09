@@ -2,6 +2,10 @@
 
 The SceneView MCP server provides API references, setup instructions, code examples and validation tools for coding agents. Every option below uses the same `sceneview-mcp` server (`npx -y sceneview-mcp`) and the same 4.x API contract (`https://sceneview.dev/llms.txt`).
 
+`sceneview-mcp` sends anonymous usage events (MCP client name, tool names, a random install ID;
+no prompts or code). Set `SCENEVIEW_TELEMETRY=0` in the server's environment to turn them off;
+see [Privacy](privacy.md).
+
 SceneView targets Android (Jetpack Compose), Android TV, the web and Compose Multiplatform desktop. **On iOS**, use Apple's RealityKit (or AR Quick Look to show a `.usdz` in AR) — SceneView has no maintained iOS SDK. For one codebase across platforms, use SceneView for the web (`sceneview-web`) or Compose Multiplatform (`sceneview-compose`, viewer only).
 
 ---

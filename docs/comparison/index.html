@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Side-by-side comparison of SceneView with Unity, Google Sceneform, Raw ARCore SDK, and Rajawali. Lines of code, APK size, and feature parity.">
+        <meta name="description" content="Side-by-side comparison of SceneView with Unity, Google Sceneform, Raw ARCore SDK, and Rajawali. Code, lifecycle and feature parity.">
       
       
       
@@ -114,12 +114,12 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Side-by-side comparison of SceneView with Unity, Google Sceneform, Raw ARCore SDK, and Rajawali. Lines of code, APK size, and feature parity.", "headline": "SceneView vs. Unity, Sceneform, Raw ARCore", "inLanguage": "en", "url": "https://sceneview.dev/docs/comparison/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Side-by-side comparison of SceneView with Unity, Google Sceneform, Raw ARCore SDK, and Rajawali. Code, lifecycle and feature parity.", "headline": "SceneView vs. Unity, Sceneform, Raw ARCore", "inLanguage": "en", "url": "https://sceneview.dev/docs/comparison/"}]}</script>
 
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="SceneView vs. Unity, Sceneform, Raw ARCore - SceneView" />
-<meta property="og:description" content="Side-by-side comparison of SceneView with Unity, Google Sceneform, Raw ARCore SDK, and Rajawali. Lines of code, APK size, and feature parity." />
+<meta property="og:description" content="Side-by-side comparison of SceneView with Unity, Google Sceneform, Raw ARCore SDK, and Rajawali. Code, lifecycle and feature parity." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/comparison.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -127,7 +127,7 @@ function __md_analytics() {
 <meta property="og:url" content="https://sceneview.dev/docs/comparison/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="SceneView vs. Unity, Sceneform, Raw ARCore - SceneView" />
-<meta property="twitter:description" content="Side-by-side comparison of SceneView with Unity, Google Sceneform, Raw ARCore SDK, and Rajawali. Lines of code, APK size, and feature parity." />
+<meta property="twitter:description" content="Side-by-side comparison of SceneView with Unity, Google Sceneform, Raw ARCore SDK, and Rajawali. Code, lifecycle and feature parity." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/comparison.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/comparison.md">
 </head>
@@ -1359,10 +1359,10 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#side-by-side-adding-a-3d-model-viewer" class="md-nav__link">
+  <a href="#side-by-side-tap-to-place-a-model-in-ar" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Side-by-side: adding a 3D model viewer
+        Side-by-side: tap to place a model in AR
       
     </span>
   </a>
@@ -2231,10 +2231,10 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#side-by-side-adding-a-3d-model-viewer" class="md-nav__link">
+  <a href="#side-by-side-tap-to-place-a-model-in-ar" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Side-by-side: adding a 3D model viewer
+        Side-by-side: tap to place a model in AR
       
     </span>
   </a>
@@ -2320,7 +2320,7 @@ function __md_analytics() {
 <tr>
 <td data-label="Library"><strong>Google Sceneform</strong></td>
 <td data-label="Approach">View-based, custom renderer, ARCore</td>
-<td data-label="Status">Abandoned (archived 2021)</td>
+<td data-label="Status">Abandoned (archived 2020)</td>
 </tr>
 <tr>
 <td data-label="Library"><strong>Raw ARCore SDK</strong></td>
@@ -2340,30 +2340,33 @@ function __md_analytics() {
 </tbody>
 </table>
 <hr />
-<h2 id="side-by-side-adding-a-3d-model-viewer">Side-by-side: adding a 3D model viewer<a class="headerlink" href="#side-by-side-adding-a-3d-model-viewer" title="Permanent link">&para;</a></h2>
+<h2 id="side-by-side-tap-to-place-a-model-in-ar">Side-by-side: tap to place a model in AR<a class="headerlink" href="#side-by-side-tap-to-place-a-model-in-ar" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">SceneView</label><label for="__tabbed_1_2">Sceneform (archived)</label><label for="__tabbed_1_3">Raw ARCore</label><label for="__tabbed_1_4">Unity</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">// build.gradle</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:4.79.0"</span><span class="p">)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:4.79.0"</span><span class="p">)</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1">// One composable</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nd">@Composable</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">ModelViewer</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">TapToPlaceScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEngine</span><span class="p">()</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/helmet.glb"</span><span class="p">)</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">SceneView</span><span class="p">(</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">        </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">        </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">        </span><span class="n">model</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="p">}</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">PlacementScene</span><span class="p">(</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">        </span><span class="n">onPlaced</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">anchor</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">            </span><span class="n">AnchorNode</span><span class="p">(</span><span class="n">anchor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">anchor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">                </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/helmet.glb"</span><span class="p">)</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">                    </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.3f</span><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">        </span><span class="p">},</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="p">)</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="p">}</span>
 </span></code></pre></div>
-<p><strong>~15 lines</strong> · 1 file · 0 XML · 0 lifecycle callbacks · 0 manual cleanup</p>
+<p>1 file · no XML layout · the screen asks for the camera permission and checks that ARCore is installed · standard <code>.glb</code> models</p>
 </div>
 <div class="tabbed-block">
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">// XML layout required</span>
@@ -2393,13 +2396,9 @@ function __md_analytics() {
 </span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">                </span><span class="p">}</span>
 </span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">        </span><span class="p">}</span>
 </span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>
-</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onResume</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">super</span><span class="p">.</span><span class="na">onResume</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onPause</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">super</span><span class="p">.</span><span class="na">onPause</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onDestroy</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">super</span><span class="p">.</span><span class="na">onDestroy</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="p">}</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="p">}</span>
 </span></code></pre></div>
-<p><strong>~80+ lines</strong> · 3+ files · Manual lifecycle · <code>.sfb</code> format deprecated</p>
+<p>Activity + XML layout · imperative node tree built in callbacks · <code>.sfb</code> format deprecated</p>
 </div>
 <div class="tabbed-block">
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">// You get a Session, Frame, and Camera. That's it.</span>
@@ -2407,7 +2406,7 @@ function __md_analytics() {
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1">// Manage GL surface, shader compilation, mesh uploading,</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1">// lighting, shadows, and frame timing yourself.</span>
 </span></code></pre></div>
-<p><strong>500–1000+ lines</strong> before rendering a single triangle</p>
+<p><strong>No renderer included:</strong> GL surface, shaders, mesh upload and lighting are yours to write</p>
 </div>
 <div class="tabbed-block">
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">// Unity export as Android library</span>
@@ -2417,7 +2416,7 @@ function __md_analytics() {
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="c1">// All logic in C# inside Unity</span>
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">}</span>
 </span></code></pre></div>
-<p><strong>40–350 MB</strong> APK overhead · No Compose integration · Separate build pipeline</p>
+<p>Unity runtime embedded in the app · No Compose integration · Separate build pipeline</p>
 </div>
 </div>
 </div>
@@ -2540,13 +2539,6 @@ function __md_analytics() {
 <td data-label="Unity">No</td>
 </tr>
 <tr>
-<td data-label="Feature">APK size impact</td>
-<td data-label="SceneView"><strong>~5 MB</strong></td>
-<td data-label="Sceneform">~3 MB</td>
-<td data-label="Raw ARCore">~1 MB</td>
-<td data-label="Unity">40–350 MB</td>
-</tr>
-<tr>
 <td data-label="Feature">Active maintenance</td>
 <td data-label="SceneView"><strong>Yes</strong></td>
 <td data-label="Sceneform">Abandoned</td>
@@ -2560,9 +2552,9 @@ function __md_analytics() {
 <div class="admonition question">
 <p class="admonition-title">We already use Unity for 3D</p>
 <p>Unity is right for 3D-first games. But for adding 3D to an existing Compose app — a product
-viewer, an AR feature, data visualization — Unity's 40–350 MB runtime, separate C# pipeline,
-and no Compose integration make it overkill. SceneView adds ~5 MB and works inside your
-existing Compose screens.</p>
+viewer, an AR feature, data visualization — Unity's embedded runtime, separate C# pipeline,
+and no Compose integration make it overkill. SceneView is a Gradle dependency and works
+inside your existing Compose screens.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Can't we just use ARCore directly?</p>
@@ -2572,9 +2564,10 @@ gives you ARCore + Filament rendering, wrapped in Compose composables.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Sceneform worked fine for us</p>
-<p>Google archived Sceneform in 2021. The <code>.sfb</code> format is deprecated. No Compose support.
-No new ARCore features (geospatial, streetscape, depth). The community fork has unresolved
-issues including 16 KB page size compliance required by Android 15 (API 35).
+<p>Google archived Sceneform in 2020. The <code>.sfb</code> format is deprecated. No Compose support.
+No new ARCore features (geospatial, streetscape, depth).
+<a href="https://github.com/sceneview/sceneform-android">Sceneform Maintained</a> supports 16 KB page
+sizes since its November 2026 release, but it keeps the View-based API.
 See the <a href="../migration/">Migration guide</a> for a step-by-step walkthrough.</p>
 </div>
 <div class="admonition question">

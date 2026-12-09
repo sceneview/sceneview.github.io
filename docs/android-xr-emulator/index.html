@@ -2407,11 +2407,20 @@ function __md_analytics() {
 <h1 id="android-xr-emulator-setup">Android XR Emulator Setup<a class="headerlink" href="#android-xr-emulator-setup" title="Permanent link">&para;</a></h1>
 <p>Step-by-step guide to running SceneView in the Android XR emulator for demos,
 screenshots, and video recordings.</p>
+<div class="admonition warning">
+<p class="admonition-title">Experimental</p>
+<p>Rendering SceneView inside a <code>SpatialPanel</code> has not been validated on the XR emulator or a
+headset yet (see the <a href="../android-xr/#roadmap">Android XR roadmap</a>, Phase 1). Treat this setup
+as experimental. The Jetpack XR betas pinned below predate the stable SceneCore release and the
+Compose for XR release candidate.</p>
+</div>
 <div class="admonition info">
 <p class="admonition-title">Prerequisites</p>
 <ul>
-<li><strong>Android Studio Ladybug</strong> (stable) or <strong>Canary</strong> (recommended for latest XR tools)</li>
-<li><strong>macOS with Apple Silicon</strong> (ARM64) — the XR system image is <code>arm64-v8a</code></li>
+<li>The latest <strong>Canary</strong> build of Android Studio, configured for XR development, as Google
+  requires for the <a href="https://developer.android.com/develop/xr/jetpack-xr-sdk/run/create-avds/xr-headsets-glasses">Android XR Emulator</a></li>
+<li>A host that meets Google's system requirements for it (macOS 13.3+ on Apple Silicon, or
+  Windows 11). The commands below install the <code>arm64-v8a</code> image used on Apple Silicon</li>
 <li>Android SDK with command-line tools installed</li>
 <li>At least <strong>8 GB free disk space</strong> for the XR system image</li>
 </ul>
@@ -2731,14 +2740,14 @@ You can navigate the space using mouse and keyboard.</p>
 </span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>│   │   └── SceneView {} (Filament renderer)
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>│   │       ├── ModelNode (glTF/GLB models)
 </span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>│   │       ├── LightNode (PBR lighting)
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>│   │       └── ... (all SceneView nodes work)
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>│   │       └── ... (other SceneView nodes)
 </span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>│   ├── Orbiter (floating controls)
 </span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>│   └── SpatialRow / SpatialColumn (3D layout)
 </span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>└── SpatialEnvironment (passthrough / skybox)
 </span></code></pre></div>
 <p>SceneView renders via Filament inside a <code>SpatialPanel</code>, which the XR runtime places
-in 3D space. All existing SceneView features (model loading, animation, physics,
-procedural geometry, lighting) work unchanged inside the panel.</p>
+in 3D space. Rendering SceneView inside a <code>SpatialPanel</code> has not been validated on the XR
+emulator or a headset yet; treat this setup as experimental.</p>
 <h2 id="7-adaptive-code-xr-phone-from-one-apk">7. Adaptive code: XR + phone from one APK<a class="headerlink" href="#7-adaptive-code-xr-phone-from-one-apk" title="Permanent link">&para;</a></h2>
 <p>Use <code>LocalSpatialCapabilities</code> to detect XR at runtime:</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.fillMaxSize</span>

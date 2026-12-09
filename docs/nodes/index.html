@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Every node composable of SceneView and ARSceneView on Android: what it is, its parameters, a copy-paste example and the traps around lifecycle, recomposition and threading.">
+        <meta name="description" content="The most-used node composables of SceneView and ARSceneView on Android: what each is, its parameters, a copy-paste example and the traps around lifecycle, recomposition and threading.">
       
       
       
@@ -29,7 +29,7 @@
     
   
 
-    <title>SceneView nodes reference — ModelNode, AnchorNode, LightNode and every node composable</title>
+    <title>SceneView nodes reference — ModelNode, AnchorNode, LightNode and the most-used node composables</title>
 
     
       <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
@@ -114,20 +114,20 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Every node composable of SceneView and ARSceneView on Android: what it is, its parameters, a copy-paste example and the traps around lifecycle, recomposition and threading.", "headline": "SceneView nodes reference \u2014 ModelNode, AnchorNode, LightNode and every node composable", "inLanguage": "en", "url": "https://sceneview.dev/docs/nodes/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "The most-used node composables of SceneView and ARSceneView on Android: what each is, its parameters, a copy-paste example and the traps around lifecycle, recomposition and threading.", "headline": "SceneView nodes reference \u2014 ModelNode, AnchorNode, LightNode and the most-used node composables", "inLanguage": "en", "url": "https://sceneview.dev/docs/nodes/"}]}</script>
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="SceneView nodes reference — ModelNode, AnchorNode, LightNode and every node composable - SceneView" />
-<meta property="og:description" content="Every node composable of SceneView and ARSceneView on Android: what it is, its parameters, a copy-paste example and the traps around lifecycle, recomposition and threading." />
+<meta property="og:title" content="SceneView nodes reference — ModelNode, AnchorNode, LightNode and the most-used node composables - SceneView" />
+<meta property="og:description" content="The most-used node composables of SceneView and ARSceneView on Android: what each is, its parameters, a copy-paste example and the traps around lifecycle, recomposition and threading." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/nodes.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://sceneview.dev/docs/nodes/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="SceneView nodes reference — ModelNode, AnchorNode, LightNode and every node composable - SceneView" />
-<meta property="twitter:description" content="Every node composable of SceneView and ARSceneView on Android: what it is, its parameters, a copy-paste example and the traps around lifecycle, recomposition and threading." />
+<meta property="twitter:title" content="SceneView nodes reference — ModelNode, AnchorNode, LightNode and the most-used node composables - SceneView" />
+<meta property="twitter:description" content="The most-used node composables of SceneView and ARSceneView on Android: what each is, its parameters, a copy-paste example and the traps around lifecycle, recomposition and threading." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/nodes.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/nodes.md">
 </head>
@@ -149,7 +149,7 @@ function __md_analytics() {
     <div data-md-component="skip">
       
         
-        <a href="#sceneview-nodes-complete-reference" class="md-skip">
+        <a href="#sceneview-nodes-reference" class="md-skip">
           Skip to content
         </a>
       
@@ -3695,9 +3695,8 @@ function __md_analytics() {
   
 
 
-<h1 id="sceneview-nodes-complete-reference">SceneView nodes — complete reference<a class="headerlink" href="#sceneview-nodes-complete-reference" title="Permanent link">&para;</a></h1>
-<p><img alt="Procedural geometry rendered with SceneView" src="/assets/demos/geometry.webp" /></p>
-<p>A scannable, AI-first reference for every node type exposed by <code>SceneView</code> and <code>ARSceneView</code> on Android. Each section answers four questions:</p>
+<h1 id="sceneview-nodes-reference">SceneView nodes — reference<a class="headerlink" href="#sceneview-nodes-reference" title="Permanent link">&para;</a></h1>
+<p>A scannable, AI-first reference for the most-used node types exposed by <code>SceneView</code> and <code>ARSceneView</code> on Android. Composables without a section here (for example <code>TubeNode</code>, <code>PhysicsNode</code>, <code>FogNode</code> or the AR <code>ReticleNode</code>) are documented in <a href="https://sceneview.dev/llms.txt"><code>llms.txt</code></a>, and the <code>sceneview</code> module in the <a href="https://sceneview.dev/api/sceneview/latest/sceneview/">API reference</a>. Each section answers four questions:</p>
 <ol>
 <li><strong>What is it?</strong> — one line</li>
 <li><strong>Signature</strong> — the composable parameters (source of truth: <code>SceneScope.kt</code> / <code>ARSceneScope.kt</code>)</li>
@@ -3732,6 +3731,9 @@ function __md_analytics() {
 <li><a href="#cubenode">CubeNode</a> — box</li>
 <li><a href="#spherenode">SphereNode</a> — sphere</li>
 <li><a href="#cylindernode">CylinderNode</a> — cylinder</li>
+<li><a href="#conenode">ConeNode</a> — cone</li>
+<li><a href="#torusnode">TorusNode</a> — torus</li>
+<li><a href="#capsulenode">CapsuleNode</a> — capsule</li>
 <li><a href="#planenode">PlaneNode</a> — quad / plane</li>
 <li><a href="#linenode">LineNode</a> — line segment</li>
 <li><a href="#pathnode">PathNode</a> — polyline</li>
@@ -3765,7 +3767,7 @@ function __md_analytics() {
 </ul>
 <hr />
 <h2 id="sceneview">SceneView<a class="headerlink" href="#sceneview" title="Permanent link">&para;</a></h2>
-<p><code>SceneView</code> is the Composable that hosts a Filament scene. All other node composables are declared inside its trailing content block. (<code>Scene { }</code> is the pre-v3.6 name and still works as a <code>@Deprecated</code> alias.)</p>
+<p><code>SceneView</code> is the Composable that hosts a Filament scene. All other node composables are declared inside its trailing content block. (<code>Scene { }</code> is the pre-4.0 name and still works as a <code>@Deprecated</code> alias.)</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEngine</span><span class="p">()</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kd">val</span><span class="w"> </span><span class="nv">materialLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberMaterialLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
@@ -3802,7 +3804,7 @@ function __md_analytics() {
 </ul>
 <hr />
 <h2 id="arsceneview">ARSceneView<a class="headerlink" href="#arsceneview" title="Permanent link">&para;</a></h2>
-<p>Same idea as <code>SceneView</code>, but backed by ARCore. Adds camera feed, trackables, session lifecycle, and the AR-only node composables. (<code>ARScene { }</code> is the pre-v3.6 name and still works as a <code>@Deprecated</code> alias.)</p>
+<p>Same idea as <code>SceneView</code>, but backed by ARCore. Adds camera feed, trackables, session lifecycle, and the AR-only node composables. (<code>ARScene { }</code> is the pre-4.0 name and still works as a <code>@Deprecated</code> alias.)</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ARSceneView</span><span class="p">(</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">viewNodeWindowManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberViewNodeManager</span><span class="p">(),</span>
@@ -3890,7 +3892,7 @@ function __md_analytics() {
 </tr>
 </tbody>
 </table>
-<p><strong>Gotcha:</strong> material instances are owned by the <code>MaterialLoader</code> and destroyed when the composable tree disposes. Don't cache them across <code>Scene</code> recompositions — use <code>remember(materialLoader)</code>.</p>
+<p><strong>Gotcha:</strong> material instances are owned by the <code>MaterialLoader</code> and destroyed when the composable tree disposes. Don't cache them across <code>SceneView</code> recompositions — use <code>remember(materialLoader)</code>.</p>
 <hr />
 <h2 id="recomposition-model">Recomposition model<a class="headerlink" href="#recomposition-model" title="Permanent link">&para;</a></h2>
 <p>All node composables share the same skeleton — a <code>remember</code>'d node impl, effects that
@@ -4585,7 +4587,7 @@ re-orients itself every frame. It faces the camera only when given a <code>camer
 <p><strong>Gotcha:</strong> update <code>detected</code> only when the list <strong>actually changed</strong> (the <code>if (imgs != detected)</code> guard). Frames may re-emit the same image on every update — assigning the same value still notifies <code>State</code> observers.</p>
 <hr />
 <h2 id="augmentedfacenode">AugmentedFaceNode<a class="headerlink" href="#augmentedfacenode" title="Permanent link">&para;</a></h2>
-<p>Front-camera face tracking (iOS-like FaceID style overlays). Renders the ARCore <code>AugmentedFace</code> mesh (vertices, normals, texture coordinates), updated every frame.</p>
+<p>Front-camera face tracking for face-mesh effects such as masks and make-up. Renders the ARCore <code>AugmentedFace</code> mesh (vertices, normals, texture coordinates), updated every frame.</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="n">AugmentedFaceNode</span><span class="p">(</span>
 </span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">    </span><span class="n">augmentedFace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">face</span><span class="p">,</span>
 </span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="w">    </span><span class="n">meshMaterialInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">faceMaterial</span><span class="p">,</span><span class="w">  </span><span class="c1">// optional; e.g. a textured overlay material</span>
@@ -4847,7 +4849,7 @@ Drive these parameters directly from state; no <code>key</code> or node recreati
 <h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://github.com/sceneview/sceneview/blob/main/llms.txt"><code>llms.txt</code></a> — the machine-readable API surface consumed by <code>sceneview-mcp</code></li>
-<li><a href="https://github.com/sceneview/sceneview/blob/main/DESIGN.md">Design system</a> — the design system for any UI around a <code>Scene</code></li>
+<li><a href="https://github.com/sceneview/sceneview/blob/main/DESIGN.md">Design system</a> — the design system for any UI around a <code>SceneView</code></li>
 <li><a href="../samples/">Samples</a> — runnable apps for every platform</li>
 <li><a href="https://www.npmjs.com/package/sceneview-mcp">sceneview-mcp</a> — MCP server that exposes this reference to any MCP client</li>
 </ul>
