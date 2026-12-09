@@ -3368,7 +3368,7 @@ bullet(s), prefixed with a category tag:</p>
 <div class="language-markdown highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>&lt;!-- category: Fixed --&gt;
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Short headline ([#1234](https://github.com/sceneview/sceneview/issues/1234)).**</span> What changed and why.
 </span></code></pre></div>
-<p>Recognised categories: <code>Added</code>, <code>Changed</code>, <code>Fixed</code>, <code>Security</code>, <code>Performance</code>, <code>Removed</code>, <code>Tests</code>, <code>Docs</code>.
+<p>Recognized categories: <code>Added</code>, <code>Changed</code>, <code>Fixed</code>, <code>Security</code>, <code>Performance</code>, <code>Removed</code>, <code>Tests</code>, <code>Docs</code>.
 Distinct filenames mean parallel PRs never conflict on the changelog. At release
 time <code>.claude/scripts/collate-changelog.sh</code> collates all fragments into a new
 <code>## vX.Y.Z</code> section. See <a href="https://github.com/sceneview/sceneview/blob/main/changelog.d/README.md"><code>changelog.d/README.md</code></a> for
@@ -3380,7 +3380,7 @@ paragraph. <code>ci.yml</code>'s <code>changelog-lint</code> job runs
 <code>.claude/scripts/check-changelog-fragments.sh</code> on the fragments a PR adds or
 modifies (diffed against the merge base) and fails on a malformed one; a paragraph fragment that
 slips past this check would collate cleanly but produce zero highlights in the
-demo's "What's new" card, since it only recognises lines starting with <code>-</code>.</p>
+demo's "What's new" card, since it only recognizes lines starting with <code>-</code>.</p>
 <p>Two rules worth knowing before you write one:</p>
 <ul>
 <li><strong>HTML comments are stripped</strong>, so anything inside <code>&lt;!-- … --&gt;</code> is a
@@ -3446,7 +3446,7 @@ dependency resolution or caching.</p>
 <p><strong>Docs-only PRs</strong> — changes confined to <code>*.md</code>, <code>docs/**</code>, <code>website-static/**</code>,
 <code>marketing/**</code>, <code>branding/**</code>, <code>llms*.txt</code>, or <code>LICENSE</code> — skip the Android +
 MCP build and verification jobs by design. The diff cannot affect runtime
-behaviour, so spending 10-20 min of emulator time to re-build and re-render
+behavior, so spending 10-20 min of emulator time to re-build and re-render
 is pure noise. You will see fewer green checks than on a code PR; this is
 correct. Specifically:</p>
 <ul>
@@ -3498,10 +3498,10 @@ longer repeats the web suite on push or at night. On <code>workflow_dispatch</co
 in the nightly every leg of both workflows still runs.</p>
 <h3 id="other-workflow-triggers-worth-knowing">Other workflow triggers worth knowing<a class="headerlink" href="#other-workflow-triggers-worth-knowing" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Superseded PR runs are cancelled.</strong> <code>ci.yml</code>, <code>snippets-check.yml</code>,
+<li><strong>Superseded PR runs are canceled.</strong> <code>ci.yml</code>, <code>snippets-check.yml</code>,
   <code>mcp-ts-check.yml</code> and <code>rn-ts-check.yml</code> key their PR concurrency group on
   the PR number, so pushing a new commit cancels the previous run of the same
-  PR. Pushes to <code>main</code> in <code>ci.yml</code> are never cancelled.</li>
+  PR. Pushes to <code>main</code> in <code>ci.yml</code> are never canceled.</li>
 <li><strong>Historical Apple CI (end of life):</strong> <code>ios.yml</code> ran for <code>SceneViewSwift/**</code>, <code>samples/ios-demo/**</code> and its
   own file — not for <code>sceneview-core/**</code>, which no Swift target links. The
   core's iOS Kotlin/Native compile is <code>ci.yml</code>'s <code>compile-kmp</code>.</li>
@@ -3678,9 +3678,9 @@ golden. Artifacts are kept 7 days.</p>
 <h4 id="visual-qa-for-material-shader-changes-mac-friendly">Visual QA for material / shader changes (Mac-friendly)<a class="headerlink" href="#visual-qa-for-material-shader-changes-mac-friendly" title="Permanent link">&para;</a></h4>
 <p>A material change can compile, pass unit tests, and still render wrong (the v4.16.x plane-renderer "white blob", #2224, is the canonical example — three "fixes" shipped before the real cause was found). Compile + unit tests are <strong>not</strong> a visual gate. This is the validated flow, refined while fixing #2224.</p>
 <p><strong>1 — Diagnose &amp; iterate on the shader on a plain Mac, with no ARCore.</strong> ARCore cannot run in an Android emulator on Apple Silicon (x86 needs TCG → ARCore watchdog-timeouts; arm64 has no ARCore camera bridge — see issue #1645). <strong>But pure Filament rendering works perfectly on the standard arm64 emulator.</strong> So isolate the shader: render the exact committed <code>.filamat</code> on a static, hand-built mesh in a <strong>non-AR</strong> <code>SceneView</code>, with no ARCore session — the pattern in <a href="https://github.com/sceneview/sceneview/blob/main/samples/android-demo/src/debug/java/io/github/sceneview/demo/demos/PlaneGridPreviewDemo.kt"><code>PlaneGridPreviewDemo</code></a> (debug-only, <code>adb shell am start -n io.github.sceneview.demo.qa/io.github.sceneview.demo.DemoHostActivity --es demo_id plane-grid-preview</code>). Mirror the AR render pipeline: pass <code>renderQuality = RenderQuality.Performance</code> (bloom/SSAO <strong>off</strong>, like <code>ARSceneView</code>) — the default <code>SceneView</code> keeps bloom on, which washes a translucent material into a uniform blob and hides the real output.</p>
-<p><strong>2 — Pixel-measure, don't eyeball.</strong> Capture <code>adb exec-out screencap -p</code>, convert to BMP (<code>sips -s format bmp</code>), parse pixels (no ImageMagick on most Macs). Over a known background you can read the actual composite. #2224's root cause was found this way: an unlit <code>blending: transparent</code> material that writes a straight (non-premultiplied) <code>baseColor.rgb</code> composites as <code>color + (1-α)·bg</code> (colour at full strength) instead of <code>lerp(bg, color, α)</code>, so capping <code>α</code> never reduces the colour. Fix: premultiply in the fragment — <code>material.baseColor.rgb = &lt;color&gt; * material.baseColor.a;</code>. A distinguishing test (render with two different <code>color</code> values and check the slope) tells premultiplied from straight-add unambiguously.</p>
+<p><strong>2 — Pixel-measure, don't eyeball.</strong> Capture <code>adb exec-out screencap -p</code>, convert to BMP (<code>sips -s format bmp</code>), parse pixels (no ImageMagick on most Macs). Over a known background you can read the actual composite. #2224's root cause was found this way: an unlit <code>blending: transparent</code> material that writes a straight (non-premultiplied) <code>baseColor.rgb</code> composites as <code>color + (1-α)·bg</code> (color at full strength) instead of <code>lerp(bg, color, α)</code>, so capping <code>α</code> never reduces the color. Fix: premultiply in the fragment — <code>material.baseColor.rgb = &lt;color&gt; * material.baseColor.a;</code>. A distinguishing test (render with two different <code>color</code> values and check the slope) tells premultiplied from straight-add unambiguously.</p>
 <p><strong>3 — Confirm on a real device (the only true AR gate).</strong> USB, not wireless — <code>adb</code>-over-Wi-Fi drops mid-transfer on a 200+ MB demo APK. The debug APK installs as its own app, <code>io.github.sceneview.demo.qa</code>, next to the Play Store one — no need to uninstall the store build. Launch an AR demo via <code>io.github.sceneview.demo.qa/io.github.sceneview.demo.DemoHostActivity</code> (<code>--es demo_id ar-placement</code>), grant <code>android.permission.CAMERA</code>, and screen-record while sweeping over varied surfaces — <strong>especially a bright/outdoor one</strong>, the condition that made the #2224 blob worst.</p>
-<p><strong>4 — Analyse the screen recording.</strong> Pull it, then: contact-sheet the frames with ffmpeg's <code>tile</code> filter (<code>-vf "fps=1/3,scale=200:-1,tile=5x4"</code> — no ImageMagick needed) for a fast overview, then extract full-res frames at the interesting timestamps for the actual judgement.</p>
+<p><strong>4 — Analyze the screen recording.</strong> Pull it, then: contact-sheet the frames with ffmpeg's <code>tile</code> filter (<code>-vf "fps=1/3,scale=200:-1,tile=5x4"</code> — no ImageMagick needed) for a fast overview, then extract full-res frames at the interesting timestamps for the actual judgment.</p>
 <p><strong>Two hard rules (born from the #2224 saga):</strong> (a) <strong>look at an actual rendered frame — and pixel-measure it — before claiming a visual fix works</strong>; never infer "it looks better" from code. (b) <strong>Verify any flag an LLM suggests against the real binary before trusting it</strong> — e.g. the proposed ARCore replay property <code>debug.com.google.ar.core.camera_playback_autostart</code> was a confident hallucination (0 hits in 1 M strings extracted from the ARCore APK).</p>
 <hr />
 <h2 id="issues-and-discussions">Issues and discussions<a class="headerlink" href="#issues-and-discussions" title="Permanent link">&para;</a></h2>
