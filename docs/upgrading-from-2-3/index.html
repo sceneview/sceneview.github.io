@@ -3004,7 +3004,7 @@ declare the same Fuel version in your app.</p>
 </span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">    </span><span class="p">)</span>
 </span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
 </span></code></pre></div>
-<p>Behaviour change: when an <code>http</code>/<code>https</code> load fails, <code>FileLoader.loadFileBuffer</code> now logs the
+<p>Behavior change: when an <code>http</code>/<code>https</code> load fails, <code>FileLoader.loadFileBuffer</code> now logs the
 error and returns <code>null</code> instead of throwing. Code that caught the exception to show an error
 should check for <code>null</code> instead.</p>
 <p>If you are going on to 4.x, skip this section: 4.x is back on Fuel 2 and <code>fuelManager</code>
@@ -3030,8 +3030,7 @@ view is shown, and you can turn it off.</dd>
 <p><code>ARSceneView.onFrame</code> called <code>Session.update()</code> without a guard, so an exception from ARCore (for
 example a <code>FatalException</code> from its native side, or the camera being taken away) ended the
 process. Since 2.3.4 that frame's AR update is skipped and logged once, the scene keeps
-rendering, and the next frame tries again
-. It is not reported through
+rendering, and the next frame tries again. It is not reported through
 <code>onSessionFailed</code>, which keeps meaning that the session could not be created.</p>
 <p>If you wrapped <code>onFrame</code> in a <code>try</code> in a subclass to work around this, you can remove it.
 Exceptions thrown by your own <code>onSessionUpdated</code> still reach your app.</p>

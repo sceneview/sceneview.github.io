@@ -13,18 +13,6 @@
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://sceneview.dev/docs/ai-context/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>https://sceneview.dev/docs/ai-development/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>https://sceneview.dev/docs/android-xr-emulator/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
          <loc>https://sceneview.dev/docs/android-xr/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
@@ -34,10 +22,6 @@
     </url>
     <url>
          <loc>https://sceneview.dev/docs/architecture/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>https://sceneview.dev/docs/cheatsheet-ios/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
@@ -61,19 +45,11 @@
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://sceneview.dev/docs/desktop-filament/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
          <loc>https://sceneview.dev/docs/end-of-life/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://sceneview.dev/docs/faq/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>https://sceneview.dev/docs/filament-artifacts/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
@@ -109,18 +85,6 @@
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://sceneview.dev/docs/quickstart-flutter/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>https://sceneview.dev/docs/quickstart-ios/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>https://sceneview.dev/docs/quickstart-react-native/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
          <loc>https://sceneview.dev/docs/quickstart-tv/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
@@ -134,10 +98,6 @@
     </url>
     <url>
          <loc>https://sceneview.dev/docs/recipes/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>https://sceneview.dev/docs/samples-ios/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
@@ -173,10 +133,6 @@
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://sceneview.dev/docs/visionos-spatial/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
          <loc>https://sceneview.dev/docs/codelabs/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
@@ -185,15 +141,7 @@
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://sceneview.dev/docs/codelabs/codelab-3d-swiftui/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
          <loc>https://sceneview.dev/docs/codelabs/codelab-ar-compose/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>https://sceneview.dev/docs/codelabs/codelab-ar-swiftui/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
@@ -217,39 +165,11 @@
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://sceneview.dev/docs/recipes/ar-measure-and-fit/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
          <loc>https://sceneview.dev/docs/recipes/blender-pipeline/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://sceneview.dev/docs/recipes/demo-settings-sheet/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>https://sceneview.dev/docs/recipes/glb-animation-studio-relight/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>https://sceneview.dev/docs/recipes/ios-visual-polish/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
          <loc>https://sceneview.dev/docs/recipes/measure-ar-funnel/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>https://sceneview.dev/docs/recipes/migrate-2x-to-4x/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>https://sceneview.dev/docs/recipes/native-ar-product-placement/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>https://sceneview.dev/docs/recipes/sketchfab-streaming/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>

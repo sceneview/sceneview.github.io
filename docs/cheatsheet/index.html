@@ -2733,7 +2733,7 @@ function __md_analytics() {
 <h2 id="sceneview">SceneView<a class="headerlink" href="#sceneview" title="Permanent link">&para;</a></h2>
 <p>Inside a scrolling list, pager or draggable bottom sheet, set
 <code>disallowParentIntercept = true</code> to keep touches that start on the scene with the scene
-until the finger lifts or the stream is cancelled. The default (<code>false</code>) lets the parent
+until the finger lifts or the stream is canceled. The default (<code>false</code>) lets the parent
 intercept drags. Changes apply to the next touch stream. This option is specific to Android
 <code>SceneView</code> and works with both surface types.</p>
 <p>An <code>isEditable = true</code> node absorbs touches instead of moving the camera, including
@@ -2807,18 +2807,18 @@ object looks for one and while it is moved, then fade once it stands (<code>stat
 </span></code></pre></div>
 <p><code>AutoPlacementModel</code> grounds the complete model bounds, preserves the contact pivot
 while rotating/scaling, and constrains dragging to supported plane geometry. By default
-it keeps the asset's authored metres (<strong>Actual size</strong>, as AR Quick Look and Scene Viewer);
+it keeps the asset's authored meters (<strong>Actual size</strong>, as AR Quick Look and Scene Viewer);
 <code>scaleToUnits = 0.3f</code> fits the longest dimension into 0.3 m (<strong>Preview size</strong>, the default
 up to 4.72) for assets whose units are unknown. Without <code>scaleToUnits</code>, a model longer
-than 10 m (a file in centimetres) first shows fitted into 1 m, not at real size;
-<code>size = PlacementSize.RealWorld</code> trusts the authored metres. Scale limits are 25–400% of that base by default;
+than 10 m (a file in centimeters) first shows fitted into 1 m, not at real size;
+<code>size = PlacementSize.RealWorld</code> trusts the authored meters. Scale limits are 25–400% of that base by default;
 set <code>AutoPlacementState.scaleRange</code> (default <code>0.25f..4f</code>) to widen them, e.g. <code>0.25f..16f</code> for a
 1:16 miniature that may be pinched up to real size. <code>AutoPlacementState.cameraHeight</code> is the
-tracked camera's world height in metres (<code>null</code> until it tracks).</p>
-<p>To name the choice, pass <code>size = PlacementSize.RealWorld</code> (authored metres, never rescaled:
+tracked camera's world height in meters (<code>null</code> until it tracks).</p>
+<p>To name the choice, pass <code>size = PlacementSize.RealWorld</code> (authored meters, never rescaled:
 a 1 m cube is 1 m) or <code>size = PlacementSize.FitInto(0.3f)</code> (longest authored axis, before
-<code>assetRotation</code>, fitted into that many metres) instead of <code>scaleToUnits</code>. Either way the
-bottom-centre rests on the contact point and the model's dimensions are published in metres:
+<code>assetRotation</code>, fitted into that many meters) instead of <code>scaleToUnits</code>. Either way the
+bottom-center rests on the contact point and the model's dimensions are published in meters:
 <code>AutoPlacementState.baseSize</code> (width, height, depth at 100 % of the axis-aligned box after
 <code>assetRotation</code>, so with <code>FitInto</code> its largest side is the target only for multiples of 90°:
 a 1 m cube at <code>FitInto(1f)</code> turned 45° about Y is about 1.41 × 1 × 1.41 m; <code>null</code> until the
@@ -2874,44 +2874,9 @@ with bottom at y=0 and back at z=0. Mark selectable children editable, but disab
 individual position/rotation/scale editing so gestures reach the contact pivot. Apply
 <code>opacity</code> to transparent materials for the 300 ms placement/tracking fade.</p>
 <p>Selected-object accessibility alternatives share the gesture constraints:
-<code>placement.moveBy(x, y)</code> moves in metres right/up on a wall, <code>rotateBy(degrees)</code> twists
+<code>placement.moveBy(x, y)</code> moves in meters right/up on a wall, <code>rotateBy(degrees)</code> twists
 around its normal, and <code>scaleTo(factor)</code> changes its base-size multiplier.
-<code>scaleFactor</code> is observable. Keep these controls in a sheet, with <strong>Reset placement</strong>.
-<code>playbackDataset</code> is forwarded by the Android wall demo; a floor-only replay does not
-validate wall placement.</p>
-<table class="stacked-table">
-<thead>
-<tr>
-<th data-label="Wall-demo rendering">Wall-demo rendering</th>
-<th data-label="Android">Android</th>
-<th data-label="iOS">iOS</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td data-label="Wall-demo rendering">TV geometry and size</td>
-<td data-label="Android">Two boxes, 0.3 m preview</td>
-<td data-label="iOS">Same dimensions and material parameters</td>
-</tr>
-<tr>
-<td data-label="Wall-demo rendering">Contact</td>
-<td data-label="Android">Back/bottom pivot on the real wall</td>
-<td data-label="iOS">Same</td>
-</tr>
-<tr>
-<td data-label="Wall-demo rendering">Wall contact shading</td>
-<td data-label="Android">Disabled in the demo; no procedural shadow blob</td>
-<td data-label="iOS">No wall shadow; RealityKit grounding shadows project downward</td>
-</tr>
-<tr>
-<td data-label="Wall-demo rendering">Reveal / tracking loss</td>
-<td data-label="Android">300 ms opacity fade</td>
-<td data-label="iOS">300 ms opacity fade</td>
-</tr>
-</tbody>
-</table>
-<p>Native renderer lighting can differ. The demo does not claim physically identical
-wall shadows, and never substitutes a synthetic pool for renderer shading.</p>
+<code>scaleFactor</code> is observable. Keep these controls in a sheet, with <strong>Reset placement</strong>.</p>
 <h2 id="arsceneview-low-level-manual-placement">ARSceneView (low-level / manual placement)<a class="headerlink" href="#arsceneview-low-level-manual-placement" title="Permanent link">&para;</a></h2>
 <p>Camera-image ML pipelines place a result by casting a world ray, not through the screen:
 capture <code>camera.pose</code> and <code>camera.imageIntrinsics</code> with the CPU image, map the detector's
@@ -3236,6 +3201,8 @@ scrub-and-replay debugging.</p>
 </span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="n">ARSceneView</span><span class="p">(</span><span class="n">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">bridge</span><span class="p">.</span><span class="na">logFrame</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="p">})</span>
 </span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="p">}</span>
 </span></code></pre></div>
+<p>The sidecar script is in the repository at
+<a href="https://github.com/sceneview/sceneview/blob/main/samples/android-demo/tools/rerun-bridge.py"><code>samples/android-demo/tools/rerun-bridge.py</code></a>.</p>
 <table class="stacked-table">
 <thead>
 <tr>
@@ -3271,7 +3238,7 @@ host the file at an https address that ends in <code>.rrd</code> and send them
 <strong><code>https://sceneview.dev/rerun/?url=&lt;encoded-public-url&gt;</code></strong>. The host
 has to allow cross-origin requests (CORS): a public GitHub repository's
 <code>raw.githubusercontent.com</code> link and GitHub Pages do, a GitHub release asset
-does not (checked 2026-10-13); an R2 or S3 bucket does with a CORS rule that
+does not; an R2 or S3 bucket does with a CORS rule that
 allows <code>https://sceneview.dev</code>.</p>
 <hr />
 <h2 id="spatial-audio-haptic-cross-platform-availability">Spatial Audio &amp; Haptic — cross-platform availability<a class="headerlink" href="#spatial-audio-haptic-cross-platform-availability" title="Permanent link">&para;</a></h2>

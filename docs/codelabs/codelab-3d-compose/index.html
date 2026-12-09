@@ -2617,13 +2617,13 @@ function __md_analytics() {
 <p>Create <code>app/src/main/assets/models/</code> and put a <code>.glb</code> file inside it.</p>
 <p>For this codelab, use the <strong>Toy Car</strong> from the Khronos glTF sample assets (CC0):</p>
 <ul>
-<li>Download: https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb</li>
+<li>Download: <a href="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb">ToyCar.glb</a></li>
 <li>Save as: <code>app/src/main/assets/models/toy_car.glb</code></li>
 </ul>
 <h3 id="add-an-hdr-environment">Add an HDR environment<a class="headerlink" href="#add-an-hdr-environment" title="Permanent link">&para;</a></h3>
 <p>Download a sky HDR for ambient lighting:</p>
 <ul>
-<li>Download: https://polyhaven.com/a/industrial_sunset_02_puresky (2K HDR, free)</li>
+<li>Download: <a href="https://polyhaven.com/a/industrial_sunset_02_puresky">Industrial Sunset 02 (Pure Sky) on Poly Haven</a> (2K HDR, free)</li>
 <li>Or use any equirectangular <code>.hdr</code> file</li>
 <li>Save as: <code>app/src/main/assets/environments/sky_2k.hdr</code></li>
 </ul>
@@ -2676,14 +2676,14 @@ function __md_analytics() {
 </span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">        </span><span class="n">modelInstance</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">instance</span><span class="w"> </span><span class="o">-&gt;</span>
 </span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">            </span><span class="n">ModelNode</span><span class="p">(</span>
 </span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">                </span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">instance</span><span class="p">,</span>
-</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">                </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="w">   </span><span class="c1">// fit into a 1-metre cube</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">                </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="w">   </span><span class="c1">// fit into a 1-meter cube</span>
 </span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">            </span><span class="p">)</span>
 </span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">        </span><span class="p">}</span>
 </span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Run the app. The model will appear (after a brief load) in the center of the scene.</p>
-<p>The model is already lit by SceneView's default directional lights and neutral IBL environment. In the next step you'll customise the lighting with a brighter sun and an HDR sky.</p>
+<p>The model is already lit by SceneView's default directional lights and neutral IBL environment. In the next step you'll customize the lighting with a brighter sun and an HDR sky.</p>
 <hr />
 <h2 id="step-6-add-lighting">Step 6 — Add lighting<a class="headerlink" href="#step-6-add-lighting" title="Permanent link">&para;</a></h2>
 <h3 id="direct-light-the-sun">Direct light (the sun)<a class="headerlink" href="#direct-light-the-sun" title="Permanent link">&para;</a></h3>
@@ -2722,7 +2722,7 @@ function __md_analytics() {
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="c1">// ...</span>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">}</span>
 </span></code></pre></div>
-<p><code>Position(z = 2.5f)</code> places the camera 2.5 metres in front of the model.</p>
+<p><code>Position(z = 2.5f)</code> places the camera 2.5 meters in front of the model.</p>
 <hr />
 <h2 id="step-8-add-orbit-camera-interaction">Step 8 — Add orbit camera interaction<a class="headerlink" href="#step-8-add-orbit-camera-interaction" title="Permanent link">&para;</a></h2>
 <p>Orbit, zoom, and pan gestures are enabled by default (starting from <code>cameraNode</code>'s position). To configure the manipulator explicitly, pass <code>rememberCameraManipulator(...)</code> — include <code>orbitHomePosition</code> so it matches your <code>cameraNode</code> position instead of resetting to <code>(0, 0, 1)</code>:</p>

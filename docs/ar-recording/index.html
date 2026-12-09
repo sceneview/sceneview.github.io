@@ -2442,7 +2442,7 @@ function __md_analytics() {
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Mid-record session swap leaks the in-flight MP4</p>
-<p>Passing a new <code>Session</code> to <code>recordFrame(newSession)</code> (or the deprecated <code>attach(newSession)</code>) while <code>state == RECORDING</code> is a pure pointer swap — the previous session never receives <code>stopRecording()</code>, so its MP4 is left dangling. The session swap happens on full ARSceneView disposal (e.g. <code>key()</code> remount, navigating away and back) — NOT on plain Activity pause/resume, where ARCore keeps the same <code>Session</code> instance. Mitigations: call <code>stop()</code> before any UI action that might dispose the view; or hook <code>onSessionCreated</code> to detect the new-session event and decide whether to stop + restart deliberately. Tested in <code>ARRecorderTest.kt</code>.</p>
+<p>Passing a new <code>Session</code> to <code>recordFrame(newSession)</code> (or the deprecated <code>attach(newSession)</code>) while <code>state == RECORDING</code> is a pure pointer swap — the previous session never receives <code>stopRecording()</code>, so its MP4 is left dangling. The session swap happens on full ARSceneView disposal (e.g. <code>key()</code> remount, navigating away and back) — NOT on plain Activity pause/resume, where ARCore keeps the same <code>Session</code> instance. Mitigations: call <code>stop()</code> before any UI action that might dispose the view; or hook <code>onSessionCreated</code> to detect the new-session event and decide whether to stop + restart deliberately.</p>
 </div>
 
 

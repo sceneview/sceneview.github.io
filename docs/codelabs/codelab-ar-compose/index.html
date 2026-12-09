@@ -2606,7 +2606,7 @@ extra library: <code>activity-compose</code> (already pulled in by Compose) prov
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Run on a physical device. You'll see the camera feed — that's <code>ARCameraStream</code> rendering the device camera as the scene background, enabled by default.</p>
-<p>Walk around slowly so ARCore can initialise.</p>
+<p>Walk around slowly so ARCore can initialize.</p>
 <hr />
 <h2 id="step-4-plane-detection">Step 4 — Plane detection<a class="headerlink" href="#step-4-plane-detection" title="Permanent link">&para;</a></h2>
 <p>Enable plane rendering and react to detected planes:</p>
@@ -2664,14 +2664,12 @@ extra library: <code>activity-compose</code> (already pulled in by Compose) prov
 </span><span id="__span-6-32"><a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Run on device. When a horizontal plane is detected, the model appears on it — physically placed in your room.</p>
-<hr />
 <h3 id="real-size-product-placement">Real-size product placement<a class="headerlink" href="#real-size-product-placement" title="Permanent link">&para;</a></h3>
-<p>For products authored in metres, preserve their dimensions: omit <code>scaleToUnits</code>
+<p>For products authored in meters, preserve their dimensions: omit <code>scaleToUnits</code>
 and set <code>centerOrigin = Position(0f, -1f, 0f)</code> on <code>ModelNode</code> to ground the bottom
 of the model at the anchor. Verify the source model's units before placing it.
 The 30 cm model above is an inspection example rather than a real-size product.</p>
-<p>The former AR distance and clearance guide now points to Step 5: use the hit
-positions in metres to calculate the distance between two placements.</p>
+<hr />
 <h2 id="step-6-configure-the-ar-session">Step 6 — Configure the AR session<a class="headerlink" href="#step-6-configure-the-ar-session" title="Permanent link">&para;</a></h2>
 <p>Enable depth occlusion and configure the AR session (<code>ENVIRONMENTAL_HDR</code> light estimation is already the default in <code>ARSceneView</code>):</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">materialLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberMaterialLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
@@ -2847,7 +2845,7 @@ positions in metres to calculate the distance between two placements.</p>
 <li><strong>Cloud anchors</strong> → <code>CloudAnchorNode</code> — share AR experiences between devices</li>
 <li><strong>Face effects</strong> → <code>AugmentedFaceNode</code> with front camera</li>
 <li><strong>Hit result cursor</strong> → <code>HitResultNode(xPx, yPx)</code> follows real-time hit tests at the given view coordinates (supply child content, or use <code>PlacementReticle(xPx, yPx)</code> for a built-in reticle)</li>
-<li><strong>Explore samples</strong> → See the <a href="../../samples/">samples page</a> for the Android 3D/AR demo catalogue and code recipes</li>
+<li><strong>Explore samples</strong> → See the <a href="../../samples/">samples page</a> for the Android 3D/AR demo catalog and code recipes</li>
 </ul>
 
 

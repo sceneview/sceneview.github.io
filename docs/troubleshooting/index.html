@@ -2723,7 +2723,7 @@ them. One that cannot be decoded is named in an actionable <code>SceneView</code
 untextured; the rest of the model loads. On the web, separate <code>.webp</code> files are still <strong>not</strong>
 converted (logged too): only images embedded in a GLB buffer view or in a <code>data:</code> URI are. A
 resource you feed yourself later with <code>resourceLoader.addResourceData</code> is not converted either.</p>
-<p>On the web there is one more caveat: a canvas 2D context stores premultiplied colour, so a texture
+<p>On the web there is one more caveat: a canvas 2D context stores premultiplied color, so a texture
 with <em>partial</em> transparency comes back with rounding error in its low-alpha texels. Fully opaque
 textures round-trip exactly.</p>
 <p><strong>Fix for both:</strong> re-encode the model's textures to PNG, JPEG, or KTX2, e.g.
@@ -2738,7 +2738,7 @@ loads <strong>untextured or broken</strong>. <code>ModelLoader</code> now checks
 (<code>createModel*</code>, <code>loadModel*</code>, the <code>load*Async</code> calls, <code>rememberModelInstance</code>) logs the
 unsupported extensions under the <code>ModelLoader</code> tag and loads the model as before.</p>
 <p>The usual culprits are <code>EXT_texture_avif</code> and <code>KHR_meshopt_compression</code> in exports from
-generation or optimisation pipelines. <code>ModelLoader.SUPPORTED_GLTF_EXTENSIONS</code> lists what works.
+generation or optimization pipelines. <code>ModelLoader.SUPPORTED_GLTF_EXTENSIONS</code> lists what works.
 gltfpack <code>-mi</code> output requires <code>EXT_mesh_gpu_instancing</code>, which gltfio does not read:
 <code>awaitModelInstance</code> and <code>rememberModelLoadState</code> refuse it, so re-export without <code>-mi</code>.
 <strong>Fix:</strong> re-export with PNG, JPEG or KTX2 textures and <code>EXT_meshopt_compression</code>, e.g.
@@ -2790,7 +2790,7 @@ on the wrong thread.</p>
 </span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="ar-session-fails-to-start">AR session fails to start<a class="headerlink" href="#ar-session-fails-to-start" title="Permanent link">&para;</a></h3>
-<p>If the AR session never initialises or immediately throws an exception:</p>
+<p>If the AR session never initializes or immediately throws an exception:</p>
 <ol>
 <li><strong>Camera permission.</strong> <code>ARSceneView</code> requires <code>android.permission.CAMERA</code>. Inside a
    <code>ComponentActivity</code>, <code>ARSceneView</code>'s default <code>permissionHandler</code> requests it automatically;
@@ -2827,7 +2827,7 @@ on the wrong thread.</p>
 <h3 id="low-fps-jank">Low FPS / jank<a class="headerlink" href="#low-fps-jank" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Reduce polygon count.</strong> Use decimated or LOD versions of your models. Tools like Blender or
-  <code>gltfpack</code> can optimise meshes.</li>
+  <code>gltfpack</code> can optimize meshes.</li>
 <li><strong>Compress textures.</strong> Convert textures to KTX2 with Basis Universal compression. This reduces
   GPU memory bandwidth and upload time.</li>
 <li><strong>Limit lights.</strong> Each additional dynamic light adds rendering cost. One directional main light
@@ -2843,7 +2843,7 @@ on the wrong thread.</p>
   process-wide <code>Engine</code> across screens. Avoid passing custom per-screen <code>engineCreator</code> /
   <code>eglContextCreator</code> factories unless you intentionally want separate engines.</li>
 <li><strong>Use <code>scaleToUnits</code>.</strong> Models exported at real-world scale (e.g. a building at 50 m) allocate
-  large bounding volumes. Set <code>scaleToUnits</code> on <code>ModelNode</code> to normalise them.</li>
+  large bounding volumes. Set <code>scaleToUnits</code> on <code>ModelNode</code> to normalize them.</li>
 <li><strong>Dispose unused instances.</strong> When a model is no longer displayed, make sure its <code>ModelInstance</code>
   is not held in a long-lived reference. Let the composable lifecycle handle disposal, or call
   <code>modelLoader.destroyModel(instance.model)</code> (and <code>modelNode.destroy()</code> for a <code>ModelNode</code>) in

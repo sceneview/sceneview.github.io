@@ -2366,6 +2366,13 @@ function __md_analytics() {
 <td data-label="Status">Alpha</td>
 </tr>
 <tr>
+<td data-label="Platform"><strong>Android XR</strong></td>
+<td data-label="Renderer">Filament + ARCore for Jetpack XR</td>
+<td data-label="Framework">Jetpack Compose</td>
+<td data-label="Module"><code>arsceneview</code> (<code>io.<wbr>github.<wbr>sceneview.<wbr>ar.<wbr>xr</code>)</td>
+<td data-label="Status">Preview, opt-in: <a href="../android-xr/">hand and face tracking</a>, outside the supported platforms</td>
+</tr>
+<tr>
 <td data-label="Platform"><strong>Compose Multiplatform</strong></td>
 <td data-label="Renderer">Filament</td>
 <td data-label="Framework">Compose Multiplatform</td>
@@ -2403,7 +2410,7 @@ until it does. See <a href="../compose-multiplatform/">Compose Multiplatform</a>
 <p><a href="../quickstart/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Android Quickstart</a></p>
 <hr />
 <h2 id="web">Web<a class="headerlink" href="#web" title="Permanent link">&para;</a></h2>
-<p>SceneView Web uses <strong>Filament.js</strong> -- the same Filament rendering engine as Android, compiled to WebAssembly for browsers (WebGL2).</p>
+<p>SceneView Web uses <strong>Filament.js</strong> — the same Filament rendering engine as Android, compiled to WebAssembly for browsers (WebGL2).</p>
 <ul>
 <li><strong>Rendering</strong>: Filament PBR; the web runtime pins an older Filament.js release than Android, so results can differ</li>
 <li><strong>WebXR</strong>: not in the published <code>sceneview-web</code> npm package yet. The web demo offers experimental Enter AR / Enter VR controls on supported browsers and devices; embedded orbit viewers do not expose session controls.</li>
@@ -2423,13 +2430,13 @@ offscreen render, pipelined <code>readPixels</code>, then a Skia image in the Co
 <li><strong>Requirements</strong>: JDK 21+, no JVM flag (filament-kmp's JNI binding needs 17; the
   <code>kotlin-math</code> dependency ships JDK 21 bytecode)</li>
 <li><strong>Install</strong>: <code>implementation("io.github.sceneview:sceneview-compose:4.79.0")</code></li>
-<li><strong>Sample</strong>: <code>samples/desktop-demo/</code> — run it with <code>./gradlew :samples:desktop-demo:run</code></li>
+<li><strong>Sample</strong>: <a href="https://github.com/sceneview/sceneview/tree/main/samples/desktop-demo"><code>samples/desktop-demo/</code></a> — run it with <code>./gradlew :samples:desktop-demo:run</code></li>
 </ul>
 <p><a href="../compose-multiplatform/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Compose Multiplatform</a> ·
 <a href="../compose-multiplatform/">Desktop setup and sample</a></p>
 <hr />
 <h2 id="android-tv">Android TV<a class="headerlink" href="#android-tv" title="Permanent link">&para;</a></h2>
-<p>SceneView works on Android TV using the same Filament renderer as mobile. The <code>SceneView { }</code> composable renders identically -- only the input handling differs (D-pad instead of touch).</p>
+<p>SceneView works on Android TV using the same Filament renderer as mobile. The <code>SceneView { }</code> composable renders identically — only the input handling differs (D-pad instead of touch).</p>
 <ul>
 <li><strong>Input</strong>: D-pad, wired by your app with Compose key events; the TV sample maps it to orbit, zoom and model cycling</li>
 <li><strong>UI</strong>: Lean-back 10-foot interface</li>

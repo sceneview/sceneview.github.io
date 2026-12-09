@@ -2357,7 +2357,7 @@ otherwise the D-pad keys never reach <code>onKeyEvent</code>.</p>
 </span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/toy_car.glb"</span><span class="p">)</span>
 </span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cameraNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCameraNode</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
 </span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">yaw</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableFloatStateOf</span><span class="p">(</span><span class="m">0f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">       </span><span class="c1">// degrees around the model</span>
-</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">distance</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableFloatStateOf</span><span class="p">(</span><span class="m">3f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// metres from the model</span>
+</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">distance</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableFloatStateOf</span><span class="p">(</span><span class="m">3f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// meters from the model</span>
 </span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">focus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">FocusRequester</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-2-36"><a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>
 </span><span id="__span-2-37"><a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a><span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">yaw</span><span class="p">,</span><span class="w"> </span><span class="n">distance</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -2421,7 +2421,7 @@ otherwise the D-pad keys never reach <code>onKeyEvent</code>.</p>
 </tr>
 <tr>
 <td data-label="Aspect">Distance</td>
-<td data-label="Mobile">Arms length</td>
+<td data-label="Mobile">Arm's length</td>
 <td data-label="TV">3+ meters ("10-foot UI")</td>
 </tr>
 <tr>
@@ -2432,7 +2432,7 @@ otherwise the D-pad keys never reach <code>onKeyEvent</code>.</p>
 </tbody>
 </table>
 <h2 id="sample">Sample<a class="headerlink" href="#sample" title="Permanent link">&para;</a></h2>
-<p>See <code>samples/android-tv-demo/</code> for a complete Android TV sample with D-pad orbit/zoom controls and model cycling.</p>
+<p>See <a href="https://github.com/sceneview/sceneview/tree/main/samples/android-tv-demo"><code>samples/android-tv-demo/</code></a> for a complete Android TV sample with D-pad orbit/zoom controls and model cycling.</p>
 
 
 

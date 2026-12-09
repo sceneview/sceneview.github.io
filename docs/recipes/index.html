@@ -3233,7 +3233,7 @@ function __md_analytics() {
 
 <h1 id="recipes-cookbook">Recipes / Cookbook<a class="headerlink" href="#recipes-cookbook" title="Permanent link">&para;</a></h1>
 <p>Copy-paste patterns for common SceneView tasks, using <strong>SceneView 4.79.0</strong> and Jetpack Compose.</p>
-<p class="guide-portrait"><img alt="Model loading and controls in the Android demo" src="/assets/demos/android-demo-2.jpg" /></p>
+<p class="guide-portrait"><img alt="SceneView Android demo home screen with the demo catalog" src="/assets/demos/android-demo-2.jpg" /></p>
 <h2 id="standalone-recipes">Standalone recipes<a class="headerlink" href="#standalone-recipes" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="android-mobile-jetpack-xr-bridge/">Share scene content between Android mobile and Jetpack XR</a></li>
@@ -3408,7 +3408,6 @@ loads the new model when the path changes.</p>
 </span></code></pre></div>
 <hr />
 <h2 id="animation">Animation<a class="headerlink" href="#animation" title="Permanent link">&para;</a></h2>
-<p>The former GLB animation and studio relighting guide is covered here and in <a href="#lighting-environment">Lighting &amp; Environment</a>.</p>
 <h3 id="auto-play-all-animations">Auto-play all animations<a class="headerlink" href="#auto-play-all-animations" title="Permanent link">&para;</a></h3>
 <p>Set <code>autoAnimate = true</code> on <code>ModelNode</code>. All glTF animations play simultaneously.</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">SceneView</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span>
@@ -3536,7 +3535,7 @@ default manipulator does not overwrite the scripted camera.</p>
 <hr />
 <h2 id="camera">Camera<a class="headerlink" href="#camera" title="Permanent link">&para;</a></h2>
 <h3 id="orbit-camera-at-a-chosen-distance">Orbit camera at a chosen distance<a class="headerlink" href="#orbit-camera-at-a-chosen-distance" title="Permanent link">&para;</a></h3>
-<p>Use <code>rememberCameraManipulator</code> with <code>orbitRadius</code> — the camera starts that many metres from
+<p>Use <code>rememberCameraManipulator</code> with <code>orbitRadius</code> — the camera starts that many meters from
 the target, along the default 3/4 viewing angle (<code>orbitRadius = 2.78f</code> is the stock
 framing). The user can orbit, pan, and zoom.</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">SceneView</span><span class="p">(</span>
@@ -3548,10 +3547,8 @@ framing). The user can orbit, pan, and zoom.</p>
 </span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="c1">// nodes here</span>
 </span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>To place the eye yourself, pass <code>orbitHomePosition</code> and <code>targetPosition</code> instead
-(same behaviour as before 4.32; the name is kept as-is rather than renamed to <code>eyePosition</code>,
-since major version 4 forbids the binary break a rename of this Composable parameter would
-cause — there was never a "home" gesture):</p>
+<p>To place the eye yourself, pass <code>orbitHomePosition</code> (the initial eye position) and
+<code>targetPosition</code> instead:</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">cameraManipulator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCameraManipulator</span><span class="p">(</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="c1">// Absolute eye position. Targets the origin here, so |orbitHomePosition| ≈ 4.47 m</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="c1">// is the distance the subject is framed from.</span>
@@ -3565,7 +3562,7 @@ cause — there was never a "home" gesture):</p>
 (<code>mEye = mProps.orbitHomePosition</code>, default <code>(0, 0, 1)</code>); it is never re-based on
 <code>targetPosition</code>, which only sets the orbit pivot and the initial look direction.</p>
 <p>On top of that, <code>SceneView</code>'s default <code>autoCenterContent = true</code> translates the DSL
-content so its bounding-box centre lands on the <strong>world origin</strong>. The distance your
+content so its bounding-box center lands on the <strong>world origin</strong>. The distance your
 subject is framed from is therefore <code>|orbitHomePosition|</code> — the coordinates you gave
 your nodes do not survive, and <code>targetPosition</code> does not enter into it:</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1">// Frames from |(0, 0.2, 1.2)| ≈ 1.22 m — NOT the 2.7 m that</span>
@@ -3578,9 +3575,9 @@ your nodes do not survive, and <code>targetPosition</code> does not enter into i
 <p>Prefer <code>rememberCameraManipulator(orbitRadius = …)</code>, which takes the distance directly;
 otherwise pass a vector of that <strong>length</strong>, or set
 <code>autoCenterContent = false</code> so authored world positions survive (the framing distance
-then becomes <code>|orbitHomePosition − contentCentre|</code>). Both readings coincide when the
+then becomes <code>|orbitHomePosition − contentCenter|</code>). Both readings coincide when the
 target is the origin — which is why every example on this page looks fine and why the
-discrepancy is hidden in origin-centred examples.</p>
+discrepancy is hidden in origin-centered examples.</p>
 <p>There is no built-in gesture that returns the camera to <code>orbitHomePosition</code>:
 <code>onDoubleTap</code> is a plain callback <code>SceneView</code> forwards to your code, never wired to
 the camera.</p>

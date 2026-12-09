@@ -1190,7 +1190,7 @@ function __md_analytics() {
   <a href="#sceneview-pure-3d" class="md-nav__link">
     <span class="md-ellipsis">
       
-        sceneview/ -- pure 3D
+        sceneview/ — pure 3D
       
     </span>
   </a>
@@ -1201,7 +1201,7 @@ function __md_analytics() {
   <a href="#arsceneview-ar-layer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        arsceneview/ -- AR layer
+        arsceneview/ — AR layer
       
     </span>
   </a>
@@ -2530,7 +2530,7 @@ function __md_analytics() {
   <a href="#sceneview-pure-3d" class="md-nav__link">
     <span class="md-ellipsis">
       
-        sceneview/ -- pure 3D
+        sceneview/ — pure 3D
       
     </span>
   </a>
@@ -2541,7 +2541,7 @@ function __md_analytics() {
   <a href="#arsceneview-ar-layer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        arsceneview/ -- AR layer
+        arsceneview/ — AR layer
       
     </span>
   </a>
@@ -2707,7 +2707,7 @@ detects an add or remove, the diff is forwarded to <code>SceneNodeManager</code>
 </span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">}</span>
 </span></code></pre></div>
-<p><code>SceneNodeManager</code> itself is straightforward -- it calls <code>scene.addEntities()</code> and
+<p><code>SceneNodeManager</code> itself is straightforward — it calls <code>scene.addEntities()</code> and
 <code>scene.removeEntities()</code> on the Filament <code>Scene</code>, wires up child-node listeners, and
 maintains an idempotent <code>managedNodes</code> set to prevent double-add/remove.</p>
 <hr />
@@ -2915,24 +2915,24 @@ registered models when the loader itself is disposed.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="sceneview-pure-3d"><code>sceneview/</code> -- pure 3D<a class="headerlink" href="#sceneview-pure-3d" title="Permanent link">&para;</a></h3>
+<h3 id="sceneview-pure-3d"><code>sceneview/</code> — pure 3D<a class="headerlink" href="#sceneview-pure-3d" title="Permanent link">&para;</a></h3>
 <p>Contains everything needed for 3D rendering without AR: the <code>SceneView</code> composable,
 <code>SceneScope</code> DSL, all base node types, model/material/environment loaders, the collision
 system, gesture detectors, and camera manipulation. Has <strong>zero dependency on ARCore</strong>.</p>
 <p>Artifact: <code>io.github.sceneview:sceneview</code></p>
-<h3 id="arsceneview-ar-layer"><code>arsceneview/</code> -- AR layer<a class="headerlink" href="#arsceneview-ar-layer" title="Permanent link">&para;</a></h3>
+<h3 id="arsceneview-ar-layer"><code>arsceneview/</code> — AR layer<a class="headerlink" href="#arsceneview-ar-layer" title="Permanent link">&para;</a></h3>
 <p>Depends on <code>sceneview/</code> and adds:</p>
 <ul>
-<li><strong><code>ARSceneView</code></strong> composable -- manages the ARCore <code>Session</code> lifecycle, camera stream, and
+<li><strong><code>ARSceneView</code></strong> composable — manages the ARCore <code>Session</code> lifecycle, camera stream, and
   light estimation.</li>
-<li><strong><code>ARSceneScope</code></strong> -- extends <code>SceneScope</code> with AR-specific node composables like
+<li><strong><code>ARSceneScope</code></strong> — extends <code>SceneScope</code> with AR-specific node composables like
   <code>AnchorNode</code>, <code>PoseNode</code>, <code>AugmentedImageNode</code>, <code>HitResultNode</code>,
   <code>AugmentedFaceNode</code>, <code>CloudAnchorNode</code>, and <code>TrackableNode</code>.</li>
-<li><strong><code>ARCameraNode</code></strong> -- syncs the Filament camera with the ARCore camera pose <strong>and projection</strong>
+<li><strong><code>ARCameraNode</code></strong> — syncs the Filament camera with the ARCore camera pose <strong>and projection</strong>
   each frame. Both are owned by ARCore and re-derived from the physical camera's intrinsics, so
   unlike a plain <code>CameraNode</code> its <code>focalLength</code> has no effect and <code>updateProjection()</code> restores
-  ARCore's matrix rather than building one from a lens. <code>near</code> / <code>far</code> are honoured.</li>
-<li><strong><code>ARSession</code></strong>, <strong><code>ARCameraStream</code></strong>, <strong><code>LightEstimator</code></strong>, <strong><code>PlaneRenderer</code></strong> --
+  ARCore's matrix rather than building one from a lens. <code>near</code> / <code>far</code> are honored.</li>
+<li><strong><code>ARSession</code></strong>, <strong><code>ARCameraStream</code></strong>, <strong><code>LightEstimator</code></strong>, <strong><code>PlaneRenderer</code></strong> —
   ARCore integration utilities.</li>
 </ul>
 <p>Artifact: <code>io.github.sceneview:arsceneview</code></p>

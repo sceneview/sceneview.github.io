@@ -2541,7 +2541,7 @@ Check the requirements below, then follow Steps 1 to 5.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Older toolchain?</strong> If the app cannot move to compileSdk 37 / AGP 9 yet (AGP 8.x, compileSdk 36, Kotlin 2.2, JVM target 17), use SceneView <strong>4.18.0</strong>: the newest release that builds there (checked 2026-11-12 with a Compose viewer and an ARCore tap-to-place screen; the API above is the same). Do not fall back to 2.x: its API (<code>Scene</code>, <code>ARScene</code>, class-based nodes) is a different generation. The floor comes from Filament 1.76+ and Compose 1.12, which themselves declare <code>minCompileSdk=37</code>.</p>
+<p><strong>Older toolchain?</strong> If the app cannot move to compileSdk 37 / AGP 9 yet (AGP 8.x, compileSdk 36, Kotlin 2.2, JVM target 17), use SceneView <strong>4.18.0</strong>: the newest release that builds there, with the same API as above. Do not fall back to 2.x: its API (<code>Scene</code>, <code>ARScene</code>, class-based nodes) is a different generation. The floor comes from Filament 1.76+ and Compose 1.12, which themselves declare <code>minCompileSdk=37</code>.</p>
 <p>In the app module's <code>build.gradle.kts</code>:</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">org.jetbrains.kotlin.gradle.dsl.JvmTarget</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>

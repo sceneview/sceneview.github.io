@@ -2380,31 +2380,31 @@ the bytes, not from the file name</strong> — a file shared into your app with 
 <td data-label="Format"><strong>USDZ / Reality / USD</strong></td>
 <td data-label="Extensions"><code>.<wbr>usdz</code>, <code>.<wbr>reality</code>, <code>.<wbr>usd</code>, <code>.<wbr>usda</code>, <code>.<wbr>usdc</code></td>
 <td data-label="Where it works">Apple (iOS · macOS · visionOS), Flutter / React Native on iOS</td>
-<td data-label="Notes">Loaded by RealityKit through <code>SceneViewSwift</code>, already in metres.</td>
+<td data-label="Notes">Loaded by RealityKit through <code>SceneViewSwift</code>, already in meters.</td>
 </tr>
 <tr>
 <td data-label="Format"><strong>STL</strong></td>
 <td data-label="Extensions"><code>.<wbr>stl</code> (binary + ASCII)</td>
 <td data-label="Where it works">Android · Apple</td>
-<td data-label="Notes">Android converts to GLB in memory; Apple reads it through ModelIO. No unit in the file: millimetres assumed.</td>
+<td data-label="Notes">Android converts to GLB in memory; Apple reads it through ModelIO. No unit in the file: millimeters assumed.</td>
 </tr>
 <tr>
 <td data-label="Format"><strong>OBJ</strong></td>
 <td data-label="Extensions"><code>.<wbr>obj</code> (+ <code>.<wbr>mtl</code>)</td>
 <td data-label="Where it works">Android · Apple</td>
-<td data-label="Notes">Android converts to GLB with material colours; Apple reads it through ModelIO with its sidecar <code>.<wbr>mtl</code>.</td>
+<td data-label="Notes">Android converts to GLB with material colors; Apple reads it through ModelIO with its sidecar <code>.<wbr>mtl</code>.</td>
 </tr>
 <tr>
 <td data-label="Format"><strong>PLY</strong></td>
 <td data-label="Extensions"><code>.<wbr>ply</code> (binary + ASCII)</td>
 <td data-label="Where it works">Android · Apple</td>
-<td data-label="Notes">Android converts to GLB; both keep vertex colours.</td>
+<td data-label="Notes">Android converts to GLB; both keep vertex colors.</td>
 </tr>
 <tr>
 <td data-label="Format"><strong>3MF</strong></td>
 <td data-label="Extensions"><code>.<wbr>3mf</code></td>
 <td data-label="Where it works">Android · Web · Apple</td>
-<td data-label="Notes">Android and <code>sceneview-web</code> convert <code>.<wbr>3mf</code> to GLB in memory via <code>ThreeMfLoader</code> (parser in <code>sceneview-core</code>, Kotlin Multiplatform); Apple parses it in <code>SceneViewSwift</code>. Declared units are honoured. On the web, <code>loadModel</code> and <code>modelViewer</code> accept <code>.<wbr>3mf</code> URLs directly, and <code>sceneview.<wbr>isThreeMf(<wbr>bytes)</code> / <code>sceneview.<wbr>threeMfToGlb(<wbr>bytes)</code> are also exported for raw bytes.</td>
+<td data-label="Notes">Android and <code>sceneview-web</code> convert <code>.<wbr>3mf</code> to GLB in memory via <code>ThreeMfLoader</code> (parser in <code>sceneview-core</code>, Kotlin Multiplatform); Apple parses it in <code>SceneViewSwift</code>. Declared units are honored. On the web, <code>loadModel</code> and <code>modelViewer</code> accept <code>.<wbr>3mf</code> URLs directly, and <code>sceneview.<wbr>isThreeMf(<wbr>bytes)</code> / <code>sceneview.<wbr>threeMfToGlb(<wbr>bytes)</code> are also exported for raw bytes.</td>
 </tr>
 </tbody>
 </table>
@@ -2415,7 +2415,7 @@ extension second, and <code>MeshAsset.load(contentsOf:)</code> opens the STL / O
 <h2 id="3mf-3d-print-packages">3MF — 3D-print packages<a class="headerlink" href="#3mf-3d-print-packages" title="Permanent link">&para;</a></h2>
 <p>3MF is a 3D-printing package format that slicers save and open: an OPC/ZIP package
 whose <code>3D/3dmodel.model</code> part is XML, with <code>&lt;vertices&gt;</code>, <code>&lt;triangles&gt;</code>, <code>&lt;components&gt;</code> and a
-<code>&lt;build&gt;</code> plate, in millimetres and Z-up. SceneView opens it on Android in 3D and in AR,
+<code>&lt;build&gt;</code> plate, in millimeters and Z-up. SceneView opens it on Android in 3D and in AR,
 with no conversion step on your side.</p>
 <h3 id="there-is-no-new-api">There is no new API<a class="headerlink" href="#there-is-no-new-api" title="Permanent link">&para;</a></h3>
 <p><code>ModelLoader</code> sniffs the payload by its ZIP magic and converts it to GLB before the bytes
@@ -2438,8 +2438,7 @@ string:</p>
 glTF path.</p>
 <h3 id="receiving-a-file-from-another-app">Receiving a file from another app<a class="headerlink" href="#receiving-a-file-from-another-app" title="Permanent link">&para;</a></h3>
 <p>The Android demo declares <code>ACTION_VIEW</code> and <code>ACTION_SEND</code> filters for <code>.3mf</code>, <code>.glb</code> and
-<code>.gltf</code>, so it appears in the app chooser and the share sheet
-. Two things the platform forces,
+<code>.gltf</code>, so it appears in the app chooser and the share sheet. Two things the platform forces,
 if you do the same in your own app:</p>
 <ul>
 <li><strong>Sniff the bytes, not the metadata.</strong> A <code>.3mf</code> sent through the share sheet arrives with
@@ -2449,8 +2448,8 @@ if you do the same in your own app:</p>
   <code>FLAG_GRANT_READ_URI_PERMISSION</code> covers <code>getData()</code> and the ClipData only; read the extra
   of a share that carries both and <code>openInputStream</code> returns <code>null</code>.</li>
 </ul>
-<p><code>samples/android-demo/src/main/java/io/github/sceneview/demo/OpenedModel.kt</code> is the working
-implementation.</p>
+<p><a href="https://github.com/sceneview/sceneview/blob/main/samples/android-demo/src/main/java/io/github/sceneview/demo/OpenedModel.kt"><code>OpenedModel.kt</code></a>
+in the Android demo is the working implementation.</p>
 <h3 id="what-the-conversion-does">What the conversion does<a class="headerlink" href="#what-the-conversion-does" title="Permanent link">&para;</a></h3>
 <table class="stacked-table">
 <thead>
@@ -2461,7 +2460,7 @@ implementation.</p>
 </thead>
 <tbody>
 <tr>
-<td data-label="Step"><strong>Millimetres → metres</strong></td>
+<td data-label="Step"><strong>Millimeters → meters</strong></td>
 <td data-label="Why">3MF carries real-world size (<code>unit=<wbr>"millimeter"</code> unless stated otherwise). A 60 mm print is life-size in AR without a magic number.</td>
 </tr>
 <tr>
@@ -2473,8 +2472,8 @@ implementation.</p>
 <td data-label="Why">3MF stores no normals. Faces are de-indexed and given per-face normals — flat shading is what a printed part looks like, and a smoothed normal would round over the facets the slicer will extrude.</td>
 </tr>
 <tr>
-<td data-label="Step"><strong>Colours → glTF materials</strong></td>
-<td data-label="Why"><code>&lt;basematerials&gt;</code> and the materials extension's <code>&lt;colorgroup&gt;</code> become one glTF material per colour, per object and per triangle.</td>
+<td data-label="Step"><strong>Colors → glTF materials</strong></td>
+<td data-label="Why"><code>&lt;basematerials&gt;</code> and the materials extension's <code>&lt;colorgroup&gt;</code> become one glTF material per color, per object and per triangle.</td>
 </tr>
 <tr>
 <td data-label="Step"><strong><code>doubleSided</code></strong></td>
@@ -2482,7 +2481,7 @@ implementation.</p>
 </tr>
 </tbody>
 </table>
-<p>Unrecognised 3MF extensions (slice, beamlattice, production) are <strong>skipped, never
+<p>Unrecognized 3MF extensions (slice, beamlattice, production) are <strong>skipped, never
 rejected</strong> — an unknown extension must not stop a print from being previewed.</p>
 <h3 id="custom-pipelines">Custom pipelines<a class="headerlink" href="#custom-pipelines" title="Permanent link">&para;</a></h3>
 <p>The parser is pure Kotlin in <code>sceneview-core</code> — no <code>java.util.zip</code>, no XML library, no
