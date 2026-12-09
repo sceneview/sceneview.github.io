@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.">
+        <meta name="description" content="SceneView 4.4.x release highlights (2026-05-15): LightEstimator.update() no longer allocates on the AR render thread. Includes breaking changes.">
       
       
       
@@ -25,7 +25,7 @@
     
   
 
-    <title>SceneView 4.4.x</title>
+    <title>SceneView 4.4.x release notes</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
@@ -110,20 +110,20 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "headline": "SceneView 4.4.x", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.4/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.4.x release highlights (2026-05-15): LightEstimator.update() no longer allocates on the AR render thread. Includes breaking changes.", "headline": "SceneView 4.4.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.4/"}]}</script>
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="SceneView 4.4.x - SceneView" />
-<meta property="og:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="og:title" content="SceneView 4.4.x release notes - SceneView" />
+<meta property="og:description" content="SceneView 4.4.x release highlights (2026-05-15): LightEstimator.update() no longer allocates on the AR render thread. Includes breaking changes." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.4.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://sceneview.dev/docs/changelog/4.4/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="SceneView 4.4.x - SceneView" />
-<meta property="twitter:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="twitter:title" content="SceneView 4.4.x release notes - SceneView" />
+<meta property="twitter:description" content="SceneView 4.4.x release highlights (2026-05-15): LightEstimator.update() no longer allocates on the AR render thread. Includes breaking changes." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.4.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/changelog/4.4.md">
 </head>
@@ -2088,6 +2088,11 @@ function __md_analytics() {
 
     
   </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2114,15 +2119,15 @@ function __md_analytics() {
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#v440-ios-skybox-renders-true-orbit-camera-ios-stage-2-demo-parity-double-pendulum-physics-demo-sceneview-swift-mirror-retired-2026-05-15" class="md-nav__link">
+  <a href="#v440-2026-05-15" class="md-nav__link">
     <span class="md-ellipsis">
       
-        v4.4.0 — iOS skybox renders + true-orbit camera + iOS Stage 2 demo parity + Double Pendulum physics demo + sceneview-swift mirror retired (2026-05-15)
+        v4.4.0 — 2026-05-15
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="v4.4.0 — iOS skybox renders + true-orbit camera + iOS Stage 2 demo parity + Double Pendulum physics demo + sceneview-swift mirror retired (2026-05-15)">
+    <nav class="md-nav" aria-label="v4.4.0 — 2026-05-15">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2159,39 +2164,6 @@ function __md_analytics() {
 </li>
         
           <li class="md-nav__item">
-  <a href="#added_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Added
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#added_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Added
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#added_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Added
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#removed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2203,263 +2175,10 @@ function __md_analytics() {
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changed_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changed_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#added_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Added
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changed_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#added_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Added
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changed_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fixed_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fixed_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changed_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changed_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fixed_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fixed_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fixed_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
     <span class="md-ellipsis">
       
         Docs
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#added_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Added
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#follow-ups-filed-against-the-master-polish-pipeline-reference" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Follow-ups (filed against the master polish-pipeline reference )
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#added_7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Added
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changed_7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fixed_7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#docs_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Docs
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changed_8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fixed_8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changed_9" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changed
       
     </span>
   </a>
@@ -2489,163 +2208,80 @@ function __md_analytics() {
 
 
 <h1 id="sceneview-44x">SceneView 4.4.x<a class="headerlink" href="#sceneview-44x" title="Permanent link">&para;</a></h1>
-<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/blob/main/CHANGELOG.md">Full release notes on GitHub</a></p>
-<p>Highlights of each release. The full notes on GitHub list every change and pull request.</p>
-<h2 id="v440-ios-skybox-renders-true-orbit-camera-ios-stage-2-demo-parity-double-pendulum-physics-demo-sceneview-swift-mirror-retired-2026-05-15">v4.4.0 — iOS skybox renders + true-orbit camera + iOS Stage 2 demo parity + Double Pendulum physics demo + <code>sceneview-swift</code> mirror retired (2026-05-15)<a class="headerlink" href="#v440-ios-skybox-renders-true-orbit-camera-ios-stage-2-demo-parity-double-pendulum-physics-demo-sceneview-swift-mirror-retired-2026-05-15" title="Permanent link">&para;</a></h2>
+<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/releases">GitHub Releases</a></p>
+<p>Highlights of each release. Where a release has notes on GitHub, its version number links to them.</p>
+<h2 id="v440-2026-05-15"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.4.0">v4.4.0</a> — 2026-05-15<a class="headerlink" href="#v440-2026-05-15" title="Permanent link">&para;</a></h2>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>LightEstimator.update no longer allocates on the AR render thread.</li>
+<li><code>LightEstimator.update()</code> no longer allocates on the AR render thread.</li>
+<li><code>sceneview-mcp</code> adds <code>search_android_docs</code> / <code>fetch_android_doc</code> tools wrapping Google's <code>android docs</code> CLI, and makes the <code>package-files</code> regression test deterministic by routing the <code>generate-llms-txt</code> banner to stderr.</li>
+<li>Procedural geometry on iOS now defaults to <code>PhysicallyBasedMaterial</code> instead of <code>SimpleMaterial</code>.</li>
+<li>The AR tab launcher now doubles as a discovery surface.</li>
+<li><code>CameraControls.orbitRadius</code> public default changed from <code>5.0</code> to <code>2.0</code>.</li>
+<li><code>CameraControls.minRadius</code> public default changed from <code>0.5</code> to <code>1.0</code>.</li>
+<li><code>sceneview-swift</code> SPM mirror retired in favour of monorepo-direct package resolution.</li>
+<li><code>AutoRotateDemo.swift</code> struct renamed from <code>AnimationDemo</code> → <code>AutoRotateDemo</code> to free up the canonical name.</li>
+<li><code>SamplesTab.swift</code> — added Model Viewer / Multi-Model Park entries under Geometry, and promoted "AR Plane Placement" + "AR Instant Placement" from <code>Coming soon</code> to fully wired demos.</li>
+<li><code>DemoDeepLinkRegistry.swift</code> — <code>model-viewer</code> and <code>multi-model</code> ids no longer route to the <code>SceneGalleryDemo</code> placeholder; both land on the dedicated demos.</li>
+<li><code>ARCloudAnchorDemo.kt</code> host/resolve error messages broadened.</li>
+<li><code>InAppUpdateManagerTest</code> now covers the intermediate <code>DOWNLOADING</code> state + non-zero <code>downloadProgress</code>; <code>UpdateBanner</code> auto-focuses its "Restart" CTA on D-pad hosts.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>ARRecorder no longer records at ARCore's low-res 640×480 default.</li>
+<li><code>ARRecorder</code> no longer records at ARCore's low-res 640×480 default.</li>
+<li><code>DefaultCameraNode</code> now starts at a framed 3/4 view.</li>
+<li><code>AppStoreUpdater</code> snooze is now version-keyed instead of a 7-day TTL.</li>
+<li>SceneEnvironment.showSkybox = true now actually paints the HDR as the scene background (ported from <a href="https://github.com/radcli14">@radcli14</a>'s work).</li>
+<li>Orbit + pan camera modes now physically move the perspective camera in world-space.</li>
+<li>FOV no longer bleeds from <code>firstPerson</code> pinch into <code>orbit</code> / <code>pan</code>.</li>
+<li>Android — <code>InAppUpdateManager</code> listener stacking.</li>
+<li>Web — update snackbar hidden behind the loading overlay.</li>
+<li>React Native — update banner overlapping the header.</li>
+<li>Flutter — deprecated <code>withOpacity()</code>: <code>Color.withOpacity(0.8)</code> in <code>app.dart</code> replaced with the Flutter 3.27+ <code>withValues(alpha: 0.8)</code> API.</li>
+<li>iOS / macOS — <code>AppStoreUpdater.openAppStore()</code> no-op on macOS.</li>
+<li>iOS — update throttle hard-locked on clock rollback.</li>
+<li>AR Instant Placement — "Initializing camera" pill alignment.</li>
+<li>Debug Overlay — invisible stress-test spheres.</li>
+<li><code>ARPlacementDemo</code> / <code>ARInstantPlacementDemo</code> gain a "Clear all placed models" control that tears down every placed anchor (placed anchors previously accumulated for the demo's lifetime); <code>ARInstantPlacementDemo</code>'s Instant/Plane toggle doc-comment + copy now honestly state both modes use the same <code>.estimatedPlane</code> raycast (the toggle only shows/hides the plane + coaching overlays); <code>ModelViewerDemo</code>'s "Surprise me" failures now surface a transient error banner instead of failing silently; and a confusing double-negation in <code>MultiModelDemo</code> was simplified.</li>
+<li><code>AppStoreUpdater.swift:66</code> default parameter <code>currentVersion: @escaping () -&gt; String? = AppStoreUpdater.bundleVersion</code> was losing the <code>@MainActor</code> global-actor isolation under Swift 6 strict concurrency, breaking the iOS demo build on main.</li>
+<li>Secondary Camera demo — restore PiP overlay.</li>
 </ul>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Published sceneview-ios and sceneview-web agent skills, and documented the Android sceneview skill's android-cli registry submission.</li>
-</ul>
-<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
-<ul>
-<li>sceneview-web now auto-centres loaded content on the orbit-camera target — library-level port of iOS autoCenterContent.</li>
-</ul>
-<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
-<ul>
-<li>ARRecorder.saveToPhotoLibrary(_:) now returns the saved asset's PHAsset.localIdentifier (String?).</li>
-</ul>
-<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Flutter + React Native bridges now expose the v4.3.0 iOS additions — CameraControlMode (orbit/pan/firstPerson), autoCenterContent, and ARRecorder (record-only via ReplayKit).</li>
+<li><code>sceneview-web</code> now auto-centres loaded content on the orbit-camera target — library-level port of iOS <code>autoCenterContent</code>.</li>
+<li><code>ARRecorder.saveToPhotoLibrary(_:)</code> now returns the saved asset's <code>PHAsset.localIdentifier</code> (<code>String?</code>).</li>
+<li>Flutter + React Native bridges now expose the v4.3.0 iOS additions — <code>CameraControlMode</code> (orbit/pan/firstPerson), <code>autoCenterContent</code>, and <code>ARRecorder</code> (record-only via ReplayKit).</li>
+<li>New <code>DoublePendulum</code> simulation in <code>sceneview-core</code>.</li>
+<li>New "Double Pendulum" demo on Android and iOS.</li>
+<li>New <code>night_sky</code> HDR environment bundled across iOS and Android demos.</li>
+<li><code>SceneView(autoCenterContent = true)</code> — port of the iOS <code>autoCenterContent</code> feature.</li>
+<li><code>AnimationDemo.swift</code> — 5-model carousel (bundled cyberpunk character + 4 <code>animation</code>-category streamed slugs) with play / pause / speed slider / loop chips.</li>
+<li><code>ModelViewerDemo.swift</code> — full-screen <code>cyberpunk_hovercar</code> hero with a "Surprise me" extended button that searches the Sketchfab catalogue server-side, downloads the pick via <code>SketchfabService.downloadModel</code>, and replaces the hero in place.</li>
+<li><code>MultiModelDemo.swift</code> — themed "Park" diorama (tree / bench / dog / bird) composed from the 4 streamed <code>park</code>-category slugs.</li>
+<li><code>ARPlacementDemo.swift</code> — tap-to-place AR demo with a 5-bundle cycle and the 6 streamed <code>ar_placement</code>-category chips.</li>
+<li><code>ARInstantPlacementDemo.swift</code> — instant-placement variant with a toggle.</li>
+<li><code>PhysicsDemo.swift</code> — rewritten from the v4.3.x cubes-only version to the Stage 2 streaming shape: bundled cubes default + 4 streamed <code>physics</code>-category crash-test meshes (vase / stool / barrel / amphora).</li>
 </ul>
 <h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Removed the French localization from the sample apps — sample apps are English-only by design.</li>
 </ul>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
-<ul>
-<li>DefaultCameraNode now starts at a framed 3/4 view.</li>
-</ul>
-<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>Deploy iOS App to App Store</code> is now tag-only — fixes Apple upload-limit failures on every main merge.</li>
-</ul>
-<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
-<ul>
-<li>sceneview-mcp adds search_android_docs / fetch_android_doc tools wrapping Google's android docs CLI, and makes the package-files regression test deterministic by routing the generate-llms-txt banner to stderr.</li>
-</ul>
-<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
-<ul>
-<li>New DoublePendulum simulation in sceneview-core (<a href="https://github.com/sceneview/sceneview/issues/1221">Addresses </a>).</li>
-<li>New "Double Pendulum" demo on Android and iOS.</li>
-</ul>
-<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Procedural geometry on iOS now defaults to PhysicallyBasedMaterial instead of SimpleMaterial.</li>
-</ul>
-<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
-<ul>
-<li>New night_sky HDR environment.</li>
-</ul>
-<h3 id="changed_4">Changed<a class="headerlink" href="#changed_4" title="Permanent link">&para;</a></h3>
-<ul>
-<li>The AR tab launcher now doubles as a discovery surface.</li>
-</ul>
-<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
-<ul>
-<li>AppStoreUpdater snooze is now version-keyed instead of a 7-day TTL.</li>
-</ul>
-<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
-<ul>
-<li>SceneEnvironment.showSkybox = true now actually paints the HDR as the scene background (<a href="https://github.com/sceneview/sceneview/pull/1215"></a>, ported from <a href="https://github.com/radcli14">@radcli14</a>'s <a href="https://github.com/sceneview/sceneview-swift/pull/1">sceneview-swift</a>).</li>
-<li>Orbit + pan camera modes now physically move the perspective camera in world-space (<a href="https://github.com/sceneview/sceneview/pull/1215"></a>).</li>
-<li>FOV no longer bleeds from firstPerson pinch into orbit / pan.</li>
-</ul>
-<h3 id="changed_5">Changed<a class="headerlink" href="#changed_5" title="Permanent link">&para;</a></h3>
-<ul>
-<li>CameraControls.orbitRadius public default changed from 5.0 to 2.0.</li>
-<li>CameraControls.minRadius public default changed from 0.5 to 1.0.</li>
-</ul>
-<h3 id="changed_6">Changed<a class="headerlink" href="#changed_6" title="Permanent link">&para;</a></h3>
-<ul>
-<li>sceneview-swift SPM mirror retired in favour of monorepo-direct package resolution (<a href="https://github.com/sceneview/sceneview/pull/1215"></a>).</li>
-</ul>
-<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Android — InAppUpdateManager listener stacking.</li>
-<li>Web — update snackbar hidden behind the loading overlay.</li>
-<li>React Native — update banner overlapping the header.</li>
-<li>Flutter — deprecated withOpacity.</li>
-<li>iOS / macOS — AppStoreUpdater.openAppStore no-op on macOS.</li>
-<li>iOS — update throttle hard-locked on clock rollback.</li>
-</ul>
-<h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
-<ul>
-<li>AR Instant Placement — "Initializing camera" pill alignment.</li>
-<li>Debug Overlay — invisible stress-test spheres.</li>
-</ul>
-<h3 id="fixed_6">Fixed<a class="headerlink" href="#fixed_6" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Web demo — deferred update snackbar stranded on engine-init failure.</li>
-<li>DemoInteractionTest — FR-locale gap in control helpers.</li>
-</ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
 <li>New recipe: Blender → SceneView asset pipeline.</li>
-</ul>
-<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">&para;</a></h3>
-<ul>
-<li>SceneView(autoCenterContent = true). — port of the iOS <code>autoCenterContent</code> feature ( / <a href="https://github.com/sceneview/sceneview/pull/1038"></a>).</li>
-</ul>
-<h3 id="follow-ups-filed-against-the-master-polish-pipeline-reference">Follow-ups (filed against the master polish-pipeline reference )<a class="headerlink" href="#follow-ups-filed-against-the-master-polish-pipeline-reference" title="Permanent link">&para;</a></h3>
-<ul>
-<li>— Bundle ambientCG NightSkyHDRI008 (CC0) as <code>night_sky</code> env preset (iOS + Android + Web).</li>
-<li>— Cross-platform 'Double Pendulum' physics demo (port of <a href="https://github.com/radcli14">@radcli14</a>'s <code>twolinks</code>).</li>
-<li>— Recipe: Blender → glb → Reality Converter → usdz → Reality Composer Pro pipeline.</li>
-<li>— Switch library-default material from <code>SimpleMaterial</code> to <code>PhysicallyBasedMaterial</code>.</li>
-</ul>
-<h3 id="added_7">Added<a class="headerlink" href="#added_7" title="Permanent link">&para;</a></h3>
-<ul>
-<li>AnimationDemo.swift. — 5-model carousel (bundled cyberpunk character + 4 <code>animation</code>-category streamed slugs) with play / pause / speed slider / loop chips.</li>
-<li>ModelViewerDemo.swift. — full-screen <code>cyberpunk_hovercar</code> hero with a "Surprise me" extended button that searches the Sketchfab catalogue server-side, downloads the pick via <code>SketchfabService.downloadModel</code>, and replaces the hero in place.</li>
-<li>MultiModelDemo.swift. — themed "Park" diorama (tree / bench / dog / bird) composed from the 4 streamed <code>park</code>-category slugs.</li>
-<li>ARPlacementDemo.swift. — tap-to-place AR demo with a 5-bundle cycle and the 6 streamed <code>ar_placement</code>-category chips.</li>
-<li>ARInstantPlacementDemo.swift. — instant-placement variant with a toggle.</li>
-<li>PhysicsDemo.swift. — rewritten from the v4.3.x cubes-only version to the Stage 2 streaming shape: bundled cubes default + 4 streamed <code>physics</code>-category crash-test meshes (vase / stool / barrel / amphora).</li>
-</ul>
-<h3 id="changed_7">Changed<a class="headerlink" href="#changed_7" title="Permanent link">&para;</a></h3>
-<ul>
-<li>AutoRotateDemo.swift struct renamed from <code>AnimationDemo</code> → <code>AutoRotateDemo</code> to free up the canonical name.</li>
-<li>SamplesTab.swift. — added Model Viewer / Multi-Model Park entries under Geometry, and promoted "AR Plane Placement" + "AR Instant Placement" from <code>Coming soon</code> to fully wired demos.</li>
-<li>DemoDeepLinkRegistry.swift. — <code>model-viewer</code> and <code>multi-model</code> ids no longer route to the <code>SceneGalleryDemo</code> placeholder; both land on the dedicated demos. <code>ar-placement</code> newly routed to <code>ARPlacementDemo</code>.</li>
-</ul>
-<h3 id="fixed_7">Fixed<a class="headerlink" href="#fixed_7" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>AppStoreUpdater.swift:66</code> default parameter <code>currentVersion: @escaping -&gt; String? = AppStoreUpdater.bundleVersion</code> was losing the <code>@MainActor</code> global-actor isolation under Swift 6 strict concurrency, breaking the iOS demo build on main.</li>
-</ul>
-<h3 id="docs_1">Docs<a class="headerlink" href="#docs_1" title="Permanent link">&para;</a></h3>
-<ul>
-<li>docs/docs/cheatsheet-ios.md.</li>
-<li><code>ARCORE_API_KEY</code> GitHub secret present (39 chars, last rotated 2026-05-06).</li>
+<li>docs/docs/cheatsheet-ios.md — new "Demo parity status" section above the existing "iOS parity status" table, summarising the six ports and the honest-subset notes.</li>
 <li><code>ARCloudAnchorDemo.kt</code> enables <code>Config.CloudAnchorMode.ENABLED</code> in <code>sessionConfiguration</code>.</li>
 <li>Package name <code>io.github.sceneview.demo</code> matches the Cloud Console restriction (no <code>applicationIdSuffix</code>).</li>
 </ul>
-<h3 id="changed_8">Changed<a class="headerlink" href="#changed_8" title="Permanent link">&para;</a></h3>
-<ul>
-<li>ARCloudAnchorDemo.kt host/resolve error messages broadened.</li>
-</ul>
-<h3 id="fixed_8">Fixed<a class="headerlink" href="#fixed_8" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Secondary Camera demo — restore PiP overlay (<a href="https://github.com/sceneview/sceneview/pull/1213"></a>).</li>
-</ul>
-<h3 id="changed_9">Changed<a class="headerlink" href="#changed_9" title="Permanent link">&para;</a></h3>
-<ul>
-<li>InAppUpdateManagerTest now covers the intermediate DOWNLOADING state + non-zero downloadProgress; UpdateBanner auto-focuses its "Restart" CTA on D-pad hosts.</li>
-</ul>
 
 
 
 
 
 
+
+  
+  
 
 
 

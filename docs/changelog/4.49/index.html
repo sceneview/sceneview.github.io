@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.">
+        <meta name="description" content="SceneView 4.49.x release highlights (2026-09-29): arsceneview: PlaneRendererV2 builds its depth-driven plane mesh again.">
       
       
       
@@ -25,7 +25,7 @@
     
   
 
-    <title>SceneView 4.49.x</title>
+    <title>SceneView 4.49.x release notes</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
@@ -110,20 +110,20 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "headline": "SceneView 4.49.x", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.49/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.49.x release highlights (2026-09-29): arsceneview: PlaneRendererV2 builds its depth-driven plane mesh again.", "headline": "SceneView 4.49.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.49/"}]}</script>
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="SceneView 4.49.x - SceneView" />
-<meta property="og:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="og:title" content="SceneView 4.49.x release notes - SceneView" />
+<meta property="og:description" content="SceneView 4.49.x release highlights (2026-09-29): arsceneview: PlaneRendererV2 builds its depth-driven plane mesh again." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.49.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://sceneview.dev/docs/changelog/4.49/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="SceneView 4.49.x - SceneView" />
-<meta property="twitter:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="twitter:title" content="SceneView 4.49.x release notes - SceneView" />
+<meta property="twitter:description" content="SceneView 4.49.x release highlights (2026-09-29): arsceneview: PlaneRendererV2 builds its depth-driven plane mesh again." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.49.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/changelog/4.49.md">
 </head>
@@ -2088,6 +2088,11 @@ function __md_analytics() {
 
     
   </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2181,9 +2186,9 @@ function __md_analytics() {
 
 
 <h1 id="sceneview-449x">SceneView 4.49.x<a class="headerlink" href="#sceneview-449x" title="Permanent link">&para;</a></h1>
-<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/blob/main/CHANGELOG.md">Full release notes on GitHub</a></p>
-<p>Highlights of each release. The full notes on GitHub list every change and pull request.</p>
-<h2 id="v4490-2026-09-29">v4.49.0 — 2026-09-29<a class="headerlink" href="#v4490-2026-09-29" title="Permanent link">&para;</a></h2>
+<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/releases">GitHub Releases</a></p>
+<p>Highlights of each release. Where a release has notes on GitHub, its version number links to them.</p>
+<h2 id="v4490-2026-09-29"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.49.0">v4.49.0</a> — 2026-09-29<a class="headerlink" href="#v4490-2026-09-29" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Demo (Android): Rerun Record captures a dense coloured point cloud on phones with ARCore's Depth API (e.g. Pixel 9).</li>
@@ -2201,7 +2206,7 @@ function __md_analytics() {
 <li>Demo app home: cards are pictures first. Each catalogue card is now a square picture that melts into a frosted caption made from its own blurred image, instead of a picture stacked on a white text box.</li>
 <li>iOS demo: <code>porsche_911_turbo.usdz</code> was a byte-identical copy of <code>porsche_911.usdz</code>.</li>
 <li>iOS demo app home: cards are pictures first, as on Android.</li>
-<li>iOS demo — Model Viewer at parity with Android:.</li>
+<li>iOS demo — Model Viewer at parity with Android.</li>
 <li>iOS demo — Model Viewer: the model picker shows each model on a transparent background over the card, as on Android, in light and dark.</li>
 <li>iOS demo: Cosmos moves like Android. The ribbon dashes of the star, burst and flow scenes now travel, stars and sparks twinkle, and the star's plasma surface churns instead of only turning — all without a custom shader.</li>
 <li>iOS demo — Model Viewer: models open in the same pose and at the same size as on Android.</li>
@@ -2222,15 +2227,13 @@ function __md_analytics() {
 <li>Demo (Android): A dense Rerun scan now shows the same point count in the "Your sessions" list and in its replay as the scan HUD showed while recording (e.g. 186k, not 12k).</li>
 <li>Demo app: Explore and the Lighting sheet match the rest of the app.</li>
 <li>Demo app: opening Models from the Home hero stalls much less.</li>
-<li>Docs: version numbers match what the SDK builds against.</li>
-<li>Docs: the Android XR snippets compile against the Jetpack XR beta SDK they cite.</li>
-<li>Website: every 3D model the site serves is credited on a new /credits.html page.</li>
+<li>Website: every 3D model the site serves is credited on a new <code>/credits.html</code> page.</li>
 <li>Demo app: the loading cover now hands over to a demo's first rendered frame in 150 ms instead of 350 ms (new <code>motion-handover</code> token).</li>
 <li>iOS demo app home and Explore now match Android.</li>
 <li>Demo app: Cosmos no longer pops brighter about half a second after it opens.</li>
 <li>iOS / macOS demo: the demo app builds again on every Apple platform.</li>
 <li>Demo — Museum &amp; Space follow-ups.</li>
-<li>ModelNode — an animated model no longer vanishes when another model is destroyed after it was added.</li>
+<li><code>ModelNode</code> — an animated model no longer vanishes when another model is destroyed after it was added.</li>
 <li>iOS demo: Cosmos Flow survives a rotation.</li>
 <li>Android demo: Museum &amp; Space models look as clean as on iOS.</li>
 <li>Android demo: picking a model in the Model Viewer frames it from its own pose.</li>
@@ -2245,6 +2248,9 @@ function __md_analytics() {
 
 
 
+
+  
+  
 
 
 

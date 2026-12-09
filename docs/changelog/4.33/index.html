@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.">
+        <meta name="description" content="SceneView 4.33.x release highlights (2026-08-26): Desktop SceneViewer via filament-kmp.">
       
       
       
@@ -25,7 +25,7 @@
     
   
 
-    <title>SceneView 4.33.x</title>
+    <title>SceneView 4.33.x release notes</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
@@ -110,20 +110,20 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "headline": "SceneView 4.33.x", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.33/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.33.x release highlights (2026-08-26): Desktop SceneViewer via filament-kmp.", "headline": "SceneView 4.33.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.33/"}]}</script>
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="SceneView 4.33.x - SceneView" />
-<meta property="og:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="og:title" content="SceneView 4.33.x release notes - SceneView" />
+<meta property="og:description" content="SceneView 4.33.x release highlights (2026-08-26): Desktop SceneViewer via filament-kmp." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.33.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://sceneview.dev/docs/changelog/4.33/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="SceneView 4.33.x - SceneView" />
-<meta property="twitter:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="twitter:title" content="SceneView 4.33.x release notes - SceneView" />
+<meta property="twitter:description" content="SceneView 4.33.x release highlights (2026-08-26): Desktop SceneViewer via filament-kmp." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.33.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/changelog/4.33.md">
 </head>
@@ -2088,6 +2088,11 @@ function __md_analytics() {
 
     
   </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2192,45 +2197,43 @@ function __md_analytics() {
 
 
 <h1 id="sceneview-433x">SceneView 4.33.x<a class="headerlink" href="#sceneview-433x" title="Permanent link">&para;</a></h1>
-<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/blob/main/CHANGELOG.md">Full release notes on GitHub</a></p>
-<p>Highlights of each release. The full notes on GitHub list every change and pull request.</p>
+<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/releases">GitHub Releases</a></p>
+<p>Highlights of each release. Where a release has notes on GitHub, its version number links to them.</p>
 <h2 id="v4330-2026-08-26">v4.33.0 — 2026-08-26<a class="headerlink" href="#v4330-2026-08-26" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Desktop SceneViewer via filament-kmp.</li>
+<li>Desktop <code>SceneViewer</code> via filament-kmp.</li>
 <li>Point &amp; Ask gets voice questions and a Drop-3D model picker.</li>
 <li>The Android demo tells you what changed since the last build you signed off, not since the last release.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>One tap-to-place experience, not two.</li>
-<li>tree_scene.usdz's grass-prim strip is now reproducible in-repo.</li>
+<li><code>tree_scene.usdz</code>'s grass-prim strip is now reproducible in-repo.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>android-demo's Lines &amp; Paths "Stroke Width" slider now visibly changes the on-screen stroke across its whole range.</li>
-<li>device-QA now probes connectivity before trusting a streamed-asset leg.</li>
-<li>cyberpunk_hovercar.usdz's display plinth no longer inflates the iOS demo's auto-framing.</li>
-<li>ar-body-tracker's coaching pill now uses the shared ar-scrim dark scrim instead of a hand-rolled brand-colour pill ( follow-up).</li>
-<li>ar-orbital's off-screen arrows no longer stack into an illegible blob when two orbiting objects align behind one another ( follow-up).</li>
-<li>ar-scene-semantics's bottom legend no longer wraps a label one character per line ( follow-up).</li>
-<li>telemetry-worker and mcp-gateway no longer ship a vulnerable sharp.</li>
-<li>ar-orbital's off-screen indicator now reads as an arrow.</li>
+<li><code>android-demo</code>'s Lines &amp; Paths "Stroke Width" slider now visibly changes the on-screen stroke across its whole range.</li>
+<li><code>cyberpunk_hovercar.usdz</code>'s display plinth no longer inflates the iOS demo's auto-framing.</li>
+<li><code>ar-body-tracker</code>'s coaching pill now uses the shared <code>ar-scrim</code> dark scrim instead of a hand-rolled brand-colour pill.</li>
+<li><code>ar-orbital</code>'s off-screen arrows no longer stack into an illegible blob when two orbiting objects align behind one another.</li>
+<li><code>ar-scene-semantics</code>'s bottom legend no longer wraps a label one character per line.</li>
+<li><code>ar-orbital</code>'s off-screen indicator now reads as an arrow.</li>
 <li>The Lighting Lab mode selector's "Environment" segment wrapped onto two lines on a phone-width screen — the segmented buttons no longer reserve space for a selection icon (selection is already shown by color), so all four labels fit on one line.</li>
 <li>Custom Geometry's shape picker matched its chips against a raw <code>String</code> used as both the display label and the dispatch key into three separately hand-copied maps — a fragile pattern that a future rename or localization pass would silently break.</li>
-<li>The bug-report sheet's note field could end up hidden behind the keyboard with no way to scroll it into view; the sheet now applies <code>imePadding</code> and brings the field into view on focus.</li>
+<li>The bug-report sheet's note field could end up hidden behind the keyboard with no way to scroll it into view; the sheet now applies <code>imePadding()</code> and brings the field into view on focus.</li>
 <li>Voice dictation (bug-report note and Point &amp; Ask's question field) cut off after a short pause — both now request longer silence-detection windows from the system speech recognizer so a normal pause for breath doesn't end the recording early.</li>
 <li>The demo screens' "more" (⋮) menu no longer opens away from the button.</li>
 <li>Model Viewer: visible "Surprise me", and the loading cover shows the right theme.</li>
 <li>Android demo snackbars no longer overlap the bottom navigation.</li>
 <li>AR placement now behaves like Scene Viewer.</li>
-<li>MaterialInstance.setDoubleSided(true) on a createColorInstance material now actually works (, reopens ).</li>
-<li>AR object-label detections now anchor on the actual object, not a fixed corner of the screen (, follow-up from ).</li>
+<li><code>MaterialInstance.setDoubleSided(true)</code> on a <code>createColorInstance</code> material now actually works.</li>
+<li>AR object-label detections now anchor on the actual object, not a fixed corner of the screen.</li>
 </ul>
 <h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The two orphaned Grass_C textures ship no more.</li>
-<li>The placement-reticle-preview card is gone from the Android demo catalogue.</li>
+<li>The two orphaned <code>Grass_C</code> textures ship no more.</li>
+<li>The <code>placement-reticle-preview</code> card is gone from the Android demo catalogue.</li>
 </ul>
 
 
@@ -2238,6 +2241,9 @@ function __md_analytics() {
 
 
 
+
+  
+  
 
 
 

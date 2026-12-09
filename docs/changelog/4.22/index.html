@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.">
+        <meta name="description" content="SceneView 4.22.x release highlights (2026-07-12): Public Surface mirroring — clean in-app video recording without MediaProjection.">
       
       
       
@@ -25,7 +25,7 @@
     
   
 
-    <title>SceneView 4.22.x</title>
+    <title>SceneView 4.22.x release notes</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
@@ -110,20 +110,20 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "headline": "SceneView 4.22.x", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.22/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.22.x release highlights (2026-07-12): Public Surface mirroring \u2014 clean in-app video recording without MediaProjection.", "headline": "SceneView 4.22.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.22/"}]}</script>
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="SceneView 4.22.x - SceneView" />
-<meta property="og:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="og:title" content="SceneView 4.22.x release notes - SceneView" />
+<meta property="og:description" content="SceneView 4.22.x release highlights (2026-07-12): Public Surface mirroring — clean in-app video recording without MediaProjection." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.22.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://sceneview.dev/docs/changelog/4.22/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="SceneView 4.22.x - SceneView" />
-<meta property="twitter:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="twitter:title" content="SceneView 4.22.x release notes - SceneView" />
+<meta property="twitter:description" content="SceneView 4.22.x release highlights (2026-07-12): Public Surface mirroring — clean in-app video recording without MediaProjection." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.22.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/changelog/4.22.md">
 </head>
@@ -2088,6 +2088,11 @@ function __md_analytics() {
 
     
   </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2192,31 +2197,32 @@ function __md_analytics() {
 
 
 <h1 id="sceneview-422x">SceneView 4.22.x<a class="headerlink" href="#sceneview-422x" title="Permanent link">&para;</a></h1>
-<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/blob/main/CHANGELOG.md">Full release notes on GitHub</a></p>
-<p>Highlights of each release. The full notes on GitHub list every change and pull request.</p>
-<h2 id="v4220-2026-07-12">v4.22.0 — 2026-07-12<a class="headerlink" href="#v4220-2026-07-12" title="Permanent link">&para;</a></h2>
+<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/releases">GitHub Releases</a></p>
+<p>Highlights of each release. Where a release has notes on GitHub, its version number links to them.</p>
+<h2 id="v4220-2026-07-12"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.22.0">v4.22.0</a> — 2026-07-12<a class="headerlink" href="#v4220-2026-07-12" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Public Surface mirroring — clean in-app video recording without MediaProjection.</li>
-<li>iOS ModelNode.centerOrigin(normalized:) — Android normalized-origin parity.</li>
+<li>iOS <code>ModelNode.centerOrigin(normalized:)</code> — Android normalized-origin parity.</li>
 <li>Explore tab multi-source resilience — browse Sketchfab, Icosa Gallery &amp; Poly Haven.</li>
-<li><code>sceneview-core</code>: portable Kotlin Multiplatform parsers for 3D Gaussian Splatting files. <code>SplatParser.fromPly</code>, <code>SplatParser.fromSpz</code> and the auto-sniffing <code>SplatParser.parse</code> decode INRIA-style PLY (<code>binary_little_endian</code>, property-order-agnostic — normals and higher-order <code>f_rest_*</code> SH bands tolerated) and Niantic SPZ (gzip container, versions 2 <code>first-three</code> and 3 <code>smallest-three</code>) into a shared <code>SplatCloud</code> (<code>count</code>, <code>positions</code>, <code>scales</code>, <code>rotations</code>, SH degree-0 <code>colors</code>, <code>opacities</code>) with activations applied.</li>
-<li>SplatNode — 3D Gaussian Splatting rendering on Android.</li>
-<li>sceneview-mcp: new generate_3d_model tool — Tripo BYOK text/image→GLB.</li>
+<li><code>sceneview-core</code>: portable Kotlin Multiplatform parsers for 3D Gaussian Splatting files.</li>
+<li><code>SplatNode</code> — 3D Gaussian Splatting rendering on Android.</li>
+<li><code>sceneview-mcp</code>: new <code>generate_3d_model</code> tool — Tripo BYOK text/image→GLB.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Binary compatibility: the new <code>predicate</code> parameter added to the already-released public <code>PlacementReticle</code> composable and <code>open class PlacementReticleNode</code> is source-compatible but binary-incompatible (it changes the shipped JVM signatures / Kotlin default-args synthetic).</li>
-<li>Reworded the <code>AssetSourceChip</code> "Bundled fallback" label to plain-language "Offline model" (demo apps only — tap-to-place unification plan item 4, ).</li>
+<li>Reworded the <code>AssetSourceChip</code> "Bundled fallback" label to plain-language "Offline model" (demo apps only — tap-to-place unification plan item 4).</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>sceneview-web: <code>Node.parent</code> setter now guards the engine write after <code>destroy</code>.</li>
-<li>Restored the Maestro 3D zoom-QA coverage that had silently stopped running.</li>
+<li>sceneview-web: <code>Node.parent</code> setter now guards the engine write after <code>destroy()</code>.</li>
+<li><code>ModelNode</code> no longer re-applies its declared <code>rotation</code> (and <code>position</code>/<code>scale</code>) on every recomposition — a gesture-rotated model is no longer silently reset to its declared transform when an unrelated state change triggers a recomposition.</li>
 <li>Explore search no longer "loses the connection" when typing fast.</li>
+<li>Geometry/media node composables (<code>CubeNode</code>, <code>CylinderNode</code>, <code>ConeNode</code>, <code>TorusNode</code>, <code>CapsuleNode</code>, <code>PlaneNode</code>, <code>ImageNode</code>, <code>BillboardNode</code>, <code>TextNode</code>, <code>VideoNode</code>, <code>LineNode</code>, <code>PathNode</code>, <code>ShapeNode</code>, plus <code>LightNode</code>'s position) no longer re-apply their declared <code>position</code>/<code>rotation</code>/<code>scale</code> on every recomposition — a gesture- or frame-driver-mutated transform is no longer silently reset to the declared value when an unrelated state change triggers a recomposition.</li>
 <li>The bug reporter no longer silently attaches a blank-viewport screenshot.</li>
-<li><code>PlacementScene</code>: the <code>groundShadows</code> contact-shadow catchers are now mutually exclusive with the plane-detection grid, closing the latent double-receiver footgun at the library level. <code>planeRenderer = true</code> + <code>fadePlaneOnFirstPlacement = false</code> + <code>groundShadows = true</code> used to stack the V1 plane renderer's built-in shadow receiver and a <code>ShadowReceiverPlane</code> — two exactly coplanar <code>shadowMultiplier</code> quads that z-fight and darken the contact shadow twice (0.4 × 0.4 ≈ 0.16, near-black) — for the whole session. <code>PlacementScene</code> now enforces the exclusion itself: while the grid renders, its own receiver serves the contact shadows; once the grid is gone (disabled or faded after the first placement), the dedicated catcher takes over.</li>
-<li>Tap-to-place AR demo: a detected floor plane no longer renders as a dark, double-darkened polygon under placed models. <code>TapToPlaceArSession</code> kept the V1 plane renderer's shadow receiver and a <code>ShadowReceiverPlane</code> stacked on the same plane — two coplanar <code>shadowMultiplier</code> quads that z-fight and darken the contact shadow twice (0.4 × 0.4 ≈ 0.16, near-black).</li>
+<li><code>PlacementScene</code>: the <code>groundShadows</code> contact-shadow catchers are now mutually exclusive with the plane-detection grid, closing the latent double-receiver footgun at the library level.</li>
+<li>Tap-to-place AR demo: a detected floor plane no longer renders as a dark, double-darkened polygon under placed models.</li>
 <li>Explore/Sketchfab: a search cancelled mid-body-read now reliably surfaces <code>CancellationException</code> instead of the socket-abort <code>SocketException</code>, so a query superseded by fast typing can no longer flash the "Sketchfab unavailable" error banner.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
@@ -2229,6 +2235,9 @@ function __md_analytics() {
 
 
 
+
+  
+  
 
 
 

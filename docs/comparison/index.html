@@ -2194,6 +2194,11 @@ function __md_analytics() {
 
     
   </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2319,7 +2324,7 @@ function __md_analytics() {
 </tr>
 <tr>
 <td data-label="Library"><strong>Google Sceneform</strong></td>
-<td data-label="Approach">View-based, custom renderer, ARCore</td>
+<td data-label="Approach">View-based, Filament renderer, ARCore</td>
 <td data-label="Status">Abandoned (archived 2020)</td>
 </tr>
 <tr>
@@ -2398,7 +2403,7 @@ function __md_analytics() {
 </span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>Activity + XML layout · imperative node tree built in callbacks · <code>.sfb</code> format deprecated</p>
+<p>Activity + XML layout · imperative node tree built in callbacks · <code>.sfb</code> assets (1.15 and earlier, and 1.17.1; only the open-source 1.16 reads glTF)</p>
 </div>
 <div class="tabbed-block">
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">// You get a Session, Frame, and Camera. That's it.</span>
@@ -2457,14 +2462,14 @@ function __md_analytics() {
 <tr>
 <td data-label="Feature">PBR rendering</td>
 <td data-label="SceneView"><strong>Filament</strong></td>
-<td data-label="Sceneform">Limited</td>
+<td data-label="Sceneform">Filament 1.7 (2020)</td>
 <td data-label="Raw ARCore">DIY</td>
 <td data-label="Unity">Unity renderer</td>
 </tr>
 <tr>
 <td data-label="Feature">glTF/GLB</td>
 <td data-label="SceneView"><strong>Yes</strong></td>
-<td data-label="Sceneform">.sfb (deprecated)</td>
+<td data-label="Sceneform">glTF in 1.16 (open source); .sfb in 1.15 and 1.17.1</td>
 <td data-label="Raw ARCore">DIY</td>
 <td data-label="Unity">Yes</td>
 </tr>
@@ -2564,7 +2569,8 @@ gives you ARCore + Filament rendering, wrapped in Compose composables.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Sceneform worked fine for us</p>
-<p>Google archived Sceneform in 2020. The <code>.sfb</code> format is deprecated. No Compose support.
+<p>Google archived Sceneform in 2020. Only its open-source 1.16 release reads glTF: 1.15 and
+earlier read <code>.sfb</code>, and 1.17.1 is identical to 1.15. No Compose support.
 No new ARCore features (geospatial, streetscape, depth).
 <a href="https://github.com/sceneview/sceneform-android">Sceneform Maintained</a> supports 16 KB page
 sizes since its November 2026 release, but it keeps the View-based API.
@@ -2603,7 +2609,7 @@ stable and versioned with migration guides for breaking changes.</p>
 <td data-label="SceneView"><code>ModelNode(<wbr>…,<wbr> isEditable =<wbr> true)</code></td>
 </tr>
 <tr>
-<td data-label="Sceneform"><code>.<wbr>sfb</code> model format</td>
+<td data-label="Sceneform"><code>.<wbr>sfb</code> model format (1.15 and earlier, 1.17.1)</td>
 <td data-label="SceneView"><code>.<wbr>glb</code> / <code>.<wbr>gltf</code> (standard glTF)</td>
 </tr>
 <tr>

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.">
+        <meta name="description" content="SceneView 4.16.x release highlights (2026-05-27).">
       
       
       
@@ -25,7 +25,7 @@
     
   
 
-    <title>SceneView 4.16.x</title>
+    <title>SceneView 4.16.x release notes</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
@@ -110,20 +110,20 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "headline": "SceneView 4.16.x", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.16/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.16.x release highlights (2026-05-27).", "headline": "SceneView 4.16.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.16/"}]}</script>
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="SceneView 4.16.x - SceneView" />
-<meta property="og:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="og:title" content="SceneView 4.16.x release notes - SceneView" />
+<meta property="og:description" content="SceneView 4.16.x release highlights (2026-05-27)." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.16.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://sceneview.dev/docs/changelog/4.16/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="SceneView 4.16.x - SceneView" />
-<meta property="twitter:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="twitter:title" content="SceneView 4.16.x release notes - SceneView" />
+<meta property="twitter:description" content="SceneView 4.16.x release highlights (2026-05-27)." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.16.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/changelog/4.16.md">
 </head>
@@ -2088,6 +2088,11 @@ function __md_analytics() {
 
     
   </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2114,15 +2119,15 @@ function __md_analytics() {
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#v41610-lint-security-patch-2026-05-27" class="md-nav__link">
+  <a href="#v41610-2026-05-27" class="md-nav__link">
     <span class="md-ellipsis">
       
-        v4.16.10 — Lint &amp; security patch (2026-05-27)
+        v4.16.10 — 2026-05-27
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="v4.16.10 — Lint &amp; security patch (2026-05-27)">
+    <nav class="md-nav" aria-label="v4.16.10 — 2026-05-27">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2142,15 +2147,15 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#v4169-sketchfab-viewer-polish-code-quality-2026-05-27" class="md-nav__link">
+  <a href="#v4169-2026-05-27" class="md-nav__link">
     <span class="md-ellipsis">
       
-        v4.16.9 — Sketchfab viewer polish + code quality (2026-05-27)
+        v4.16.9 — 2026-05-27
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="v4.16.9 — Sketchfab viewer polish + code quality (2026-05-27)">
+    <nav class="md-nav" aria-label="v4.16.9 — 2026-05-27">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2170,15 +2175,15 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#v4168-google-play-16-kb-page-size-plane-renderer-polish-2026-05-27" class="md-nav__link">
+  <a href="#v4168-2026-05-27" class="md-nav__link">
     <span class="md-ellipsis">
       
-        v4.16.8 — Google Play 16 KB page-size + plane renderer polish (2026-05-27)
+        v4.16.8 — 2026-05-27
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="v4.16.8 — Google Play 16 KB page-size + plane renderer polish (2026-05-27)">
+    <nav class="md-nav" aria-label="v4.16.8 — 2026-05-27">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2377,64 +2382,65 @@ function __md_analytics() {
 
 
 <h1 id="sceneview-416x">SceneView 4.16.x<a class="headerlink" href="#sceneview-416x" title="Permanent link">&para;</a></h1>
-<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/blob/main/CHANGELOG.md">Full release notes on GitHub</a></p>
-<p>Highlights of each release. The full notes on GitHub list every change and pull request.</p>
-<h2 id="v41610-lint-security-patch-2026-05-27">v4.16.10 — Lint &amp; security patch (2026-05-27)<a class="headerlink" href="#v41610-lint-security-patch-2026-05-27" title="Permanent link">&para;</a></h2>
+<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/releases">GitHub Releases</a></p>
+<p>Highlights of each release. Where a release has notes on GitHub, its version number links to them.</p>
+<h2 id="v41610-2026-05-27"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.16.10">v4.16.10</a> — 2026-05-27<a class="headerlink" href="#v41610-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Lint: declare <code>VIBRATE</code> permission in <code>sceneview</code> library manifest so <code>HapticEngine</code>'s <code>Vibrator.vibrate</code> calls no longer generate <code>MissingPermission</code> lint errors in the library and its consumers.</li>
+<li>Lint: declare <code>VIBRATE</code> permission in <code>sceneview</code> library manifest so <code>HapticEngine</code>'s <code>Vibrator.vibrate()</code> calls no longer generate <code>MissingPermission</code> lint errors in the library and its consumers.</li>
 </ul>
-<h2 id="v4169-sketchfab-viewer-polish-code-quality-2026-05-27">v4.16.9 — Sketchfab viewer polish + code quality (2026-05-27)<a class="headerlink" href="#v4169-sketchfab-viewer-polish-code-quality-2026-05-27" title="Permanent link">&para;</a></h2>
+<h2 id="v4169-2026-05-27"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.16.9">v4.16.9</a> — 2026-05-27<a class="headerlink" href="#v4169-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Feedback flow.</li>
+<li>Feedback flow — the confirmation Snackbar after submitting a feedback report now stays visible for the full <code>SnackbarDuration.Long</code> instead of the default <code>Short</code>.</li>
+<li>Sketchfab viewer.</li>
 <li>Sketchfab viewer.</li>
 </ul>
-<h2 id="v4168-google-play-16-kb-page-size-plane-renderer-polish-2026-05-27">v4.16.8 — Google Play 16 KB page-size + plane renderer polish (2026-05-27)<a class="headerlink" href="#v4168-google-play-16-kb-page-size-plane-renderer-polish-2026-05-27" title="Permanent link">&para;</a></h2>
+<h2 id="v4168-2026-05-27"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.16.8">v4.16.8</a> — 2026-05-27<a class="headerlink" href="#v4168-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Plane renderer white-blob: tighter alpha cap.</li>
 <li>Library 16 KB page-size alignment.</li>
 </ul>
-<h2 id="v4166-2026-05-27">v4.16.6 — 2026-05-27<a class="headerlink" href="#v4166-2026-05-27" title="Permanent link">&para;</a></h2>
+<h2 id="v4166-2026-05-27"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.16.6">v4.16.6</a> — 2026-05-27<a class="headerlink" href="#v4166-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
 <ul>
-<li>macOS App Store: fixed all compile errors blocking macOS archive since (Xcode 16.2+).</li>
+<li>macOS App Store: fixed all compile errors blocking macOS archive (Xcode 16.2+).</li>
 </ul>
-<h2 id="v4165-2026-05-27">v4.16.5 — 2026-05-27<a class="headerlink" href="#v4165-2026-05-27" title="Permanent link">&para;</a></h2>
+<h2 id="v4165-2026-05-27"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.16.5">v4.16.5</a> — 2026-05-27<a class="headerlink" href="#v4165-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Fix opaque white plane bug..</li>
+<li>Fix opaque white plane bug.</li>
 <li>iOS demo: fixed App Store archive crash.</li>
 </ul>
-<h2 id="v4163-2026-05-27">v4.16.3 — 2026-05-27<a class="headerlink" href="#v4163-2026-05-27" title="Permanent link">&para;</a></h2>
+<h2 id="v4163-2026-05-27"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.16.3">v4.16.3</a> — 2026-05-27<a class="headerlink" href="#v4163-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Fix iOS/macOS archive failure: <code>CameraControls.gimbal</code> is only available in the iOS 18.2+ / macOS 15.2+ SDK (Xcode 16.2+).</li>
 </ul>
-<h2 id="v4162-2026-05-27">v4.16.2 — 2026-05-27<a class="headerlink" href="#v4162-2026-05-27" title="Permanent link">&para;</a></h2>
+<h2 id="v4162-2026-05-27"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.16.2">v4.16.2</a> — 2026-05-27<a class="headerlink" href="#v4162-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
-<li>iOS — native camera modes. (<code>CameraControlMode</code>): four new iOS-only cases (<code>.none</code>, <code>.tilt</code>, <code>.dolly</code>, <code>.gimbal</code>) delegate directly to Apple's <code>realityViewCameraControls(_:)</code> modifier instead of SceneView's custom gesture math.</li>
+<li>iOS — native camera modes (<code>CameraControlMode</code>): four new iOS-only cases (<code>.none</code>, <code>.tilt</code>, <code>.dolly</code>, <code>.gimbal</code>) delegate directly to Apple's <code>realityViewCameraControls(_:)</code> modifier instead of SceneView's custom gesture math.</li>
 </ul>
 <h3 id="fixed_6">Fixed<a class="headerlink" href="#fixed_6" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Fix macOS archive failure: <code>CameraControls.gimbal</code> is iOS-only — guard with <code>#elseif os(macOS)</code> and fall back to orbit gesture path on macOS ( follow-up).</li>
+<li>Fix macOS archive failure: <code>CameraControls.gimbal</code> is iOS-only — guard with <code>#elseif os(macOS)</code> and fall back to orbit gesture path on macOS.</li>
 <li>Bump MediaPipe Tasks Vision <code>0.20230731</code> → <code>0.10.26</code>: pre-0.10.26 builds ship 4 KB-aligned ELF <code>.so</code> files that Google Play rejects with "Artifact does not support 16KB page size" (enforced January 2026).</li>
 <li>Restored V1 as the default plane renderer.</li>
 </ul>
-<h2 id="v4160-2026-05-26">v4.16.0 — 2026-05-26<a class="headerlink" href="#v4160-2026-05-26" title="Permanent link">&para;</a></h2>
+<h2 id="v4160-2026-05-26"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.16.0">v4.16.0</a> — 2026-05-26<a class="headerlink" href="#v4160-2026-05-26" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Plane Renderer V2. — detected ARCore planes now render as a depth-driven PBR mesh lit by ARCore's HDR estimate.</li>
+<li>Plane Renderer V2 — detected ARCore planes now render as a depth-driven PBR mesh lit by ARCore's HDR estimate.</li>
 <li>Plane Renderer V2 — type-aware shading per <code>Plane.Type</code>: a floor, a ceiling and a wall visible at once now read as three distinct surfaces.</li>
 </ul>
 <h3 id="fixed_7">Fixed<a class="headerlink" href="#fixed_7" title="Permanent link">&para;</a></h3>
 <ul>
-<li>[Android AR].</li>
-<li>[Android 3D]. Fix <code>Node</code> transform floating-point drift when updating <code>position</code>, <code>quaternion</code>, or <code>scale</code> at high frame rates (60–120 Hz) — e.g. <code>node.quaternion = newQ</code> in an <code>onFrame</code> loop.</li>
-<li>catmullRom: Fix centripetal/chordal parameterisation.</li>
-<li>ModelLoader.createInstance: Annotate with <code>@MainThread</code>.</li>
+<li>Android AR: Fix <code>DepthMeshNode</code> never rendering its depth mesh.</li>
+<li>Android 3D: Fix <code>Node</code> transform floating-point drift when updating <code>position</code>, <code>quaternion</code>, or <code>scale</code> at high frame rates (60–120 Hz) — e.g. <code>node.quaternion = newQ</code> in an <code>onFrame</code> loop.</li>
+<li><code>catmullRom()</code>: Fix centripetal/chordal parameterisation.</li>
+<li><code>ModelLoader.createInstance()</code>: Annotate with <code>@MainThread</code>.</li>
 </ul>
 
 
@@ -2442,6 +2448,9 @@ function __md_analytics() {
 
 
 
+
+  
+  
 
 
 

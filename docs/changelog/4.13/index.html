@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.">
+        <meta name="description" content="SceneView 4.13.x release highlights (2026-05-21): AR Augmented Images — on-device runtime registration.">
       
       
       
@@ -25,7 +25,7 @@
     
   
 
-    <title>SceneView 4.13.x</title>
+    <title>SceneView 4.13.x release notes</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
@@ -110,20 +110,20 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "headline": "SceneView 4.13.x", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.13/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.13.x release highlights (2026-05-21): AR Augmented Images \u2014 on-device runtime registration.", "headline": "SceneView 4.13.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.13/"}]}</script>
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="SceneView 4.13.x - SceneView" />
-<meta property="og:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="og:title" content="SceneView 4.13.x release notes - SceneView" />
+<meta property="og:description" content="SceneView 4.13.x release highlights (2026-05-21): AR Augmented Images — on-device runtime registration." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.13.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://sceneview.dev/docs/changelog/4.13/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="SceneView 4.13.x - SceneView" />
-<meta property="twitter:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="twitter:title" content="SceneView 4.13.x release notes - SceneView" />
+<meta property="twitter:description" content="SceneView 4.13.x release highlights (2026-05-21): AR Augmented Images — on-device runtime registration." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.13.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/changelog/4.13.md">
 </head>
@@ -2088,6 +2088,11 @@ function __md_analytics() {
 
     
   </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2192,34 +2197,41 @@ function __md_analytics() {
 
 
 <h1 id="sceneview-413x">SceneView 4.13.x<a class="headerlink" href="#sceneview-413x" title="Permanent link">&para;</a></h1>
-<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/blob/main/CHANGELOG.md">Full release notes on GitHub</a></p>
-<p>Highlights of each release. The full notes on GitHub list every change and pull request.</p>
-<h2 id="v4130-2026-05-21">v4.13.0 — 2026-05-21<a class="headerlink" href="#v4130-2026-05-21" title="Permanent link">&para;</a></h2>
+<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/releases">GitHub Releases</a></p>
+<p>Highlights of each release. Where a release has notes on GitHub, its version number links to them.</p>
+<h2 id="v4130-2026-05-21"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.13.0">v4.13.0</a> — 2026-05-21<a class="headerlink" href="#v4130-2026-05-21" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li>AR Augmented Images — on-device runtime registration.</li>
 <li>Record &amp; Playback demo now surfaces live ARCore tracking quality while recording — a status pill, a "tracking lost" soft warning, and a per-take "tracking healthy X% of frames" stat — so a capture going bad (e.g. shot from a moving vehicle) is obvious in real time instead of only on playback.</li>
 <li><code>PlacementScene</code> composable — one-line tap-to-place AR scene with Sceneform <code>ArFragment</code> parity: bundles <code>ARSceneView</code> + plane rendering + a built-in centre-screen reticle + tap-to-place anchor creation + an instant-placement fallback, so callers only declare what rides each placed anchor.</li>
-<li><code>PointCloudNode</code> + <code>rememberPointCloud</code>: renders ARCore's live tracking feature points (<code>Frame.acquirePointCloud</code>) as an in-scene Filament point cloud — AR Foundation <code>ARPointCloudManager</code> parity — with a configurable color and confidence filter.</li>
-<li>ReticleNode library-level placement reticle.</li>
+<li><code>PointCloudNode</code> + <code>rememberPointCloud()</code>: renders ARCore's live tracking feature points (<code>Frame.acquirePointCloud()</code>) as an in-scene Filament point cloud — AR Foundation <code>ARPointCloudManager</code> parity — with a configurable color and confidence filter.</li>
+<li><code>PlaneNode</code> composable + <code>rememberDetectedPlanes</code> lifecycle helper for <code>arsceneview</code>: react to ARCore detected-plane lifecycle (<code>onAdded</code>/<code>onUpdated</code>/<code>onRemoved</code>) declaratively from Compose — the SceneView equivalent of AR Foundation's <code>ARPlaneManager.planesChanged</code> — instead of hand-rolling a <code>frame.getUpdatedTrackables(Plane::class.java)</code> loop.</li>
+<li><code>MaterialLoader.createOcclusionInstance()</code> — invisible, depth-writing material (RealityKit <code>OcclusionMaterial</code> / Sceneform <code>makeOcclusionMaterial</code> parity).</li>
+<li><code>ReticleNode</code> library-level placement reticle.</li>
+<li>Jetpack XR hand tracking (Slice 2): new preview <code>XrHandNode</code> mirrors an <code>androidx.xr.arcore.Hand</code> as a scene-graph node with one child node per skeleton joint, a <code>SceneScope.XrHandNode</code> composable, the JVM-testable <code>XrHandSkeleton</code> joint/bone math, and an <code>ar-hand-tracking</code> demo that renders a static reference skeleton on non-XR phones.</li>
 <li><code>XrFaceNode</code> — Jetpack XR face tracking (<code>androidx.xr.arcore.Face</code>) for Android XR headsets, the preview sibling of <code>AugmentedFaceNode</code>, plus the runtime-free <code>XrFaceMesh</code> adapter and an <code>ar-xr-face</code> sample demo.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>AR plane visualization redesigned — the dated dense dot-grid overlay is replaced by a modern procedural soft grid with anti-aliased lines and a feathered edge fade.</li>
 <li>AR Pose Placement demo now places a real bundled Lantern model instead of a placeholder cube/sphere and shows the live X/Y/Z coordinates as in-scene text.</li>
+<li>Demo app UX-consistency pass: dropped low-value Settings sheets — demos with no real controls (<code>OrbitalARDemo</code>, <code>ARMLObjectLabelDemo</code>) no longer show a Settings FAB, AR demos whose sheet only held the dev-only <code>ForceTrackingFailureMenu</code> (<code>ARStreetscapeDemo</code>, <code>ARImageDemo</code>, <code>ARSceneSemanticsDemo</code>) now show the FAB only in QA mode, and the verbose "How to test" help cards in <code>ARDepthOcclusionDemo</code> / <code>ARImageStabilizationDemo</code> were trimmed to a one-line hint so the sheet is just the real toggle.</li>
+<li>Pruned the unused <code>focusPoint</code>/<code>radius</code> spotlight parameters from <code>plane_renderer.mat</code>: these declared a half-built "spotlight around the focus point" effect whose fragment-shader falloff and <code>PlaneRenderer.kt</code> setter were both already commented out, so they never affected rendering.</li>
 <li>Demo app: enforced one action-placement rule — every demo's primary action (Host, Drop, Place, Record, Clear, Reset) is now an on-screen button via the shared <code>SceneActionBar</code>, while only secondary configuration (toggles, pickers, the Cloud Anchor ID field) stays in the Settings sheet.</li>
-<li>Added labelled "Camera distance" sliders to the <code>CameraControlsDemo</code> and <code>ModelViewerDemo</code> Android demos: zoom was pinch-only — now discoverable and Maestro-testable (no pinch in Maestro) — and the sliders complement pinch-to-zoom rather than replacing it. <code>ModelViewerDemo</code>'s slider drives the same <code>DemoSettings.cameraDistance</code> deep-link hook.</li>
+<li>Added labelled "Camera distance" sliders to the <code>CameraControlsDemo</code> and <code>ModelViewerDemo</code> Android demos: zoom was pinch-only — now discoverable and Maestro-testable (no pinch in Maestro) — and the sliders complement pinch-to-zoom rather than replacing it.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Streetscape Geometry demo now surfaces clear "go outdoors" guidance after 15 s with no geometry, instead of spinning forever on "Looking for streetscape geometry…" indoors.</li>
 <li>Depth occlusion now actually occludes: <code>ARCameraStream</code> draws the depth-aware camera quad first (Filament priority 0) when occlusion is enabled so the real-world depth written via <code>gl_FragDepth</code> primes the z-buffer before virtual geometry is depth-tested — previously the quad was always drawn last (priority 7), writing real-world depth too late to ever hide a virtual model behind real furniture.</li>
+<li>AR demos + docs polish: <code>ARDepthOcclusionDemo</code> now shows a transition spinner while the depth toggle rebuilds the camera stream (+ a <code>connectedAndroidTest</code> that flips depth mode 10× and asserts stability); <code>LightEstimator</code> gains an <code>enableColorCorrection</code> toggle and exposes the raw <code>lastColorCorrection</code> triple; <code>sessionConfiguration</code> / <code>sessionCameraConfig</code> KDoc now warns about mid-session config swaps; <code>llms.txt</code> documents camera-config swapping and editable nodes (<code>TransformableNode</code> parity).</li>
 <li>Spatial Audio demo (Android): the bouncing sphere is now clearly visible — larger radius, brighter on-brand material, closer camera framing, and a two-light key/fill setup.</li>
-<li>Hardened the demo apps' in-app update flow ( follow-up): cancelling Google's flexible-update consent modal is now delivered via an <code>ActivityResultLauncher</code> (<code>startUpdateFlowForResult</code>), so a cancel resets the banner to a retryable state instead of stranding the Update button; the in-app update info is kept until the download is confirmed started so a cancelled flow can be retried; a <code>destroyed</code> guard stops late Play Core callbacks from mutating state after <code>onDestroy</code>; the manager re-attaches to an already-running download after a rotation; and the Android TV banner's new "Update" button is now reachable by D-pad.</li>
+<li>Hardened the demo apps' in-app update flow: cancelling Google's flexible-update consent modal is now delivered via an <code>ActivityResultLauncher</code> (<code>startUpdateFlowForResult</code>), so a cancel resets the banner to a retryable state instead of stranding the Update button; the in-app update info is kept until the download is confirmed started so a cancelled flow can be retried; a <code>destroyed</code> guard stops late Play Core callbacks from mutating state after <code>onDestroy</code>; the manager re-attaches to an already-running download after a rotation; and the Android TV banner's new "Update" button is now reachable by D-pad.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
+<li>Added a "Hand / Face / Body tracking parity" table to the iOS cheatsheet mapping mobile ARCore, Jetpack XR (<code>XrHandNode</code>/<code>XrFaceNode</code>), ARKit phone, visionOS, and WebXR — and cross-linked it from the Jetpack XR integration design notes.</li>
 <li>Corrected the stale node-type count across <code>README.md</code>, the website, structured data, docs, and the MCP docs to the actual 41 (24 3D + 17 AR) — previously claimed 35-39 and missed the AR <code>PointCloudNode</code>, <code>PlaneNode</code>, and <code>ReticleNode</code> additions.</li>
 </ul>
 
@@ -2228,6 +2240,9 @@ function __md_analytics() {
 
 
 
+
+  
+  
 
 
 

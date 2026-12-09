@@ -2521,6 +2521,11 @@ function __md_analytics() {
 
     
   </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2965,7 +2970,7 @@ function __md_analytics() {
   declare no JVM toolchain, so the JDK that runs Gradle compiles them.
   <code>sceneview-compose</code> and <code>samples/desktop-demo</code> declare <code>jvmToolchain(21)</code>: Gradle uses an
   installed JDK 21, or downloads one through the foojay resolver in <code>settings.gradle</code>.</li>
-<li><strong>Android Studio</strong> with an Android Gradle Plugin 9.5 release (the build uses AGP 9.5.2,
+<li><strong>Android Studio</strong> with an Android Gradle Plugin 9.5 release (the exact version is <code>agp</code> in
   <code>gradle/libs.versions.toml</code>)</li>
 <li><strong>bash, python3 and curl</strong> on the <code>PATH</code> for <code>tools/fetch-assets.sh</code>, which the Android,
   TV demo builds run (see <a href="#assets">Assets</a>). On macOS

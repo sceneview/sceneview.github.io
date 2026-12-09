@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.">
+        <meta name="description" content="SceneView 4.45.x release highlights (2026-09-27): CinematicHero: a scroll-driven 3D hero for the top of a Compose screen.">
       
       
       
@@ -25,7 +25,7 @@
     
   
 
-    <title>SceneView 4.45.x</title>
+    <title>SceneView 4.45.x release notes</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
@@ -110,20 +110,20 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "headline": "SceneView 4.45.x", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.45/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.45.x release highlights (2026-09-27): CinematicHero: a scroll-driven 3D hero for the top of a Compose screen.", "headline": "SceneView 4.45.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.45/"}]}</script>
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="SceneView 4.45.x - SceneView" />
-<meta property="og:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="og:title" content="SceneView 4.45.x release notes - SceneView" />
+<meta property="og:description" content="SceneView 4.45.x release highlights (2026-09-27): CinematicHero: a scroll-driven 3D hero for the top of a Compose screen." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.45.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://sceneview.dev/docs/changelog/4.45/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="SceneView 4.45.x - SceneView" />
-<meta property="twitter:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="twitter:title" content="SceneView 4.45.x release notes - SceneView" />
+<meta property="twitter:description" content="SceneView 4.45.x release highlights (2026-09-27): CinematicHero: a scroll-driven 3D hero for the top of a Compose screen." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.45.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/changelog/4.45.md">
 </head>
@@ -2088,6 +2088,11 @@ function __md_analytics() {
 
     
   </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2181,12 +2186,12 @@ function __md_analytics() {
 
 
 <h1 id="sceneview-445x">SceneView 4.45.x<a class="headerlink" href="#sceneview-445x" title="Permanent link">&para;</a></h1>
-<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/blob/main/CHANGELOG.md">Full release notes on GitHub</a></p>
-<p>Highlights of each release. The full notes on GitHub list every change and pull request.</p>
-<h2 id="v4450-2026-09-27">v4.45.0 — 2026-09-27<a class="headerlink" href="#v4450-2026-09-27" title="Permanent link">&para;</a></h2>
+<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/releases">GitHub Releases</a></p>
+<p>Highlights of each release. Where a release has notes on GitHub, its version number links to them.</p>
+<h2 id="v4450-2026-09-27"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.45.0">v4.45.0</a> — 2026-09-27<a class="headerlink" href="#v4450-2026-09-27" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
-<li>CinematicHero: a scroll-driven 3D hero for the top of a Compose screen.</li>
+<li><code>CinematicHero</code>: a scroll-driven 3D hero for the top of a Compose screen.</li>
 <li>Demo: new <em>Your Scan, in Your Room</em> AR demo (<code>ar-splat-room</code>).</li>
 <li>Splats: <code>SplatParser</code> now reads SPZ version 4, the current Niantic format, which stores each attribute in its own ZSTD stream.</li>
 </ul>
@@ -2199,10 +2204,10 @@ function __md_analytics() {
 <ul>
 <li>Demo — Materials: leaving Inspect for the Gallery no longer sweeps the camera in from beside the wall.</li>
 <li>Demo app: the Physics "Drop" button and the dock's accent disc no longer change colour with the system theme.</li>
-<li>rememberModelInstance(modelLoader, "https://…") now loads the URL.</li>
+<li><code>rememberModelInstance(modelLoader, "https://…")</code> now loads the URL.</li>
 <li>iOS demo: pinching to zoom out no longer closes the demo.</li>
 <li>iOS: orbit zoom-in stops outside the model, and a pinch is no longer overridden while the framing settles.</li>
-<li>iOS: changing SceneEnvironment.intensity at runtime now relights the scene.</li>
+<li>iOS: changing <code>SceneEnvironment.intensity</code> at runtime now relights the scene.</li>
 <li>iOS demo — Surprise me no longer lands broken models.</li>
 <li>iOS demo: the idle "Surprise me" pill in Model Viewer no longer looks disabled.</li>
 <li>iOS demo: Face anchor accessories now shows its ring around the face.</li>
@@ -2218,6 +2223,9 @@ function __md_analytics() {
 
 
 
+
+  
+  
 
 
 

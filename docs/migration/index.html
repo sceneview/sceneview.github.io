@@ -2390,10 +2390,10 @@ function __md_analytics() {
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-new-arsceneviewonframe-hook-on-ios" class="md-nav__link">
+  <a href="#2-new-arsceneviewonframe-hook-ios-end-of-life" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. New: ARSceneView.onFrame hook on iOS
+        2. New: ARSceneView.onFrame hook (iOS, end of life)
       
     </span>
   </a>
@@ -2506,10 +2506,10 @@ function __md_analytics() {
 </li>
         
           <li class="md-nav__item">
-  <a href="#7-swift-declarative-sceneview-with-nodebuilder" class="md-nav__link">
+  <a href="#7-swift-declarative-sceneview-with-nodebuilder-ios-end-of-life" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. Swift: Declarative SceneView with @NodeBuilder
+        7. Swift: Declarative SceneView with @NodeBuilder (iOS, end of life)
       
     </span>
   </a>
@@ -2517,10 +2517,10 @@ function __md_analytics() {
 </li>
         
           <li class="md-nav__item">
-  <a href="#8-swift-nodegesture-automatic-cleanup" class="md-nav__link">
+  <a href="#8-swift-nodegesture-automatic-cleanup-ios-end-of-life" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. Swift: NodeGesture automatic cleanup
+        8. Swift: NodeGesture automatic cleanup (iOS, end of life)
       
     </span>
   </a>
@@ -2793,6 +2793,11 @@ function __md_analytics() {
 
     
   </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3142,10 +3147,10 @@ function __md_analytics() {
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-new-arsceneviewonframe-hook-on-ios" class="md-nav__link">
+  <a href="#2-new-arsceneviewonframe-hook-ios-end-of-life" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. New: ARSceneView.onFrame hook on iOS
+        2. New: ARSceneView.onFrame hook (iOS, end of life)
       
     </span>
   </a>
@@ -3258,10 +3263,10 @@ function __md_analytics() {
 </li>
         
           <li class="md-nav__item">
-  <a href="#7-swift-declarative-sceneview-with-nodebuilder" class="md-nav__link">
+  <a href="#7-swift-declarative-sceneview-with-nodebuilder-ios-end-of-life" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. Swift: Declarative SceneView with @NodeBuilder
+        7. Swift: Declarative SceneView with @NodeBuilder (iOS, end of life)
       
     </span>
   </a>
@@ -3269,10 +3274,10 @@ function __md_analytics() {
 </li>
         
           <li class="md-nav__item">
-  <a href="#8-swift-nodegesture-automatic-cleanup" class="md-nav__link">
+  <a href="#8-swift-nodegesture-automatic-cleanup-ios-end-of-life" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. Swift: NodeGesture automatic cleanup
+        8. Swift: NodeGesture automatic cleanup (iOS, end of life)
       
     </span>
   </a>
@@ -3915,21 +3920,18 @@ a "no gestures" mode by disabling the modifier entirely, you can now use
 <p>Pre-v4.11.0, <code>CloudAnchorNode.host(session, ttlDays, onCompleted)</code> returned <code>Unit</code>
 and stored the in-flight future privately — apps had no way to cancel a pending
 host request when the UI scope was leaving. The network round-trip ran to
-completion regardless, accruing a Google Cloud billing event whether or not the
-caller was still listening.</p>
+completion regardless, whether or not the caller was still listening.</p>
 <p>v4.11.0 surfaces the underlying ARCore <a href="https://developers.google.com/ar/reference/java/com/google/ar/core/HostCloudAnchorFuture"><code>HostCloudAnchorFuture</code></a>
 as the return value so callers can cancel via <code>future.cancel()</code> — typically from
 <code>DisposableEffect.onDispose { future?.cancel() }</code>. The same change applies to
 <code>CloudAnchorNode.resolve(...)</code>, <code>TerrainAnchorNode.resolve(...)</code>, and
 <code>RooftopAnchorNode.resolve(...)</code>.</p>
-<p><strong>Billing rationale.</strong> Each pending host/resolve future is <strong>one Google Cloud
-ARCore API request</strong>. Without explicit cancellation, the request runs to
-completion (a few seconds, sometimes longer for cross-continent resolves) and
-the billing event lands on your Google Cloud project even after the user has
-navigated away from the screen that started it. For apps that surface a "Place
-anchor" CTA inside a navigable hierarchy (Compose / Fragment / Activity stack)
-this is a measurable cost on canceled user flows — see
-<a href="https://developers.google.com/ar/develop/cloud-anchors">Google's ARCore Cloud Anchors documentation</a>.
+<p><strong>Why cancel.</strong> Each pending host/resolve future is <strong>one ARCore API request</strong>.
+Without explicit cancellation, the request runs to completion (a few seconds,
+sometimes longer for cross-continent resolves) even after the user has
+navigated away from the screen that started it. Host and resolve requests are
+subject to the ARCore API quotas — see
+<a href="https://developers.google.com/ar/develop/java/cloud-anchors/developer-guide#api_quotas_for_host_and_resolve_requests">Google's Cloud Anchors developer guide</a>.
 Cancellation does <strong>not</strong> invoke the <code>onCompleted</code> callback (matches ARCore
 semantics), so observers stay clean.</p>
 <p><strong>Action — source compatibility.</strong> Most call sites are unaffected — the new
@@ -3942,7 +3944,7 @@ return type is purely additive. The only break is for callers that wrote
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="n">onDispose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* nothing to cancel — the future was internal */</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p">}</span>
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1">// v4.11.0 — capture the future, cancel on dispose to free the billing event</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1">// v4.11.0 — capture the future, cancel on dispose to stop the pending request</span>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">DisposableEffect</span><span class="p">(</span><span class="n">anchorNode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">future</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">anchorNode</span><span class="p">.</span><span class="na">host</span><span class="p">(</span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="n">ttlDays</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span><span class="n">onDispose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">future</span><span class="p">.</span><span class="na">cancel</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
@@ -4092,7 +4094,7 @@ scenes.</p>
 </span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">    </span><span class="p">)</span>
 </span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>And on iOS:</p>
+<p>And on iOS (end of life):</p>
 <div class="language-swift highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">import</span><span class="w"> </span><span class="nc">SceneViewSwift</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="kd">struct</span><span class="w"> </span><span class="nc">MyARView</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
@@ -4107,7 +4109,7 @@ scenes.</p>
 </span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>No breaking changes — this is a new <code>io.github.sceneview.ar.rerun</code> package on Android and a new <code>SceneViewSwift.RerunBridge</code> type on iOS. Nothing existing was touched.</p>
-<h3 id="2-new-arsceneviewonframe-hook-on-ios">2. New: <code>ARSceneView.onFrame</code> hook on iOS<a class="headerlink" href="#2-new-arsceneviewonframe-hook-on-ios" title="Permanent link">&para;</a></h3>
+<h3 id="2-new-arsceneviewonframe-hook-ios-end-of-life">2. New: <code>ARSceneView.onFrame</code> hook (iOS, end of life)<a class="headerlink" href="#2-new-arsceneviewonframe-hook-ios-end-of-life" title="Permanent link">&para;</a></h3>
 <p><code>SceneViewSwift.ARSceneView</code> gained a new <code>onFrame(_ handler:)</code> modifier mirroring Android's <code>onSessionUpdated</code> callback. Fires from the existing <code>ARSessionDelegate.session(_:didUpdate:)</code> without adding a second delegate. Used by the Rerun bridge, but useful for any per-frame custom logic (pose streaming, custom tracking analytics, etc.).</p>
 <div class="language-swift highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">ARSceneView</span><span class="p">()</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="p">.</span><span class="n">onFrame</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">frame</span><span class="p">,</span><span class="w"> </span><span class="n">arView</span><span class="w"> </span><span class="k">in</span>
@@ -4115,7 +4117,8 @@ scenes.</p>
 </span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="3-version-bump-just-the-number">3. Version bump — just the number<a class="headerlink" href="#3-version-bump-just-the-number" title="Permanent link">&para;</a></h3>
-<p>Update your Gradle / SPM / pubspec / package.json references:</p>
+<p>Update your Gradle references. SceneViewSwift, <code>flutter_sceneview</code> and <code>@sceneview-sdk/react-native</code>
+are end of life: see <a href="../end-of-life/">End of life</a>.</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1">// Before</span>
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:3.6.2"</span><span class="p">)</span>
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:3.6.2"</span><span class="p">)</span>
@@ -4232,7 +4235,7 @@ returns a nullable player: see
 </span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="w">    </span><span class="n">sphere</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PhysicsNode</span><span class="p">(</span><span class="n">node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">restitution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.6f</span><span class="p">,</span><span class="w"> </span><span class="n">floorY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.1f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="p">}</span>
 </span></code></pre></div>
-<h3 id="7-swift-declarative-sceneview-with-nodebuilder">7. Swift: Declarative <code>SceneView</code> with <code>@NodeBuilder</code><a class="headerlink" href="#7-swift-declarative-sceneview-with-nodebuilder" title="Permanent link">&para;</a></h3>
+<h3 id="7-swift-declarative-sceneview-with-nodebuilder-ios-end-of-life">7. Swift: Declarative <code>SceneView</code> with <code>@NodeBuilder</code> (iOS, end of life)<a class="headerlink" href="#7-swift-declarative-sceneview-with-nodebuilder-ios-end-of-life" title="Permanent link">&para;</a></h3>
 <p>SwiftUI <code>SceneView</code> now supports a declarative builder matching Android's <code>SceneView { }</code>:</p>
 <div class="language-swift highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1">// Before — imperative</span>
 </span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">SceneView</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">root</span><span class="w"> </span><span class="k">in</span>
@@ -4248,7 +4251,7 @@ returns a nullable player: see
 </span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="w">        </span><span class="p">.</span><span class="n">position</span><span class="p">(.</span><span class="kd">init</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="p">:</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">))</span>
 </span><span id="__span-23-13"><a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="p">}</span>
 </span></code></pre></div>
-<h3 id="8-swift-nodegesture-automatic-cleanup">8. Swift: <code>NodeGesture</code> automatic cleanup<a class="headerlink" href="#8-swift-nodegesture-automatic-cleanup" title="Permanent link">&para;</a></h3>
+<h3 id="8-swift-nodegesture-automatic-cleanup-ios-end-of-life">8. Swift: <code>NodeGesture</code> automatic cleanup (iOS, end of life)<a class="headerlink" href="#8-swift-nodegesture-automatic-cleanup-ios-end-of-life" title="Permanent link">&para;</a></h3>
 <p><code>NodeGesture</code> now tracks entities with weak references and automatically purges stale handlers.
 Entity fluent extensions are available for cleaner syntax:</p>
 <div class="language-swift highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1">// Before — static calls only</span>
@@ -4370,8 +4373,8 @@ walks through every breaking change with before/after examples.</p>
 <hr />
 <h3 id="2-sceneview-nodes-move-into-the-content-block">2. <code>SceneView</code> — nodes move into the content block<a class="headerlink" href="#2-sceneview-nodes-move-into-the-content-block" title="Permanent link">&para;</a></h3>
 <p>The <code>childNodes</code> parameter is gone (<code>Scene(childNodes = …)</code> remains as a deprecated 2.x shim). Declare nodes directly inside the <code>SceneView { }</code> trailing lambda.</p>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="c1">// Before — nodes passed as a list</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="n">SceneView</span><span class="p">(</span>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="c1">// Before (2.x) — Scene, nodes passed as a list</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="n">Scene</span><span class="p">(</span>
 </span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
 </span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="w">    </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
 </span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="w">    </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
@@ -4427,10 +4430,10 @@ walks through every breaking change with before/after examples.</p>
 declared inside that lambda are automatically parented to the enclosing node.</p>
 <hr />
 <h3 id="4-arsceneview-ar-nodes-move-into-the-content-block">4. <code>ARSceneView</code> — AR nodes move into the content block<a class="headerlink" href="#4-arsceneview-ar-nodes-move-into-the-content-block" title="Permanent link">&para;</a></h3>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="c1">// Before</span>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="c1">// Before (2.x) — ARScene, nodes passed as a list</span>
 </span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="kd">var</span><span class="w"> </span><span class="nv">anchor</span><span class="p">:</span><span class="w"> </span><span class="n">Anchor?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
 </span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>
-</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="n">ARSceneView</span><span class="p">(</span>
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="n">ARScene</span><span class="p">(</span>
 </span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
 </span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="w">    </span><span class="n">childNodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberNodes</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* populated imperatively in onSessionUpdated */</span><span class="w"> </span><span class="p">},</span>
 </span><span id="__span-32-7"><a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="w">    </span><span class="n">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">-&gt;</span>

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.">
+        <meta name="description" content="SceneView 3.6.x release highlights (2026-04-07): Extract SceneRenderer — shared render loop between SceneView and ARSceneView.">
       
       
       
@@ -25,7 +25,7 @@
     
   
 
-    <title>SceneView 3.6.x</title>
+    <title>SceneView 3.6.x release notes</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
@@ -110,20 +110,20 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "headline": "SceneView 3.6.x", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/3.6/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 3.6.x release highlights (2026-04-07): Extract SceneRenderer \u2014 shared render loop between SceneView and ARSceneView.", "headline": "SceneView 3.6.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/3.6/"}]}</script>
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="SceneView 3.6.x - SceneView" />
-<meta property="og:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="og:title" content="SceneView 3.6.x release notes - SceneView" />
+<meta property="og:description" content="SceneView 3.6.x release highlights (2026-04-07): Extract SceneRenderer — shared render loop between SceneView and ARSceneView." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/changelog/3.6.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://sceneview.dev/docs/changelog/3.6/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="SceneView 3.6.x - SceneView" />
-<meta property="twitter:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="twitter:title" content="SceneView 3.6.x release notes - SceneView" />
+<meta property="twitter:description" content="SceneView 3.6.x release highlights (2026-04-07): Extract SceneRenderer — shared render loop between SceneView and ARSceneView." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/changelog/3.6.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/changelog/3.6.md">
 </head>
@@ -2088,6 +2088,11 @@ function __md_analytics() {
 
     
   </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2114,15 +2119,15 @@ function __md_analytics() {
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#v362-cross-platform-parity-render-testing" class="md-nav__link">
+  <a href="#v362-2026-04-07" class="md-nav__link">
     <span class="md-ellipsis">
       
-        v3.6.2 — Cross-Platform Parity + Render Testing
+        v3.6.2 — 2026-04-07
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="v3.6.2 — Cross-Platform Parity + Render Testing">
+    <nav class="md-nav" aria-label="v3.6.2 — 2026-04-07">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2186,15 +2191,15 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#360-comprehensive-quality-audit-swiftui-fixes-website-migration-2026-03-31" class="md-nav__link">
+  <a href="#360-2026-03-31" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.6.0 — Comprehensive quality audit, SwiftUI fixes, website migration (2026-03-31)
+        3.6.0 — 2026-03-31
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.6.0 — Comprehensive quality audit, SwiftUI fixes, website migration (2026-03-31)">
+    <nav class="md-nav" aria-label="3.6.0 — 2026-03-31">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2286,15 +2291,15 @@ function __md_analytics() {
 
 
 <h1 id="sceneview-36x">SceneView 3.6.x<a class="headerlink" href="#sceneview-36x" title="Permanent link">&para;</a></h1>
-<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/blob/main/CHANGELOG.md">Full release notes on GitHub</a></p>
-<p>Highlights of each release. The full notes on GitHub list every change and pull request.</p>
-<h2 id="v362-cross-platform-parity-render-testing">v3.6.2 — Cross-Platform Parity + Render Testing<a class="headerlink" href="#v362-cross-platform-parity-render-testing" title="Permanent link">&para;</a></h2>
+<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/releases">GitHub Releases</a></p>
+<p>Highlights of each release. Where a release has notes on GitHub, its version number links to them.</p>
+<h2 id="v362-2026-04-07"><a href="https://github.com/sceneview/sceneview/releases/tag/v3.6.2">v3.6.2</a> — 2026-04-07<a class="headerlink" href="#v362-2026-04-07" title="Permanent link">&para;</a></h2>
 <h3 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Extract <code>SceneRenderer</code> — shared render loop between SceneView and ARSceneView.</li>
 <li>Decompose <code>Node</code> god class into <code>NodeGestureDelegate</code>, <code>NodeAnimationDelegate</code>, <code>NodeState</code>.</li>
 <li>Extract <code>ARPermissionHandler</code> interface (testable without Activity).</li>
-<li>Fix <code>ModelLoader.releaseSourceData</code> memory leak.</li>
+<li>Fix <code>ModelLoader.releaseSourceData()</code> memory leak.</li>
 <li>Clean legacy Java collision code.</li>
 </ul>
 <h3 id="quality">Quality<a class="headerlink" href="#quality" title="Permanent link">&para;</a></h3>
@@ -2304,7 +2309,6 @@ function __md_analytics() {
 <li>Add 63 KMP tests for sceneview-core.</li>
 <li>Add 18 Swift tests for SceneViewSwift (ShapeNode).</li>
 <li>Fix 8 MCP test regressions.</li>
-<li>Add pre-push quality gate script.</li>
 </ul>
 <h3 id="demo-apps">Demo Apps<a class="headerlink" href="#demo-apps" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2332,7 +2336,7 @@ function __md_analytics() {
 <li>MCP: Align version 3.5.5 → 3.6.0.</li>
 <li>Flutter + React Native: Prepare for publication.</li>
 </ul>
-<h2 id="360-comprehensive-quality-audit-swiftui-fixes-website-migration-2026-03-31">3.6.0 — Comprehensive quality audit, SwiftUI fixes, website migration (2026-03-31)<a class="headerlink" href="#360-comprehensive-quality-audit-swiftui-fixes-website-migration-2026-03-31" title="Permanent link">&para;</a></h2>
+<h2 id="360-2026-03-31"><a href="https://github.com/sceneview/sceneview/releases/tag/v3.6.0">3.6.0</a> — 2026-03-31<a class="headerlink" href="#360-2026-03-31" title="Permanent link">&para;</a></h2>
 <h3 id="sceneviewswift">SceneViewSwift<a class="headerlink" href="#sceneviewswift" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Fixed SceneSnapshot visionOS compilation (ARView unavailable).</li>
@@ -2358,7 +2362,6 @@ function __md_analytics() {
 <ul>
 <li>Generated 22 PNG exports from SVG sources (logo, app icon, favicon, social, npm, store).</li>
 <li>Created favicon.ico (multi-resolution).</li>
-<li>Updated Open Collective: logo, cover, tiers (Backer $10, Sponsor $50, Gold $200), 10 tags.</li>
 </ul>
 <h3 id="ai-integration">AI Integration<a class="headerlink" href="#ai-integration" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2380,6 +2383,9 @@ function __md_analytics() {
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.">
+        <meta name="description" content="SceneView 4.26.x release highlights (2026-08-04): iOS port: Cloud Anchors (ar-cloud-anchor).">
       
       
       
@@ -25,7 +25,7 @@
     
   
 
-    <title>SceneView 4.26.x</title>
+    <title>SceneView 4.26.x release notes</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
@@ -110,20 +110,20 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "headline": "SceneView 4.26.x", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.26/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.26.x release highlights (2026-08-04): iOS port: Cloud Anchors (ar-cloud-anchor).", "headline": "SceneView 4.26.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.26/"}]}</script>
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="SceneView 4.26.x - SceneView" />
-<meta property="og:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="og:title" content="SceneView 4.26.x release notes - SceneView" />
+<meta property="og:description" content="SceneView 4.26.x release highlights (2026-08-04): iOS port: Cloud Anchors (ar-cloud-anchor)." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.26.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://sceneview.dev/docs/changelog/4.26/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="SceneView 4.26.x - SceneView" />
-<meta property="twitter:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="twitter:title" content="SceneView 4.26.x release notes - SceneView" />
+<meta property="twitter:description" content="SceneView 4.26.x release highlights (2026-08-04): iOS port: Cloud Anchors (ar-cloud-anchor)." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.26.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/changelog/4.26.md">
 </head>
@@ -2088,6 +2088,11 @@ function __md_analytics() {
 
     
   </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2192,127 +2197,96 @@ function __md_analytics() {
 
 
 <h1 id="sceneview-426x">SceneView 4.26.x<a class="headerlink" href="#sceneview-426x" title="Permanent link">&para;</a></h1>
-<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/blob/main/CHANGELOG.md">Full release notes on GitHub</a></p>
-<p>Highlights of each release. The full notes on GitHub list every change and pull request.</p>
-<h2 id="v4260-2026-08-04">v4.26.0 — 2026-08-04<a class="headerlink" href="#v4260-2026-08-04" title="Permanent link">&para;</a></h2>
+<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/releases">GitHub Releases</a></p>
+<p>Highlights of each release. Where a release has notes on GitHub, its version number links to them.</p>
+<h2 id="v4260-2026-08-04"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.26.0">v4.26.0</a> — 2026-08-04<a class="headerlink" href="#v4260-2026-08-04" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Point &amp; Ask demo: answers are now anchored in world space — a tap that lands on a tracked horizontal surface pins its answer card there (<code>frame.hitTest</code> → <code>createAnchor</code> → <code>AnchorNode</code> + <code>ViewNode</code>), so it stays on the object it describes while the camera moves around it.</li>
-<li>iOS port: Cloud Anchors (ar-cloud-anchor).</li>
+<li>Point &amp; Ask demo: answers are now anchored in world space — a tap that lands on a tracked horizontal surface pins its answer card there (<code>frame.hitTest</code> → <code>createAnchor()</code> → <code>AnchorNode</code> + <code>ViewNode</code>), so it stays on the object it describes while the camera moves around it.</li>
+<li>iOS port: Cloud Anchors (<code>ar-cloud-anchor</code>).</li>
 <li>Honest unavailable state, no fake success. <code>SceneViewSwift</code> deliberately does not vendor Google's <code>arcore-ios-sdk</code>, and neither does the demo app, so there is no <code>GARSession</code> to reach the ARCore Cloud service with.</li>
-<li>iOS port: Pose Placement (ar-pose).</li>
-<li>iOS demo: ported Android's <code>placement-scene</code> demo — the "one-line tap-to-place AR" showcase for <code>PlacementScene</code>'s batteries-included bundle (coaching overlay, a placement reticle, an instant-placement-style raycast, and a contact shadow under each model). <code>PlacementSceneScene.swift</code> wires <code>ARSceneView</code>'s equivalent flags (<code>showCoachingOverlay</code>, <code>showPlacementReticle</code>, <code>groundingShadows</code>) and drops a single bundled <code>khronos_damaged_helmet</code> model per tap, with a "models placed" counter and a "Clear All" control — distinct from the existing low-level <code>ar-placement</code> demo, not an alias of it.</li>
+<li>iOS port: Pose Placement (<code>ar-pose</code>).</li>
+<li>iOS port of the <code>ar-depth-collider</code> demo — drops small bouncy balls (5 cm spheres, SceneView brand blue) in front of the live camera pose and lets them bounce off the real floor / table / wall via <code>SceneReconstructionNode.enablePhysics</code> (ARKit scene reconstruction / LiDAR), the RealityKit analogue of Android's <code>DepthCollider</code>.</li>
+<li>iOS demo: ported Android's <code>placement-scene</code> demo — the "one-line tap-to-place AR" showcase for <code>PlacementScene</code>'s batteries-included bundle (coaching overlay, a placement reticle, an instant-placement-style raycast, and a contact shadow under each model).</li>
 <li>iOS port of the <code>wall-placement</code> demo — the iOS demo app now mounts a procedural TV on a real wall instead of showing a coming-soon card.</li>
 <li>Honest gap, stated in the demo's own settings sheet: Android's procedural <code>ContactShadowContext.Wall</code> pool is not mirrored.</li>
 <li>iOS port: AR Placement Reticle Preview.</li>
-<li>SceneView.framingMargin(_:).</li>
-<li>SceneView.cameraOrbit(azimuth:elevation:). (iOS/macOS/visionOS) — seeds the initial orbit pose.</li>
-<li>The <code>automation-map</code> skill no longer carries a 7-row subset of the version location map: a partial copy of a completeness-critical list is worse than no copy, and one of its rows had already gone stale.</li>
+<li><code>SceneView.framingMargin(_:)</code> (iOS/macOS/visionOS) — scales the distance the auto-fit pass picks.</li>
+<li><code>SceneView.cameraOrbit(azimuth:elevation:)</code> (iOS/macOS/visionOS) — seeds the initial orbit pose.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Demo app: numbers on the English UI no longer render with the device's decimal separator. 61 <code>String.format</code> call sites across 21 demo files formatted against the device default locale, so a French phone showed `Camera distance.</li>
+<li>The <code>contact-shadow-preview</code> demo (Android) now gives the wall-mounted TV its own on-screen beat: the <code>Floor</code>/<code>Wall</code>/<code>TableTop</code> preset picker moved out of the settings sheet and onto the scene, in the TV's half of the frame, with a one-line verdict naming what each preset costs on a wall ("Floor on a wall: too dark, too round — reads as a sticker").</li>
+<li>Demo app: numbers on the English UI no longer render with the device's decimal separator. 61 <code>String.format</code> call sites across 21 demo files formatted against the device default locale, so a French phone showed <code>Camera distance: 1,5 m</code>, <code>Density: 0,25</code> and <code>Trajectory 1,80 m</code> on an otherwise English screen.</li>
 <li>Picking &amp; Collision demo: the "Tapped N times" counter no longer increments on a tap anywhere in the scene.</li>
 <li>iOS demo: two PBR demos now render through the wrapper's studio IBL for catalog + Android parity.</li>
 <li>Docs: <code>ViewNode</code> now documents that its rendered view is not interactive — the hosting window is <code>FLAG_NOT_TOUCHABLE</code> and no touch is dispatched into it, so an embedded <code>Button.onClick</code> never fires.</li>
+<li>Docs: removed the three surfaces that asserted the opposite.</li>
 <li>The <code>contact-shadow-preview</code> demo (Android) is now a grounded-vs-floating comparison rather than a single on/off toggle: two boxes side by side with deliberately different motion — the left one bounces and STRIKES the floor, anchored by a height-responsive contact pool that slides out from under the box along the key light as it lifts (the "ball-in-a-box" depth cue) and snaps back tight and dark on landing; the right one hovers high and never touches down, shadowless.</li>
 <li>The <code>contact-shadow-preview</code> demo moved from the Augmented Reality category to Lighting &amp; Environment: the feature lives in <code>sceneview</code> (not <code>arsceneview</code>) and the demo is a non-AR studio scene, so filing it under AR set the wrong expectation.</li>
 <li>The comparison's lifted-shadow opacity floor was raised (0.28 → 0.45) after on-device QA measured the pool near-invisible at the top of each hop on the demo's light floor — the grounded-vs-floating contrast now reads at every phase of the motion.</li>
 <li>The iOS demo app's <code>contact-shadow-preview</code> placeholder moved out of the AR tab too (<code>@category ar</code> → <code>lighting</code>) and its subtitle now matches Android's: the same "this is not a camera experience" reasoning applies on both platforms, so the two catalogs stay mirrored.</li>
-<li>Reworked the common store-screenshot set shared by the Play Store and App Store capture scripts to a tight three — <code>model-viewer · dynamic-sky · multi-model</code> — chosen by judging the ACTUAL captured mosaic, not by picking ids a-priori. model-viewer is the load-any-GLB hero; <code>dynamic-sky</code> is the strongest frame (a lit drone against a procedural sky, a theme no other slot carries); <code>multi-model</code> is the only non-helmet, non-sky frame, a photoreal-foliage fidelity shot.</li>
-<li>Only the Play Store (Android) screenshots are regenerated in this change; the App Store (iOS) screenshots are left untouched and deferred to.</li>
-<li>The iOS App Store screenshot set is refreshed.</li>
-<li>multi-model is deliberately NOT in the iOS set.</li>
-<li>qa_mode now actually freezes auto-rotation.</li>
-<li>autoRotate(speed: 0) no longer starts a rotation loop.</li>
-<li>Known consequence — becomes live.</li>
-<li>android-demo. — the Scene Gallery and Multi-Model asset-source pills now route through the same <code>AssetSourceProbe</code> the two AR demos use, finishing the de-duplication started in.</li>
-<li>The <code>device-qa</code> and <code>android-tooling</code> skills both claimed "QA on an emulator" and neither said which was which. <code>device-qa</code> is the scripted harness and the release gate; <code>android-tooling</code> is driving a device by hand.</li>
+<li><code>multi-model</code> is deliberately NOT in the iOS set.</li>
+<li><code>qa_mode</code> now actually freezes auto-rotation.</li>
+<li><code>autoRotate(speed: 0)</code> no longer starts a rotation loop.</li>
+<li>android-demo — the Scene Gallery and Multi-Model asset-source pills now route through the same <code>AssetSourceProbe</code> the two AR demos use, finishing the de-duplication started.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Demo: the Materials demo no longer leaks a streamed model per chip switch ( class).</li>
-<li>contact-shadow-preview peek header no longer contradicts the scene.</li>
-<li>Device-QA: the rig's boot-wait loop reported <code>init.svc.bootanim</code> as a progress signal while its own boot command passes <code>-no-boot-anim</code>, which pins that property to <code>stopped</code> for the whole boot — the harness disabled the thing whose absence it then read as evidence, and "boots to ~90% but never finishes" was the false conclusion it produced.</li>
+<li>Demo: the Materials demo no longer leaks a streamed model per chip switch.</li>
+<li>Docs: the world-anchored Point &amp; Ask snippet gated its hit-test on an <code>isTracking</code> flag that was never assigned, so every tap silently hit-tested nothing.</li>
+<li><code>contact-shadow-preview</code> peek header no longer contradicts the scene.</li>
 <li>Demo bottom overlays no longer collide with the Settings FAB.</li>
-<li>Hardened the same script against four failure modes found while capturing, each of which produced a plausible-looking result that was wrong:.</li>
-<li>Tablet screenshots are captured in portrait: the demos frame their scene for a portrait viewport, and in a tablet's natural landscape orientation the subject collapses to roughly 5% of the frame width — <code>double-pendulum</code> came out uniform enough that the variance guard rejected it outright.</li>
-<li>Play Store 10" tablet "Materials" screenshot (slot 3): the run committed by captured the app bar and IBL skybox before the 3D model finished loading — the "no 3D at all" defect set out to fix (the 7" counterpart caught the model).</li>
-<li>Auto-filed maintenance issues now close themselves when the condition they describe clears.</li>
-<li>The App Store drift issue no longer tells a maintainer to publish known-wrong screenshots.</li>
-<li>The Play Store graphics README stated the wrong iOS screenshot count.</li>
-<li><code>Node.destroy</code> now returns the entity id to Filament's <code>EntityManager</code>, instead of only destroying the entity's components.</li>
-<li>The release is gated on ownership, so a borrowed entity is left to its real owner: a node recycles its id only when it allocated the entity itself (the constructor's <code>entity</code> argument omitted). <code>ModelNode</code> wraps <code>modelInstance.root</code> and its children wrap <code>gltfio</code> node entities, all owned by the <code>AssetLoader</code> — recycling those would let Filament reissue an id a live asset still uses.</li>
+<li><code>Node.destroy()</code> now returns the entity id to Filament's <code>EntityManager</code>, instead of only destroying the entity's components.</li>
+<li>The release is gated on ownership, so a borrowed entity is left to its real owner: a node recycles its id only when it allocated the entity itself (the constructor's <code>entity</code> argument omitted).</li>
 <li><code>SplatNode</code> also recycles the per-batch renderable entities it allocates.</li>
-<li><code>Node.destroy</code> now removes its entities from the Filament <code>Scene</code> it is attached to before recycling the id, so an imperative caller that destroys a node without detaching it first cannot leave a reissued id behind in the scene.</li>
+<li><code>Node.destroy()</code> now removes its entities from the Filament <code>Scene</code> it is attached to before recycling the id, so an imperative caller that destroys a node without detaching it first cannot leave a reissued id behind in the scene.</li>
 <li>New: <code>NULL_ENTITY</code> (the "no entity" sentinel, and the new default of every optional <code>entity</code> constructor parameter) and <code>Engine.safeRecycleEntity(entity)</code>.</li>
-<li>The pool also refuses to lease an emulator that is not the pool AVD: a stray device sitting on a pool port used to be leased and driven as if it were the ARCore-ready <code>Pixel_7a</code>, producing a QA verdict about a device nobody meant to test.</li>
-<li>Demo: the materials demo now shows the same subject on the same backdrop on every launch.</li>
-<li>AnchorNode.removeAll / AugmentedImageNode.removeAll now remove every child.</li>
-<li>CameraNode far clip plane now defaults to a deterministic 1000 m.</li>
+<li>Demo: the <code>materials</code> demo now shows the same subject on the same backdrop on every launch.</li>
+<li><code>AnchorNode.removeAll()</code> / <code>AugmentedImageNode.removeAll()</code> now remove every child.</li>
+<li><code>CameraNode</code> far clip plane now defaults to a deterministic 1000 m.</li>
 <li>iOS environments never lit anything.</li>
-<li>iOS/macOS/visionOS: SceneEnvironment.intensity is applied as the linear multiplier it is documented to be.</li>
+<li>iOS/macOS/visionOS: <code>SceneEnvironment.intensity</code> is applied as the linear multiplier it is documented to be.</li>
 <li>Note for anyone reading this as a parity fix — it is not one.</li>
-<li>The committed App Store screenshots predate this fix.</li>
-<li>dynamic-sky on iOS now demonstrates the sun with a subject that can show it.</li>
-<li>The iOS App Store screenshots are re-captured from a post- build.</li>
-<li>Recorded a capture defect the mosaic surfaced: the iPad frames leak their capture date (<code>09:41 Tue 28 Jul</code> vs <code>09:41 Mon 3 Aug</code>), because <code>simctl status_bar override --time</code> does not cover the date iPadOS draws beside the clock.</li>
-<li>Store-screenshot docs now describe what the repo actually ships instead of a parity that no longer holds. moved the phone class to set v2 (<code>model-viewer · dynamic-sky · multi-model</code>) without re-shooting the tablets, so four surfaces had drifted: <code>PLAY_STORE_SETUP.md</code> still advertised five phone screenshots and "the same five demos" across all classes; the Play graphics README still presented the retired pre-v2 five as the shipped set; the capture script's own usage example still offered the retired ids as its <code>--demos</code> sample, next to the banner warning against re-adding them; and the App Store README claimed parity with Android while its images are the pre-v2 five.</li>
-<li>Play Store: both tablet classes are now on screenshot set v2 (<code>model-viewer · dynamic-sky</code>).</li>
+<li><code>dynamic-sky</code> on iOS now demonstrates the sun with a subject that can show it.</li>
+<li>MCP: <code>sceneview-mcp</code> no longer advertises a one-release-old SDK pin to AI agents.</li>
 <li>The demo app's Multi-Model ("park") scene now frames itself from the live viewport aspect instead of a hardcoded camera pose, so it composes correctly on a tablet instead of filling the frame with one model's bare flank against the backdrop wall.</li>
+<li>The Multi-Model section honours the <code>camera_distance</code> / <code>?cameraDistance=</code> framing override, which it previously ignored: it built a stock <code>rememberCameraManipulator</code>, which reads no <code>DemoSettings</code>, so the store script's <code>--ef camera_distance 6.0</code> never reached the scene.</li>
 <li>Switching between the Model Viewer's sections no longer carries the camera-distance override across.</li>
 <li>Point &amp; Ask: anchored answer cards no longer drift and jump.</li>
-<li>Docs: the <code>ViewNode</code> KDoc (mirrored in <code>llms.txt</code>) claimed there is "no parent to measure against", so <code>fillMaxWidth</code> has "nothing to fill".</li>
-<li>The obvious fix here — "just call <code>emu_lease_acquire</code>" — is a regression, and the hermetic self-test now pins that.</li>
-<li>The ar leg is no longer graded on its exit code alone.</li>
-<li>Demo: the materials demo no longer goes black after a chip round-trip (follow-up to / ).</li>
+<li>Docs: the <code>ViewNode</code> KDoc (mirrored in <code>llms.txt</code>) claimed there is "no parent to measure against", so <code>fillMaxWidth()</code> has "nothing to fill".</li>
+<li>Demo: the <code>materials</code> demo no longer goes black after a chip round-trip.</li>
 <li>Docs: the demo's reproducibility claim now matches what is coded.</li>
 <li>iOS demo: the Multi-Model "Park" Tree slot renders again, and five other demos stop stalling.</li>
 <li>iOS demo: a corrected bundled asset now actually reaches an already-installed app.</li>
 <li>The Multi-Model demo's per-model visibility chips are labelled from the resolved Sketchfab slug's <code>displayName</code> instead of four hardcoded nouns, on Android and iOS.</li>
 <li>The Multi-Model section now shows the scaffold's asset-source pill, and it is measured from the resolved file rather than inferred from <code>SketchfabConfig.apiKey</code>.</li>
 <li>Toggling a Multi-Model visibility chip no longer blanks the models that were meant to stay on screen.</li>
-<li>android-demo. — the Scene Gallery asset-source pill now reports the origin it actually rendered.</li>
+<li>android-demo — the Scene Gallery asset-source pill now reports the origin it actually rendered.</li>
 <li>iOS demo: the AR placement picker no longer renders a tree scene labelled "Potted Monstera".</li>
 <li>iOS demo: a mistyped or repointed keyless fallback is now caught by a test instead of at runtime.</li>
 <li>Credit three Khronos models that shipped uncredited.</li>
 <li>Demo (Android): a corrected bundled model now reaches installs that already ran the app.</li>
 <li>Demo: a bundled asset that has gone missing degrades instead of throwing.</li>
 <li>The AR camera no longer loses ARCore's projection to Filament's generic 28 mm lens default.</li>
-<li>Relatedly, the self-modification guard no longer fires on a dispatch.</li>
-<li>A blocking verdict now names its own cause.</li>
-<li>android-demo. — the AR Placement and Orbital AR asset-source pills now report the origin they actually rendered.</li>
-<li>contact-shadow-preview: the legend chip is no longer drawn across the grounded box at its landing pose.</li>
-<li>contact-shadow-preview: the Wall preset's verdict line now describes what actually renders.</li>
+<li>android-demo — the AR Placement and Orbital AR asset-source pills now report the origin they actually rendered.</li>
+<li><code>contact-shadow-preview</code>: the legend chip is no longer drawn across the grounded box at its landing pose.</li>
+<li><code>contact-shadow-preview</code>: the Wall preset's verdict line now describes what actually renders.</li>
 <li>iOS demo: a keyless build now says which model it is actually showing, and four stand-ins stopped contradicting their own label.</li>
 <li>Contact-shadow preview (android-demo): <code>DemoMath.CONTACT_FLOAT_CENTER_Y_METERS</code> no longer documents a face-to-face clearance the constants do not provide.</li>
-<li>The merge grader was being loaded from the code it was grading.</li>
-<li>The missing-verdict diagnostic now prints the denial messages, not just the count.</li>
-<li>The step written to prevent a false reassurance produced one.</li>
-<li>The Android demo's staged-fallback guard now enforces the same 12-byte floor iOS does. <code>stagedLooksComplete</code> gated on <code>length &gt; 0</code> plus the <code>glTF</code> magic, so a 4-byte file whose entire content <em>is</em> that magic counted as a complete GLB and was served once the bundled asset vanished from the APK. iOS gates the same last-resort path on <code>boundsAreSane</code>, which carries the floor — the two platforms disagreed about the same file while both comments claimed parity.</li>
-<li>The new test is mutation-tested: restoring <code>length &gt; 0L</code> makes it fail with the 4-byte file served instead of refused.</li>
+<li>The Android demo's staged-fallback guard now enforces the same 12-byte floor iOS does.</li>
 <li>android-demo: the six <code>ar_placement</code> slugs no longer share bundled fallbacks.</li>
-<li><code>android_cli_install_and_launch</code> can no longer report success without installing anything.</li>
-<li>The event-driven agent jobs now carry daily budgets, because a public repo's issues and comments spend the maintainer's quota.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>ViewNode</code>: documented the gotchas its off-screen window creates — the content inherits no <code>CompositionLocal</code>s (re-apply your theme inside, or Material 3 defaults silently win) and has no parent to measure against (give it an explicit size).</li>
+<li>Documented honestly that the Web renderer cannot recycle Filament entity ids: the pinned <code>filament.js</code> 1.52.3 usably binds only <code>EntityManager.get()</code>/<code>create()</code> — its runtime <code>destroy()</code> is a no-op on the id pool (verified by an in-browser probe: 2000 create/destroy/create yields zero id reuse) and <code>isAlive()</code> is unbound.</li>
+<li>Fixed the <code>MeshNode</code> / <code>GeometryNode</code> KDoc example, which referenced an undefined <code>renderable</code> variable and showed low-level manual entity creation; it now shows real node usage and notes that letting the node own its entity is preferred.</li>
 <li>iOS Cloud Anchor docs made skim-safe so AI-generated code stays correct.</li>
-<li>rememberCameraManipulator: orbitHomePosition is now documented truthfully — the old KDoc made an AI generate a camera framing that is ~2× wrong whenever the target is not the origin.</li>
-<li>rememberCameraManipulator: the "returns on double-tap" claim is removed — no such gesture exists.</li>
-<li>autoCenterContent: the docs said the content centroid "lands at the orbit pivot" — it lands on the world origin.</li>
+<li><code>rememberCameraManipulator</code>: <code>orbitHomePosition</code> is now documented truthfully — the old KDoc made an AI generate a camera framing that is ~2× wrong whenever the target is not the origin.</li>
+<li><code>rememberCameraManipulator</code>: the "returns on double-tap" claim is removed — no such gesture exists.</li>
+<li><code>autoCenterContent</code>: the docs said the content centroid "lands at the orbit pivot" — it lands on the world origin.</li>
 <li>The CC-BY indicate-changes note names the artefact that actually changed.</li>
-<li>The <code>android-tooling</code> skill no longer recommends calling <code>android run</code> directly; it documents the measured misbehaviour and points at the helper.</li>
-<li>The helper now returns 2 when the install was proven but the activity would not start, and 1 when the install could not be proven.</li>
-<li><code>android_cli_install_stamp</code> can no longer abort its caller.</li>
-<li>The content gate no longer matches <code>gcloud firebase test android run</code> — an unrelated Firebase Test Lab command ending in the same two words.</li>
-<li>The content gate scans all tracked files, with no extension list.</li>
-<li>Its Firebase exclusion is anchored on the adjacent <code>test android run</code> phrasing instead of the word <code>firebase</code> appearing anywhere on the line.</li>
-<li>The content gate's enumerator passes <code>--</code> before the file list and <code>-r</code> to <code>xargs</code>.</li>
-<li>Its <code>check_device</code> claimed "either <code>android</code> or <code>adb</code> is fine, the CLI being preferred", then required <code>adb</code> ten lines below — so the friendly first error could never fire, and the advice it gave (install the CLI) unblocked nobody. <code>adb</code> is stated as required; the CLI is optional and explicitly not an installer.</li>
-<li>The helper's launch contract is symmetric.</li>
-<li>The suite pins return-code 2 (install proven, launch failed) on both branches.</li>
 </ul>
 
 
@@ -2320,6 +2294,9 @@ function __md_analytics() {
 
 
 
+
+  
+  
 
 
 
