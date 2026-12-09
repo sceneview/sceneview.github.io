@@ -2926,8 +2926,10 @@ render-rate loop they melt your frame budget.</p>
 <p><strong>Never call a decomposing or allocating getter inside <code>onFrame</code>,
 <code>onSessionUpdated</code>, an <code>update</code> closure, a <code>requestAnimationFrame</code> tick, or any
 other per-frame loop.</strong> Read once, cache outside the loop, or use the
-allocation-free overload. The frame loop runs <strong>30–60 times per second</strong> — one
-stray <code>FloatArray(16)</code> there is thousands of garbage objects per second.</p>
+allocation-free overload. While it renders, the frame loop runs at the display refresh
+rate, typically <strong>60 to 120 times per second</strong>: one stray <code>FloatArray(16)</code> there is
+60 to 120 garbage arrays per second per call site, and thousands once it sits inside a
+per-node loop.</p>
 </div>
 <h3 id="why-it-matters">Why it matters<a class="headerlink" href="#why-it-matters" title="Permanent link">&para;</a></h3>
 <p>Three distinct failure modes, all from the same root cause:</p>
@@ -3080,7 +3082,8 @@ push you over.</p>
 <li><strong>CPU Profiler</strong> — look for long <code>onFrame</code> or <code>onSessionUpdated</code> calls, excessive
   allocations, or blocking I/O on the main thread.</li>
 <li><strong>Android GPU Inspector (AGI)</strong>, a separate tool — GPU-bound frames and fragment shader
-  cost. For overdraw, use <strong>Developer options &gt; Debug GPU overdraw</strong> (red = 4x overdraw).</li>
+  cost. The <strong>Debug GPU overdraw</strong> developer option does not cover the 3D scene: it colors
+  Android views, not what Filament draws.</li>
 <li><strong>Memory Profiler</strong> — watch for repeated allocations each frame (GC pauses cause
   jank). Look for leaked <code>ModelInstance</code> or <code>Material</code> objects.</li>
 </ul>
@@ -3106,9 +3109,10 @@ It does not report draw calls or GPU time: for GPU counters and timing, record a
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">}</span>
 </span></code></pre></div>
 <div class="admonition tip">
-<p class="admonition-title">Quick debug overlay</p>
+<p class="admonition-title">Quick frame-time check</p>
 <p>Use <code>adb shell dumpsys gfxinfo &lt;package&gt;</code> for a quick frame-time histogram
-without any code changes.</p>
+without any code changes. It counts the Android UI frames only: with the default
+<code>SurfaceType.Surface</code>, the 3D frames are drawn outside them, so use <code>DebugOverlay</code> for those.</p>
 </div>
 <hr />
 <h2 id="model-optimization">Model Optimization<a class="headerlink" href="#model-optimization" title="Permanent link">&para;</a></h2>
@@ -3530,7 +3534,7 @@ impacts frame rate.</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">ARSceneView</span><span class="p">(</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="c1">// ...</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="n">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">-&gt;</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">        </span><span class="c1">// FAST: read a cached value</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">        </span><span class="c1">// OK once per frame: it returns a new collection, so call it once and reuse the result</span>
 </span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">planes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">frame</span><span class="p">.</span><span class="na">getUpdatedPlanes</span><span class="p">()</span>
 </span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
 </span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">        </span><span class="c1">// SLOW: don't do this!</span>
@@ -3539,13 +3543,15 @@ impacts frame rate.</p>
 </span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="p">)</span>
 </span></code></pre></div>
 <div class="admonition danger">
-<p class="admonition-title">No allocations in onSessionUpdated</p>
-<p>This callback runs 30-60 times per second. Allocating objects here causes GC
-pressure and frame drops. Cache references outside the callback and reuse them.</p>
+<p class="admonition-title">Keep allocations to the minimum in onSessionUpdated</p>
+<p>This callback runs on every display refresh, typically 60 to 120 times per second.
+Every allocation here adds GC pressure and can drop frames. Cache references outside
+the callback and reuse them.</p>
 </div>
 <p><strong>Rules for <code>onSessionUpdated</code>:</strong></p>
 <ul>
-<li>Do not allocate objects (no <code>listOf</code>, <code>map</code>, <code>filter</code> on every frame)</li>
+<li>Keep allocations to the minimum: one <code>getUpdatedPlanes()</code> call per frame is fine, no
+  <code>map</code>, <code>filter</code> or <code>listOf</code> on top of it</li>
 <li>Cache plane and anchor references outside the callback</li>
 <li>If you need heavy processing (image analysis, ML), dispatch to a background
   thread and read results on the next frame</li>
@@ -3756,7 +3762,7 @@ library.</p>
 <div class="footer-top">
 <a class="brand" href="/"><svg class="mark" viewBox="27 22 54 61" aria-hidden="true"><polygon points="54,24.5 77,37.8 54,51.1 31,37.8" fill="currentColor"/><polygon points="29.7,40.3 52.7,53.6 52.7,80.2 29.7,66.9" fill="currentColor" opacity=".62"/><polygon points="78.3,40.3 78.3,66.9 55.3,80.2 55.3,53.6" fill="currentColor" opacity=".3"/></svg><span>SceneView<small>Make room for another dimension.</small></span></a>
 <div class="footer-links">
-<div><p>Build</p><a href="/docs/">Docs</a><a href="/docs/samples/">Samples</a><a href="/api/sceneview/latest/sceneview/">API reference</a><a href="/docs/migration/">Migration guide</a><a href="/llms.txt">llms.txt</a><a href="/docs/quickstart/">Android quickstart</a><a href="/docs/quickstart-web/">Web quickstart</a><a href="/docs/compose-multiplatform/">Desktop quickstart</a><a href="/web.html">SceneView Web</a><a href="/ai-3d.html">AI assistants</a></div>
+<div><p>Build</p><a href="/docs/">Docs</a><a href="/docs/samples/">Samples</a><a href="/api/sceneview/latest/sceneview/">API reference</a><a href="/api/sceneview/latest/arsceneview/">AR API reference</a><a href="/docs/migration/">Migration guide</a><a href="/llms.txt">llms.txt</a><a href="/docs/quickstart/">Android quickstart</a><a href="/docs/quickstart-web/">Web quickstart</a><a href="/docs/compose-multiplatform/">Desktop quickstart</a><a href="/web.html">SceneView Web</a><a href="/ai-3d.html">AI assistants</a></div>
 <div><p>Demos</p><a href="/demos/">Overview</a><a href="/playground.html">Playground</a><a href="/web-demo/">Web demo</a><a href="/view.html">Open a model</a><a href="/geometry-demo.html">Geometry</a><a href="/showcase.html">Showcase</a></div>
 <div><p>Community</p><a href="/docs/contributing/">Contributing</a><a href="https://discord.gg/UbNDDBTNqb">Discord</a><a href="/docs/changelog/">Changelog</a><a href="/sponsors.html">Sponsors</a><a href="/production.html">Production</a></div>
 <div><p>Companies</p><a href="/companies.html">For companies</a><a href="/teams.html">Paid support</a></div>

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Record an entire ARCore session to an MP4 and replay it deterministically with SceneView. Debug AR code at the desk, share repros with teammates, build CI fixtures.">
+        <meta name="description" content="Record an ARCore session to an MP4 and replay it with SceneView. Debug AR code at the desk, share repros with teammates, build CI fixtures.">
       
       
       
@@ -114,12 +114,12 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Record an entire ARCore session to an MP4 and replay it deterministically with SceneView. Debug AR code at the desk, share repros with teammates, build CI fixtures.", "headline": "AR Recording \u0026 Playback \u2014 SceneView Android", "inLanguage": "en", "url": "https://sceneview.dev/docs/ar-recording/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Record an ARCore session to an MP4 and replay it with SceneView. Debug AR code at the desk, share repros with teammates, build CI fixtures.", "headline": "AR Recording \u0026 Playback \u2014 SceneView Android", "inLanguage": "en", "url": "https://sceneview.dev/docs/ar-recording/"}]}</script>
 
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="AR Recording & Playback — SceneView Android - SceneView" />
-<meta property="og:description" content="Record an entire ARCore session to an MP4 and replay it deterministically with SceneView. Debug AR code at the desk, share repros with teammates, build CI fixtures." />
+<meta property="og:description" content="Record an ARCore session to an MP4 and replay it with SceneView. Debug AR code at the desk, share repros with teammates, build CI fixtures." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/ar-recording.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -127,7 +127,7 @@ function __md_analytics() {
 <meta property="og:url" content="https://sceneview.dev/docs/ar-recording/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="AR Recording & Playback — SceneView Android - SceneView" />
-<meta property="twitter:description" content="Record an entire ARCore session to an MP4 and replay it deterministically with SceneView. Debug AR code at the desk, share repros with teammates, build CI fixtures." />
+<meta property="twitter:description" content="Record an ARCore session to an MP4 and replay it with SceneView. Debug AR code at the desk, share repros with teammates, build CI fixtures." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/ar-recording.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/ar-recording.md">
 </head>
@@ -2322,11 +2322,11 @@ function __md_analytics() {
 
 
 <h1 id="ar-recording-playback">AR Recording &amp; Playback<a class="headerlink" href="#ar-recording-playback" title="Permanent link">&para;</a></h1>
-<p>Capture an entire ARCore session to an MP4 — camera frames, IMU, planes, depth, anchors, light estimation — and replay it 1:1 from your desk. SceneView wraps this with <code>ARRecorder</code> for recording and a <code>playbackDataset</code> parameter on <code>ARSceneView</code> for replay.</p>
-<p>The replayed session re-runs deterministically: hit-tests return the same results, planes appear at the same moment, anchors track at the same poses.</p>
+<p>Record an ARCore session to an MP4 (the camera video and sensor data such as the IMU) and replay it from your desk. Planes, anchors and light estimation are not stored: ARCore computes them again during playback. SceneView wraps this with <code>ARRecorder</code> for recording and a <code>playbackDataset</code> parameter on <code>ARSceneView</code> for replay.</p>
+<p>ARCore replays the recording in real time and runs tracking on it again, so the number of planes, when they are detected and the anchor poses can differ slightly from the live session and from one replay to the next.</p>
 <div class="admonition tip">
 <p class="admonition-title">Why this matters</p>
-<p>Record an outdoor session once and iterate against it without leaving your desk. Share the MP4 with a teammate to reproduce a bug exactly. Bundle a recording as a CI fixture and assert against the expected planes/anchors.</p>
+<p>Record an outdoor session once and iterate against it without leaving your desk. Share the MP4 with a teammate to reproduce a bug. Bundle a recording as a CI fixture and assert with tolerances (a range of plane counts, pose deltas) rather than exact planes and anchors.</p>
 </div>
 <hr />
 <h2 id="quick-overview">Quick overview<a class="headerlink" href="#quick-overview" title="Permanent link">&para;</a></h2>
@@ -2411,7 +2411,7 @@ function __md_analytics() {
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>ARCore replays at the original capture rate. The session looks identical to live: planes appear, anchors lock, depth occlusion works, gestures still hit-test correctly. The playback parameter is a plain <code>java.io.File</code> — no FileProvider, no scoped-storage gymnastics.</p>
+<p>ARCore replays at the original capture rate. The session behaves like a live one, within the differences above: planes appear, anchors lock, depth occlusion works, gestures still hit-test. The playback parameter is a plain <code>java.io.File</code> — no FileProvider, no scoped-storage gymnastics.</p>
 <div class="admonition warning">
 <p class="admonition-title"><code>key()</code> is mandatory</p>
 <p>Switching live ↔ playback requires a full <code>ARSceneView</code> recreation. Wrap the composable in <code>key(playbackDataset) { ARSceneView(...) }</code> so Compose discards and rebuilds the session. Mutating the parameter after first composition is silently ignored — the value is snapshotted at session creation.</p>
@@ -2533,7 +2533,7 @@ function __md_analytics() {
 <div class="footer-top">
 <a class="brand" href="/"><svg class="mark" viewBox="27 22 54 61" aria-hidden="true"><polygon points="54,24.5 77,37.8 54,51.1 31,37.8" fill="currentColor"/><polygon points="29.7,40.3 52.7,53.6 52.7,80.2 29.7,66.9" fill="currentColor" opacity=".62"/><polygon points="78.3,40.3 78.3,66.9 55.3,80.2 55.3,53.6" fill="currentColor" opacity=".3"/></svg><span>SceneView<small>Make room for another dimension.</small></span></a>
 <div class="footer-links">
-<div><p>Build</p><a href="/docs/">Docs</a><a href="/docs/samples/">Samples</a><a href="/api/sceneview/latest/sceneview/">API reference</a><a href="/docs/migration/">Migration guide</a><a href="/llms.txt">llms.txt</a><a href="/docs/quickstart/">Android quickstart</a><a href="/docs/quickstart-web/">Web quickstart</a><a href="/docs/compose-multiplatform/">Desktop quickstart</a><a href="/web.html">SceneView Web</a><a href="/ai-3d.html">AI assistants</a></div>
+<div><p>Build</p><a href="/docs/">Docs</a><a href="/docs/samples/">Samples</a><a href="/api/sceneview/latest/sceneview/">API reference</a><a href="/api/sceneview/latest/arsceneview/">AR API reference</a><a href="/docs/migration/">Migration guide</a><a href="/llms.txt">llms.txt</a><a href="/docs/quickstart/">Android quickstart</a><a href="/docs/quickstart-web/">Web quickstart</a><a href="/docs/compose-multiplatform/">Desktop quickstart</a><a href="/web.html">SceneView Web</a><a href="/ai-3d.html">AI assistants</a></div>
 <div><p>Demos</p><a href="/demos/">Overview</a><a href="/playground.html">Playground</a><a href="/web-demo/">Web demo</a><a href="/view.html">Open a model</a><a href="/geometry-demo.html">Geometry</a><a href="/showcase.html">Showcase</a></div>
 <div><p>Community</p><a href="/docs/contributing/">Contributing</a><a href="https://discord.gg/UbNDDBTNqb">Discord</a><a href="/docs/changelog/">Changelog</a><a href="/sponsors.html">Sponsors</a><a href="/production.html">Production</a></div>
 <div><p>Companies</p><a href="/companies.html">For companies</a><a href="/teams.html">Paid support</a></div>

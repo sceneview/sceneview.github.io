@@ -2586,7 +2586,7 @@ Unit tests cover the runtime check and skeleton/mesh math, and the Android demo 
 Android XR preview screen (hand and face modes with static reference geometry on phones). The spatial panel
 integration below is a strategy, not a shipped API, and has not been validated on the XR emulator or a
 headset yet. Jetpack SceneCore, ARCore for Jetpack XR and XR Runtime have stable releases, and Compose
-for XR has a release candidate; the SceneCore, Compose for XR and XR Runtime betas pinned below predate them.</p>
+for XR has a release candidate; the SceneCore, Compose for XR and XR Runtime versions below are those releases.</p>
 </div>
 <h2 id="what-is-android-xr">What is Android XR?<a class="headerlink" href="#what-is-android-xr" title="Permanent link">&para;</a></h2>
 <p>Android XR is Google's platform for XR headsets (like Samsung Galaxy XR) and AI glasses.
@@ -2606,12 +2606,12 @@ libraries are for your own XR app:</p>
 <tr>
 <td data-label="Library"><strong>Jetpack SceneCore</strong></td>
 <td data-label="Purpose">3D scene graph, entities, environments</td>
-<td data-label="Artifact"><code>androidx.<wbr>xr.<wbr>scenecore:<wbr>scenecore:<wbr>1.<wbr>0.<wbr>0-beta02</code></td>
+<td data-label="Artifact"><code>androidx.<wbr>xr.<wbr>scenecore:<wbr>scenecore:<wbr>1.<wbr>0.<wbr>0</code></td>
 </tr>
 <tr>
 <td data-label="Library"><strong>Compose for XR</strong></td>
 <td data-label="Purpose">Spatial Compose composables</td>
-<td data-label="Artifact"><code>androidx.<wbr>xr.<wbr>compose:<wbr>compose:<wbr>1.<wbr>0.<wbr>0-beta01</code></td>
+<td data-label="Artifact"><code>androidx.<wbr>xr.<wbr>compose:<wbr>compose:<wbr>1.<wbr>0.<wbr>0-rc01</code></td>
 </tr>
 <tr>
 <td data-label="Library"><strong>ARCore for XR</strong></td>
@@ -2621,7 +2621,7 @@ libraries are for your own XR app:</p>
 <tr>
 <td data-label="Library"><strong>XR Runtime</strong></td>
 <td data-label="Purpose">Session management, capabilities</td>
-<td data-label="Artifact"><code>androidx.<wbr>xr.<wbr>runtime:<wbr>runtime:<wbr>1.<wbr>0.<wbr>0-beta02</code></td>
+<td data-label="Artifact"><code>androidx.<wbr>xr.<wbr>runtime:<wbr>runtime:<wbr>1.<wbr>0.<wbr>0</code></td>
 </tr>
 </tbody>
 </table>
@@ -2654,8 +2654,8 @@ in XR space; this has not been validated on the XR emulator or a headset.</p>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:4.79.0"</span><span class="p">)</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="c1">// Jetpack XR, for your own XR app (SceneView does not depend on these)</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.scenecore:scenecore:1.0.0-beta02"</span><span class="p">)</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.compose:compose:1.0.0-beta01"</span><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.scenecore:scenecore:1.0.0"</span><span class="p">)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.compose:compose:1.0.0-rc01"</span><span class="p">)</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">}</span>
 </span></code></pre></div>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.fillMaxSize</span>
@@ -3006,10 +3006,11 @@ creates it for you (read it with <code>LocalSession.current</code>, or check
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:4.79.0"</span><span class="p">)</span>
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="c1">// Jetpack XR SDK, for your own XR app (SceneView does not depend on SceneCore or Compose for XR)</span>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.scenecore:scenecore:1.0.0-beta02"</span><span class="p">)</span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.compose:compose:1.0.0-beta01"</span><span class="p">)</span>
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.arcore:arcore:1.1.0-alpha02"</span><span class="p">)</span><span class="w">  </span><span class="c1">// optional: spatial anchors, planes</span>
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="p">}</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.scenecore:scenecore:1.0.0"</span><span class="p">)</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.compose:compose:1.0.0-rc01"</span><span class="p">)</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="c1">// Optional: spatial anchors, planes. It pulls XR Runtime 1.1.0-alpha03, which Gradle picks over 1.0.0.</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.xr.arcore:arcore:1.1.0-alpha02"</span><span class="p">)</span>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="p">}</span>
 </span></code></pre></div>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">// settings.gradle.kts — ensure Google's Maven repo</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">dependencyResolutionManagement</span><span class="w"> </span><span class="p">{</span>
@@ -3137,7 +3138,7 @@ creates it for you (read it with <code>LocalSession.current</code>, or check
 <div class="footer-top">
 <a class="brand" href="/"><svg class="mark" viewBox="27 22 54 61" aria-hidden="true"><polygon points="54,24.5 77,37.8 54,51.1 31,37.8" fill="currentColor"/><polygon points="29.7,40.3 52.7,53.6 52.7,80.2 29.7,66.9" fill="currentColor" opacity=".62"/><polygon points="78.3,40.3 78.3,66.9 55.3,80.2 55.3,53.6" fill="currentColor" opacity=".3"/></svg><span>SceneView<small>Make room for another dimension.</small></span></a>
 <div class="footer-links">
-<div><p>Build</p><a href="/docs/">Docs</a><a href="/docs/samples/">Samples</a><a href="/api/sceneview/latest/sceneview/">API reference</a><a href="/docs/migration/">Migration guide</a><a href="/llms.txt">llms.txt</a><a href="/docs/quickstart/">Android quickstart</a><a href="/docs/quickstart-web/">Web quickstart</a><a href="/docs/compose-multiplatform/">Desktop quickstart</a><a href="/web.html">SceneView Web</a><a href="/ai-3d.html">AI assistants</a></div>
+<div><p>Build</p><a href="/docs/">Docs</a><a href="/docs/samples/">Samples</a><a href="/api/sceneview/latest/sceneview/">API reference</a><a href="/api/sceneview/latest/arsceneview/">AR API reference</a><a href="/docs/migration/">Migration guide</a><a href="/llms.txt">llms.txt</a><a href="/docs/quickstart/">Android quickstart</a><a href="/docs/quickstart-web/">Web quickstart</a><a href="/docs/compose-multiplatform/">Desktop quickstart</a><a href="/web.html">SceneView Web</a><a href="/ai-3d.html">AI assistants</a></div>
 <div><p>Demos</p><a href="/demos/">Overview</a><a href="/playground.html">Playground</a><a href="/web-demo/">Web demo</a><a href="/view.html">Open a model</a><a href="/geometry-demo.html">Geometry</a><a href="/showcase.html">Showcase</a></div>
 <div><p>Community</p><a href="/docs/contributing/">Contributing</a><a href="https://discord.gg/UbNDDBTNqb">Discord</a><a href="/docs/changelog/">Changelog</a><a href="/sponsors.html">Sponsors</a><a href="/production.html">Production</a></div>
 <div><p>Companies</p><a href="/companies.html">For companies</a><a href="/teams.html">Paid support</a></div>

@@ -7,7 +7,7 @@
     Android XR preview screen (hand and face modes with static reference geometry on phones). The spatial panel
     integration below is a strategy, not a shipped API, and has not been validated on the XR emulator or a
     headset yet. Jetpack SceneCore, ARCore for Jetpack XR and XR Runtime have stable releases, and Compose
-    for XR has a release candidate; the SceneCore, Compose for XR and XR Runtime betas pinned below predate them.
+    for XR has a release candidate; the SceneCore, Compose for XR and XR Runtime versions below are those releases.
 
 ## What is Android XR?
 
@@ -20,10 +20,10 @@ libraries are for your own XR app:
 
 | Library | Purpose | Artifact |
 |---|---|---|
-| **Jetpack SceneCore** | 3D scene graph, entities, environments | `androidx.xr.scenecore:scenecore:1.0.0-beta02` |
-| **Compose for XR** | Spatial Compose composables | `androidx.xr.compose:compose:1.0.0-beta01` |
+| **Jetpack SceneCore** | 3D scene graph, entities, environments | `androidx.xr.scenecore:scenecore:1.0.0` |
+| **Compose for XR** | Spatial Compose composables | `androidx.xr.compose:compose:1.0.0-rc01` |
 | **ARCore for XR** | Planes, anchors, hand tracking | `androidx.xr.arcore:arcore:1.1.0-alpha02` (the version SceneView compiles against) |
-| **XR Runtime** | Session management, capabilities | `androidx.xr.runtime:runtime:1.0.0-beta02` |
+| **XR Runtime** | Session management, capabilities | `androidx.xr.runtime:runtime:1.0.0` |
 
 ## How it relates to SceneView
 
@@ -63,8 +63,8 @@ dependencies {
     implementation("io.github.sceneview:sceneview:4.79.0")
 
     // Jetpack XR, for your own XR app (SceneView does not depend on these)
-    implementation("androidx.xr.scenecore:scenecore:1.0.0-beta02")
-    implementation("androidx.xr.compose:compose:1.0.0-beta01")
+    implementation("androidx.xr.scenecore:scenecore:1.0.0")
+    implementation("androidx.xr.compose:compose:1.0.0-rc01")
 }
 ```
 
@@ -341,9 +341,10 @@ dependencies {
     implementation("io.github.sceneview:arsceneview:4.79.0")
 
     // Jetpack XR SDK, for your own XR app (SceneView does not depend on SceneCore or Compose for XR)
-    implementation("androidx.xr.scenecore:scenecore:1.0.0-beta02")
-    implementation("androidx.xr.compose:compose:1.0.0-beta01")
-    implementation("androidx.xr.arcore:arcore:1.1.0-alpha02")  // optional: spatial anchors, planes
+    implementation("androidx.xr.scenecore:scenecore:1.0.0")
+    implementation("androidx.xr.compose:compose:1.0.0-rc01")
+    // Optional: spatial anchors, planes. It pulls XR Runtime 1.1.0-alpha03, which Gradle picks over 1.0.0.
+    implementation("androidx.xr.arcore:arcore:1.1.0-alpha02")
 }
 ```
 
