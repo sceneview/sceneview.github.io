@@ -3220,9 +3220,9 @@ raw PNG/JPEG, and they stay compressed in GPU memory. Convert with
 <p><strong>Optimization checklist:</strong></p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Use <strong>GLB</strong> (binary glTF) instead of glTF + separate .bin/.png files</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Enable <strong>Draco geometry compression</strong> for mesh data</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Compress geometry with <strong>Draco or meshopt</strong>, not both: <code>gltfpack</code> writes meshopt and cannot read Draco-compressed input</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Strip unused animations, blend shapes, and extra UV sets</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Run <code>gltfpack</code> as a final optimization pass</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Run <code>gltfpack</code> on the uncompressed GLB as a final optimization pass</li>
 </ul>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Example: optimize a model with gltfpack</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>gltfpack<span class="w"> </span>-i<span class="w"> </span>model.glb<span class="w"> </span>-o<span class="w"> </span>model_optimized.glb<span class="w"> </span>-tc<span class="w"> </span>-cc<span class="w"> </span>-si<span class="w"> </span><span class="m">0</span>.5
@@ -3662,7 +3662,7 @@ library.</p>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Profile first</strong> — measured with Android Studio Profiler, not guessing</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Models</strong> — all models under 100K triangles (per model), total scene under 200K</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Textures</strong> — KTX2 compressed, max 2048x2048, mipmaps enabled</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>File size</strong> — GLB format, Draco compressed, under 10MB for interactive models</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>File size</strong> — GLB format, geometry compressed (Draco or meshopt), under 10MB for interactive models</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Draw calls</strong> — under 100 per frame, static geometry merged</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Lights</strong> — 1 directional + IBL, max 2-3 additional point/spot lights</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Shadows</strong> — limited to 1-2 shadow-casting lights</li>

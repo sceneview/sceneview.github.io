@@ -2643,7 +2643,7 @@ and pans under your fingers. Same Kotlin you write every day.</p>
 <p>Filament requires all JNI calls on the main thread. <code>rememberModelInstance</code> handles the
 IO-to-main-thread transition automatically. You never think about it.</p>
 <h3 id="gesture-handling-built-in">Gesture handling built in<a class="headerlink" href="#gesture-handling-built-in" title="Permanent link">&para;</a></h3>
-<p><code>ModelNode</code> supports pinch-to-scale and two-finger-rotate when <code>isEditable = true</code> (plus drag-to-move when <code>isPositionEditable = true</code>).
+<p><code>ModelNode</code> supports pinch-to-scale and two-finger-rotate when <code>isEditable = true</code> (plus drag-to-move with <code>apply = { isPositionEditable = true }</code>).
 The camera orbits on drag, zooms on pinch and pans with two fingers by default, with no code.
 Pass <code>cameraManipulator = rememberCameraManipulator(…)</code> only to change its settings, or <code>null</code> to turn it off.</p>
 <h3 id="multi-platform-trajectory">Multi-platform trajectory<a class="headerlink" href="#multi-platform-trajectory" title="Permanent link">&para;</a></h3>

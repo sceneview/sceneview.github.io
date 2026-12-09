@@ -2724,7 +2724,7 @@ resource you feed yourself later with <code>resourceLoader.addResourceData</code
 with <em>partial</em> transparency comes back with rounding error in its low-alpha texels. Fully opaque
 textures round-trip exactly.</p>
 <p><strong>Fix for both:</strong> re-encode the model's textures to PNG, JPEG, or KTX2, e.g.
-<code>npx @gltf-transform/cli optimize model.glb out.glb --texture-compress png</code>, or re-export from
+<code>npx @gltf-transform/cli png model.glb out.glb --formats webp</code> (re-encodes the WebP textures to PNG), or re-export from
 Blender with PNG/JPEG textures. PNG, JPEG, and KTX2 decode natively everywhere.</p>
 <h3 id="unsupportedgltfextensionexception-avif-textures-khr-meshopt"><code>UnsupportedGltfExtensionException</code> (AVIF textures, KHR meshopt)<a class="headerlink" href="#unsupportedgltfextensionexception-avif-textures-khr-meshopt" title="Permanent link">&para;</a></h3>
 <p>A glTF file can list extensions in <code>extensionsRequired</code>: a viewer that does not implement one of

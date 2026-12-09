@@ -2380,7 +2380,7 @@ apps, Philips Hue, Medal and IKEA.</p>
 </tr>
 <tr>
 <td data-label="You are building with">Web</td>
-<td data-label="Dependency">script tags or <code>npm install sceneview-web</code></td>
+<td data-label="Dependency">two script tags: Filament.js, then <code>sceneview-web</code></td>
 <td data-label="Entry point"><code>sceneview.<wbr>modelViewer(<wbr>"canvas-id",<wbr> "model.<wbr>glb")</code></td>
 </tr>
 <tr>
@@ -2477,8 +2477,9 @@ use <code>arsceneview</code> for Android AR. See <a href="../compose-multiplatfo
 <p>See <a href="../end-of-life/">End of life</a> for Apple, Flutter and React Native.</p>
 <h2 id="web">Web<a class="headerlink" href="#web" title="Permanent link">&para;</a></h2>
 <div class="language-html highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">&lt;</span><span class="nt">canvas</span> <span class="na">id</span><span class="o">=</span><span class="s">"viewer"</span> <span class="na">style</span><span class="o">=</span><span class="s">"width: 100%; height: 480px"</span><span class="p">&gt;&lt;/</span><span class="nt">canvas</span><span class="p">&gt;</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/sceneview-web@4.79.0/sceneview-web.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span><span class="w"> </span><span class="nx">sceneview</span><span class="p">.</span><span class="nx">modelViewer</span><span class="p">(</span><span class="s2">"viewer"</span><span class="p">,</span><span class="w"> </span><span class="s2">"model.glb"</span><span class="p">)</span><span class="w"> </span><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/filament@1.52.3/filament.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/sceneview-web@4.79.0/sceneview-web.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span><span class="w"> </span><span class="nx">sceneview</span><span class="p">.</span><span class="nx">modelViewer</span><span class="p">(</span><span class="s2">"viewer"</span><span class="p">,</span><span class="w"> </span><span class="s2">"model.glb"</span><span class="p">)</span><span class="w"> </span><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 </span></code></pre></div>
 <p>More: <a href="../quickstart-web/">Web quickstart</a>.</p>
 <h2 id="when-sceneview-is-not-the-right-tool">When SceneView is not the right tool<a class="headerlink" href="#when-sceneview-is-not-the-right-tool" title="Permanent link">&para;</a></h2>
