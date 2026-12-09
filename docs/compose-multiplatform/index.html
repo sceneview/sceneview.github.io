@@ -2255,13 +2255,24 @@ configured, add:</p>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="n">SceneViewer</span><span class="p">(</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ModelSource</span><span class="p">.</span><span class="na">Url</span><span class="p">(</span><span class="s">"https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb"</span><span class="p">),</span>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="n">onError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Model load failed: </span><span class="si">${</span><span class="n">error</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="n">onError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Model load failed: </span><span class="si">$</span><span class="n">error</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
 </span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="p">)</span>
 </span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>The example model is the Khronos Toy Car (CC0). Use your own HTTPS GLB URL. Keep <code>onError</code> so a failed load can be distinguished from
 one still loading; replace the log with your app's error UI. Orbit, zoom, lighting,
 environments and model tap detection are part of the viewer subset.</p>
+<p>On desktop, package a multi-file <code>.gltf</code> with its buffers and images alongside it
+in the JAR. The viewer resolves relative URIs in <code>buffers</code> and <code>images</code> and
+preserves metadata URIs. For an external image, the data URI uses the lowercase
+base type from <code>mimeType</code> and drops any parameters. If the base type is missing
+or invalid, the viewer checks the file signature, then the filename extension.
+A PNG named <code>.webp</code> therefore loads as PNG when the model omits <code>mimeType</code>.</p>
+<p>Use self-contained models for GLB, <code>ModelSource.Bytes</code> and <code>ModelSource.Url</code>.
+A texture available only as WebP does not render on desktop. Include a PNG or
+JPEG source for that texture.</p>
+<p>Desktop allows up to 64 concurrent model downloads. Set the JVM property
+<code>kotlinx.coroutines.io.parallelism</code> to a lower value to reduce that limit.</p>
 <h2 id="run-the-sample">Run the sample<a class="headerlink" href="#run-the-sample" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://github.com/sceneview/sceneview/tree/main/samples/desktop-demo">desktop sample</a>
 includes a complete Compose Desktop host. To run it from a source checkout:</p>
