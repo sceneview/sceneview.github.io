@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' blob: https: http:; worker-src 'self' blob:; base-uri 'self'; object-src 'none'">
-<script src="/assets/analytics.js?v=cb0264f12bea"></script>
+<script src="/assets/analytics.js?v=6375767c1f46"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <title>3D & AR, composed with your UI — SceneView</title>
@@ -105,19 +105,19 @@
   ]
 }
 </script>
-<script src="/assets/theme.js?v=cb0264f12bea"></script>
+<script src="/assets/theme.js?v=6375767c1f46"></script>
 <link rel="preload" href="/assets/home/hero-circuit-1920.webp" imagesrcset="/assets/home/hero-circuit-1280.webp 1280w, /assets/home/hero-circuit-1920.webp 1920w, /assets/home/hero-circuit-2560.webp 2560w" imagesizes="(max-width: 900px) 100vw, 640px" as="image" fetchpriority="high">
-<link rel="stylesheet" href="/assets/v2.css?v=cb0264f12bea">
+<link rel="stylesheet" href="/assets/v2.css?v=6375767c1f46">
 
-<script src="/assets/v2.js?v=cb0264f12bea" defer></script>
+<script src="/assets/v2.js?v=6375767c1f46" defer></script>
 
 
-<script src="/assets/scene-gate.js?v=cb0264f12bea"></script>
-<script type="text/plain" data-scene-src="/js/filament/filament.js?v=cb0264f12bea"></script>
-<script type="text/plain" data-scene-src="/js/sceneview.js?v=cb0264f12bea"></script>
-<script src="/assets/home-demo.js?v=cb0264f12bea" defer></script>
-<script src="/assets/home-interactive.js?v=cb0264f12bea" defer></script>
-<script src="/assets/site-data.js?v=cb0264f12bea" defer></script></head>
+<script src="/assets/scene-gate.js?v=6375767c1f46"></script>
+<script type="text/plain" data-scene-src="/js/filament/filament.js?v=6375767c1f46"></script>
+<script type="text/plain" data-scene-src="/js/sceneview.js?v=6375767c1f46"></script>
+<script src="/assets/home-demo.js?v=6375767c1f46" defer></script>
+<script src="/assets/home-interactive.js?v=6375767c1f46" defer></script>
+<script src="/assets/site-data.js?v=6375767c1f46" defer></script></head>
 <body class="sdk-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
@@ -258,6 +258,7 @@
 <label for="home-model">Model</label>
 <span class="select-control"><select class="field" id="home-model">
 <option value="perseverance_rover" selected>Mars Perseverance Rover</option>
+<option value="Fox">Fox (animated)</option>
 <option value="triceratops_skeleton">Triceratops Skeleton</option>
 <option value="mech_drone">Mech Drone</option>
 <option value="dji_mavic_3_v2">DJI Mavic 3 Drone</option>
@@ -269,11 +270,12 @@
 </div>
 <div class="code-stage-col">
 <div class="scene-slot sdk-demo-stage" id="home-demo">
-<img class="scene-poster" src="/models/platforms/thumbnails/perseverance_rover.webp" width="1200" height="670" alt="Mars Perseverance Rover, the selected sample model">
+<img class="scene-poster" src="/assets/posters/code-perseverance_rover.webp" width="1276" height="798" alt="Mars Perseverance Rover, the selected sample model">
 <canvas id="home-canvas" aria-label="Mars Perseverance Rover in 3D. Drag to orbit." tabindex="0"></canvas>
 </div>
 <div class="model-chips-row" role="group" aria-label="Quick model switcher">
 <button type="button" class="model-chip" data-model-chip="perseverance_rover" aria-pressed="true"><img src="/models/platforms/thumbnails/perseverance_rover.webp" width="24" height="24" alt="" loading="lazy">Mars Rover</button>
+<button type="button" class="model-chip" data-model-chip="Fox" aria-pressed="false"><img src="/models/platforms/thumbnails/Fox.webp" width="24" height="24" alt="" loading="lazy">Fox</button>
 <button type="button" class="model-chip" data-model-chip="triceratops_skeleton" aria-pressed="false"><img src="/models/platforms/thumbnails/triceratops_skeleton.webp" width="24" height="24" alt="" loading="lazy">Triceratops</button>
 <button type="button" class="model-chip" data-model-chip="mech_drone" aria-pressed="false"><img src="/models/platforms/thumbnails/mech_drone.webp" width="24" height="24" alt="" loading="lazy">Mech Drone</button>
 <button type="button" class="model-chip" data-model-chip="dji_mavic_3_v2" aria-pressed="false"><img src="/models/platforms/thumbnails/dji_mavic_3_v2.webp" width="24" height="24" alt="" loading="lazy">Drone</button>
@@ -652,7 +654,7 @@
 <a class="brand" href="/"><svg class="mark" viewBox="27 22 54 61" aria-hidden="true"><polygon points="54,24.5 77,37.8 54,51.1 31,37.8" fill="currentColor"/><polygon points="29.7,40.3 52.7,53.6 52.7,80.2 29.7,66.9" fill="currentColor" opacity=".62"/><polygon points="78.3,40.3 78.3,66.9 55.3,80.2 55.3,53.6" fill="currentColor" opacity=".3"/></svg><span>SceneView<small>Make room for another dimension.</small></span></a>
 <div class="footer-links">
 <div><p>Build</p><a href="/docs/">Docs</a><a href="/docs/samples/">Samples</a><a href="/api/sceneview/latest/sceneview/">API reference</a><a href="/api/sceneview/latest/arsceneview/">AR API reference</a><a href="/docs/migration/">Migration guide</a><a href="/llms.txt">llms.txt</a><a href="/docs/quickstart/">Android quickstart</a><a href="/docs/quickstart-web/">Web quickstart</a><a href="/docs/compose-multiplatform/">Desktop quickstart</a><a href="/web.html">SceneView Web</a><a href="/ai-3d.html">AI assistants</a></div>
-<div><p>Demos</p><a href="/demos/">Overview</a><a href="/playground.html">Playground</a><a href="/web-demo/">Web demo</a><a href="/view.html">Open a model</a><a href="/geometry-demo.html">Geometry</a><a href="/showcase.html">Showcase</a></div>
+<div><p>Demos</p><a href="/demos/">Overview</a><a href="/showcase.html">Showcase</a><a href="/view.html">Open a model</a><a href="/web-demo/">Web demo</a></div>
 <div><p>Community</p><a href="/docs/contributing/">Contributing</a><a href="https://discord.gg/UbNDDBTNqb">Discord</a><a href="/docs/changelog/">Changelog</a><a href="/sponsors.html">Sponsors</a><a href="/production.html">Production</a></div>
 <div><p>Companies</p><a href="/companies.html">For companies</a><a href="/teams.html">Paid support</a></div>
 </div></div>
