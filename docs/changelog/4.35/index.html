@@ -2205,12 +2205,12 @@ function __md_analytics() {
 <li>SceneView ships as a ChatGPT / Codex plugin, and <code>sceneview-mcp</code> gains a remote transport and an inline 3D viewer.</li>
 <li>SceneView opens <code>.3mf</code> — the format AI print flows emit.</li>
 <li>The web opens a <code>.3mf</code> too — in the viewer, on <code>/open</code>, and inside ChatGPT.</li>
-<li>sceneview.dev/open renders a printable model instead of dead-ending on it.</li>
+<li><code>sceneview.dev/open</code> renders a printable model instead of dead-ending on it.</li>
 <li><code>view_3d_model</code> previews a <code>.3mf</code> in ChatGPT. The MCP tool and its widget accept <code>.3mf</code> / <code>model/3mf</code> alongside glTF and GLB, so the assistant can show the print it just generated.</li>
 <li>The demo app is now an "Open with" target for <code>.3mf</code>, <code>.glb</code> and <code>.gltf</code> — a print shared out of ChatGPT opens in 3D, then in AR.</li>
 <li>The iOS demo app opens 3D files from Files, Mail, Messages and any share sheet.</li>
 <li>The opened file answers "how big is this, really?".</li>
-<li>SceneViewSwift reads 3MF — the format 3D printing standardised on and Apple never shipped a reader for.</li>
+<li>SceneViewSwift reads 3MF — the format 3D printing standardized on and Apple never shipped a reader for.</li>
 <li>The parser covers what slicers actually write.</li>
 <li>A 3MF is an untrusted file, and it is opened like one.</li>
 <li>SceneViewSwift opens STL, OBJ and PLY, at real-world size.</li>
@@ -2224,16 +2224,14 @@ function __md_analytics() {
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The Android demo catalogue is now nine named sections instead of one flat run of cards.</li>
+<li>The Android demo catalog is now nine named sections instead of one flat run of cards.</li>
 <li>The build moved to Android Gradle Plugin 9.4.0 on Gradle 9.7.1.</li>
 <li>The eight remaining helmet cards in the Android demo now show the helmet the app really loads.</li>
-<li>One QA state-pin extra instead of two.</li>
 <li>Scene Mesh and Streetscape Geometry are one card — "Scene Geometry", with Mesh and Streetscape modes.</li>
 <li>The installable SceneView skill now says that <code>.3mf</code> needs no special handling.</li>
 <li>The Android demo's Materials section is rebuilt as a lit PBR studio.</li>
 <li>Rebuilt the demo app's Lighting and Lighting Lab screens from scratch, split by role over one shared stage: Lighting is the showcase — three rigs (image-based, three-point studio, dynamic sun) with a chrome and a matte probe ball that make a light move readable — and Lighting Lab is the workbench, its five tabs replaced by a single frame where exposure, environment intensity and rotation, sky, local reflection probe, SSAO, fog, MSAA, FXAA and dithering are all live at once.</li>
 <li>The Android demo's Camera &amp; Gestures screen is rebuilt from scratch — one stage, one camera, and every camera capability expressed as something you do to it.</li>
-<li>The AR screenshot now shows the app, not just a room.</li>
 <li>The <code>placement-scene</code> demo is now "One-Call AR", and says what it demonstrates before the camera opens.</li>
 <li>The AR placement reticle is achromatic.</li>
 <li>Materials, Animation &amp; Physics, Video Recording, Secondary Camera and Debug Overlay now show what they demonstrate.</li>
@@ -2246,20 +2244,18 @@ function __md_analytics() {
 <li><code>SceneView(onFrame = …)</code> now fires only for frames that actually reached the surface, so the Materials demo no longer shows a blank viewport.</li>
 <li>The demo scaffold waits for a sustained frame cadence before dropping its loading cover.</li>
 <li>The demo viewport names its own state.</li>
-<li>A QA launch (<code>--ez qa_mode true</code>) no longer lands on the "What's new" sheet.</li>
-<li>Web: LightManager.setShadowOptions and LightManager$Builder.shadowOptions no longer throw UnboundTypeError with the bundled Filament.js.</li>
+<li>Web: <code>LightManager.setShadowOptions()</code> and <code>LightManager$Builder.shadowOptions()</code> no longer throw <code>UnboundTypeError</code> with the bundled Filament.js.</li>
 <li>The Flutter demo's <code>pubspec.lock</code> now records <code>flutter_sceneview</code> at the plugin's current version.</li>
 <li>The iOS demo's home cards now show the helmet the app really loads.</li>
 <li>A model authored away from the origin is now framed where it actually is, not where it was measured.</li>
-<li>An opened file reached the AR placement picker labelled <code>opened-model</code>.</li>
-<li>The <code>npx sceneview-mcp</code> stdio server now honours the MCP Apps mime negotiation it advertises.</li>
+<li>An opened file reached the AR placement picker labeled <code>opened-model</code>.</li>
+<li>The <code>npx sceneview-mcp</code> stdio server now honors the MCP Apps mime negotiation it advertises.</li>
 <li>"View in AR" from the Model Viewer sometimes dropped the current model and opened the picker instead.</li>
 <li><code>DynamicSkyNode</code> pointed its sun light at the sky instead of at the scene: Filament's light direction is the direction the light <em>travels</em>, but the node set it to the vector <em>toward</em> the sun.</li>
 <li>The MCP roadmap no longer advertises a version that already shipped.</li>
 <li>The site's Discord link was dead on eight pages, the two landing-page CTAs included.</li>
-<li>Stale counts on the marketing surfaces.</li>
 <li>Leaving a screen while a model was still loading could kill the process.</li>
-<li>A 3MF, STL, PLY or OBJ that declares no colour now renders as a lit, shaded, neutral grey instead of a blown-out white solid wearing a bloom halo.</li>
+<li>A 3MF, STL, PLY or OBJ that declares no color now renders as a lit, shaded, neutral gray instead of a blown-out white solid wearing a bloom halo.</li>
 <li>A hidden node can no longer leak a visible child, and the AR reticle no longer flashes at the world origin.</li>
 <li>A tap in <code>PlacementScene</code> now always places something once the camera is tracking.</li>
 <li>The Augmented Faces mesh is visible again, and it is lit.</li>
@@ -2268,7 +2264,7 @@ function __md_analytics() {
 <li>New: <code>SceneView.recenterCamera(_:)</code> — bump a token to re-frame the camera on the content that is already loaded.</li>
 <li>The framing driver no longer allocates per tick.</li>
 <li>Tapping a demo card in the iOS Showcase now expands that card into the demo.</li>
-<li>Fixed the Android demo screens whose text sat under the system bars, whose subjects were clipped or too small to read, and whose AR coaching kept running after the session had already failed; aligned the demo palette and typography with <code>DESIGN.md</code>.</li>
+<li>Fixed the Android demo screens whose text sat under the system bars, whose subjects were clipped or too small to read, and whose AR coaching kept running after the session had already failed.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>

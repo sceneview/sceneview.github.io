@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView 4.12.x release highlights (2026-05-21).">
+        <meta name="description" content="SceneView 4.12.x release highlights (2026-05-21): arsceneview: Environment-aware AR fog.">
       
       
       
@@ -110,12 +110,12 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.12.x release highlights (2026-05-21).", "headline": "SceneView 4.12.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.12/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.12.x release highlights (2026-05-21): arsceneview: Environment-aware AR fog.", "headline": "SceneView 4.12.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.12/"}]}</script>
 
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="SceneView 4.12.x release notes - SceneView" />
-<meta property="og:description" content="SceneView 4.12.x release highlights (2026-05-21)." />
+<meta property="og:description" content="SceneView 4.12.x release highlights (2026-05-21): arsceneview: Environment-aware AR fog." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.12.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -123,7 +123,7 @@ function __md_analytics() {
 <meta property="og:url" content="https://sceneview.dev/docs/changelog/4.12/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="SceneView 4.12.x release notes - SceneView" />
-<meta property="twitter:description" content="SceneView 4.12.x release highlights (2026-05-21)." />
+<meta property="twitter:description" content="SceneView 4.12.x release highlights (2026-05-21): arsceneview: Environment-aware AR fog." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.12.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/changelog/4.12.md">
 </head>
@@ -2192,7 +2192,7 @@ function __md_analytics() {
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Auto-fit camera framing: a new library-level helper in <code>io.github.sceneview</code> computes the orbit distance at which a model's bounding sphere exactly fills the viewport, regardless of the model's intrinsic glTF size.</li>
-<li><code>arsceneview</code>: Environment-aware AR fog — <code>ARFogNode</code> (in <code>io.github.sceneview.ar.node</code>) blends the live camera passthrough toward a coloured haze using the ARCore depth image, so distant real-world surfaces fade while near ones stay crisp.</li>
+<li><code>arsceneview</code>: Environment-aware AR fog — <code>ARFogNode</code> (in <code>io.github.sceneview.ar.node</code>) blends the live camera passthrough toward a colored haze using the ARCore depth image, so distant real-world surfaces fade while near ones stay crisp.</li>
 <li>New <code>ARMLObjectLabelDemo</code> in the Android demo app — ML Kit object detection on the AR camera feed, with 3D billboard labels anchored at detected real-world objects via depth hit-tests.</li>
 <li><code>arsceneview</code>: surfaced 11 ARCore <code>Config.*Mode</code> enums as typed DSL params on <code>ARSceneView</code> — <code>planeFindingMode</code>, <code>depthMode</code>, <code>instantPlacementMode</code>, <code>geospatialMode</code>, <code>streetscapeGeometryMode</code>, <code>cloudAnchorMode</code>, <code>augmentedFaceMode</code>, <code>imageStabilizationMode</code>, <code>semanticMode</code>, <code>updateMode</code>, <code>focusMode</code>.</li>
 <li>sceneview-web: WebXR feature parity composables.</li>
@@ -2201,7 +2201,7 @@ function __md_analytics() {
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>API consistency polish.</li>
+<li>API consistency polish: <code>onSessionFailed</code> is soft-deprecated in favor of the typed <code>onSessionFailure</code>, <code>DepthHitResultNode</code> takes a custom <code>hitTest</code> lambda, and <code>cameraConfigFilter</code> takes sets for <code>depthSensor</code> and <code>stereoCamera</code>.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>

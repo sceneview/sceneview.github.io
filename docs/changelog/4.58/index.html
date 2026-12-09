@@ -2205,7 +2205,7 @@ function __md_analytics() {
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Android AR: <code>ARSceneView</code> now draws every detected surface, not only the one in the centre of the screen.</li>
+<li>Android AR: <code>ARSceneView</code> now draws every detected surface, not only the one in the center of the screen.</li>
 <li>Android AR: one plane renderer, and a wall no longer looks like a floor.</li>
 <li>Android AR: small slivers are no longer drawn as surfaces.</li>
 <li>Android AR: the second plane renderer and its switch are deprecated.</li>
@@ -2214,19 +2214,19 @@ function __md_analytics() {
 <li><code>arsceneview-depth-ml</code> moves to LiteRT 2.3.0.</li>
 <li>Android demo: every model opens in a studio showroom, like the website's viewer.</li>
 <li>React Native lockfiles no longer pull in <code>sprintf-js</code>.</li>
-<li><code>createView</code> now tone-maps with PBR Neutral instead of Filmic, so base colours display as authored.</li>
-<li>Demo: the Materials studio linearises its sRGB colours.</li>
-<li>Demo app: four AR cards leave the catalogue for the samples that already do their job (42 to 38 cards).</li>
+<li><code>createView</code> now tone-maps with PBR Neutral instead of Filmic, so base colors display as authored.</li>
+<li>Demo: the Materials studio linearizes its sRGB colors.</li>
+<li>Demo app: four AR cards leave the catalog for the samples that already do their job (42 to 38 cards).</li>
 <li>iOS demo: Lighting Lab is folded into Lighting, like on Android.</li>
 <li>Demo app: the AR Image, Plane Renderer V2, AR Depth of Field and One-Call AR demos place a real product at its real size instead of the Khronos Toy Car: a SMEG toaster, an IKEA NOCKEBY sofa, a Nike Air Jordan 1 and a KitchenAid stand mixer.</li>
-<li>Catalogue: the KitchenAid stand mixer measures 23 × 36 × 39 cm, like the real one, instead of 53 cm deep: the hosted model no longer has its power cord trailing on the counter, which counted in its size on <code>/view</code> and in the Android demos.</li>
+<li>Catalog: the KitchenAid stand mixer measures 23 × 36 × 39 cm, like the real one, instead of 53 cm deep: the hosted model no longer has its power cord trailing on the counter, which counted in its size on <code>/view</code> and in the Android demos.</li>
 <li>android-demo — Geometry Primitives: the seven shapes now open in studio finishes instead of one flat tint.</li>
 <li>Demo app: Rerun AR Replay is now 3D Scan, with Pause, Finish and a review before saving.</li>
 <li>Demo app: 3D Scan's live view follows you like a navigation app.</li>
 <li>3D Scan ends on your model, kept on the phone.</li>
 <li>Dead code removed from the Android demo and tooling.</li>
-<li>arsceneview tests now check behaviour instead of reading source text, so renames and file splits no longer fail them.</li>
-<li>SDK and sample tests with behavioural coverage no longer parse Kotlin source text, so refactors do not fail on formatting or file layout.</li>
+<li>arsceneview tests now check behavior instead of reading source text, so renames and file splits no longer fail them.</li>
+<li>SDK and sample tests with behavioral coverage no longer parse Kotlin source text, so refactors do not fail on formatting or file layout.</li>
 <li>README and the showcase page invite testers: record a demo, report what breaks, and unlock SceneView Labs.</li>
 <li>Demo app: three AR samples now show what they do.</li>
 </ul>
@@ -2252,11 +2252,11 @@ function __md_analytics() {
 <li>Android demo home: the night-circuit hero no longer strobes or washes out.</li>
 <li>Website home: the hero film no longer freezes after a scroll away.</li>
 <li>The demo's animated character is now the CC0 Quaternius Ranger instead of the three.js Soldier, a Mixamo character that was credited as CC0.</li>
-<li><code>VideoNode</code> and <code>ViewNode</code> show their source colours again under the PBR Neutral default.</li>
-<li>Bright saturated colours stay saturated in videos, cards and splats.</li>
-<li>Demo: the 2D-in-3D Inspect card shows its authored swatch colours.</li>
+<li><code>VideoNode</code> and <code>ViewNode</code> show their source colors again under the PBR Neutral default.</li>
+<li>Bright saturated colors stay saturated in videos, cards and splats.</li>
+<li>Demo: the 2D-in-3D Inspect card shows its authored swatch colors.</li>
 <li>Android demo: the 3D Scan replay reads at a glance.</li>
-<li>Model Viewer: picking a catalogue model shows a 3D model you can pinch and spin, and the zoom no longer leaks from one model to the next.</li>
+<li>Model Viewer: picking a catalog model shows a 3D model you can pinch and spin, and the zoom no longer leaks from one model to the next.</li>
 <li>Demo: Cosmos's controls now always show the current scene and never fade out.</li>
 <li>Demo app: Home keeps its place, its chips jump to a section, and Lighting Lab is part of Lighting.</li>
 <li>Demo app: the Body Tracker no longer freezes the camera feed, and it is now a Squat Coach.</li>
@@ -2269,19 +2269,18 @@ function __md_analytics() {
 <li>Demo app: clearer featured carousel, a gallery that opens at once, and a way into 3D AR Model Viewer.</li>
 <li>Scene Geometry, Plane Node, Point Cloud: AR overlays no longer wash out to pale pink and pale blue over a bright room.</li>
 <li>iOS demo: Cosmos's spacetime sheet now looks like Android's.</li>
-<li>Cosmos › Star › Spacetime: the spacetime sheet is a glowing curvature grid, not a washed grey disc.</li>
+<li>Cosmos › Star › Spacetime: the spacetime sheet is a glowing curvature grid, not a washed gray disc.</li>
 <li>The Android demo no longer shows developer text.</li>
 <li>Demo app: dragging 3D Scan's live view turns around the scanned cloud.</li>
 <li>Demo app: a 3D Scan no longer stops at a point limit.</li>
 <li>3D Scan: the result's reveal ends with the camera still following the framing, so the turntable drift and the next Recenter pick up from it instead of a free camera parked on the last shot.</li>
-<li>Demo: Measure review follow-ups.</li>
 <li>Demo: a failed in-app update now hands over to the Play Store instead of a dead-end Retry.</li>
 <li>Demo: Squat Coach faces you and counts out loud.</li>
 <li>3D Scan: compacting a large scan no longer drops surfaces seen from two different frames, and coarse points keep their size in saved scans.</li>
 <li>Double Pendulum: Release lets go again from the release pose once the pendulum has moved, instead of carrying on with the current swing.</li>
 <li>Double Pendulum opens without a stray ball rolling in.</li>
 <li>Cinematic camera moves (<code>CameraAnimator</code> through <code>CinematicCameraManipulator</code>) no longer jump back to the gesture camera when a reveal or <code>flyTo</code> ends, start on a scene that had stopped rendering, reach every keyframe at its declared time, and loop a fractional-turn tour without an elevation jump; a touch also stops the gesture camera still coasting behind a cinematic.</li>
-<li>Gesture inertia: a node coasts by the policy of the node that took the edit, a cancelled gesture no longer coasts, and the FOV pinch zoom coasts like the orbit pinch.</li>
+<li>Gesture inertia: a node coasts by the policy of the node that took the edit, a canceled gesture no longer coasts, and the FOV pinch zoom coasts like the orbit pinch.</li>
 <li>Android demo — Point Cloud: the cloud now keeps every point ARCore has seen (up to 4,000) instead of only the current frame, so the room fills in as you walk around.</li>
 <li>Android demo — Point Cloud: a "Show only confident points" switch replaces the confidence slider, a "Start over" button clears the cloud, and the count tells you to move slowly while the cloud is still sparse.</li>
 <li>android-demo: AR Point Cloud times its points on a monotonic clock, so a clock change no longer freezes or flushes the cloud, and sizes every dot by its depth along the view, so dots at the edge of the screen stay the size of those in the middle.</li>

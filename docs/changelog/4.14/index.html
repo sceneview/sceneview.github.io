@@ -2219,8 +2219,7 @@ function __md_analytics() {
 <ul>
 <li>Post-Processing demo now makes SSAO visibly flagrant.</li>
 <li>Cloud Anchors demo: renamed the setup runbook <code>STREETSCAPE_SETUP.md</code> → <code>ARCORE_CLOUD_SETUP.md</code> so a <em>Cloud Anchor</em> demo no longer routes <code>ERROR_NOT_AUTHORIZED</code> users to a Streetscape-named doc, and updated all 14 references across the demos, <code>arsceneview</code>, <code>build.gradle</code> and <code>llms.txt</code>.</li>
-<li>In-app feedback (Android demo): hardened the screen-recording feedback feature after a review — capped the recording so a long clip can no longer 413, added an in-demo feedback entry point, fixed the demo-id context key, made the upload error messages specific, and survived process death mid-flow.</li>
-<li>feedback-worker: closed security + correctness blockers from review — enforce the 30 MB upload cap before buffering the body (streaming guard + <code>Content-Length</code> validation), SHA-256 IP hashing in the rate limiter, fenced-code Markdown rendering of user text/transcripts on the public issue, base64 Whisper input verified + multi-MB-safe, orphaned-R2 cleanup on D1 failure, incremental retention cron, cached GitHub installation token, and admin-token brute-force rate limiting.</li>
+<li>In-app feedback (Android demo): hardened the screen-recording feedback feature — capped the recording so a long clip can no longer 413, added an in-demo feedback entry point, fixed the demo-id context key, made the upload error messages specific, and survived process death mid-flow.</li>
 <li>Honest capability badges for the Flutter/RN bridges.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>

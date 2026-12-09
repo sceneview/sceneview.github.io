@@ -2193,20 +2193,18 @@ function __md_analytics() {
 <ul>
 <li>Web demo catalog expanded with Lighting, Animation, Text, and Environment tabs.</li>
 <li>Auto-fit camera framing: a new library-level helper in <code>io.github.sceneview</code> computes the orbit distance at which a model's bounding sphere exactly fills the viewport, regardless of the model's intrinsic glTF size.</li>
-<li>Demo: Material Streaming.</li>
+<li>Demo: Material Streaming. New Advanced-section demo in the Android sample app showing runtime texture/material streaming.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Android demo polish: demo-grid cards now carry a hairline <code>outlineVariant</code> border so their boundaries stay visible against the dark ParticleBackground; the Image Planes demo is staged as a three-picture wall gallery (framed procedural landscapes at varying depth and angle) instead of a single floating logo; the Billboard demo plants its billboard and fixed signs on a ground plane with an angled camera and explanatory caption so the orbit-time difference between the two node types is obvious.</li>
 <li><code>sceneview</code> node API honesty: verified <code>MeshNode</code> does not leak its <code>RenderableManager</code> component — <code>RenderableNode.destroy()</code> already releases the renderable built on <code>entity</code> (no code change needed).</li>
-<li>Removed a stale verification TODO in the Android demo's <code>AnimationDemo</code> — <code>ModelNode.playAnimation</code>'s <code>loop</code> parameter is verified to be honoured correctly.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>iOS: the <code>Multi-Model Park</code> demo now frames all four streamed models centered and correctly sized.</li>
 <li>Orbital AR demo now renders its four streamed planets.</li>
 <li>React Native: bumped the iOS bridge podspec <code>SceneViewSwift</code> dependency from the year-old <code>~&gt; 3.4</code> pin to <code>~&gt; 4.9</code>, matching the published SPM tag the bridge code already targets.</li>
-<li>iOS test build: <code>AugmentedImageNodeTests.swift</code> failed to compile under the iOS 26.2 SDK.</li>
 <li>iOS: detected ARKit planes now render as a subtle translucent overlay instead of an opaque bright-green debug fill that obscured the camera feed.</li>
 <li>iOS demo: resolved Swift 6 concurrency warnings — the <code>OrbitalARDemo</code> and <code>DoublePendulumDemo</code> per-frame timer closures now hop onto the main actor before touching main-actor-isolated scene state, fixing real data-race risks.</li>
 <li>Web demo: self-host the Filament/SceneView engine.</li>
@@ -2215,7 +2213,7 @@ function __md_analytics() {
 <li><code>sceneview-web</code> <code>SceneView.loadModel</code>: the auto-center pass no longer frames the scene on a model whose <code>loadResources()</code> is still in flight (premature/wrong framing on an unreadable bounding box), and reloading the same model URL now destroys the prior <code>FilamentAsset</code> instead of orphaning it on the GPU — mirroring the <code>EnvironmentResourceTracker</code> leak-free-swap pattern from the IBL/skybox fix.</li>
 <li>assets/catalog.json synced with bundled demo assets.</li>
 <li><code>EngineDestroyQueue</code> no longer resurrects a queue after engine teardown.</li>
-<li>Web <code>AutoCenterGate</code> now latches after a bounded number of framing passes (<code>MAX_FRAMING_PASSES = 10</code>), so an animated / skeletal / physics scene whose union diagonal jitters every frame stops re-centring the camera forever — parity with Android's <code>FramingGate</code> ceiling.</li>
+<li>Web <code>AutoCenterGate</code> now latches after a bounded number of framing passes (<code>MAX_FRAMING_PASSES = 10</code>), so an animated / skeletal / physics scene whose union diagonal jitters every frame stops re-centering the camera forever — parity with Android's <code>FramingGate</code> ceiling.</li>
 <li><code>ARRecorder</code> now converts the <code>Surface.ROTATION_*</code> constant passed as <code>recordingRotation</code> into degrees (<code>0</code>/<code>90</code>/<code>180</code>/<code>270</code>) before handing it to ARCore's <code>RecordingConfig.setRecordingRotation</code>, which expects degrees — not the ordinal (<code>0</code>/<code>1</code>/<code>2</code>/<code>3</code>).</li>
 <li>Frame-deferred GPU texture destroy queue.</li>
 <li>DynamicSky demo now holds a "Loading helmet…" scrim until its model is ready, matching every other helmet-loading demo so no demo opens on a bare scene.</li>

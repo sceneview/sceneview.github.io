@@ -2193,7 +2193,7 @@ function __md_analytics() {
 <li>Known limitation: light slot is read once during scene setup.</li>
 <li><code>RenderQuality</code> enum — <code>.cinematic</code> / <code>.default</code> / <code>.performance</code>, mirrors Android <code>RenderQuality.kt</code>.</li>
 <li><code>SceneView.renderQuality(_:)</code> modifier. Walks all <code>DirectionalLight</code> children + adjusts <code>ImageBasedLightComponent.intensityExponent</code> per tier.</li>
-<li>iOS / Android parity gap documented in the enum doc-comment: RealityKit doesn't expose SSAO / MSAA / HDR-buffer / bloom toggles, so the iOS preset honours what's available (per-light shadow toggle + IBL intensity exponent).</li>
+<li>iOS / Android parity gap documented in the enum doc-comment: RealityKit doesn't expose SSAO / MSAA / HDR-buffer / bloom toggles, so the iOS preset honors what's available (per-light shadow toggle + IBL intensity exponent).</li>
 <li><code>AnchorNode.image(group:name:)</code> — anchor content to a detected reference image.</li>
 <li><code>AnchorNode.face()</code> — anchor to detected face (front-camera).</li>
 <li><code>AnchorNode.body()</code> — anchor to detected human body root joint (rear-camera, iOS 13+).</li>

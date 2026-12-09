@@ -2215,8 +2215,8 @@ function __md_analytics() {
 <li>Documented <code>Node.rotation</code> (Euler getter) as deliberately un-cached — no per-frame render/animation path reads it (they read <code>quaternion</code>), so caching would only add invalidation cost to the hot <code>quaternion</code> write path.</li>
 <li>Flutter &amp; React Native demos: the Environment demo now toggles between two distinct HDRs (Studio ↔ Night) at runtime instead of reloading a single HDR (Flutter) or switching HDR↔none (RN).</li>
 <li>Flutter &amp; React Native Android bridges: tidied the mutually-exclusive <code>rememberEnvironment</code> call sites into a single stable call site (one keyed <code>rememberEnvironment</code> whose factory falls back to the default environment when the HDR path is null), instead of a keyed call plus a separate <code>environment ?: rememberEnvironment(...)</code> fallback at the <code>SceneView</code> argument.</li>
-<li>The AR View tab now renders via the shared <code>TapToPlaceArSession</code> engine — it gains the centre placement reticle, texture-settle gating (no black flash on placement), helmet rotation correction (the Damaged Helmet now lands upright instead of face-down) and PAUSED-surviving anchors.</li>
-<li>Collaborative AR hardening.</li>
+<li>The AR View tab now renders via the shared <code>TapToPlaceArSession</code> engine — it gains the center placement reticle, texture-settle gating (no black flash on placement), helmet rotation correction (the Damaged Helmet now lands upright instead of face-down) and PAUSED-surviving anchors.</li>
+<li>Collaborative AR hardening: inbound messages are now bound to the <em>connection-bound</em> transport peer id.</li>
 <li>Renamed the Android source files <code>Scene.kt</code> → <code>SceneView.kt</code> and <code>ARScene.kt</code> → <code>ARSceneView.kt</code>.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
@@ -2240,7 +2240,7 @@ function __md_analytics() {
 <li>AR demos no longer open on a raw black viewport.</li>
 <li>AR Body Tracker: replaced silent black screen with a camera-init scrim (spinner while ARCore starts) and a persistent in-viewport hint pill ("Point camera at a person — full body visible") that fades out once a skeleton is detected.</li>
 <li>Cloud Anchors demo: made the host→resolve flow discoverable.</li>
-<li>android-demo: The Explore tab's live 3D model viewer no longer flips the model fully upside-down when an orbit drag is carried past the top or bottom pole (Pixel 9 device review).</li>
+<li>android-demo: The Explore tab's live 3D model viewer no longer flips the model fully upside-down when an orbit drag is carried past the top or bottom pole.</li>
 <li>Flutter (Android): the AR plane-discovery bridge now dedupes detected planes by reference identity (<code>IdentityHashMap</code>-backed set) instead of <code>System.identityHashCode</code>, which is not collision-free — a new plane whose hash collided with an already-reported one could silently drop its <code>onPlaneDetected</code> callback.</li>
 <li><code>sceneview-core</code>: <code>worldToLocalScale</code> / <code>localToWorldScale</code> no longer transform a scale through the <code>Mat4 * Float3</code> point operator, which leaked the parent transform's translation (and rotation) into the result.</li>
 <li><code>sceneview-core</code>: <code>LatheGeometry</code>'s documented <code>closed</code> parameter now has an effect.</li>
@@ -2253,14 +2253,12 @@ function __md_analytics() {
 <li>Website: 3D was dead site-wide — the pages' CSP <code>script-src</code> was missing <code>'unsafe-eval'</code>, which Filament's Emscripten WASM glue requires, so <code>Filament()</code> rejected and every viewer spun forever.</li>
 <li>Website: Filament engine init now has a 15s watchdog and a graceful "3D preview unavailable" placeholder — an init failure (blocked WASM, asset 404, OOM) degrades visibly instead of an infinite "Loading 3D engine…" spinner.</li>
 <li>Website: added <code>:focus-visible</code> styles — keyboard users get a visible, token-themed focus ring on links, buttons and form controls in both themes (WCAG 2.4.7).</li>
-<li>Website: hygiene.</li>
 <li><code>arsceneview</code>: <code>ARSceneView</code>'s reactive <code>LaunchedEffect</code> for <code>flashMode</code> and every typed <code>Config.*Mode</code> param (<code>depthMode</code>, <code>planeFindingMode</code>, <code>instantPlacementMode</code>, <code>geospatialMode</code>, <code>streetscapeGeometryMode</code>, <code>cloudAnchorMode</code>, <code>augmentedFaceMode</code>, <code>imageStabilizationMode</code>, <code>semanticMode</code>, <code>updateMode</code>, <code>focusMode</code>) no longer reverts a <code>sessionConfiguration</code> callback override right after session creation.</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
-<li>llms.txt, agent skill (cheatsheet + recipes) and llms-full.txt now document the Sprint-1 placement UX kit — <code>PlaneDiscoveryGuide</code>, <code>PlacementReticle</code>, <code>ShadowReceiverPlane</code> — with the honest platform matrix (iOS: native coaching overlay ships today, Web: coming soon).</li>
+<li>llms.txt, agent skill (cheatsheet + recipes) and llms-full.txt now document the placement UX kit — <code>PlaneDiscoveryGuide</code>, <code>PlacementReticle</code>, <code>ShadowReceiverPlane</code> — with the honest platform matrix (iOS: native coaching overlay ships today, Web: coming soon).</li>
 <li>AI-first docs: corrected remaining cross-platform doc↔API parity divergences so an AI no longer emits non-compiling / no-op code.</li>
-<li>Post-merge Tier-2 review follow-up for the new <code>ARSceneView(renderQuality:)</code>: fixed a stale <code>llms.txt</code> troubleshooting line that still called <code>rememberARView</code>'s tone mapper "Linear" (it is Filmic), and documented that the AR <code>renderQuality</code> preset is Android-only (the iOS <code>.renderQuality(_:)</code> modifier is 3D-<code>SceneView</code>-only) in both the <code>llms.txt</code> "Android-only" parity table and the iOS agent-skill cheatsheet, so an AI does not generate an <code>ARSceneView(...).renderQuality(...)</code> call that fails to compile on iOS.</li>
 <li>Fixed a non-compiling <code>FogNode</code> initializer in the iOS cheatsheets.</li>
 </ul>
 

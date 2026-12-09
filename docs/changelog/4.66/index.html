@@ -2192,14 +2192,14 @@ function __md_analytics() {
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Demo: the scan's result shows the scan, framed as what it is.</li>
-<li>AR replay QA grades every demo on real checks.</li>
+<li><code>LocalARSessionProbe</code> lets one probe hand a recorded ARCore session to every <code>ARSceneView</code> below it and watch its frames; <code>ARReplayProbe</code> counts the frames replayed and the anchors tracking, records the frame at which the first plane tracked, and measures how much of the screen the visible models cover.</li>
 <li>Demo · Scan result: the result now opens on a slow turntable, gravity up, that stops at the first touch; a double tap goes back to the opening view.</li>
 <li>Compose Multiplatform (desktop): <code>sceneview-compose</code> now renders through filament-kmp 0.9.0, which wraps Filament 1.79.0 (material version 79).</li>
 <li>Android now runs on Filament 1.77.3.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>rememberCameraManipulator(orbitHomePosition, targetPosition)</code> now honours new inputs.</li>
+<li><code>rememberCameraManipulator(orbitHomePosition, targetPosition)</code> now honors new inputs.</li>
 <li>The macOS build of the iOS demo compiles again.</li>
 <li>Demo: sharing a photo or an AR recording works again.</li>
 <li>MCP: the iOS setup guide lists every SceneViewSwift node again.</li>

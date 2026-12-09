@@ -2393,8 +2393,8 @@ function __md_analytics() {
 <h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Feedback flow — the confirmation Snackbar after submitting a feedback report now stays visible for the full <code>SnackbarDuration.Long</code> instead of the default <code>Short</code>.</li>
-<li>Sketchfab viewer.</li>
-<li>Sketchfab viewer.</li>
+<li>Sketchfab viewer — the loading sheet now shows a determinate <code>LinearProgressIndicator</code> + <code>X.X / Y.Y MB</code> counter while a GLB is streaming from Sketchfab.</li>
+<li>Sketchfab viewer — models no longer float on a blank background.</li>
 </ul>
 <h2 id="v4168-2026-05-27"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.16.8">v4.16.8</a> — 2026-05-27<a class="headerlink" href="#v4168-2026-05-27" title="Permanent link">&para;</a></h2>
 <h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
@@ -2439,7 +2439,7 @@ function __md_analytics() {
 <ul>
 <li>Android AR: Fix <code>DepthMeshNode</code> never rendering its depth mesh.</li>
 <li>Android 3D: Fix <code>Node</code> transform floating-point drift when updating <code>position</code>, <code>quaternion</code>, or <code>scale</code> at high frame rates (60–120 Hz) — e.g. <code>node.quaternion = newQ</code> in an <code>onFrame</code> loop.</li>
-<li><code>catmullRom()</code>: Fix centripetal/chordal parameterisation.</li>
+<li><code>catmullRom()</code>: Fix centripetal/chordal parameterization.</li>
 <li><code>ModelLoader.createInstance()</code>: Annotate with <code>@MainThread</code>.</li>
 </ul>
 

@@ -2184,7 +2184,7 @@ function __md_analytics() {
 <li>The paused loop suspends rather than spins: it waits on the snapshot rather than polling on a timer, so an idle scene schedules no work at all instead of trading 60 GPU frames a second for 60 CPU wake-ups a second — and rendering resumes on the snapshot apply itself, not on the next poll tick.</li>
 <li>The parameter is also forwarded by the deprecated <code>Scene</code> alias, and documented with the one thing that makes it easy to misuse: while it is <code>false</code> nothing is presented at all — a moved node, a camera change and a material edit all leave the last drawn frame on screen.</li>
 <li>Not ported to <code>ARSceneView</code>, on purpose: a live camera feed is never idle, so there is no idle frame to skip.</li>
-<li>New Android demo <code>ar-measure</code> — tap points on the real world and read the distance between them in centimetres on a 3D label anchored at the segment midpoint.</li>
+<li>New Android demo <code>ar-measure</code> — tap points on the real world and read the distance between them in centimeters on a 3D label anchored at the segment midpoint.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>

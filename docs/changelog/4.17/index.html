@@ -2192,7 +2192,7 @@ function __md_analytics() {
 <ul>
 <li>The transform drift is now fully fixed.</li>
 <li>Per-frame work cut across the board: world-space TRS cache, cached Filament instance handles, <code>Mat4.copyColumnsInto</code> (zero-alloc matrix upload), a pre-decomposed <code>slerp</code> overload, collision <code>Ray</code> by-ref, camera-manipulator memoization, batched ARCore updated-set lookups, web <code>requestAnimationFrame</code> allocation elimination, and SwiftUI auto-rotate off <code>@State</code>.</li>
-<li>Correctness fixes: AR <code>PoseNode</code> pose write, the iOS entity-drag delta bug, and a new Engine-backed test tier (<code>NodeWorldTransformDriftTest</code> / <code>NodeLocalTransformDriftTest</code> / <code>NodeSmoothFollowTest</code>) that pins the transform caches against regression.</li>
+<li>Correctness fixes: AR <code>PoseNode</code> pose write, the iOS entity-drag delta bug, and a new Engine-backed test tier that pins the transform caches against regression.</li>
 <li>Docs: a hot-path / allocation-free API guidance page so generated code avoids the whole class of bug.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
@@ -2226,7 +2226,6 @@ function __md_analytics() {
 <li>SwiftUI auto-rotate no longer drives a full body re-eval at 60 Hz.</li>
 <li>Light-slot refresh removes the previous light by cached reference instead of tree-walking.</li>
 <li>SceneViewSwift: dragging an entity registered with <code>Entity.onDrag { }</code> / <code>NodeGesture.onDrag</code> no longer flies off-screen.</li>
-<li>Review-nit follow-ups from the perf PRs.</li>
 <li><code>ModelNode</code> now evicts a renderable from its sanitize-once latch when its geometry or bounding box is explicitly mutated.</li>
 <li>Completed the transform-drift fix — per-component setters no longer re-decompose.</li>
 <li>Fixed <code>DemoHostActivity</code> (debug deep-link test harness) crashing with <code>Unknown demo id</code> when launched for <code>double-pendulum</code>, <code>spatial-audio</code>, or <code>placement-scene</code> — these three demos are registered in the catalog but were missing from the host's <code>when()</code> routing.</li>

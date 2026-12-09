@@ -2192,7 +2192,7 @@ function __md_analytics() {
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Demo app (Android): Spatial answer, an offline dimension parser and strict versioned payload, is shown as an orbitable, dimensioned 3D answer and a real-scale, translucent AR comparison using PlacementScene.</li>
-<li>MCP: <code>show_in_space</code>. Build one Spatial answer link from dimensions in centimetres to show a box at real scale in the SceneView Android app, with a web fallback showing its size and offering the app.</li>
+<li>MCP: <code>show_in_space</code>. Build one Spatial answer link from dimensions in centimeters to show a box at real scale in the SceneView Android app, with a web fallback showing its size and offering the app.</li>
 <li>Demo app: Spatial answer links. Spatial answers can be opened and shared through a single real-scale Android deep link, with a validated answer card and app actions on the web fallback page.</li>
 <li>Demo app: Measure objects (beta). Prepare at 50–60 cm, capture two depth endpoints for each length, width and height, then review approximate dimensions in millimeters.</li>
 </ul>
@@ -2204,7 +2204,7 @@ function __md_analytics() {
 <li>Demo app: Smooth foam presses and recovery trails before the rim, brighten clear gel with internal highlights and stronger ripple contrast, and sweep a brushed steel reflection across the top during the idle orbit with a softer front bevel.</li>
 <li>Website: the link preview shows the flat cube.</li>
 <li>Branding: the flat cube everywhere.</li>
-<li>Demo app: raw depth dots are drawn in one batch per colour band.</li>
+<li>Demo app: raw depth dots are drawn in one batch per color band.</li>
 <li>Note on <code>SceneView(disallowParentIntercept = …)</code> from 4.69.7.</li>
 <li>Demo app: Matter is lit and framed like a product shot.</li>
 </ul>
@@ -2212,14 +2212,14 @@ function __md_analytics() {
 <ul>
 <li>Demo app: Google Play release notes are written for users.</li>
 <li>A TextureView scene torn down while its view still owns its SurfaceTexture (a scene re-keyed in place, or <code>SceneRenderer</code> used directly) now releases the <code>Surface</code> UiHelper created for it instead of leaving it to the finalizer.</li>
-<li>SplatNode upload backpressure.</li>
-<li>iOS demo: a model that ships inside the app is labelled "Built-in model", not "Offline model".</li>
+<li>SplatNode upload backpressure. Keep one draw-order texture upload in flight and coalesce later sorts into the latest order and filtered draw-slot count, preventing unbounded JNI references when frames are not consumed.</li>
+<li>iOS demo: a model that ships inside the app is labeled "Built-in model", not "Offline model".</li>
 <li>Website: the adoption figure's source on the home and companies pages is re-checked on November 20, 2026 with the same GitHub code search, closing the last item of the proof-link fixes.</li>
 <li>Demo app: Measure's plan shows the doors and windows you marked.</li>
 <li>3D Scan (demo): walls found only as ARCore planes face the room in an L or a T.</li>
 <li>3D Scan (demo): a wall plane running across a doorway no longer closes it.</li>
 <li>3D Scan (demo): furniture fronts in line before a wall never seen are not read as that wall.</li>
-<li>Stable instant placement.</li>
+<li>Stable instant placement. <code>AnchorNode</code> content placed by <code>PlacementScene</code> retains its physical drop location through an independent world anchor while ARCore estimates depth.</li>
 <li>Demo app: useful feedback reports.</li>
 <li>Demo app: AR demos no longer touch a closed camera session after a failure, preventing crashes.</li>
 <li>AR session node cleanup.</li>

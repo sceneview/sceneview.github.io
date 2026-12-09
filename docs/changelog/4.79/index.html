@@ -2195,22 +2195,21 @@ function __md_analytics() {
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Matter adds a Drop test, millimetre depth gauge, and material specifications.</li>
+<li>Matter adds a Drop test, millimeter depth gauge, and material specifications.</li>
 <li>AR Pool switches between a 1:10 tabletop and 1:1 garden view with m²/m³ measurements.</li>
 <li>Collaborative co-design now uses real PBR furniture, while Cosmos adds time warp and recenter controls.</li>
-<li>Rolling Balls adds brushed brass, studio colours, wood finishes, and a five-ball burst.</li>
-<li>Restored internal asset tooling (glTF geometry checker and normalizer, Blender preview renderer, Sketchfab ingestion helper, KTX2/meshopt asset pass) removed.</li>
+<li>Rolling Balls adds brushed brass, studio colors, wood finishes, and a five-ball burst.</li>
 <li>Demo: new "Atelier" look — ink primary actions on paper, a warm ink dark mode, cobalt kept for indicators, Newsreader display titles and Inter for UI text (downloadable fonts with system fallbacks).</li>
 <li>Demo app: the launcher icon keeps its cube on a SceneView cobalt background, in light and dark, so it no longer fades into a light home screen.</li>
 <li>sceneview.dev playground: a shorter header puts the 3D stage on the first screen at 1440×900 (it started at 570 px, now 360 px), and the dragon is framed closer and lit brighter.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Demo: when the ARCore availability lookup fails or times out, the AR tab offers "Check again" instead of a greyed camera button that led nowhere.</li>
+<li>Demo: when the ARCore availability lookup fails or times out, the AR tab offers "Check again" instead of a grayed camera button that led nowhere.</li>
 <li>Demo: the Showcase hero no longer goes dark when the live 3D stage takes over from its still.</li>
 <li>Demo: switching from AR View to Showcase no longer flashes the light window background for ~85 ms; the incoming tab starts fading in halfway through the outgoing fade.</li>
 <li>MCP validator accepts default SceneView engines.</li>
-<li><code>DimensionMarks</code>: the width tag stands in front of its line by half a tag, like the depth tag beside its own, so a tag turned to a camera off to the side no longer swings into the box and gets cut (a 246 cm sofa in Will It Fit).</li>
+<li><code>DimensionMarks</code>: the width tag stands in front of its line by half a tag, like the depth tag beside its own, so a tag turned to a camera off to the side no longer swings into the box and gets cut.</li>
 <li>sceneview.dev: the home page shows the current release again (it was stuck on 4.76), <code>/demos/</code> redirects to the playground instead of a 404, and the docs no longer request a missing <code>/versions.json</code> on every page.</li>
 <li>Android now releases scenes and other Filament resources when Compose abandons a composition before it appears on screen.</li>
 <li>Fixed: collaborative-session restarts no longer leak shared anchors, forget per-node counters, or accept stale node mutations.</li>

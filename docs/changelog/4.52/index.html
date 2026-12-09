@@ -2209,7 +2209,7 @@ function __md_analytics() {
 <li>SceneViewSwift: monocular ML depth for iPhones without LiDAR.</li>
 <li>SceneViewDepthML (new, separate product): <code>DepthAnythingV2Estimator</code> runs Depth Anything V2 Small (Apache-2.0, Apple's Core ML conversion, 8-bit weights) on the Neural Engine.</li>
 <li>iOS demo: new Depth Visualization screen.</li>
-<li>arsceneview: <code>ArDepthFrame</code> (metric depth in millimetres, with confidence, intrinsics, camera pose and a <code>source</code>: <code>ArDepthFrame.Source.Native</code> or <code>Ml</code>, the same cases as iOS <code>ARDepthFrame.Source</code>) and <code>MlDepthSession</code>.</li>
+<li>arsceneview: <code>ArDepthFrame</code> (metric depth in millimeters, with confidence, intrinsics, camera pose and a <code>source</code>: <code>ArDepthFrame.Source.Native</code> or <code>Ml</code>, the same cases as iOS <code>ARDepthFrame.Source</code>) and <code>MlDepthSession</code>.</li>
 <li>arsceneview-depth-ml (new module, not published yet): <code>DepthAnythingV2Estimator</code> runs Depth Anything V2 Small (Apache-2.0) on LiteRT, on CPU or GPU.</li>
 <li>Android demo: the Depth Visualization demo gains an ARCore | ML pill.</li>
 <li>Scan-health dashboard and default layout in the Rerun sidecar.</li>
@@ -2225,7 +2225,7 @@ function __md_analytics() {
 <li>iOS and macOS demo app: usage statistics and crash reports now wait for your consent in the EEA, the UK and Switzerland.</li>
 <li>Breaking (source): <code>StreetscapeGeometryNode.meshNode</code> is now <code>MeshNode?</code>.</li>
 <li>The Claude Code plugin now ships the three SceneView skills.</li>
-<li>iOS: SceneReconstructionNode.enableReconstruction no longer draws RealityKit's .showSceneUnderstanding debug wireframe.</li>
+<li>iOS: <code>SceneReconstructionNode.enableReconstruction</code> no longer draws RealityKit's <code>.showSceneUnderstanding</code> debug wireframe.</li>
 <li>Android demo app: readable native crash reports.</li>
 <li>iOS demo app: 34 cards instead of 48.</li>
 <li>Demo app: 51 samples consolidated into 43.</li>
@@ -2243,14 +2243,15 @@ function __md_analytics() {
 <li>Android demo: Rerun planes no longer shimmer in the replay.</li>
 <li>arsceneview: <code>PlaneRenderer</code> no longer blinks planes ARCore updates.</li>
 <li>Android demo: the Rerun replay draws the room's floor-plan dimensions.</li>
-<li>Android demo: Rerun's dense scan measures heights true and colours each point from the right pixel.</li>
+<li>Android demo: Rerun's dense scan measures heights true and colors each point from the right pixel.</li>
 <li>Android demo: Rerun's dense scan draws thinner walls and drops the dust.</li>
 <li>AR Rerun keeps the room's surfaces when ARCore loses tracking, and its scan clock keeps running.</li>
 <li>iOS demo: the Movable Light Ferrari stands on the floor.</li>
-<li>Android demo: the Rerun dollhouse shows your room in the colours your phone saw, not a path and white markers.</li>
+<li>Android demo: the Rerun dollhouse shows your room in the colors your phone saw, not a path and white markers.</li>
 <li>Android demo: Real size puts the room's floor on your floor.</li>
 <li>Android demo app: notifications could stop after turning them off and quickly back on.</li>
 <li>iOS Simulator: a <code>SceneView</code> laid over another one showed stale frames.</li>
+<li>Android demo: Cosmos's voyage frame-pacing log line and the Rerun <code>.rrd</code> frame paths are formatted with <code>Locale.ROOT</code>, so they read <code>10.0 fps</code> and <code>frames/001</code> whatever the device locale.</li>
 <li>iOS demo: the Cosmos Spacetime transition waits visibly and starts from the live camera.</li>
 <li>Android demo app: usage statistics and crash reports now wait for consent in the EEA, the UK and Switzerland.</li>
 <li>Android: <code>Frame.cameraImage()</code> now returns <code>null</code> instead of throwing when ARCore has no image to give.</li>
@@ -2265,7 +2266,6 @@ function __md_analytics() {
 <li>Demo app: the "What's new" sheet comes back after you open a sample from it.</li>
 <li>iOS demo notifications no longer contact Firebase after a denied permission prompt, and unfinished opt-outs resume on the next return to the app.</li>
 <li>Security: npm dependency advisories patched across the JavaScript packages.</li>
-<li>The macOS demo is submitted for App Store review on every release.</li>
 <li>Android: removing an <code>ImageNode</code>, <code>BillboardNode</code> or <code>TextNode</code> from a live scene no longer aborts the app.</li>
 <li>The Rerun sidecar works again with current rerun-sdk.</li>
 </ul>

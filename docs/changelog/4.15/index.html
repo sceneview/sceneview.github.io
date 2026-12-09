@@ -2319,14 +2319,13 @@ function __md_analytics() {
 <ul>
 <li>iOS — native camera modes.</li>
 <li>iOS deep-link registry widened to full demo catalog.</li>
-<li>iOS QA mode deep-link arg.</li>
 <li><code>SceneMeshNode</code> — new ARCore node wrapping <code>StreetscapeGeometry</code> meshes with unified <code>MeshClassification</code> semantics.</li>
 <li>iOS demo: append-only demo registry pattern.</li>
 <li>iOS Augmented Faces demo.</li>
 <li>iOS AR Depth Occlusion demo.</li>
 <li>iOS AR Image Tracking demo.</li>
-<li>iOS AR Plane Node demo (<code>ar-plane-node</code>): detects ARKit horizontal and vertical planes, places a translucent blue marker cube at each plane centre, and displays a live plane-count pill.</li>
-<li>iOS AR Point Cloud demo.</li>
+<li>iOS AR Plane Node demo (<code>ar-plane-node</code>): detects ARKit horizontal and vertical planes, places a translucent blue marker cube at each plane center, and displays a live plane-count pill.</li>
+<li>iOS AR Point Cloud demo (<code>ar-point-cloud</code>): renders ARKit live tracking feature points via <code>ARView.debugOptions.showFeaturePoints</code>, shows a live point-count pill, and offers a toggle to enable/disable the overlay.</li>
 <li>iOS — Collision &amp; Hit Test demo: port the <code>collision</code> demo from placeholder to a full implementation.</li>
 <li>iOS demo: Debug Overlay — RealityKit sphere stress test with live FPS stats, frame time, node/triangle counts, and a rolling FPS sparkline.</li>
 <li>iOS — HDR Environment demo: port the <code>environment</code> demo from placeholder to a full SwiftUI implementation.</li>
@@ -2348,7 +2347,6 @@ function __md_analytics() {
 <li>Xcode project registration for new AR demos.</li>
 <li>ARFaceDemo: front-camera unavailability diagnostic.</li>
 <li>Feedback (Android demo): lower the screen-recording size cap from 28 MB to 25 MB to give 5 MB of headroom for the AAC audio track + multipart envelope (vs the previous ~2 MB) before the worker's 30 MB 413 threshold.</li>
-<li>Feedback (FeedbackContextTest): fix stale KDoc mentioning the removed <code>route</code> key; add <code>isEmulator()</code> reachability test.</li>
 <li>iOS (SceneViewSwift): <code>SceneEntities.deinit</code> no longer traps if the instance is released off the main thread.</li>
 <li>iOS demo (samples): <code>ModelViewerDemo</code>, <code>PhysicsDemo</code>, and <code>SpatialAudioDemo</code> now set <code>.environment(.studio)</code> on their <code>SceneView</code>.</li>
 <li>ARSceneView: <code>detectConfigDowngrades</code> now captures the post-<code>sessionConfiguration</code>-callback depth mode, so a callback-driven depth-mode request that gets silently downgraded is correctly surfaced as <code>ARConfigDowngrade.DepthMode</code>.</li>
@@ -2398,8 +2396,6 @@ function __md_analytics() {
 </ul>
 <h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
 <ul>
-<li>feedback-worker: minor cleanups deferred from the hardening review.</li>
-<li>android-demo: in-app feedback — lower-priority review follow-ups.</li>
 <li>Fixed five resource leaks in the Android core libraries.</li>
 <li>iOS <code>NodeGesture</code> no longer leaks entities.</li>
 <li>iOS <code>CameraControls</code> convenience init <code>minRadius</code> default corrected to <code>1.0</code>.</li>
@@ -2423,7 +2419,6 @@ function __md_analytics() {
 <li>React Native Android: <code>ARSceneView</code> <code>depthOcclusion</code> / <code>instantPlacement</code> now apply on a live AR session.</li>
 <li>Flutter iOS AR bridge: <code>clearScene</code> now removes placed models and tap placements no longer leak <code>AnchorEntity</code>s.</li>
 <li>React Native iOS: a superseded model load no longer leaks a stale model into the scene.</li>
-<li>iOS/macOS demo app marketing version stuck at 4.9.0.</li>
 <li>Damaged Helmet renders all-black across demos.</li>
 </ul>
 

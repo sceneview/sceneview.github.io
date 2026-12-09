@@ -2166,23 +2166,6 @@ function __md_analytics() {
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="v4.1.1 — 2026-05-12">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -2209,7 +2192,7 @@ function __md_analytics() {
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_2" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2278,7 +2261,7 @@ function __md_analytics() {
 <ul>
 <li><code>DemoEntry</code> now carries <code>icon: ImageVector</code> and <code>status: DemoStatus</code> (<code>Working</code> / <code>KnownIssue</code> / <code>ComingSoon</code>).</li>
 <li>Dark-mode accent palette (etc.) keeps the tinted icon tiles legible on M3 dark <code>surfaceContainer</code> instead of burning at &gt;9:1 contrast.</li>
-<li><code>LargeTopAppBar</code> scroll behaviour wraps <code>rememberTopAppBarState()</code> so the collapse offset survives recomposition + rotation.</li>
+<li><code>LargeTopAppBar</code> scroll behavior wraps <code>rememberTopAppBarState()</code> so the collapse offset survives recomposition + rotation.</li>
 <li>Grid item keys namespaced <code>"demo-${id}"</code> to guard against id collisions.</li>
 <li>Dropped the dev-flavored "Set SKETCHFAB_API_KEY (env or local.properties)" placeholder that leaked to end-user Play Store builds when the API key was missing.</li>
 <li><code>SampleCard</code> rebuilt with the same accent-tinted icon-tile layout as the Samples grid so both tabs feel like one product.</li>
@@ -2286,10 +2269,7 @@ function __md_analytics() {
 <li>Dropped the red "Couldn't reach Sketchfab" banner.</li>
 </ul>
 <h2 id="v411-2026-05-12"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.1.1">v4.1.1</a> — 2026-05-12<a class="headerlink" href="#v411-2026-05-12" title="Permanent link">&para;</a></h2>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
-<ul>
-<li>v4.0.8, v4.0.9, and v4.1.0 all shipped this broken pair, but only v4.1.0 was caught (Lighting / Geometry / Animation / MovableLight / MultiModel were all new or refactored demos in the v4.1.0 sprint, exposing the regression).</li>
-</ul>
+<p>Critical bug fix release. All v4.1.0 consumers should upgrade.</p>
 <h2 id="v410-2026-05-11"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.1.0">v4.1.0</a> — 2026-05-11<a class="headerlink" href="#v410-2026-05-11" title="Permanent link">&para;</a></h2>
 <h3 id="breaking">⚠️ BREAKING<a class="headerlink" href="#breaking" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2297,15 +2277,15 @@ function __md_analytics() {
 <li>Shadows: now on by default (<code>setShadowingEnabled(true)</code>).</li>
 <li>Fill light: new <code>fillLightNode: LightNode?</code> param on <code>SceneView</code>, defaulted to <code>rememberFillLightNode(engine)</code>.</li>
 <li>SSAO + bloom + Filmic tone mapper: now on by default on <code>View</code>.</li>
+<li>Exposure: <code>setExposure(16, 1/125, 100)</code> (sunny-16, EV~15) → <code>(12, 1/200, 200)</code> (neutral, EV~11.6).</li>
 </ul>
-<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>ModelViewerDemo: helmet was pinned to the lower half of the viewport with a big empty band at the top.</li>
 <li>CameraControlsDemo: helmet rendered at ~10% of the viewport at the default home camera distance.</li>
 <li>PhysicsDemo: first frame showed a single ball on an empty floor — the demo's hook ("colourful rain on the floor") was invisible until the user pressed Drop.</li>
 <li>ARStreetscapeDemo: the permission gate showed only a "Denied" error message with no escape — Back was the only way out.</li>
 <li>DynamicSkyDemo: rendered as "fully black at noon" because <code>DynamicSkyNode</code> positions a directional sun but doesn't paint a sky dome, and the default neutral IBL had no skybox.</li>
-<li>First-paint black screen.</li>
 </ul>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2317,20 +2297,19 @@ function __md_analytics() {
 <li>Security note — V1 scaffold bakes the key into the APK / IPA at build time.</li>
 <li><code>DemoStatus</code> enum + <code>ComingSoonScreen</code> — Android has 37 sample demos, iOS has 16.</li>
 <li>Plugin manifest references its npm-published MCP via <code>npx</code>.</li>
-<li>Discovery surfaces wired.</li>
 </ul>
 <h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Shadows on by default — <code>setShadowingEnabled(false → true)</code> in <code>SceneFactories.createView()</code>.</li>
 <li>Main light intensity 100 000 → 10 000 — <code>DEFAULT_MAIN_LIGHT_COLOR_INTENSITY</code>.</li>
 <li>Fill light added — secondary directional at 30% main intensity from <code>(0.5, -0.5, 0.5)</code>, no shadows.</li>
-<li>Exposure neutralised.</li>
+<li>Exposure neutralized — <code>setExposure(16, 1/125, 100) → (12, 1/200, 200)</code> (~EV 15 sunny-16 → ~EV 11.6 neutral).</li>
 <li>SSAO + bloom on — <code>view.ambientOcclusionOptions.enabled = true</code> and <code>view.bloomOptions.enabled = true; strength = 0.1f</code>.</li>
 <li>Filmic tone mapper kept — ACES was tested and produces a "cool Hollywood" grade that shifts PBR hero shots away from ground truth.</li>
 <li><code>ModelNode.playAnimation(speed:)</code> — the three <code>playAnimation(...)</code> overloads accepted a <code>speed: Float</code> parameter but never wired it through.</li>
 <li><code>CameraNode.depthOfField(focusDistance:aperture:)</code>.</li>
 <li><code>CameraNode.exposure(_:)</code> — same treatment.</li>
-<li>LightNode.shadowColor(_:) — <code>DirectionalLightComponent.Shadow</code> has no <code>color</code> property; the parameter is ignored.</li>
+<li><code>LightNode.shadowColor(_:)</code> — <code>DirectionalLightComponent.Shadow</code> has no <code>color</code> property; the parameter is ignored.</li>
 </ul>
 
 

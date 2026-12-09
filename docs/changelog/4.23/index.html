@@ -2218,7 +2218,7 @@ function __md_analytics() {
 <li>Externalized the last hard-coded English strings in the unified tap-to-place engine (<code>TapToPlaceArSession.kt</code>) to string resources — the gesture pill labels ("Moving" / "Rotating" / "Scaling" → <code>ar_gesture_*</code>) and the "Aim at a surface…" aiming hint (<code>ar_aim_at_surface</code>), completing plan §3.5.</li>
 <li>Sketchfab model viewer: the ground shadow under the model is now visible.</li>
 <li>sceneview-core: <code>SmoothTransform.updateSmoothTransform</code> gained a pre-decomposed TRS-tuple overload.</li>
-<li>sceneview-web: a hit-test source resolving after teardown no longer overwrites the intentional <code>hitTestSource = null</code> — it is cancelled immediately instead, fixing an <code>XRHitTestSource</code> leak on a quick tap-to-cancel or early error path.</li>
+<li>sceneview-web: a hit-test source resolving after teardown no longer overwrites the intentional <code>hitTestSource = null</code> — it is canceled immediately instead, fixing an <code>XRHitTestSource</code> leak on a quick tap-to-cancel or early error path.</li>
 <li><code>EnvironmentLoader</code>: the three suspend loaders (<code>loadHDREnvironment</code>, both <code>loadKTX1Environment</code> overloads) now build the environment inside <code>withContext(Dispatchers.Main)</code> instead of on the loader's IO scope — Filament asserts (native abort) on JNI thread mismatch.</li>
 <li><code>ARSceneScope.PoseNode</code>: the composable no longer re-applies the declared <code>pose</code> on every recomposition.</li>
 <li>sceneview-web: <code>loadEnvironment</code> / <code>loadDefaultEnvironment</code> no longer use-after-free a destroyed engine when <code>destroy()</code> runs while a KTX fetch is in flight.</li>

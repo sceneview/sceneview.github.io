@@ -2219,19 +2219,18 @@ function __md_analytics() {
 <li>The AR tab launcher now doubles as a discovery surface.</li>
 <li><code>CameraControls.orbitRadius</code> public default changed from <code>5.0</code> to <code>2.0</code>.</li>
 <li><code>CameraControls.minRadius</code> public default changed from <code>0.5</code> to <code>1.0</code>.</li>
-<li><code>sceneview-swift</code> SPM mirror retired in favour of monorepo-direct package resolution.</li>
+<li><code>sceneview-swift</code> SPM mirror retired in favor of monorepo-direct package resolution.</li>
 <li><code>AutoRotateDemo.swift</code> struct renamed from <code>AnimationDemo</code> → <code>AutoRotateDemo</code> to free up the canonical name.</li>
 <li><code>SamplesTab.swift</code> — added Model Viewer / Multi-Model Park entries under Geometry, and promoted "AR Plane Placement" + "AR Instant Placement" from <code>Coming soon</code> to fully wired demos.</li>
 <li><code>DemoDeepLinkRegistry.swift</code> — <code>model-viewer</code> and <code>multi-model</code> ids no longer route to the <code>SceneGalleryDemo</code> placeholder; both land on the dedicated demos.</li>
 <li><code>ARCloudAnchorDemo.kt</code> host/resolve error messages broadened.</li>
-<li><code>InAppUpdateManagerTest</code> now covers the intermediate <code>DOWNLOADING</code> state + non-zero <code>downloadProgress</code>; <code>UpdateBanner</code> auto-focuses its "Restart" CTA on D-pad hosts.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>ARRecorder</code> no longer records at ARCore's low-res 640×480 default.</li>
 <li><code>DefaultCameraNode</code> now starts at a framed 3/4 view.</li>
 <li><code>AppStoreUpdater</code> snooze is now version-keyed instead of a 7-day TTL.</li>
-<li>SceneEnvironment.showSkybox = true now actually paints the HDR as the scene background (ported from <a href="https://github.com/radcli14">@radcli14</a>'s work).</li>
+<li><code>SceneEnvironment.showSkybox = true</code> now actually paints the HDR as the scene background (ported from <a href="https://github.com/radcli14">@radcli14</a>'s work).</li>
 <li>Orbit + pan camera modes now physically move the perspective camera in world-space.</li>
 <li>FOV no longer bleeds from <code>firstPerson</code> pinch into <code>orbit</code> / <code>pan</code>.</li>
 <li>Android — <code>InAppUpdateManager</code> listener stacking.</li>
@@ -2248,7 +2247,7 @@ function __md_analytics() {
 </ul>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>sceneview-web</code> now auto-centres loaded content on the orbit-camera target — library-level port of iOS <code>autoCenterContent</code>.</li>
+<li><code>sceneview-web</code> now auto-centers loaded content on the orbit-camera target — library-level port of iOS <code>autoCenterContent</code>.</li>
 <li><code>ARRecorder.saveToPhotoLibrary(_:)</code> now returns the saved asset's <code>PHAsset.localIdentifier</code> (<code>String?</code>).</li>
 <li>Flutter + React Native bridges now expose the v4.3.0 iOS additions — <code>CameraControlMode</code> (orbit/pan/firstPerson), <code>autoCenterContent</code>, and <code>ARRecorder</code> (record-only via ReplayKit).</li>
 <li>New <code>DoublePendulum</code> simulation in <code>sceneview-core</code>.</li>
@@ -2256,7 +2255,7 @@ function __md_analytics() {
 <li>New <code>night_sky</code> HDR environment bundled across iOS and Android demos.</li>
 <li><code>SceneView(autoCenterContent = true)</code> — port of the iOS <code>autoCenterContent</code> feature.</li>
 <li><code>AnimationDemo.swift</code> — 5-model carousel (bundled cyberpunk character + 4 <code>animation</code>-category streamed slugs) with play / pause / speed slider / loop chips.</li>
-<li><code>ModelViewerDemo.swift</code> — full-screen <code>cyberpunk_hovercar</code> hero with a "Surprise me" extended button that searches the Sketchfab catalogue server-side, downloads the pick via <code>SketchfabService.downloadModel</code>, and replaces the hero in place.</li>
+<li><code>ModelViewerDemo.swift</code> — full-screen <code>cyberpunk_hovercar</code> hero with a "Surprise me" extended button that searches the Sketchfab catalog server-side, downloads the pick via <code>SketchfabService.downloadModel</code>, and replaces the hero in place.</li>
 <li><code>MultiModelDemo.swift</code> — themed "Park" diorama (tree / bench / dog / bird) composed from the 4 streamed <code>park</code>-category slugs.</li>
 <li><code>ARPlacementDemo.swift</code> — tap-to-place AR demo with a 5-bundle cycle and the 6 streamed <code>ar_placement</code>-category chips.</li>
 <li><code>ARInstantPlacementDemo.swift</code> — instant-placement variant with a toggle.</li>
@@ -2269,9 +2268,7 @@ function __md_analytics() {
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
 <li>New recipe: Blender → SceneView asset pipeline.</li>
-<li>docs/docs/cheatsheet-ios.md — new "Demo parity status" section above the existing "iOS parity status" table, summarising the six ports and the honest-subset notes.</li>
-<li><code>ARCloudAnchorDemo.kt</code> enables <code>Config.CloudAnchorMode.ENABLED</code> in <code>sessionConfiguration</code>.</li>
-<li>Package name <code>io.github.sceneview.demo</code> matches the Cloud Console restriction (no <code>applicationIdSuffix</code>).</li>
+<li>docs/docs/cheatsheet-ios.md — new "Demo parity status" section above the existing "iOS parity status" table, summarizing the six ports and the honest-subset notes.</li>
 </ul>
 
 

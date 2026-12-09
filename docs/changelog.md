@@ -8,7 +8,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.78.x](changelog/4.78.md) — 2026-11-30
 
-    Demo app and sample updates; no library change among the highlights.
+    Demo app and sample updates; no library change among the highlights. Two tabs that say what they hold, 3D and AR.
 
 - [SceneView 4.77.x](changelog/4.77.md) — 2026-11-30
 
@@ -20,7 +20,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.75.x](changelog/4.75.md) — 2026-11-26
 
-    Demo app and sample updates; no library change among the highlights.
+    Demo app and sample updates; no library change among the highlights. Ask in AR (beta).
 
 - [SceneView 4.74.x](changelog/4.74.md) — 2026-11-25
 
@@ -56,7 +56,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.66.x](changelog/4.66.md) — 2026-11-04
 
-    Compose Multiplatform (desktop): sceneview-compose now renders through filament-kmp 0.9.0, which wraps Filament 1.79.0 (material version 79).
+    LocalARSessionProbe lets one probe hand a recorded ARCore session to every ARSceneView below it and watch its frames.
 
 - [SceneView 4.65.x](changelog/4.65.md) — 2026-11-01
 
@@ -72,7 +72,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.62.x](changelog/4.62.md) — 2026-10-22
 
-    Demo app and sample updates; no library change among the highlights.
+    Demo app and sample updates; no library change among the highlights. 3D Scan can scan one part again and add it to a copy of the scan.
 
 - [SceneView 4.61.x](changelog/4.61.md) — 2026-10-22
 
@@ -84,7 +84,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.59.x](changelog/4.59.md) — 2026-10-19
 
-    Demo app and sample updates; no library change among the highlights.
+    Demo app and sample updates; no library change among the highlights. Know what a shared 3D Scan contains.
 
 - [SceneView 4.58.x](changelog/4.58.md) — 2026-10-19
 
@@ -128,11 +128,11 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.48.x](changelog/4.48.md) — 2026-09-28
 
-    Demo app and sample updates; no library change among the highlights.
+    Demo app and sample updates; no library change among the highlights. Rolling Balls is its own demo.
 
 - [SceneView 4.47.x](changelog/4.47.md) — 2026-09-28
 
-    Demo app and sample updates; no library change among the highlights.
+    Demo app and sample updates; no library change among the highlights. The iOS demo home now reads like the Android one.
 
 - [SceneView 4.46.x](changelog/4.46.md) — 2026-09-28
 
@@ -148,7 +148,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.43.x](changelog/4.43.md) — 2026-09-27
 
-    Demo app and sample updates; no library change among the highlights.
+    Demo app and sample updates; no library change among the highlights. The demo app opens on a live dusk flight.
 
 - [SceneView 4.42.x](changelog/4.42.md) — 2026-09-26
 
@@ -172,7 +172,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.37.x](changelog/4.37.md) — 2026-09-16
 
-    The AR placement reticle now has three documented states and spends colour only on the last one.
+    The AR placement reticle now has three documented states and spends color only on the last one.
 
 - [SceneView 4.36.x](changelog/4.36.md) — 2026-09-11
 
@@ -272,7 +272,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.12.x](changelog/4.12.md) — 2026-05-21
 
-    Auto-fit camera framing: a new library-level helper in io.github.sceneview computes the orbit distance at which a model's bounding sphere exactly fills the viewport, regardless of the model's intrinsic glTF size.
+    arsceneview: Environment-aware AR fog.
 
 - [SceneView 4.11.x](changelog/4.11.md) — 2026-05-21
 
@@ -300,7 +300,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.5.x](changelog/4.5.md) — 2026-05-15
 
-    visionOS immersive-space skybox.
+    visionOS immersive-space skybox. A SceneView pulled into a fully immersive ImmersiveSpace now renders its showSkybox HDR environment as a background.
 
 - [SceneView 4.4.x](changelog/4.4.md) — 2026-05-15
 

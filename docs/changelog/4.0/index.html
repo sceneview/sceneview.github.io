@@ -2152,17 +2152,6 @@ function __md_analytics() {
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2203,7 +2192,7 @@ function __md_analytics() {
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
+  <a href="#fixed" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2292,21 +2281,10 @@ function __md_analytics() {
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#fixed_2" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#new" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        New
       
     </span>
   </a>
@@ -2342,7 +2320,7 @@ function __md_analytics() {
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#new_1" class="md-nav__link">
+  <a href="#new" class="md-nav__link">
     <span class="md-ellipsis">
       
         New
@@ -2353,7 +2331,7 @@ function __md_analytics() {
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_3" class="md-nav__link">
+  <a href="#fixed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2381,7 +2359,7 @@ function __md_analytics() {
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#fixed_4" class="md-nav__link">
+  <a href="#fixed_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2409,7 +2387,7 @@ function __md_analytics() {
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#new_2" class="md-nav__link">
+  <a href="#new_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         New
@@ -2448,7 +2426,7 @@ function __md_analytics() {
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#new_3" class="md-nav__link">
+  <a href="#new_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         New
@@ -2498,7 +2476,7 @@ function __md_analytics() {
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#new_4" class="md-nav__link">
+  <a href="#new_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         New
@@ -2537,19 +2515,12 @@ function __md_analytics() {
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>GeometryConfig.unlit()</code> builder + <code>GeometryConfig.unlit: Boolean</code> field on the web <code>geometry { … }</code> DSL.</li>
-<li>Web demo showcase.</li>
-<li>React Native.</li>
+<li>React Native — <code>&lt;GeometryNode unlit={true} /&gt;</code> exposed through the JS Fabric bridge with type-safe <code>ReadableType.Boolean</code> parsing on the Android side (anti-crash for JS callers without strict TS).</li>
 <li>Flutter — <code>GeometryNode(..., unlit: true)</code> constructor + <code>toMap()</code> field.</li>
 </ul>
 <h3 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h3>
 <ul>
 <li>9 orphan assets dropped — 5 models + 4 environments verified unused by every sample app.</li>
-<li>TV-only assets split.</li>
-<li>Disabled asset-pack module dropped — 186 MB on-disk repo cleanup.</li>
-</ul>
-<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
-<ul>
-<li>iOS demo <code>MARKETING_VERSION</code> blind spot.</li>
 </ul>
 <h2 id="v408-2026-05-07"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.0.8">v4.0.8</a> — 2026-05-07<a class="headerlink" href="#v408-2026-05-07" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
@@ -2569,10 +2540,10 @@ function __md_analytics() {
 <li><code>AnimationDemo</code> — IBL intensity slider (0–10 000 lux) replaces the hard-coded 5 000 lux baseline so users can dial atmospheric ↔ neutral.</li>
 <li><code>GeometryDemo</code> — chip row is now horizontally scrollable, all primitives spin continuously on Y, and Metallic / Roughness sliders cover the full PBR range from chalky matte (M=0, R=1) to polished mirror (M=1, R=0).</li>
 <li><code>MultiModelDemo</code> — redesigned from a generic spread-slider carousel to a tabletop living-room display lit by <code>studio_warm_2k.hdr</code>.</li>
-<li><code>LightingDemo</code> — 3×2.4 m backdrop wall + small coloured marker sphere at the light source so directional / point / spot read distinctly.</li>
+<li><code>LightingDemo</code> — 3×2.4 m backdrop wall + small colored marker sphere at the light source so directional / point / spot read distinctly.</li>
 <li><code>ARSceneView</code>: new optional <code>playbackDataset: File? = null</code> param.</li>
 </ul>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>Scene.kt</code> cameraManipulator swap reactivity — <code>cameraManipulator</code> is now wrapped in <code>rememberUpdatedState</code> so the frame loop reads through a state ref.</li>
 </ul>
@@ -2586,16 +2557,16 @@ function __md_analytics() {
 <li><code>ARStreetscapeDemo</code> and <code>ARCloudAnchorDemo</code> now read <code>com.google.android.ar.API_KEY</code> from the manifest at runtime (via <code>PackageManager.GET_META_DATA</code>) and surface a precise "ARCore Cloud API key not configured — see STREETSCAPE_SETUP.md" banner instead of letting the user wait on "Looking for streetscape geometry…" forever or seeing a cryptic <code>ERROR_NOT_AUTHORIZED</code> after a tap.</li>
 </ul>
 <h2 id="v406-2026-05-06">v4.0.6 — 2026-05-06<a class="headerlink" href="#v406-2026-05-06" title="Permanent link">&para;</a></h2>
-<p><strong>Status:</strong> stable.</p>
+<p>Activates the AR Streetscape Geometry, Geospatial, and Cloud Anchors demos for Play Store and App Store builds.</p>
 <h2 id="v405-2026-05-06">v4.0.5 — 2026-05-06<a class="headerlink" href="#v405-2026-05-06" title="Permanent link">&para;</a></h2>
-<p><strong>Status:</strong> stable.</p>
+<p>Maintenance and stability updates.</p>
 <h2 id="v404-2026-05-06"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.0.4">v4.0.4</a> — 2026-05-06<a class="headerlink" href="#v404-2026-05-06" title="Permanent link">&para;</a></h2>
-<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>AR demos: Face Mesh now visible, Pose has matte materials + Blender-style axes gizmo, Streetscape falls back to plain AR when geospatial unavailable + links Google Fused Location Provider, Placement multi-model spawn + editable + Clear All, Rerun v2 UX (intro screen, live stream stats card, help dialog).</li>
-<li>3D demos: Animation default Reveal+Walk + cinematic shots + dragon centred, Geometry plane no longer twisted into a wall, Physics 5×N grid spread + Drop-10 + horizontal floor + diagnostic static sphere, Lighting reactive props, DynamicSky time slider drives illumination, BillboardNode mirror, ViewNode reactive props, Custom mesh auto-pause, MultiModel redesign, Lines/Paths 3D helix, Gesture-editing axes gizmo + sliders + live transform readout, Video Big Buck Bunny streaming + cinematic camera + creative surfaces, PostProcessing camera-orbit + SideEffect writes, Debug-overlay interactive node spawner + auto-fit + perf graph + stress test.</li>
+<li>3D demos: Animation default Reveal+Walk + cinematic shots + dragon centered, Geometry plane no longer twisted into a wall, Physics 5×N grid spread + Drop-10 + horizontal floor + diagnostic static sphere, Lighting reactive props, DynamicSky time slider drives illumination, BillboardNode mirror, ViewNode reactive props, Custom mesh auto-pause, MultiModel redesign, Lines/Paths 3D helix, Gesture-editing axes gizmo + sliders + live transform readout, Video Big Buck Bunny streaming + cinematic camera + creative surfaces, PostProcessing camera-orbit + SideEffect writes, Debug-overlay interactive node spawner + auto-fit + perf graph + stress test.</li>
 <li>Branding: launcher icons regenerated, palette sweep across collision/AR demos + Text + Billboard, gradient video, Surface base palette adoption.</li>
-<li><code>LightNode</code> (<code>SceneScope</code>) now drives intensity / colour / direction reactively on recomposition (was applying only at first creation).</li>
+<li><code>LightNode</code> (<code>SceneScope</code>) now drives intensity / color / direction reactively on recomposition (was applying only at first creation).</li>
 <li><code>ViewNode</code>: reactive <code>position</code> / <code>rotation</code> / <code>scale</code> / <code>isVisible</code> props on the composable; lifecycle race on post-destroy fixed.</li>
 <li><code>Node</code> / <code>ModelNode</code> default <code>Scale(1f)</code> regression — was <code>(1, 0, 0)</code> singular transform that cascaded NaN through every downstream matrix op (Physics, animations, children).</li>
 <li><code>MaterialInstance</code> reassignment now propagates to all geometry nodes (Sphere/Cube/Plane).</li>
@@ -2605,28 +2576,24 @@ function __md_analytics() {
 <li>New: <code>FovZoomCameraManipulator</code> — pinch-to-FOV zoom for orthographic-style framing.</li>
 <li>New: <code>DefaultCameraManipulator(pinchZoomSpeed, pinchZoomDamping)</code> — non-linear damping curve, default tuned for dense screens (was abrupt on Pixel 9).</li>
 </ul>
-<h3 id="new">New<a class="headerlink" href="#new" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Pure-Kotlin <code>pinchZoomDelta</code> and <code>nextFov</code> helpers extracted from the gesture detectors so the math curves can be regression-tested on the JVM (no Filament Engine needed). 14 new tests in <code>:sceneview:test</code> cover sub-pixel linearity, sign preservation, speed scaling, damping softening, FOV clamps, and default constants.</li>
-</ul>
 <h3 id="api-surface">API surface<a class="headerlink" href="#api-surface" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>LightNode(color = …)</code> parameter placed AFTER <code>position</code> (not in slot 3) to preserve positional source-compat for existing 4.0.x callers passing <code>direction</code> positionally.</li>
 <li><code>ImageNode.destroy()</code> deliberate <code>Texture</code> retention now documented in a public KDoc with the recommended <code>bitmap = newBitmap</code> recycling pattern.</li>
 </ul>
 <h2 id="v403-2026-05-06">v4.0.3 — 2026-05-06<a class="headerlink" href="#v403-2026-05-06" title="Permanent link">&para;</a></h2>
-<h3 id="new_1">New<a class="headerlink" href="#new_1" title="Permanent link">&para;</a></h3>
+<h3 id="new">New<a class="headerlink" href="#new" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>RerunBridge.recordToFile(...)</code> + <code>share(...)</code> (<code>Tier-S</code> events) ship on Android and iOS with full parity. iOS uses the native share sheet; Android uses <code>MediaStore</code>.</li>
 <li><code>https://sceneview.dev/open/?demo=&lt;id&gt;</code> resolves to the published Play Store / App Store apps with the right demo pre-selected.</li>
 <li>iOS Universal Links: <code>SceneViewDemo.entitlements</code> now declares <code>applinks:sceneview.github.io</code> (Associated Domains capability).</li>
 </ul>
-<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>AboutTab</code> was hard-coding <code>"v4.0.0-rc.1"</code>; now reads <code>BuildConfig.VERSION_NAME</code> so the published build always shows the truthful version.</li>
 </ul>
 <h2 id="v402-2026-05-06"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.0.2">v4.0.2</a> — 2026-05-06<a class="headerlink" href="#v402-2026-05-06" title="Permanent link">&para;</a></h2>
-<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>RenderableNode.destroy()</code> now destroys the renderable component before the entity, fixing the <code>MaterialInstance "view" still in use by Renderable</code> SIGABRT seen on screen navigation.</li>
 <li><code>PlaneRenderer.destroy()</code> routes through <code>MaterialLoader.destroyMaterial()</code> to prevent double-free on AR scene teardown.</li>
@@ -2635,7 +2602,7 @@ function __md_analytics() {
 <li><code>ViewNode</code> composable restores the full reactive prop set (<code>position</code>, <code>rotation</code>, <code>scale</code>, <code>isVisible</code>) and switches from <code>SideEffect</code> to <code>DisposableEffect</code> keyed on scalar components — Compose state changes now propagate without redundant per-recomposition writes.</li>
 </ul>
 <h2 id="v401-2026-04-13">v4.0.1 — 2026-04-13<a class="headerlink" href="#v401-2026-04-13" title="Permanent link">&para;</a></h2>
-<h3 id="new_2">New<a class="headerlink" href="#new_2" title="Permanent link">&para;</a></h3>
+<h3 id="new_1">New<a class="headerlink" href="#new_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>torus()</code> and <code>capsule()</code> added to <code>SceneViewSwift</code> geometry API, matching the Android/KMP surface.</li>
 <li><code>ConeNode</code>, <code>TorusNode</code>, <code>CapsuleNode</code> documented in docs/nodes.md.</li>
@@ -2645,15 +2612,12 @@ function __md_analytics() {
 <li>78 tools across 11 bridge-API MCPs (up from 52).</li>
 <li><code>gaming-3d-mcp</code> and <code>interior-design-3d-mcp</code> <code>files[]</code> glob fix — tarball no longer ships incomplete.</li>
 <li>Layout and <code>scaleToUnits</code> tuned across all 24 Android demo scenes for better camera framing.</li>
-<li>PhysicsDemo layout refined for Pixel 9 QA.</li>
 </ul>
 <h2 id="v400-2026-04-12"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.0.0">v4.0.0</a> — 2026-04-12<a class="headerlink" href="#v400-2026-04-12" title="Permanent link">&para;</a></h2>
-<h3 id="new_3">New<a class="headerlink" href="#new_3" title="Permanent link">&para;</a></h3>
+<h3 id="new_2">New<a class="headerlink" href="#new_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Nodes are now declared as composables inside the trailing content lambda; imperative node management is no longer the primary API.</li>
 <li><code>LightNode</code>'s <code>apply</code> is a named parameter (<code>apply = { intensity(…) }</code>), not a trailing lambda — matches the Compose convention for layout-affecting side effects.</li>
-<li>Android: new <code>io.github.sceneview.ar.rerun.RerunBridge</code> + <code>rememberRerunBridge</code> composable helper.</li>
-<li>iOS: new <code>SceneViewSwift.RerunBridge</code> (<code>@ObservableObject</code> with <code>@Published eventCount</code>), <code>Network.framework</code> <code>NWConnection</code> on a dedicated utility queue.</li>
 <li>Wire format: 5 event types (<code>camera_pose</code>, <code>plane</code>, <code>point_cloud</code>, <code>anchor</code>, <code>hit_result</code>), byte-identical output from Kotlin and Swift, enforced by 24 golden-string tests (12 per platform).</li>
 <li>Playground: new "AR Debug (Rerun)" example in the <code>ar-spatial</code> category with per-platform code tabs.</li>
 <li>Web: <code>sceneview-web</code> Kotlin/JS package (<code>npm view sceneview-web</code>) — Filament.js (WASM) + WebXR, webpack 5 polyfills unblocked.</li>
@@ -2669,7 +2633,7 @@ function __md_analytics() {
 <li><code>activesupport</code> bumped <code>&gt;= 7.2.3.1</code> (CVE-2026-33176/33170/33169).</li>
 </ul>
 <h2 id="v400-rc1-2026-04-11"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.0.0-rc.1">v4.0.0-rc.1</a> — 2026-04-11<a class="headerlink" href="#v400-rc1-2026-04-11" title="Permanent link">&para;</a></h2>
-<h3 id="new_4">New<a class="headerlink" href="#new_4" title="Permanent link">&para;</a></h3>
+<h3 id="new_3">New<a class="headerlink" href="#new_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Android: new <code>io.github.sceneview.ar.rerun.RerunBridge</code> + <code>rememberRerunBridge</code> composable helper.</li>
 <li>iOS: new <code>SceneViewSwift.RerunBridge</code> (<code>@ObservableObject</code> with <code>@Published eventCount</code>), <code>Network.framework</code> <code>NWConnection</code> on a dedicated utility queue.</li>
@@ -2678,6 +2642,7 @@ function __md_analytics() {
 <li><code>setup_rerun_project</code> — Gradle / SPM / Web / Python scaffolding with boilerplate.</li>
 <li><code>generate_ar_logger</code> — Kotlin or Swift AR streaming helper, parameterized by data types and rate.</li>
 <li><code>generate_python_sidecar</code> — TCP → <code>rerun-sdk</code> Python bridge.</li>
+<li><code>embed_web_viewer</code> — HTML + module-script snippets for <code>@rerun-io/web-viewer</code>.</li>
 <li><code>explain_concept</code> — focused docs for <code>rrd</code>, <code>timelines</code>, <code>entities</code>, <code>archetypes</code>, <code>transforms</code>.</li>
 <li>Added <code>cameraExposure</code> parameter to <code>ARSceneView</code> composable, allowing developers to programmatically control the camera exposure applied to the AR scene.</li>
 </ul>

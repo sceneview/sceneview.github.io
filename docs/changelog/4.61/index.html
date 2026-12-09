@@ -2217,9 +2217,9 @@ function __md_analytics() {
 <li>Android AR: <code>rememberHostLifecycle()</code>, opt-in, keeps the camera live while an AR screen animates in and out of a <code>NavHost</code>.</li>
 <li>Demo app: Room Scan keeps sharper room photos.</li>
 <li>Demo app: full screen now re-frames the 3D view.</li>
-<li>3D Scan (Android demo): a room's walls appear live as they are recognised, with one room gauge, a working/paused/stuck state that names the real cause, and arrows to the next wall to scan.</li>
+<li>3D Scan (Android demo): a room's walls appear live as they are recognized, with one room gauge, a working/paused/stuck state that names the real cause, and arrows to the next wall to scan.</li>
 <li>3D Scan (demo): the finished model is clean.</li>
-<li>Demo app: 3D Scan recognises doors, windows and furniture.</li>
+<li>Demo app: 3D Scan recognizes doors, windows and furniture.</li>
 <li>Demo — Measure reads doors, windows, volume and the room plan.</li>
 <li>Room scans: the nearest wall and the nearest door or window to a pose.</li>
 <li>Demo — Measure writes a debug-only accuracy log.</li>
@@ -2230,8 +2230,8 @@ function __md_analytics() {
 <li>On iOS, 3D Scan now asks what you are scanning first, as on Android.</li>
 <li><code>sceneview-compose</code> on desktop moves to filament-kmp 0.8.0.</li>
 <li>Demo — Measure shows the room's walls live and says what each tap does.</li>
-<li>Demo app: the 3D Scan plan's units follow the phone's language — feet and inches in US English, metres everywhere else.</li>
-<li>Demo app: the 3D Scan replay names the room in the plan's units — feet and inches in US English, metres everywhere else.</li>
+<li>Demo app: the 3D Scan plan's units follow the phone's language — feet and inches in US English, meters everywhere else.</li>
+<li>Demo app: the 3D Scan replay names the room in the plan's units — feet and inches in US English, meters everywhere else.</li>
 <li>Demo app: 3D Scan's floor covered and camera path follow the floor plan's units.</li>
 <li>Demo app: the scan and recording figures write the phone's decimal separator.</li>
 <li>Android 3D Scan: the scan ranks the camera streams itself, and the bake log says what it got.</li>
@@ -2292,8 +2292,7 @@ function __md_analytics() {
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Integrator requirements stated.</li>
-<li>Contributor setup fixed.</li>
+<li>Integrator requirements stated. The quickstart lists what an app needs to consume the AARs.</li>
 <li>Reference docs and MCP snippets match the current API.</li>
 <li>AR tap-to-place snippets in the MCP samples and guides and in the docs (FAQ, use cases, AR funnel recipe) now place on a confirmed single tap on empty space (<code>rememberOnGestureListener(onSingleTapConfirmed = { event, node -&gt; if (node == null) … })</code>) with an in-polygon ARCore <code>Plane</code> hit and their imports, instead of on every <code>ACTION_UP</code> in <code>onTouchEvent</code>, so the end of a drag or a pinch no longer moves the placed model.</li>
 <li>The <code>CloudAnchorNode</code> hosting example shows what goes inside <code>ARSceneView { }</code>, tells the user to move around while feature-map quality is <code>INSUFFICIENT</code>, and drops the redundant future cancellation (<code>host()</code> and the node's disposal already cancel).</li>
