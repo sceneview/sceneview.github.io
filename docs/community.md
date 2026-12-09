@@ -79,8 +79,8 @@ SceneView is free and open source (Apache 2.0), funded by its users.
 
 **[Sponsor on Open Collective](https://opencollective.com/sceneview)** · or through [GitHub Sponsors](https://github.com/sponsors/sceneview)
 
-[How sponsorship works](https://sceneview.dev/sponsors.html): the tiers, what
-each one includes, and what a sponsorship does not buy.
+[How sponsorship works](https://sceneview.dev/sponsors.html): what a sponsorship funds, what
+it does not buy, and the current tiers from Open Collective.
 
 ---
 

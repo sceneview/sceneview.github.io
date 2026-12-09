@@ -5,8 +5,6 @@ working viewers and product demos; the linked guides explain the SDK integration
 
 ## E-commerce: 3D product viewer
 
-![Shopify product viewer using SceneView](/assets/apps/shopify.webp)
-
 Show a GLB on a product page with orbit, zoom and environment lighting. Keep a product
 photo as the loading poster. Start with the [Android quickstart](quickstart.md) or
 [Web quickstart](quickstart-web.md), then add [model loading and animation](recipes.md).

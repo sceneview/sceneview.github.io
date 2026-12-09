@@ -2260,62 +2260,6 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="../codelabs/guide-dynamic-sky/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Dynamic Sky
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../codelabs/guide-lines-text/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Lines & Text
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../codelabs/guide-physics/" class="md-nav__link">
         
   
@@ -2323,7 +2267,35 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Physics
+    Physics simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-dynamic-sky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic sky and fog
   
 
     
@@ -2351,7 +2323,35 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Reflection Probes
+    Reflection probes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-lines-text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lines, paths, and text labels
   
 
     
@@ -2441,7 +2441,7 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="https://github.com/sceneview/sceneview/tree/main/sceneview" class="md-nav__link">
+      <a href="https://sceneview.dev/api/sceneview/latest/sceneview/" class="md-nav__link">
         
   
   
@@ -2469,7 +2469,7 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="https://github.com/sceneview/sceneview/tree/main/arsceneview" class="md-nav__link">
+      <a href="https://sceneview.dev/api/sceneview/latest/arsceneview/" class="md-nav__link">
         
   
   
@@ -3834,7 +3834,7 @@ function __md_analytics() {
 <li><code>materialLoader.create*</code></li>
 <li>anything that touches <code>Engine</code>, <code>Scene</code>, <code>View</code>, <code>Renderer</code>, or a <code>*Node</code></li>
 </ul>
-<p>Violating this rule causes silent crashes (SIGSEGV in <code>libfilament.so</code>) or opaque "invalid engine" errors.</p>
+<p>Violating this rule can cause native crashes (often in <code>libfilament-jni.so</code>).</p>
 <h3 id="safe-patterns">Safe patterns<a class="headerlink" href="#safe-patterns" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>In composables</strong> → <code>rememberModelInstance(...)</code> / <code>rememberMaterialLoader(...)</code>. These are main-thread by construction.</li>
@@ -3998,7 +3998,7 @@ work, and text/bitmap props are cheap idempotent setters:</p>
 </ul>
 <hr />
 <h2 id="lightnode">LightNode<a class="headerlink" href="#lightnode" title="Permanent link">&para;</a></h2>
-<p>Directional, point, spot, or sun lights. At least one light is required for PBR materials to be visible.</p>
+<p>Directional, point, spot, or sun lights. PBR materials need a light or an IBL environment; <code>SceneView</code> adds a main light, a fill light and a neutral environment by default.</p>
 <h3 id="signature_1">Signature<a class="headerlink" href="#signature_1" title="Permanent link">&para;</a></h3>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">LightNode</span><span class="p">(</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">type</span><span class="p">:</span><span class="w"> </span><span class="n">LightManager</span><span class="p">.</span><span class="na">Type</span><span class="p">,</span>
@@ -4792,7 +4792,7 @@ Drive these parameters directly from state; no <code>key</code> or node recreati
 <td data-label="Fix">Pass <code>viewNodeWindowManager =<wbr> rememberViewNodeManager(<wbr>)</code></td>
 </tr>
 <tr>
-<td data-label="Mistake">No light + PBR material</td>
+<td data-label="Mistake">No light and no environment + PBR material</td>
 <td data-label="Symptom">Everything renders black</td>
 <td data-label="Fix">Add a <code>LightNode</code>, or an <code>Environment</code>, or switch to <code>createUnlitColorInstance(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
 </tr>

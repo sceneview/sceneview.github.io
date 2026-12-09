@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.">
+        <meta name="description" content="Use SceneView with Android XR: opt-in hand and face tracking (preview) and an experimental strategy for rendering SceneView inside a SpatialPanel.">
       
       
       
@@ -114,12 +114,12 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "headline": "Android XR", "inLanguage": "en", "url": "https://sceneview.dev/docs/android-xr/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Use SceneView with Android XR: opt-in hand and face tracking (preview) and an experimental strategy for rendering SceneView inside a SpatialPanel.", "headline": "Android XR", "inLanguage": "en", "url": "https://sceneview.dev/docs/android-xr/"}]}</script>
 
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Android XR - SceneView" />
-<meta property="og:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="og:description" content="Use SceneView with Android XR: opt-in hand and face tracking (preview) and an experimental strategy for rendering SceneView inside a SpatialPanel." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/android-xr.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -127,7 +127,7 @@ function __md_analytics() {
 <meta property="og:url" content="https://sceneview.dev/docs/android-xr/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="Android XR - SceneView" />
-<meta property="twitter:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="twitter:description" content="Use SceneView with Android XR: opt-in hand and face tracking (preview) and an experimental strategy for rendering SceneView inside a SpatialPanel." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/android-xr.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/android-xr.md">
 </head>
@@ -1701,62 +1701,6 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="../codelabs/guide-dynamic-sky/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Dynamic Sky
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../codelabs/guide-lines-text/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Lines & Text
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../codelabs/guide-physics/" class="md-nav__link">
         
   
@@ -1764,7 +1708,35 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Physics
+    Physics simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-dynamic-sky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic sky and fog
   
 
     
@@ -1792,7 +1764,35 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Reflection Probes
+    Reflection probes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-lines-text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lines, paths, and text labels
   
 
     
@@ -1882,7 +1882,7 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="https://github.com/sceneview/sceneview/tree/main/sceneview" class="md-nav__link">
+      <a href="https://sceneview.dev/api/sceneview/latest/sceneview/" class="md-nav__link">
         
   
   
@@ -1910,7 +1910,7 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="https://github.com/sceneview/sceneview/tree/main/arsceneview" class="md-nav__link">
+      <a href="https://sceneview.dev/api/sceneview/latest/arsceneview/" class="md-nav__link">
         
   
   
@@ -3054,6 +3054,9 @@ creates it for you (read it with <code>LocalSession.current</code>, or check
 
 
 
+
+  
+  
 
 
 

@@ -1,7 +1,5 @@
 # Model Formats
 
-Android (Jetpack Compose), Android TV, web, and Compose Multiplatform desktop are maintained. Android is Stable; Android TV, web and desktop are Alpha.
-
 SceneView loads a model from a path, a URI or a byte buffer. **The format is detected from
 the bytes, not from the file name** — a file shared into your app with no extension and a
 `application/octet-stream` MIME type still opens.

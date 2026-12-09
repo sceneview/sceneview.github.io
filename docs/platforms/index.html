@@ -1573,62 +1573,6 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="../codelabs/guide-dynamic-sky/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Dynamic Sky
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../codelabs/guide-lines-text/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Lines & Text
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../codelabs/guide-physics/" class="md-nav__link">
         
   
@@ -1636,7 +1580,35 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Physics
+    Physics simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-dynamic-sky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic sky and fog
   
 
     
@@ -1664,7 +1636,35 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Reflection Probes
+    Reflection probes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-lines-text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lines, paths, and text labels
   
 
     
@@ -1754,7 +1754,7 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="https://github.com/sceneview/sceneview/tree/main/sceneview" class="md-nav__link">
+      <a href="https://sceneview.dev/api/sceneview/latest/sceneview/" class="md-nav__link">
         
   
   
@@ -1782,7 +1782,7 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="https://github.com/sceneview/sceneview/tree/main/arsceneview" class="md-nav__link">
+      <a href="https://sceneview.dev/api/sceneview/latest/arsceneview/" class="md-nav__link">
         
   
   
@@ -2323,7 +2323,7 @@ function __md_analytics() {
 
 <h1 id="supported-platforms">Supported Platforms<a class="headerlink" href="#supported-platforms" title="Permanent link">&para;</a></h1>
 <p>Android (Jetpack Compose), Android TV, web, and Compose Multiplatform desktop are maintained. Android is Stable; Android TV, web and desktop are Alpha.</p>
-<p>SceneView uses <strong>native renderers per platform</strong> for the best performance and tooling on each target. Shared logic (math, collision, geometry, animations) lives in <code>sceneview-core</code> via Kotlin Multiplatform.</p>
+<p>SceneView renders with <strong>Filament</strong> on every maintained target (Filament.js on the web). Shared logic (math, collision, geometry, animations) lives in <code>sceneview-core</code> via Kotlin Multiplatform.</p>
 <hr />
 <h2 id="platform-overview">Platform Overview<a class="headerlink" href="#platform-overview" title="Permanent link">&para;</a></h2>
 <table class="stacked-table">
@@ -2352,13 +2352,6 @@ function __md_analytics() {
 <td data-label="Status">Alpha</td>
 </tr>
 <tr>
-<td data-label="Platform"><strong>Desktop</strong></td>
-<td data-label="Renderer">Filament via <code>SceneViewer</code> (filament-kmp)</td>
-<td data-label="Framework">Compose Desktop</td>
-<td data-label="Module"><code>sceneview-compose</code></td>
-<td data-label="Status">Alpha (JDK 21+)</td>
-</tr>
-<tr>
 <td data-label="Platform"><strong>Android TV</strong></td>
 <td data-label="Renderer">Filament</td>
 <td data-label="Framework">Compose TV</td>
@@ -2373,11 +2366,11 @@ function __md_analytics() {
 <td data-label="Status">Preview, opt-in: <a href="../android-xr/">hand and face tracking</a>, outside the supported platforms</td>
 </tr>
 <tr>
-<td data-label="Platform"><strong>Compose Multiplatform</strong></td>
+<td data-label="Platform"><strong>Compose Multiplatform / desktop (JVM)</strong></td>
 <td data-label="Renderer">Filament</td>
 <td data-label="Framework">Compose Multiplatform</td>
 <td data-label="Module"><code>sceneview-compose</code></td>
-<td data-label="Status">Alpha (Android and Desktop viewer)</td>
+<td data-label="Status">Alpha (JDK 21+ on desktop)</td>
 </tr>
 <tr>
 <td data-label="Platform"><strong>iOS, macOS, visionOS, Flutter, React Native</strong></td>
@@ -2413,7 +2406,7 @@ until it does. See <a href="../compose-multiplatform/">Compose Multiplatform</a>
 <p>SceneView Web uses <strong>Filament.js</strong> — the same Filament rendering engine as Android, compiled to WebAssembly for browsers (WebGL2).</p>
 <ul>
 <li><strong>Rendering</strong>: Filament PBR; the web runtime pins an older Filament.js release than Android, so results can differ</li>
-<li><strong>WebXR</strong>: not in the published <code>sceneview-web</code> npm package yet. The web demo offers experimental Enter AR / Enter VR controls on supported browsers and devices; embedded orbit viewers do not expose session controls.</li>
+<li><strong>WebXR</strong>: not in the published <code>sceneview-web</code> npm package yet, and the web demo has no AR or VR mode.</li>
 <li><strong>Format</strong>: glTF 2.0 / GLB (same as Android)</li>
 <li><strong>Install</strong>: two script tags, Filament.js then the <code>sceneview-web</code> browser bundle (both on jsDelivr)</li>
 </ul>
@@ -2432,8 +2425,7 @@ offscreen render, pipelined <code>readPixels</code>, then a Skia image in the Co
 <li><strong>Install</strong>: <code>implementation("io.github.sceneview:sceneview-compose:4.79.0")</code></li>
 <li><strong>Sample</strong>: <a href="https://github.com/sceneview/sceneview/tree/main/samples/desktop-demo"><code>samples/desktop-demo/</code></a> — run it with <code>./gradlew :samples:desktop-demo:run</code></li>
 </ul>
-<p><a href="../compose-multiplatform/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Compose Multiplatform</a> ·
-<a href="../compose-multiplatform/">Desktop setup and sample</a></p>
+<p><a href="../compose-multiplatform/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Desktop Quickstart</a></p>
 <hr />
 <h2 id="android-tv">Android TV<a class="headerlink" href="#android-tv" title="Permanent link">&para;</a></h2>
 <p>SceneView works on Android TV using the same Filament renderer as mobile. The <code>SceneView { }</code> composable renders identically — only the input handling differs (D-pad instead of touch).</p>
@@ -2451,7 +2443,7 @@ offscreen render, pipelined <code>readPixels</code>, then a Skia image in the Co
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  ├─ Web: Filament.js → browser canvas
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  └─ Desktop: Filament → Compose Multiplatform viewer
 </span></code></pre></div>
-<p><strong>Key decision:</strong> KMP shares <strong>logic</strong> (math, collision, geometry, animations), not <strong>rendering</strong>. Each platform uses its native renderer for the best performance, tooling, and platform integration.</p>
+<p><strong>Key decision:</strong> KMP shares <strong>logic</strong> (math, collision, geometry, animations), not <strong>rendering</strong>. Each platform drives Filament through its own binding (Filament.js on the web) and its own UI toolkit.</p>
 <p><a href="../architecture/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Full Architecture Guide</a></p>
 
 

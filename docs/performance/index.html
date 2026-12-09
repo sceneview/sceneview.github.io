@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.">
+        <meta name="description" content="Profile and optimize SceneView 3D and AR scenes on Android: per-frame allocations, model and texture budgets, lights, post-processing, Compose integration, AR callbacks and device tiers.">
       
       
       
@@ -114,12 +114,12 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "headline": "Performance", "inLanguage": "en", "url": "https://sceneview.dev/docs/performance/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Profile and optimize SceneView 3D and AR scenes on Android: per-frame allocations, model and texture budgets, lights, post-processing, Compose integration, AR callbacks and device tiers.", "headline": "Performance", "inLanguage": "en", "url": "https://sceneview.dev/docs/performance/"}]}</script>
 
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Performance - SceneView" />
-<meta property="og:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="og:description" content="Profile and optimize SceneView 3D and AR scenes on Android: per-frame allocations, model and texture budgets, lights, post-processing, Compose integration, AR callbacks and device tiers." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/performance.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -127,7 +127,7 @@ function __md_analytics() {
 <meta property="og:url" content="https://sceneview.dev/docs/performance/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="Performance - SceneView" />
-<meta property="twitter:description" content="SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform." />
+<meta property="twitter:description" content="Profile and optimize SceneView 3D and AR scenes on Android: per-frame allocations, model and texture budgets, lights, post-processing, Compose integration, AR callbacks and device tiers." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/performance.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/performance.md">
 </head>
@@ -1868,62 +1868,6 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="../codelabs/guide-dynamic-sky/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Dynamic Sky
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../codelabs/guide-lines-text/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Lines & Text
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../codelabs/guide-physics/" class="md-nav__link">
         
   
@@ -1931,7 +1875,35 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Physics
+    Physics simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-dynamic-sky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic sky and fog
   
 
     
@@ -1959,7 +1931,35 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Reflection Probes
+    Reflection probes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-lines-text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lines, paths, and text labels
   
 
     
@@ -2049,7 +2049,7 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="https://github.com/sceneview/sceneview/tree/main/sceneview" class="md-nav__link">
+      <a href="https://sceneview.dev/api/sceneview/latest/sceneview/" class="md-nav__link">
         
   
   
@@ -2077,7 +2077,7 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="https://github.com/sceneview/sceneview/tree/main/arsceneview" class="md-nav__link">
+      <a href="https://sceneview.dev/api/sceneview/latest/arsceneview/" class="md-nav__link">
         
   
   
@@ -2946,7 +2946,7 @@ stray <code>FloatArray(16)</code> there is thousands of garbage objects per seco
   separately in the same tick issues three JNI calls instead of one.</li>
 </ul>
 <h3 id="cheat-sheet-avoid-in-the-hot-path-use-instead">Cheat sheet — avoid in the hot path → use instead<a class="headerlink" href="#cheat-sheet-avoid-in-the-hot-path-use-instead" title="Permanent link">&para;</a></h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Android (Kotlin / Compose)</label><label for="__tabbed_1_2">AR (ARCore)</label><label for="__tabbed_1_3">KMP collision (sceneview-core)</label><label for="__tabbed_1_4">Web (Filament.js)</label><label for="__tabbed_1_5">Apple (SwiftUI / RealityKit)</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Android (Kotlin / Compose)</label><label for="__tabbed_1_2">AR (ARCore)</label><label for="__tabbed_1_3">KMP collision (sceneview-core)</label><label for="__tabbed_1_4">Web (Filament.js)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <table class="stacked-table">
@@ -3053,31 +3053,13 @@ rather than reading <code>pose.transform</code> yourself.</p>
 <code>eyeScratch</code> / <code>centerScratch</code> / <code>upScratch</code> and rewrites them per frame instead
 of allocating. Follow the same pattern in your render loop.</p>
 </div>
-<div class="tabbed-block">
-<table class="stacked-table">
-<thead>
-<tr>
-<th data-label="Avoid per frame">Avoid per frame</th>
-<th data-label="Use instead">Use instead</th>
-<th data-label="Why">Why</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td data-label="Avoid per frame">Driving <code>@State</code> from a per-frame <code>onFrame</code> / RealityKit <code>update</code> closure</td>
-<td data-label="Use instead">Mutate a reference box (a <code>class</code> you hold), or subscribe to scene events, and only flip <code>@State</code> when UI-visible state actually changes</td>
-<td data-label="Why">A <code>@State</code> write every frame churns the SwiftUI view <code>body</code> — the per-frame loop should touch entities, not view state</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 </div>
 <h3 id="one-line-takeaway">One-line takeaway<a class="headerlink" href="#one-line-takeaway" title="Permanent link">&para;</a></h3>
 <blockquote>
-<p>Per-frame code reads cached values and writes whole transforms. If a getter's
-name implies a decomposition (<code>world*</code>, <code>*.transform</code>) or returns a fresh array
-or object, hoist it out of the loop or use its allocation-free overload.</p>
+<p>Per-frame code reads cached values (the <code>world*</code> getters are cached) and writes whole
+transforms. If a getter returns a fresh array or object, or decomposes a matrix
+(<code>pose.transform</code>), hoist it out of the loop or use its allocation-free overload.</p>
 </blockquote>
 <hr />
 <h2 id="measuring-performance">Measuring Performance<a class="headerlink" href="#measuring-performance" title="Permanent link">&para;</a></h2>
@@ -3691,6 +3673,9 @@ library.</p>
 
 
 
+
+  
+  
 
 
 

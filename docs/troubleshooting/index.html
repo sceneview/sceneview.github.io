@@ -1740,62 +1740,6 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="../codelabs/guide-dynamic-sky/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Dynamic Sky
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../codelabs/guide-lines-text/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Lines & Text
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../codelabs/guide-physics/" class="md-nav__link">
         
   
@@ -1803,7 +1747,35 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Physics
+    Physics simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-dynamic-sky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic sky and fog
   
 
     
@@ -1831,7 +1803,35 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Reflection Probes
+    Reflection probes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-lines-text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lines, paths, and text labels
   
 
     
@@ -1921,7 +1921,7 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="https://github.com/sceneview/sceneview/tree/main/sceneview" class="md-nav__link">
+      <a href="https://sceneview.dev/api/sceneview/latest/sceneview/" class="md-nav__link">
         
   
   
@@ -1949,7 +1949,7 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
-      <a href="https://github.com/sceneview/sceneview/tree/main/arsceneview" class="md-nav__link">
+      <a href="https://sceneview.dev/api/sceneview/latest/arsceneview/" class="md-nav__link">
         
   
   
@@ -2741,9 +2741,10 @@ unsupported extensions under the <code>ModelLoader</code> tag and loads the mode
 generation or optimization pipelines. <code>ModelLoader.SUPPORTED_GLTF_EXTENSIONS</code> lists what works.
 gltfpack <code>-mi</code> output requires <code>EXT_mesh_gpu_instancing</code>, which gltfio does not read:
 <code>awaitModelInstance</code> and <code>rememberModelLoadState</code> refuse it, so re-export without <code>-mi</code>.
-<strong>Fix:</strong> re-export with PNG, JPEG or KTX2 textures and <code>EXT_meshopt_compression</code>, e.g.
-<code>npx @gltf-transform/cli optimize model.glb out.glb --texture-compress webp</code> (SceneView converts
-WebP for you) or <code>--texture-compress ktx2</code>.</p>
+<strong>Fix:</strong> re-export without AVIF and without <code>KHR_meshopt_compression</code>: KTX2, PNG or JPEG textures
+(or WebP, which SceneView converts for you) and <code>EXT_meshopt_compression</code>, e.g.
+<code>npx @gltf-transform/cli optimize model.glb out.glb --texture-compress ktx2</code> or <code>--texture-compress webp</code>
+(<code>optimize</code> writes <code>EXT_meshopt_compression</code> by default).</p>
 <h3 id="black-screen-no-rendering">Black screen / no rendering<a class="headerlink" href="#black-screen-no-rendering" title="Permanent link">&para;</a></h3>
 <p>A completely black or empty viewport usually means the scene is set up but nothing is visible to
 the camera.</p>
