@@ -2335,7 +2335,7 @@
 <li><strong><code>DynamicSkyNode</code></strong> — drives a sun light based on time-of-day (sunrise, noon, sunset, night)</li>
 <li><strong><code>FogNode</code></strong> — applies volumetric fog to the scene</li>
 </ul>
-<p>Both are declarative: just change a parameter and the scene reacts.</p>
+<p>Both are <code>SceneScope</code> extension composables in <code>io.github.sceneview.node</code> (<code>import io.github.sceneview.node.DynamicSkyNode</code>, <code>import io.github.sceneview.node.FogNode</code>). Both are declarative: just change a parameter and the scene reacts.</p>
 <hr />
 <h2 id="step-1-add-a-dynamic-sun">Step 1 — Add a dynamic sun<a class="headerlink" href="#step-1-add-a-dynamic-sun" title="Permanent link">&para;</a></h2>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nd">@Composable</span>
@@ -2343,7 +2343,7 @@
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEngine</span><span class="p">()</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="c1">// Animate time from 0 (midnight) to 24 over 30 seconds</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="c1">// Animate time from 6 (sunrise) to 18 (sunset) over 30 seconds and reverse</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">infiniteTransition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberInfiniteTransition</span><span class="p">(</span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"DayCycle"</span><span class="p">)</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">timeOfDay</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">infiniteTransition</span><span class="p">.</span><span class="na">animateFloat</span><span class="p">(</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">        </span><span class="n">initialValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6f</span><span class="p">,</span><span class="w">   </span><span class="c1">// sunrise</span>
@@ -2355,19 +2355,24 @@
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">        </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"time"</span>
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="p">)</span>
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="n">SceneView</span><span class="p">(</span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">        </span><span class="n">DynamicSkyNode</span><span class="p">(</span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">            </span><span class="n">timeOfDay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timeOfDay</span><span class="p">,</span><span class="w">   </span><span class="c1">// 0–24 hour float</span>
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">            </span><span class="n">turbidity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2f</span><span class="p">,</span><span class="w">          </span><span class="c1">// atmospheric haze [1–10]</span>
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">            </span><span class="n">sunIntensity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">110</span><span class="n">_000f</span><span class="w">  </span><span class="c1">// max illuminance at noon (lux)</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">        </span><span class="p">)</span>
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">        </span><span class="c1">// Place your model here — it will be lit by the sun</span>
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">        </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/scene.glb"</span><span class="p">)</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">            </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span>
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="p">}</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="n">SceneView</span><span class="p">(</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">        </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">        </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">        </span><span class="n">mainLightNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">        </span><span class="n">fillLightNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">        </span><span class="n">DynamicSkyNode</span><span class="p">(</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">            </span><span class="n">timeOfDay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timeOfDay</span><span class="p">,</span><span class="w">   </span><span class="c1">// 0–24 hour float</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">            </span><span class="n">turbidity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2f</span><span class="p">,</span><span class="w">          </span><span class="c1">// atmospheric haze [1–10]</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">            </span><span class="n">sunIntensity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">110</span><span class="n">_000f</span><span class="w">  </span><span class="c1">// max illuminance at noon (lux)</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">        </span><span class="p">)</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">        </span><span class="c1">// Place your model here — it will be lit by the sun</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">        </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/scene.glb"</span><span class="p">)</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">            </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="sun-colour-model">Sun colour model<a class="headerlink" href="#sun-colour-model" title="Permanent link">&para;</a></h3>
 <table class="stacked-table">
@@ -2379,24 +2384,24 @@
 </thead>
 <tbody>
 <tr>
-<td data-label="Time">0–5 (night)</td>
-<td data-label="Appearance">Near-black, minimal light</td>
+<td data-label="Time"><code>&lt;=<wbr> 6</code> (night)</td>
+<td data-label="Appearance">Night tint <code>(<wbr>0.<wbr>02,<wbr> 0.<wbr>02,<wbr> 0.<wbr>06)</code>, zero direct sun intensity</td>
 </tr>
 <tr>
-<td data-label="Time">6 (sunrise)</td>
+<td data-label="Time">Just after <code>6</code> (sunrise)</td>
 <td data-label="Appearance">Warm orange-red</td>
 </tr>
 <tr>
-<td data-label="Time">12 (noon)</td>
-<td data-label="Appearance">Bright white (1.0, 0.98, 0.95)</td>
+<td data-label="Time"><code>12</code> (noon)</td>
+<td data-label="Appearance">Bright white <code>(<wbr>1.<wbr>0,<wbr> 0.<wbr>98,<wbr> 0.<wbr>95)</code></td>
 </tr>
 <tr>
-<td data-label="Time">18 (sunset)</td>
+<td data-label="Time">Just before <code>18</code> (sunset)</td>
 <td data-label="Appearance">Warm orange-red</td>
 </tr>
 <tr>
-<td data-label="Time">19–24 (night)</td>
-<td data-label="Appearance">Near-black</td>
+<td data-label="Time"><code>&gt;=<wbr> 18</code> (night)</td>
+<td data-label="Appearance">Night tint <code>(<wbr>0.<wbr>02,<wbr> 0.<wbr>02,<wbr> 0.<wbr>06)</code>, zero direct sun intensity</td>
 </tr>
 </tbody>
 </table>
@@ -2413,8 +2418,8 @@
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">        </span><span class="n">view</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">view</span><span class="p">,</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">        </span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fogEnabled</span><span class="p">,</span>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="n">density</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fogDensity</span><span class="p">,</span><span class="w">     </span><span class="c1">// [0.0–1.0], higher = thicker</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="p">,</span><span class="w">            </span><span class="c1">// fog is denser below this Y</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">        </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFCCDDFF</span><span class="p">)</span><span class="w"> </span><span class="c1">// light blue-grey</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="p">,</span><span class="w">            </span><span class="c1">// exponential height falloff rate (View.FogOptions.heightFalloff)</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">        </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFCCDDFF</span><span class="p">)</span><span class="w"> </span><span class="c1">// androidx.compose.ui.graphics.Color, light blue-grey</span>
 </span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="p">)</span>
 </span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
 </span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">    </span><span class="c1">// Your scene content</span>
@@ -2435,7 +2440,7 @@
 </tr>
 <tr>
 <td data-label="Parameter"><code>height</code></td>
-<td data-label="Effect">Height falloff — fog is denser below this world-space Y</td>
+<td data-label="Effect">Exponential height falloff rate (<code>View.<wbr>FogOptions.<wbr>heightFalloff</code>) — higher values thin the fog faster above <code>y =<wbr> 0</code></td>
 </tr>
 <tr>
 <td data-label="Parameter"><code>color</code></td>
@@ -2460,7 +2465,7 @@
 <hr />
 <h2 id="whats-next">What's next<a class="headerlink" href="#whats-next" title="Permanent link">&para;</a></h2>
 <ul>
-<li>See the <code>dynamic-sky</code> sample for a full interactive implementation with a time slider</li>
+<li>See the <code>lighting</code> demo (<code>LightingDemo.kt</code>, Sun rig) in <code>samples/android-demo</code> for a full interactive implementation with a time slider</li>
 <li>Combine with <code>ReflectionProbeNode</code> for indoor/outdoor transitions</li>
 </ul>
 

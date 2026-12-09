@@ -2498,9 +2498,18 @@ screen, checks that the scene is shown, then switches the model through the pick
 </span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="w">    </span><span class="n">assertEquals</span><span class="p">(</span><span class="s">"sword"</span><span class="p">,</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">selectedModel</span><span class="p">)</span>
 </span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="p">}</span>
 </span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Filament thread adoption under <code>createComposeRule()</code></p>
+<p>Filament checks that JNI calls run on a thread adopted by the engine. In instrumented tests,
+driving <code>SceneView</code> directly inside <code>createComposeRule().setContent { }</code> can trip Filament's
+thread-adoption check depending on the test dispatcher; if you hit <code>This thread has not been adopted</code>,
+launch a real host <code>Activity</code> with <code>ActivityScenario</code> / <code>UiAutomator</code> instead.</p>
+</div>
 <div class="admonition warning">
-<p class="admonition-title">AR tests require a physical device</p>
-<p>AR features need a real camera and ARCore. Run AR instrumented tests on physical devices only — not emulators.</p>
+<p class="admonition-title">Live-camera AR tests require a physical device</p>
+<p>Live-camera AR features need a real camera and ARCore. Run live AR instrumented tests on physical
+devices — for deterministic emulator/CI tests, replay a recorded MP4 with
+<code>ARSceneView(playbackDataset = ...)</code> or <code>ARReplayProbe</code> (see <a href="../ar-recording/">AR Recording &amp; Playback</a>).</p>
 </div>
 <hr />
 <h2 id="ci-pipeline">CI pipeline<a class="headerlink" href="#ci-pipeline" title="Permanent link">&para;</a></h2>
@@ -2545,9 +2554,9 @@ screen, checks that the scene is shown, then switches the model through the pick
 <td data-label="Tool">Device or GPU emulator</td>
 </tr>
 <tr>
-<td data-label="Check">AR tests</td>
+<td data-label="Check">Live AR tests</td>
 <td data-label="CI-safe?">No (needs camera)</td>
-<td data-label="Tool">Physical device only</td>
+<td data-label="Tool">Physical device (or emulator with <code>playbackDataset</code> / <code>ARReplayProbe</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -2560,7 +2569,7 @@ screen, checks that the scene is shown, then switches the model through the pick
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
 </span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-java@v4</span>
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">        </span><span class="nt">with</span><span class="p">:</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">          </span><span class="nt">java-version</span><span class="p">:</span><span class="w"> </span><span class="s">'17'</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">          </span><span class="nt">java-version</span><span class="p">:</span><span class="w"> </span><span class="s">'21'</span>
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">          </span><span class="nt">distribution</span><span class="p">:</span><span class="w"> </span><span class="s">'temurin'</span>
 </span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./gradlew test</span><span class="w">              </span><span class="c1"># Unit tests</span>
 </span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./gradlew lintDebug</span><span class="w">         </span><span class="c1"># Lint</span>

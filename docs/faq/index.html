@@ -2991,7 +2991,7 @@ the end of every drag and pinch, and returning <code>true</code> there swallows 
 <h3 id="how-much-does-sceneview-add-to-apk-size">How much does SceneView add to APK size?<a class="headerlink" href="#how-much-does-sceneview-add-to-apk-size" title="Permanent link">&para;</a></h3>
 <p>Approximately <strong>5 MB</strong> (native Filament libraries + Kotlin code). ARSceneView adds ARCore (~1 MB extra, shared with Play Services).</p>
 <h3 id="can-i-share-the-engine-across-screens">Can I share the Engine across screens?<a class="headerlink" href="#can-i-share-the-engine-across-screens" title="Permanent link">&para;</a></h3>
-<p>Yes — create the engine at a higher scope (e.g., ViewModel or CompositionLocal) and pass it to each <code>SceneView</code>. This avoids creating multiple Filament engines.</p>
+<p><code>rememberEngine()</code> already shares a single process-wide Filament <code>Engine</code> by default across all <code>SceneView</code> / <code>ARSceneView</code> screens and keeps it alive across transitions. You only need to hoist <code>engine</code> (e.g., via <code>CompositionLocal</code>) if you also want to share loaders/resources explicitly or use a custom engine factory.</p>
 <hr />
 <h2 id="apple-flutter-and-react-native">Apple, Flutter and React Native<a class="headerlink" href="#apple-flutter-and-react-native" title="Permanent link">&para;</a></h2>
 <h3 id="does-sceneview-support-ios-flutter-or-react-native">Does SceneView support iOS, Flutter or React Native?<a class="headerlink" href="#does-sceneview-support-ios-flutter-or-react-native" title="Permanent link">&para;</a></h3>

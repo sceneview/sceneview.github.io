@@ -2360,8 +2360,8 @@ the bytes, not from the file name</strong> — a file shared into your app with 
 <tr>
 <td data-label="Format"><strong>3MF</strong></td>
 <td data-label="Extensions"><code>.<wbr>3mf</code></td>
-<td data-label="Where it works">Android · Apple</td>
-<td data-label="Notes">Android converts to GLB in memory (parser in <code>sceneview-core</code>, Kotlin Multiplatform); Apple parses it in <code>SceneViewSwift</code>. Declared units are honoured on both. On the web, the <code>sceneview-web</code> package does not load 3MF; the <a href="https://sceneview.dev/view.html">3D viewer</a> and the Playground convert it to GLB with <code>sceneview-core</code> first.</td>
+<td data-label="Where it works">Android · Web · Apple</td>
+<td data-label="Notes">Android and <code>sceneview-web</code> convert <code>.<wbr>3mf</code> to GLB in memory via <code>ThreeMfLoader</code> (parser in <code>sceneview-core</code>, Kotlin Multiplatform); Apple parses it in <code>SceneViewSwift</code>. Declared units are honoured. On the web, <code>loadModel</code> and <code>modelViewer</code> accept <code>.<wbr>3mf</code> URLs directly, and <code>sceneview.<wbr>isThreeMf(<wbr>bytes)</code> / <code>sceneview.<wbr>threeMfToGlb(<wbr>bytes)</code> are also exported for raw bytes.</td>
 </tr>
 </tbody>
 </table>

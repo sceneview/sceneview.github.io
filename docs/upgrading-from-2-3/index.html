@@ -2827,11 +2827,11 @@ older than the 1.68.2 of 2.3.2 to 2.3.4.</p>
 <td data-label="Notes"></td>
 </tr>
 <tr>
-<td data-label="Release">4.67.0</td>
+<td data-label="Release">4.79.0</td>
 <td data-label="Filament">1.77.3</td>
 <td data-label="ARCore">1.57.0</td>
 <td data-label="Kotlin stdlib it depends on">2.4.21</td>
-<td data-label="Notes">Latest at the time of writing</td>
+<td data-label="Notes">Current release</td>
 </tr>
 </tbody>
 </table>
@@ -3022,19 +3022,17 @@ with the View API):</p>
   when it stops waiting.</li>
 </ul>
 <p>Upgrading to 2.3.4 is enough for this path; no code change is needed.</p>
-<dl>
-<dt><strong>What 2.3.4 does not fix.</strong> Compose <code>Scene {}</code> and <code>ARScene {}</code>, and any view that you give a</dt>
-<dt>shared engine, wait exactly as in 2.3.3: <code>rememberEngine()</code> and the other <code>remember*</code> helpers still</dt>
-<dt>destroy their objects synchronously when the composition leaves. If your ANR reports come from</dt>
-<dt>Compose screens, the fix is in <strong>4.40.0 and later</strong></dt>
-<dd><code>rememberEngine</code> destroys the
-engine once the queued work is done, without blocking the UI thread, surface detach waits at
-most 1 s and resize at most 250 ms. That is a reason to take Step 2.</dd>
-</dl>
+<p><strong>What 2.3.4 does not fix.</strong> Compose <code>Scene {}</code> and <code>ARScene {}</code>, and any view that you give a
+shared engine, wait exactly as in 2.3.3: <code>rememberEngine()</code> and the other <code>remember*</code> helpers still
+destroy their objects synchronously when the composition leaves. If your ANR reports come from
+Compose screens, the fix is in <strong>4.40.0 and later</strong>: engines destroy once queued work finishes
+without blocking the UI thread, and since 4.77.0 the default <code>rememberEngine()</code> keeps a shared
+process-wide engine alive across screens (avoiding destruction on close altogether), surface detach waits at
+most 1 s and resize at most 250 ms. That is a reason to take Step 2.</p>
 <hr />
 <h2 id="step-2-234-to-4x">Step 2 — 2.3.4 to 4.x<a class="headerlink" href="#step-2-234-to-4x" title="Permanent link">&para;</a></h2>
 <h3 id="21-build-requirements">2.1 Build requirements<a class="headerlink" href="#21-build-requirements" title="Permanent link">&para;</a></h3>
-<p>4.x raises the floor of the app that depends on it. For 4.67.0:</p>
+<p>4.x raises the floor of the app that depends on it. For 4.79.0:</p>
 <table class="stacked-table">
 <thead>
 <tr>
@@ -3057,7 +3055,7 @@ most 1 s and resize at most 250 ms. That is a reason to take Step 2.</dd>
 </tr>
 <tr>
 <td data-label="Setting">Kotlin</td>
-<td data-label="Value">2.4</td>
+<td data-label="Value">2.3 or newer (compiled with 2.4.21)</td>
 </tr>
 <tr>
 <td data-label="Setting">JVM target (Java and Kotlin) and JDK</td>
@@ -3072,8 +3070,8 @@ most 1 s and resize at most 250 ms. That is a reason to take Step 2.</dd>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:2.3.4"</span><span class="p">)</span>
 </span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
 </span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1">// After</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:4.67.0"</span><span class="p">)</span>
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:4.67.0"</span><span class="p">)</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:4.79.0"</span><span class="p">)</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:4.79.0"</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="22-filament-1682-1773-arcore-1520-1570">2.2 Filament 1.68.2 → 1.77.3, ARCore 1.52.0 → 1.57.0<a class="headerlink" href="#22-filament-1682-1773-arcore-1520-1570" title="Permanent link">&para;</a></h3>
 <p>As in Step 1: recompile your own <code>.filamat</code> with <code>matc</code> from
@@ -3112,7 +3110,8 @@ the node appears once it is loaded.</p>
 <h3 id="24-compose-scene-sceneview-childnodes-content-block">2.4 Compose: <code>Scene</code> → <code>SceneView</code>, <code>childNodes</code> → content block<a class="headerlink" href="#24-compose-scene-sceneview-childnodes-content-block" title="Permanent link">&para;</a></h3>
 <p>The 2.3.x composables were <code>Scene</code> and <code>ARScene</code>, fed with a node list. In 4.x they are
 <code>SceneView</code> and <code>ARSceneView</code>, and nodes are composables declared in a trailing block. <code>Scene</code>
-and <code>ARScene</code> still exist as deprecated aliases, but without <code>childNodes</code>.</p>
+and <code>ARScene</code> still exist as deprecated aliases, including deprecated compatibility overloads that
+still accept <code>childNodes</code>.</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1">// Before (2.3.x)</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEngine</span><span class="p">()</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="kd">val</span><span class="w"> </span><span class="nv">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
@@ -3182,8 +3181,9 @@ when it leaves. A 3D-only <code>SceneView</code> no longer does: if your viewer 
 view, for example from a <code>DisposableEffect</code> that sets <code>LocalView.current.keepScreenOn</code> and
 restores it on dispose.</p>
 <h3 id="28-the-ndestroyengine-anr-in-4x">2.8 The <code>nDestroyEngine</code> ANR in 4.x<a class="headerlink" href="#28-the-ndestroyengine-anr-in-4x" title="Permanent link">&para;</a></h3>
-<p>Since 4.40.0 the Compose path no longer waits on the main thread for the engine to be destroyed,
-including engines you create with <code>rememberEngine()</code>, and the surface waits are bounded (see
+<p>Since 4.40.0 the Compose path no longer waits on the main thread for the engine to be destroyed
+(engines destroy asynchronously; since 4.77.0 the default <code>rememberEngine()</code> keeps a shared
+process-wide engine alive across screens), and the surface waits are bounded (see
 section 1.8). Nothing to change in your code.</p>
 <hr />
 <h2 id="checklist">Checklist<a class="headerlink" href="#checklist" title="Permanent link">&para;</a></h2>

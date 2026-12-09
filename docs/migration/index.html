@@ -2324,15 +2324,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sceneview-36x-to-400-release-candidate" class="md-nav__link">
+  <a href="#sceneview-36x-to-400" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SceneView 3.6.x to 4.0.0 (Release Candidate)
+        SceneView 3.6.x to 4.0.0
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="SceneView 3.6.x to 4.0.0 (Release Candidate)">
+    <nav class="md-nav" aria-label="SceneView 3.6.x to 4.0.0">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3076,15 +3076,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sceneview-36x-to-400-release-candidate" class="md-nav__link">
+  <a href="#sceneview-36x-to-400" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SceneView 3.6.x to 4.0.0 (Release Candidate)
+        SceneView 3.6.x to 4.0.0
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="SceneView 3.6.x to 4.0.0 (Release Candidate)">
+    <nav class="md-nav" aria-label="SceneView 3.6.x to 4.0.0">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3803,7 +3803,7 @@ moving.</p>
 </tr>
 </tbody>
 </table>
-<p><code>Node.onFrame</code> is a <em>driver</em>: <code>PhysicsNode</code> steps its simulation there, and a driver that only runs
+<p><code>Node.onFrame</code> is a <em>driver</em>: custom per-frame simulations and procedural motion step there, and a driver that only runs
 when a frame happens could never produce the first one. So setting it is read as "keep rendering",
 and <code>node.onFrame = null</code> is how you stop asking. A transform written there is on screen in the same
 frame — it runs ahead of the GPU submit, not after it.</p>
@@ -4031,8 +4031,7 @@ scenes.</p>
 </span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="p">.</span><span class="n">autoCenterContent</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w">   </span><span class="c1">// ← restore strict v4.2.0 placement</span>
 </span></code></pre></div>
 <hr />
-<h2 id="sceneview-36x-to-400-release-candidate">SceneView 3.6.x to 4.0.0 (Release Candidate)<a class="headerlink" href="#sceneview-36x-to-400-release-candidate" title="Permanent link">&para;</a></h2>
-<p><strong>Status:</strong> <code>v4.0.0</code> is live as a release candidate. Maven Central and Swift Package Manager artifacts are <strong>not</strong> built from the RC tag — pin to the tag manually to test, or wait for the <code>v4.0.0</code> stable tag.</p>
+<h2 id="sceneview-36x-to-400">SceneView 3.6.x to 4.0.0<a class="headerlink" href="#sceneview-36x-to-400" title="Permanent link">&para;</a></h2>
 <p>4.0.0 is a <strong>strictly additive</strong> release for the SDK side. Existing 3.6.x code compiles and runs unchanged. The version bump reflects two new capabilities, not breaking changes.</p>
 <h3 id="1-new-ar-debug-rerunio-integration">1. New: AR Debug — Rerun.io integration<a class="headerlink" href="#1-new-ar-debug-rerunio-integration" title="Permanent link">&para;</a></h3>
 <p>SceneView can now stream an ARCore / ARKit session to the <a href="https://rerun.io">Rerun</a> viewer for scrub-and-replay debugging. See the full guide in the <a href="https://github.com/sceneview/sceneview/blob/main/llms.txt">llms.txt reference</a>.</p>
@@ -4075,10 +4074,10 @@ scenes.</p>
 <h3 id="3-version-bump-just-the-number">3. Version bump — just the number<a class="headerlink" href="#3-version-bump-just-the-number" title="Permanent link">&para;</a></h3>
 <p>Update your Gradle / SPM / pubspec / package.json references:</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1">// Before</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:4.79.0"</span><span class="p">)</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:4.79.0"</span><span class="p">)</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:3.6.2"</span><span class="p">)</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:3.6.2"</span><span class="p">)</span>
 </span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1">// After (4.0.0)</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1">// After (4.0.0+)</span>
 </span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:sceneview:4.79.0"</span><span class="p">)</span>
 </span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="n">implementation</span><span class="p">(</span><span class="s">"io.github.sceneview:arsceneview:4.79.0"</span><span class="p">)</span>
 </span></code></pre></div>
@@ -4183,11 +4182,11 @@ returns a nullable player: see
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">SceneView</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="n">ShapeNode</span><span class="p">(</span>
 </span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">        </span><span class="n">polygonPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">Position2</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="m">0f</span><span class="p">),</span><span class="w"> </span><span class="n">Position2</span><span class="p">(</span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="m">0f</span><span class="p">),</span><span class="w"> </span><span class="n">Position2</span><span class="p">(</span><span class="m">0.5f</span><span class="p">,</span><span class="w"> </span><span class="m">1f</span><span class="p">)),</span>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">        </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFF2196F3</span><span class="p">.</span><span class="na">toInt</span><span class="p">())</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">        </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">colorOf</span><span class="p">(</span><span class="m">0</span><span class="n">xFF2196F3</span><span class="p">.</span><span class="na">toInt</span><span class="p">())</span>
 </span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">    </span><span class="p">)</span>
-</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="w">    </span><span class="n">PhysicsNode</span><span class="p">(</span><span class="n">gravity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">9.81f</span><span class="p">,</span><span class="w"> </span><span class="n">floorY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0f</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">        </span><span class="n">SphereNode</span><span class="p">(</span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.1f</span><span class="p">,</span><span class="w"> </span><span class="n">materialInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mat</span><span class="p">)</span>
-</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">sphere</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="o">&lt;</span><span class="n">io</span><span class="p">.</span><span class="na">github</span><span class="p">.</span><span class="na">sceneview</span><span class="p">.</span><span class="na">node</span><span class="p">.</span><span class="na">SphereNode</span><span class="o">?&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">    </span><span class="n">SphereNode</span><span class="p">(</span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.1f</span><span class="p">,</span><span class="w"> </span><span class="n">materialInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mat</span><span class="p">,</span><span class="w"> </span><span class="n">apply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">sphere</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="w"> </span><span class="p">})</span>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="w">    </span><span class="n">sphere</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PhysicsNode</span><span class="p">(</span><span class="n">node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">restitution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.6f</span><span class="p">,</span><span class="w"> </span><span class="n">floorY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.1f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="7-swift-declarative-sceneview-with-nodebuilder">7. Swift: Declarative <code>SceneView</code> with <code>@NodeBuilder</code><a class="headerlink" href="#7-swift-declarative-sceneview-with-nodebuilder" title="Permanent link">&para;</a></h3>
@@ -4492,11 +4491,10 @@ obtained with <code>rememberViewNodeManager()</code>.</p>
 </span></code></pre></div>
 <hr />
 <h3 id="9-sceneform-legacy-java-classes">9. Sceneform / legacy Java classes<a class="headerlink" href="#9-sceneform-legacy-java-classes" title="Permanent link">&para;</a></h3>
-<p>All classes that were still present under <code>com.google.ar.sceneform.*</code> and
-<code>io.github.sceneview.collision.*</code> as Java files have been converted to Kotlin. The class names
-and package paths are unchanged — only the file extension changes from <code>.java</code> to <code>.kt</code>.</p>
-<p>If you were importing these classes directly (e.g. <code>com.google.ar.sceneform.rendering.Color</code>),
-the imports continue to work. No action required.</p>
+<p>The legacy <code>com.google.ar.sceneform.*</code> packages are gone in 4.x — replace imports such as
+<code>com.google.ar.sceneform.rendering.Color</code> with <code>io.github.sceneview.math.Color</code> / <code>colorOf(...)</code>.
+The collision types under <code>io.github.sceneview.collision.*</code> remain in Kotlin (in <code>sceneview-core</code>)
+under the same package path.</p>
 <hr />
 <h3 id="summary-checklist">Summary checklist<a class="headerlink" href="#summary-checklist" title="Permanent link">&para;</a></h3>
 <table class="stacked-table">
@@ -4508,7 +4506,7 @@ the imports continue to work. No action required.</p>
 </thead>
 <tbody>
 <tr>
-<td data-label="Change">Bump dependency to <code>4.<wbr>0.<wbr>0</code></td>
+<td data-label="Change">Bump dependency to <code>4.<wbr>79.<wbr>0</code></td>
 <td data-label="Action">Update <code>build.<wbr>gradle</code></td>
 </tr>
 <tr>

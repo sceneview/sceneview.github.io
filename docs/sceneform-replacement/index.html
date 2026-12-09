@@ -2379,11 +2379,11 @@ centre reticle, tap-to-place and an instant-placement fallback. For placement wi
 </tr>
 <tr>
 <td data-label="Sceneform"><code>TransformableNode</code></td>
-<td data-label="SceneView"><code>ModelNode(<wbr>…,<wbr> isEditable =<wbr> true)</code> — drag, pinch and twist</td>
+<td data-label="SceneView"><code>ModelNode(<wbr>…,<wbr> isEditable =<wbr> true)</code> — pinch and two-finger twist (plus <code>isPositionEditable =<wbr> true</code> for drag)</td>
 </tr>
 <tr>
 <td data-label="Sceneform"><code>setOnTapArPlaneListener</code></td>
-<td data-label="SceneView"><code>PlacementScene(<wbr>onPlaced =<wbr> …)</code>, or <code>ARSceneView(<wbr>onTouchEvent =<wbr> { event,<wbr> hitResult -&gt; … })</code></td>
+<td data-label="SceneView"><code>PlacementScene(<wbr>onPlaced =<wbr> …)</code>, or <code>ARSceneView(<wbr>onGestureListener =<wbr> rememberOnGestureListener(<wbr>onSingleTapConfirmed =<wbr> { event,<wbr> _ -&gt; … }))</code> with <code>frame.<wbr>hitTest(<wbr>event)</code></td>
 </tr>
 <tr>
 <td data-label="Sceneform"><code>node.<wbr>setParent(<wbr>null)</code> / <code>destroy(<wbr>)</code></td>

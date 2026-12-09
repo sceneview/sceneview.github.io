@@ -1317,10 +1317,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#share-the-engine" class="md-nav__link">
+  <a href="#share-the-engine-and-loaders" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Share the Engine
+        Share the Engine and loaders
       
     </span>
   </a>
@@ -2706,10 +2706,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#share-the-engine" class="md-nav__link">
+  <a href="#share-the-engine-and-loaders" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Share the Engine
+        Share the Engine and loaders
       
     </span>
   </a>
@@ -2891,16 +2891,17 @@ stray <code>FloatArray(16)</code> there is thousands of garbage objects per seco
 <p>Three distinct failure modes, all from the same root cause:</p>
 <ul>
 <li><strong>Float drift.</strong> Decomposing a matrix into components and recomposing it every
-  frame is lossy. A practical example
-  was <code>node.quaternion = q</code> round-tripping through the world matrix → measurable
-  rotational drift over time. Writing one TRS component at a time forces a
-  decompose-edit-recompose cycle; set the whole <code>transform</code> once instead.</li>
+  frame is lossy. Individual <code>Node</code> TRS setters (<code>position</code>, <code>quaternion</code>, <code>scale</code>)
+  update cached components directly without decomposing; by contrast, repeatedly
+  writing a raw <code>node.transform</code> decomposes the matrix back into cached TRS
+  components on each write, which can introduce polar-decomposition drift over
+  many frames.</li>
 <li><strong>GC sawtooth.</strong> Per-frame allocation produces the classic memory-profiler
   sawtooth: allocate → GC pause → jank. It is worst on <strong>iOS Safari / mobile web</strong>,
   where the JS heap is small and a collection mid-<code>rAF</code> drops a frame outright.</li>
-<li><strong>JNI / bridge thunks.</strong> On Android each Filament world-matrix read is a JNI
-  round-trip; doing it three times per frame per node (position + rotation +
-  scale) is three thunks where one cached read would do.</li>
+<li><strong>JNI / bridge thunks.</strong> Each <code>Node</code> component setter pushes to Filament's
+  <code>TransformManager</code> once; changing <code>position</code>, <code>quaternion</code>, and <code>scale</code>
+  separately in the same tick issues three JNI calls instead of one.</li>
 </ul>
 <h3 id="cheat-sheet-avoid-in-the-hot-path-use-instead">Cheat sheet — avoid in the hot path → use instead<a class="headerlink" href="#cheat-sheet-avoid-in-the-hot-path-use-instead" title="Permanent link">&para;</a></h3>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Android (Kotlin / Compose)</label><label for="__tabbed_1_2">AR (ARCore)</label><label for="__tabbed_1_3">KMP collision (sceneview-core)</label><label for="__tabbed_1_4">Web (Filament.js)</label><label for="__tabbed_1_5">Apple (SwiftUI / RealityKit)</label></div>
@@ -2916,9 +2917,9 @@ stray <code>FloatArray(16)</code> there is thousands of garbage objects per seco
 </thead>
 <tbody>
 <tr>
-<td data-label="Avoid per frame">Setting <code>node.<wbr>position</code> / <code>node.<wbr>quaternion</code> / <code>node.<wbr>rotation</code> / <code>node.<wbr>scale</code> individually in a loop</td>
-<td data-label="Use instead">Build a <code>Transform</code> (<code>Mat4</code>) and assign <code>node.<wbr>transform =<wbr> …</code> <strong>once</strong></td>
-<td data-label="Why">Each component setter recomposes the matrix; one-at-a-time writes also round-trip and drift</td>
+<td data-label="Avoid per frame">Setting <code>node.<wbr>position</code>, <code>node.<wbr>quaternion</code>, and <code>node.<wbr>scale</code> all separately in the same frame</td>
+<td data-label="Use instead">Build a <code>Transform</code> (<code>Mat4</code>) and assign <code>node.<wbr>transform =<wbr> …</code> <strong>once</strong> when updating all three together (or stick to component setters when animating only one)</td>
+<td data-label="Why">Each component setter pushes a separate JNI transform update; note that <code>node.<wbr>transform =<wbr> …</code> decomposes once to keep cached TRS in sync</td>
 </tr>
 <tr>
 <td data-label="Avoid per frame"><code>Mat4.<wbr>toColumnsFloatArray(<wbr>)</code> for a per-frame uniform / <code>TransformManager.<wbr>setTransform</code> upload</td>
@@ -2953,8 +2954,8 @@ automatically when the transform or parenting changes.</p>
 <tbody>
 <tr>
 <td data-label="Avoid per frame"><code>pose.<wbr>transform</code> inside <code>onSessionUpdated</code></td>
-<td data-label="Use instead"><code>pose.<wbr>toTransform(<wbr>scratch)</code> with a reused <code>FloatArray(<wbr>16)</code>, or just feed the pose to a node/anchor setter</td>
-<td data-label="Why">The <code>Pose.<wbr>transform</code> getter allocates a <code>FloatArray(<wbr>16)</code> every read</td>
+<td data-label="Use instead"><code>pose.<wbr>toTransform(<wbr>scratch)</code> with a reused <code>FloatArray(<wbr>16)</code>, or <code>pose.<wbr>position</code> / <code>pose.<wbr>quaternion</code> / <code>PoseNode</code> setters</td>
+<td data-label="Why"><code>Pose.<wbr>transform</code> uses a <code>ThreadLocal</code> scratch buffer but still builds a new <code>Transform</code> (<code>Mat4</code>); <code>toTransform(<wbr>scratch)</code> avoids the <code>ThreadLocal</code> lookup, and <code>PoseNode</code> setters avoid extra matrix work</td>
 </tr>
 <tr>
 <td data-label="Avoid per frame">Allocating collections — <code>frame.<wbr>getUpdatedPlanes(<wbr>).<wbr>map { … }</code>, <code>listOf(<wbr>.<wbr>.<wbr>.<wbr>)</code>, <code>filter</code> — every frame</td>
@@ -3062,13 +3063,16 @@ push you over.</p>
 <h3 id="filament-debug-stats">Filament debug stats<a class="headerlink" href="#filament-debug-stats" title="Permanent link">&para;</a></h3>
 <p>Enable Filament's built-in frame statistics to see draw calls, triangle counts, and
 GPU timing without leaving your app:</p>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">SceneView</span><span class="p">(</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="c1">// ...</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="c1">// Access the Filament view for debug options</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">}</span>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">view</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberView</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">SceneView</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">view</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">view</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="c1">// ...</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="c1">// Configure Filament view options on `view` outside the scope</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">}</span>
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Quick debug overlay</p>
@@ -3243,7 +3247,7 @@ lighting at nearly zero per-frame cost. One directional light + IBL covers most
 use cases better than 5+ point lights.</p>
 </div>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">createHDREnvironment</span><span class="p">(</span><span class="s">"environments/studio.hdr"</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">environmentLoader</span><span class="p">.</span><span class="na">createHDREnvironment</span><span class="p">(</span><span class="s">"environments/studio.hdr"</span><span class="p">)</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="o">?:</span><span class="w"> </span><span class="n">createEnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">)</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">}</span>
 </span></code></pre></div>
@@ -3293,7 +3297,7 @@ below).</p>
 <p>SceneView is a Jetpack Compose library, so Compose performance rules apply directly.</p>
 <h3 id="avoid-unnecessary-recompositions">Avoid unnecessary recompositions<a class="headerlink" href="#avoid-unnecessary-recompositions" title="Permanent link">&para;</a></h3>
 <p>Recomposition during rendering can cause frame drops. Follow these rules:</p>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">// BAD — creates new Position every recomposition, triggering node updates</span>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">// BAD — allocates a fresh Position on every recomposition and prevents Compose skipping</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">SceneView</span><span class="p">(</span><span class="cm">/* ... */</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">ModelNode</span><span class="p">(</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">        </span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">,</span>
@@ -3301,7 +3305,7 @@ below).</p>
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="p">)</span>
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">}</span>
 </span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c1">// GOOD — stable reference, no unnecessary updates</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c1">// GOOD — stable reference across recompositions</span>
 </span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="kd">val</span><span class="w"> </span><span class="nv">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="m">0f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
 </span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="n">SceneView</span><span class="p">(</span><span class="cm">/* ... */</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -3313,9 +3317,9 @@ below).</p>
 </span></code></pre></div>
 <div class="admonition danger">
 <p class="admonition-title">No allocations in the composition body</p>
-<p>Never create new <code>Position</code>, <code>Rotation</code>, <code>Scale</code>, or <code>Quaternion</code> objects
-directly inside <code>SceneView { }</code> without <code>remember</code>. Each recomposition creates
-a new instance, causing the node to update every frame.</p>
+<p>Avoid allocating new <code>Position</code>, <code>Rotation</code>, or <code>Scale</code> objects directly inside
+<code>SceneView { }</code> without <code>remember</code>. Each recomposition allocates a fresh <code>Float3</code>
+instance and prevents Compose from skipping unchanged subtrees.</p>
 </div>
 <p><strong>Key rules:</strong></p>
 <ul>
@@ -3323,8 +3327,11 @@ a new instance, causing the node to update every frame.</p>
 <li>Use <code>key</code> on model instances to avoid unnecessary reload when list order changes</li>
 <li>Use <code>derivedStateOf</code> when computing values from other state</li>
 </ul>
-<h3 id="share-the-engine">Share the Engine<a class="headerlink" href="#share-the-engine" title="Permanent link">&para;</a></h3>
-<p>The Filament <code>Engine</code> is expensive to create. Never create more than one.</p>
+<h3 id="share-the-engine-and-loaders">Share the Engine and loaders<a class="headerlink" href="#share-the-engine-and-loaders" title="Permanent link">&para;</a></h3>
+<p>With default factories, <code>rememberEngine()</code> already shares a single process-wide Filament
+<code>Engine</code> across screens. Avoid passing custom per-screen <code>engineCreator</code> factories, and
+hoist <code>ModelLoader</code>, <code>MaterialLoader</code>, and <code>EnvironmentLoader</code> when sharing cached assets
+across destinations:</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">// At the app/activity level</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEngine</span><span class="p">()</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kd">val</span><span class="w"> </span><span class="nv">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
@@ -3336,8 +3343,9 @@ a new instance, causing the node to update every frame.</p>
 </span></code></pre></div>
 <div class="admonition failure">
 <p class="admonition-title">One Engine per app — not per screen</p>
-<p>Creating multiple <code>Engine</code> instances wastes GPU memory and can cause crashes
-on devices with limited resources. Create one at the top level and pass it down.</p>
+<p>Creating multiple <code>Engine</code> instances via custom factories wastes GPU memory and can cause
+crashes on devices with limited resources. Rely on <code>rememberEngine()</code>'s shared default or
+create one engine at the top level and pass it down.</p>
 </div>
 <h3 id="the-first-3d-frame">The first 3D frame<a class="headerlink" href="#the-first-3d-frame" title="Permanent link">&para;</a></h3>
 <p>Part of what the first <code>rememberEngine()</code> and <code>rememberModelLoader()</code> do inside their
@@ -3514,16 +3522,9 @@ pressure and frame drops. Cache references outside the callback and reuse them.<
 <p>The AR plane renderer draws detected surfaces with a semi-transparent overlay.
 This causes <strong>GPU overdraw</strong> — especially problematic when multiple planes overlap.</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">ARSceneView</span><span class="p">(</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">planeRenderer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">planeRenderer</span><span class="p">,</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">planeRenderer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">objectPlaced</span><span class="p">,</span><span class="w">  </span><span class="c1">// disable after placement to reduce overdraw</span>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="c1">// ...</span>
 </span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="p">)</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="c1">// Disable after the user has placed their object</span>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">objectPlaced</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">objectPlaced</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">        </span><span class="n">planeRenderer</span><span class="p">.</span><span class="na">isVisible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">  </span><span class="c1">// reduces overdraw</span>
-</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="p">}</span>
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Disable planes after placement</p>

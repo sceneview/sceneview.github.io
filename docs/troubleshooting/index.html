@@ -1085,10 +1085,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#forgetting-the-hdr-environment" class="md-nav__link">
+  <a href="#disabling-all-lighting-on-pbr-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Forgetting the HDR environment
+        Disabling all lighting on PBR models
       
     </span>
   </a>
@@ -2561,10 +2561,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#forgetting-the-hdr-environment" class="md-nav__link">
+  <a href="#disabling-all-lighting-on-pbr-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Forgetting the HDR environment
+        Disabling all lighting on PBR models
       
     </span>
   </a>
@@ -2706,8 +2706,10 @@ WebP for you) or <code>--texture-compress ktx2</code>.</p>
 the camera.</p>
 <p><strong>Checklist:</strong></p>
 <ul>
-<li><strong>Environment:</strong> If no HDR environment is set, the scene has no ambient light and everything
-  appears black. Load an environment:</li>
+<li><strong>Environment and lighting:</strong> <code>SceneView</code> provides a default neutral IBL environment and
+  main/fill directional lights out of the box. If you explicitly override them with <code>null</code> lights
+  and an empty environment (or an HDR asset fails to load without a fallback), PBR materials render
+  black. Provide a fallback when loading a custom HDR:</li>
 </ul>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">environmentLoader</span><span class="p">.</span><span class="na">createHDREnvironment</span><span class="p">(</span><span class="s">"environments/sky_2k.hdr"</span><span class="p">)</span>
@@ -2715,11 +2717,11 @@ the camera.</p>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">}</span>
 </span></code></pre></div>
 <ul>
-<li><strong>Engine:</strong> Make sure <code>rememberEngine()</code> is called and passed to <code>Scene</code>. Without a valid engine,
-  nothing renders.</li>
+<li><strong>Engine:</strong> <code>SceneView</code> calls <code>rememberEngine()</code> by default; if you pass your own <code>Engine</code>,
+  confirm it has not already been destroyed.</li>
 <li><strong>SurfaceType:</strong> If you are embedding the scene in a <code>TextureView</code> or composing it with other
-  Compose layers, confirm you are using the correct <code>SurfaceType</code>. The default (<code>SurfaceType.SURFACE</code>)
-  works for most cases; switch to <code>SurfaceType.TEXTURE_SURFACE</code> only when overlay compositing is
+  Compose layers, confirm you are using the correct <code>SurfaceType</code>. The default (<code>SurfaceType.Surface</code>)
+  works for most cases; switch to <code>SurfaceType.TextureSurface</code> only when overlay compositing is
   required.</li>
 </ul>
 <h3 id="crash-on-background-thread">Crash on background thread<a class="headerlink" href="#crash-on-background-thread" title="Permanent link">&para;</a></h3>
@@ -2747,8 +2749,10 @@ on the wrong thread.</p>
 <h3 id="ar-session-fails-to-start">AR session fails to start<a class="headerlink" href="#ar-session-fails-to-start" title="Permanent link">&para;</a></h3>
 <p>If the AR session never initialises or immediately throws an exception:</p>
 <ol>
-<li><strong>Camera permission.</strong> <code>ARSceneView</code> requires <code>android.permission.CAMERA</code>. Request it before
-   displaying the AR composable.</li>
+<li><strong>Camera permission.</strong> <code>ARSceneView</code> requires <code>android.permission.CAMERA</code>. Inside a
+   <code>ComponentActivity</code>, <code>ARSceneView</code>'s default <code>permissionHandler</code> requests it automatically;
+   request it yourself only if you pass <code>permissionHandler = null</code> or host outside a
+   <code>ComponentActivity</code>.</li>
 <li><strong>ARCore installed.</strong> The device needs <em>Google Play Services for AR</em>. On devices that do not
    ship with it pre-installed, the user must install it from the Play Store.</li>
 <li><strong>Physical device required.</strong> ARCore has very limited emulator support. Always test AR features
@@ -2785,31 +2789,35 @@ on the wrong thread.</p>
   GPU memory bandwidth and upload time.</li>
 <li><strong>Limit lights.</strong> Each additional dynamic light adds rendering cost. One directional main light
   plus an HDR environment is sufficient for most scenes.</li>
-<li><strong>Avoid unnecessary recomposition.</strong> If Compose state changes trigger recomposition of the
-  <code>Scene</code> block, <code>rememberModelInstance</code> may re-execute. Keep scene-unrelated state outside the
-  <code>Scene</code> content lambda.</li>
+<li><strong>Avoid unnecessary recomposition.</strong> <code>rememberModelInstance</code> caches its load by
+  <code>(modelLoader, fileLocation, unit)</code>, so recomposition alone does not reload the model, but
+  keeping scene-unrelated UI state outside the <code>SceneView</code> content lambda avoids unnecessary
+  recomposition work inside the scene tree.</li>
 </ul>
 <h3 id="high-memory-usage">High memory usage<a class="headerlink" href="#high-memory-usage" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Share the engine.</strong> If your app has multiple screens with 3D content, pass the same <code>Engine</code>
-  instance to each <code>Scene</code> rather than creating a new one per screen.</li>
+<li><strong>Share the engine.</strong> With default factories, <code>rememberEngine()</code> already shares a single
+  process-wide <code>Engine</code> across screens. Avoid passing custom per-screen <code>engineCreator</code> /
+  <code>eglContextCreator</code> factories unless you intentionally want separate engines.</li>
 <li><strong>Use <code>scaleToUnits</code>.</strong> Models exported at real-world scale (e.g. a building at 50 m) allocate
   large bounding volumes. Set <code>scaleToUnits</code> on <code>ModelNode</code> to normalise them.</li>
 <li><strong>Dispose unused instances.</strong> When a model is no longer displayed, make sure its <code>ModelInstance</code>
   is not held in a long-lived reference. Let the composable lifecycle handle disposal, or call
-  <code>destroy()</code> manually in imperative code.</li>
+  <code>modelLoader.destroyModel(instance.model)</code> (and <code>modelNode.destroy()</code> for a <code>ModelNode</code>) in
+  imperative code.</li>
 </ul>
 <hr />
 <h2 id="common-mistakes">Common mistakes<a class="headerlink" href="#common-mistakes" title="Permanent link">&para;</a></h2>
 <h3 id="lightnode-apply-is-a-named-parameter">LightNode: <code>apply</code> is a named parameter<a class="headerlink" href="#lightnode-apply-is-a-named-parameter" title="Permanent link">&para;</a></h3>
-<p><code>LightNode</code>'s <code>apply</code> block is a <strong>named parameter</strong>, not a trailing lambda. The compiler may
-accept the trailing-lambda form without error, but the block will not execute.</p>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">// WRONG — compiles but the apply block is ignored</span>
+<p><code>LightNode</code>'s <code>apply</code> block is a <strong>named parameter</strong>, not a trailing lambda. The trailing lambda
+is <code>content</code> (<code>NodeScope</code>, for child nodes), so <code>LightManager.Builder</code> calls fail to compile
+unless passed via <code>apply = { ... }</code> (or set directly via named parameters like <code>intensity</code>):</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">// WRONG — does not compile (trailing lambda is NodeScope, not LightManager.Builder)</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">LightNode</span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LightManager</span><span class="p">.</span><span class="na">Type</span><span class="p">.</span><span class="na">SUN</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">intensity</span><span class="p">(</span><span class="m">100</span><span class="n">_000f</span><span class="p">)</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">}</span>
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c1">// RIGHT — use the named parameter</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c1">// RIGHT — use the named parameter (or pass intensity = 100_000f directly)</span>
 </span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">LightNode</span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LightManager</span><span class="p">.</span><span class="na">Type</span><span class="p">.</span><span class="na">SUN</span><span class="p">,</span><span class="w"> </span><span class="n">apply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="n">intensity</span><span class="p">(</span><span class="m">100</span><span class="n">_000f</span><span class="p">)</span>
 </span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="p">})</span>
@@ -2829,20 +2837,25 @@ expected causes a compile error — or worse, a force-unwrap crash at runtime.</
 <p>On some devices, ARCore's auto-exposure setting does not match what Camera2 actually delivers,
 producing a camera feed that looks overexposed (white / blown-out) or underexposed compared to the
 device's native camera app.</p>
-<p><strong>Fix — use <code>cameraExposure</code> to override the AR camera's EV:</strong></p>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1">// Washed-out preview → lower the exposure</span>
+<p><strong>Fix — use <code>cameraExposure</code> to set Filament's linear exposure scale:</strong></p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1">// Brighten a too-dark preview (&gt; 1.0f) or darken a washed-out preview (&lt; 1.0f)</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">ARSceneView</span><span class="p">(</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">cameraExposure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0f</span><span class="w">   </span><span class="c1">// positive = brighter; try -1.0f if preview is too dark</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">cameraExposure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.5f</span><span class="w">   </span><span class="c1">// positive linear scale (~0.05f–16f); NEVER &lt;= 0f (renders black)</span>
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
-<p><code>null</code> (the default) keeps ARCore's built-in exposure tuning. Adjust in 0.5 EV steps until the
-preview matches the device's native camera app. A value of <code>0f</code> is the standard middle-grey
-reference exposure.</p>
+<p><code>cameraExposure</code> is Filament's absolute positive exposure scale (forwarded to
+<code>Camera.setExposure(exposure)</code>, where <code>1.0f ≈ ISO 100 ≈ EV 0</code>), <strong>not</strong> a signed EV-stop bias —
+passing <code>0f</code> or a negative value clamps the framebuffer to solid black. <code>null</code> (the default) uses
+<code>ARDefaultCameraNode</code>'s physical exposure (<code>f/12, 1/200 s, ISO 200</code>). For stop-based tuning, pass
+a custom camera node:
+<code>cameraNode = rememberARCameraNode(engine) { createARCameraNode(engine).apply { setExposure(aperture, shutterSpeed, iso) } }</code>.</p>
 <hr />
-<h3 id="forgetting-the-hdr-environment">Forgetting the HDR environment<a class="headerlink" href="#forgetting-the-hdr-environment" title="Permanent link">&para;</a></h3>
-<p>A scene with no environment and no explicit light is completely dark. Always set at least one of:</p>
+<h3 id="disabling-all-lighting-on-pbr-models">Disabling all lighting on PBR models<a class="headerlink" href="#disabling-all-lighting-on-pbr-models" title="Permanent link">&para;</a></h3>
+<p><code>SceneView</code> provides a default neutral IBL environment and main/fill directional lights, so a
+scene is only completely dark if you explicitly override them with <code>null</code> lights and an empty
+environment. Keep at least one of:</p>
 <ul>
-<li>An HDR environment via <code>rememberEnvironment</code></li>
+<li>An HDR (or default neutral) environment via <code>rememberEnvironment</code></li>
 <li>A main light via <code>rememberMainLightNode</code></li>
 </ul>
 <hr />

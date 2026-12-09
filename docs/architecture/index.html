@@ -2582,7 +2582,7 @@ keeping responsibilities clean and dependencies one-directional.</p>
 </tr>
 <tr>
 <td data-label="Layer"><strong>SceneNodeManager</strong></td>
-<td data-label="Role">An internal class that bridges the Compose snapshot world and the Filament scene graph. It adds/removes Filament entities as nodes enter and leave the Compose tree.</td>
+<td data-label="Role">A class that bridges the Compose snapshot world and the Filament scene graph. It adds/removes Filament entities as nodes enter and leave the Compose tree.</td>
 </tr>
 <tr>
 <td data-label="Layer"><strong>Google Filament</strong></td>
@@ -2643,12 +2643,7 @@ transform component on its scalar values, so the value is re-applied to the runt
 </span></code></pre></div>
 <p>Keying on the components means a recomposition that did <strong>not</strong> change a transform leaves the
 runtime node untouched — so a transform that a gesture or a frame-loop driver wrote directly on
-the node survives the recomposition
-. The geometry/media nodes
-(<code>CubeNode</code>, <code>TextNode</code>, …) used the same unkeyed-<code>SideEffect</code> idiom until
-Their transforms use this
-component-keyed idiom too; their <code>SideEffect</code> now only carries diffed geometry/material updates
-(and idempotent text/bitmap setters).</p>
+the node survives the recomposition. The geometry and media nodes (<code>CubeNode</code>, <code>TextNode</code>, …) use this component-keyed idiom for their transforms too; their <code>SideEffect</code> now only carries diffed geometry/material updates (and idempotent text/bitmap setters).</p>
 <p>Because these effects run on the main thread after composition, Filament's JNI calls (which
 <em>must</em> happen on the main thread) are naturally satisfied.</p>
 <h3 id="3-scene-level-sync-via-snapshotflow">3. Scene-level sync via <code>snapshotFlow</code><a class="headerlink" href="#3-scene-level-sync-via-snapshotflow" title="Permanent link">&para;</a></h3>
@@ -2719,12 +2714,12 @@ a parked half and a drawing half:</p>
 </span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">                </span><span class="n">modelLoader</span><span class="p">.</span><span class="na">updateLoad</span><span class="p">()</span>
 </span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">                </span><span class="n">nodes</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">onFrame</span><span class="p">(</span><span class="n">frameTimeNanos</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">                </span><span class="c1">// only the GPU submit is gated</span>
-</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">frameRateGate</span><span class="p">.</span><span class="na">shouldRender</span><span class="p">(</span><span class="n">active</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isSceneFrameActive</span><span class="p">(</span><span class="cm">/* pull sources */</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">frameRateGate</span><span class="p">.</span><span class="na">shouldRender</span><span class="p">(</span><span class="n">active</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isSceneFrameActive</span><span class="p">(</span><span class="cm">/* pull sources */</span><span class="p">),</span><span class="w"> </span><span class="n">frameTimeNanos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">frameTimeNanos</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">renderer</span><span class="p">.</span><span class="na">beginFrame</span><span class="p">(</span><span class="n">swapChain</span><span class="p">,</span><span class="w"> </span><span class="n">frameTimeNanos</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">                        </span><span class="n">renderer</span><span class="p">.</span><span class="na">render</span><span class="p">(</span><span class="n">view</span><span class="p">)</span>
 </span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">                        </span><span class="n">renderer</span><span class="p">.</span><span class="na">endFrame</span><span class="p">()</span>
 </span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">                    </span><span class="p">}</span>
-</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">                    </span><span class="n">frameRateGate</span><span class="p">.</span><span class="na">didRender</span><span class="p">()</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">                    </span><span class="n">frameRateGate</span><span class="p">.</span><span class="na">didRender</span><span class="p">(</span><span class="n">frameTimeNanos</span><span class="p">)</span>
 </span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">                </span><span class="p">}</span>
 </span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">            </span><span class="p">}</span>
 </span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">        </span><span class="p">}</span>
@@ -2735,20 +2730,21 @@ a parked half and a drawing half:</p>
 <ul>
 <li><strong>Push</strong> — one-shot events that call <code>requestRender()</code> once and are done: a touch, a node
   transform write, a node attached or detached, a surface created or resized, a lifecycle resume,
-  a recomposition, <code>Node.requestRender()</code> / <code>RenderInvalidator.requestRender()</code>.</li>
+  <code>Node.requestRender()</code> / <code>RenderInvalidator.requestRender()</code>.</li>
 <li><strong>Pull</strong> — <em>states</em> that stay true across many frames and send no event of their own, asked once
   per tick: a gesture in flight, a camera manipulator still moving or still owing frames, a playing
   animation, a decoding video, an unfinished async load, an active mirrorer, a pending auto-fit.</li>
 </ul>
-<p>Only the gate's dirty flag is snapshot state; the settle debt is a plain counter. Making the debt
+<p>Only the gate's dirty flag is snapshot state; the settle window (<code>owesSettle</code>, deadline, and
+minimum presented-frame floor) uses plain non-snapshot fields. Making them
 observable too would apply a snapshot 60 times a second on every rendering scene, which is exactly
 the cost this design exists to remove.</p>
 <p><code>FrameRatePolicy.Continuous</code> short-circuits both halves — the loop never parks and the gate always
 says yes — which is the pre-4.38.0 behaviour verbatim.</p>
 <div class="admonition tip">
 <p class="admonition-title">Safe async loading for imperative code</p>
-<p>Outside of composables, use <code>modelLoader.loadModelAsync(fileLocation) { model -&gt; ... }</code>.
-The callback is delivered on IO, but you must marshal any Filament calls back to Main.</p>
+<p>Outside of composables, use <code>modelLoader.loadModelAsync(fileLocation) { model -&gt; ... }</code> (or <code>loadModelInstanceAsync</code>).
+File I/O runs off the main thread, and the callback is delivered on <code>Dispatchers.Main</code>, so it is safe for Filament calls.</p>
 </div>
 <hr />
 <h2 id="resource-lifecycle">Resource lifecycle<a class="headerlink" href="#resource-lifecycle" title="Permanent link">&para;</a></h2>
@@ -2801,8 +2797,9 @@ the resource's cleanup.</p>
    the Filament entity and all associated components (transform, renderable, light, etc.).</li>
 </ol>
 <h3 id="model-instances">Model instances<a class="headerlink" href="#model-instances" title="Permanent link">&para;</a></h3>
-<p><code>rememberModelInstance</code> returns <code>null</code> while loading and a <code>ModelInstance</code> once ready. The
-underlying <code>Model</code> (Filament asset) is tracked by <code>ModelLoader</code>, which destroys all
+<p><code>rememberModelInstance</code> returns <code>null</code> while loading and a <code>ModelInstance</code> once ready. It
+destroys the underlying <code>Model</code> via <code>modelLoader.destroyModel(it.model)</code> when the location
+changes or the composable leaves the tree; <code>ModelLoader</code> also tracks and destroys any remaining
 registered models when the loader itself is disposed.</p>
 <div class="admonition info">
 <p class="admonition-title">No manual cleanup needed</p>
@@ -2820,12 +2817,12 @@ registered models when the loader itself is disposed.</p>
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>     ├─ node.onFrame(frameTimeNanos)     ← per-node frame tick (animations, etc.)
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>     ├─ CameraManipulator.update()       ← orbit/pan/zoom from gestures
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>     │   └─ cameraNode.transform = ...   ← updates Filament camera transform
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>     ├─ onFrame callback                 ← user-supplied per-frame hook
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>     └─ renderer.beginFrame / render / endFrame
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>         └─ Filament PBR pipeline:
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>             ├─ Shadow map passes
-</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>             ├─ Color pass (PBR shading, IBL, fog)
-</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>             └─ Post-processing (tone mapping, FXAA, bloom)
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>     ├─ renderer.beginFrame / render / endFrame
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>     │   └─ Filament PBR pipeline:
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>     │       ├─ Shadow map passes
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>     │       ├─ Color pass (PBR shading, IBL, fog)
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>     │       └─ Post-processing (tone mapping, FXAA, bloom)
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>     └─ onFrame callback                 ← user-supplied per-frame hook (fires when a frame was presented)
 </span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
 </span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a> 3.  Result composited onto SurfaceView or TextureView
 </span></code></pre></div>
@@ -2839,7 +2836,7 @@ registered models when the loader itself is disposed.</p>
 </ul>
 <hr />
 <h2 id="module-boundaries">Module boundaries<a class="headerlink" href="#module-boundaries" title="Permanent link">&para;</a></h2>
-<p>SceneView is split into two Gradle modules with a strict dependency direction:</p>
+<p>On Android, the core SDK is split across Gradle modules with a strict dependency direction:</p>
 <table class="stacked-table">
 <thead>
 <tr>
@@ -2850,13 +2847,18 @@ registered models when the loader itself is disposed.</p>
 </thead>
 <tbody>
 <tr>
+<td data-label="Module"><code>sceneview-core/<wbr></code></td>
+<td data-label="Contains">KMP shared math, collision, geometry, animations, mesh format parsers</td>
+<td data-label="Depends on">No Android/Filament dependency</td>
+</tr>
+<tr>
 <td data-label="Module"><code>sceneview/<wbr></code></td>
 <td data-label="Contains"><code>SceneView</code>, <code>SceneScope</code>, <code>SceneNodeManager</code>, <code>Node</code>, <code>ModelNode</code>, <code>LightNode</code> and the other base nodes, <code>ModelLoader</code>, engine utilities, <code>CollisionSystem</code>, <code>CameraManipulator</code></td>
-<td data-label="Depends on">No ARCore dependency</td>
+<td data-label="Depends on"><code>sceneview-core/<wbr></code> (no ARCore dependency)</td>
 </tr>
 <tr>
 <td data-label="Module"><code>arsceneview/<wbr></code></td>
-<td data-label="Contains"><code>ARSceneView</code>, <code>ARSceneScope</code>, <code>ARCameraNode</code>, <code>AnchorNode</code>, <code>PoseNode</code>, <code>AugmentedImageNode</code>, <code>TrackableNode</code>, <code>ArSession</code>, <code>ARCameraStream</code>, <code>LightEstimator</code>, <code>PlaneRenderer</code></td>
+<td data-label="Contains"><code>ARSceneView</code>, <code>ARSceneScope</code>, <code>ARCameraNode</code>, <code>AnchorNode</code>, <code>PoseNode</code>, <code>AugmentedImageNode</code>, <code>TrackableNode</code>, <code>ARSession</code>, <code>ARCameraStream</code>, <code>LightEstimator</code>, <code>PlaneRenderer</code></td>
 <td data-label="Depends on"><code>sceneview/<wbr></code> and the ARCore SDK</td>
 </tr>
 </tbody>
@@ -2878,7 +2880,7 @@ system, gesture detectors, and camera manipulation. Has <strong>zero dependency 
   each frame. Both are owned by ARCore and re-derived from the physical camera's intrinsics, so
   unlike a plain <code>CameraNode</code> its <code>focalLength</code> has no effect and <code>updateProjection()</code> restores
   ARCore's matrix rather than building one from a lens. <code>near</code> / <code>far</code> are honoured.</li>
-<li><strong><code>ArSession</code></strong>, <strong><code>ARCameraStream</code></strong>, <strong><code>LightEstimator</code></strong>, <strong><code>PlaneRenderer</code></strong> --
+<li><strong><code>ARSession</code></strong>, <strong><code>ARCameraStream</code></strong>, <strong><code>LightEstimator</code></strong>, <strong><code>PlaneRenderer</code></strong> --
   ARCore integration utilities.</li>
 </ul>
 <p>Artifact: <code>io.github.sceneview:arsceneview</code></p>

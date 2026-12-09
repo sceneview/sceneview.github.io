@@ -2297,7 +2297,7 @@
 <tbody>
 <tr>
 <td data-label="API"><code>ARRecorder</code></td>
-<td data-label="Purpose">Lifecycle-aware wrapper around <code>Session.<wbr>startRecording</code>. State: <code>IDLE</code>, <code>RECORDING</code> or <code>ERROR</code>.</td>
+<td data-label="Purpose">Lifecycle-aware wrapper around <code>Session.<wbr>startRecording</code>. State: <code>IDLE</code>, <code>RECORDING</code>, <code>ERROR</code>, or <code>IO_ERROR</code>.</td>
 </tr>
 <tr>
 <td data-label="API"><code>rememberARRecorder(<wbr>)</code></td>
@@ -2334,16 +2334,17 @@
 </span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="n">ARSceneView</span><span class="p">(</span>
 </span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">        </span><span class="c1">// Wire attach() only through onSessionUpdated. The recorder publishes the</span>
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">        </span><span class="c1">// latest Session via an AtomicReference (cheap). The same Session instance</span>
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">        </span><span class="c1">// survives Activity pause/resume; swap only happens on full composable</span>
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">        </span><span class="c1">// disposal (key() remount, navigation away and back), and onSessionUpdated</span>
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">        </span><span class="c1">// re-fires naturally on the new Session — no need to also wire onSessionCreated.</span>
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">        </span><span class="n">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">recorder</span><span class="p">.</span><span class="na">attach</span><span class="p">(</span><span class="n">session</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">    </span><span class="p">)</span>
-</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="p">}</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">        </span><span class="c1">// Wire recordFrame() through onSessionUpdated. The recorder publishes the</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">        </span><span class="c1">// latest Session via an AtomicReference and polls Session.recordingStatus</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">        </span><span class="c1">// for IO_ERROR while recording. The same Session instance survives Activity</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">        </span><span class="c1">// pause/resume; swap only happens on full composable disposal (key() remount,</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">        </span><span class="c1">// navigation away and back), and onSessionUpdated re-fires naturally on the</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">        </span><span class="c1">// new Session — no need to also wire onSessionCreated.</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">        </span><span class="n">onSessionUpdated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">recorder</span><span class="p">.</span><span class="na">recordFrame</span><span class="p">(</span><span class="n">session</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">    </span><span class="p">)</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>(Compose imports — <code>androidx.compose.runtime.*</code>, <code>androidx.compose.material3.*</code>, <code>androidx.compose.ui.platform.LocalContext</code>, <code>kotlinx.coroutines.delay</code> — are elided for brevity.)</p>
+<p>(Compose imports — <code>androidx.compose.runtime.*</code>, <code>androidx.compose.foundation.layout.*</code>, <code>androidx.compose.material3.*</code>, <code>androidx.compose.ui.Modifier</code>, <code>androidx.compose.ui.platform.LocalContext</code> — are elided for brevity.)</p>
 <p><code>ARRecorder.state</code>, <code>recorder.errorMessage</code>, and <code>recorder.recordingFile</code> are <code>MutableState</code>-backed; reading them in a <code>@Composable</code> triggers recomposition and <code>LaunchedEffect</code> re-keying when they change. The composable auto-stops on dispose, so leaving the screen mid-recording flushes the MP4 cleanly. After <code>stop()</code>, <code>recorder.recordingFile</code> keeps pointing at the last MP4 so the caller can list / share / replay it.</p>
 <div class="admonition warning">
 <p class="admonition-title">Emulator: recording does not work</p>
@@ -2384,7 +2385,7 @@
 </ul>
 <hr />
 <h2 id="pair-with-rerun">Pair with Rerun<a class="headerlink" href="#pair-with-rerun" title="Permanent link">&para;</a></h2>
-<p>The same MP4 can be replayed with the Rerun debug bridge attached, giving you a frame-accurate 3D scrub-and-replay view of the session. Mount <code>ARSceneView</code> in playback mode and wire <code>rememberRerunBridge</code> against <code>onSessionUpdated</code>. See <a href="../integrations/">Integrations</a> for the bridge architecture and the <a href="https://sceneview.dev/rerun/">hosted Rerun viewer</a> for inspecting sessions in the browser.</p>
+<p>The same MP4 can be replayed with the Rerun debug bridge attached, giving you a frame-accurate 3D scrub-and-replay view of the session. Mount <code>ARSceneView</code> in playback mode and wire <code>rememberRerunBridge</code> against <code>onSessionUpdated</code>. See <a href="../cheatsheet/#ar-debug-rerunio">API Cheatsheet</a> for the bridge setup and the <a href="https://sceneview.dev/rerun/">hosted Rerun viewer</a> for inspecting sessions in the browser.</p>
 <hr />
 <h2 id="limits-and-caveats">Limits and caveats<a class="headerlink" href="#limits-and-caveats" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2398,7 +2399,7 @@
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Mid-record session swap leaks the in-flight MP4</p>
-<p><code>attach(newSession)</code> while <code>state == RECORDING</code> is a pure pointer swap — the previous session never receives <code>stopRecording()</code>, so its MP4 is left dangling. The session swap happens on full ARSceneView disposal (e.g. <code>key()</code> remount, navigating away and back) — NOT on plain Activity pause/resume, where ARCore keeps the same <code>Session</code> instance. Mitigations: call <code>stop()</code> before any UI action that might dispose the view; or hook <code>onSessionCreated</code> to detect the new-session event and decide whether to stop + restart deliberately. Tested in <code>ARRecorderTest.kt</code>.</p>
+<p>Passing a new <code>Session</code> to <code>recordFrame(newSession)</code> (or the deprecated <code>attach(newSession)</code>) while <code>state == RECORDING</code> is a pure pointer swap — the previous session never receives <code>stopRecording()</code>, so its MP4 is left dangling. The session swap happens on full ARSceneView disposal (e.g. <code>key()</code> remount, navigating away and back) — NOT on plain Activity pause/resume, where ARCore keeps the same <code>Session</code> instance. Mitigations: call <code>stop()</code> before any UI action that might dispose the view; or hook <code>onSessionCreated</code> to detect the new-session event and decide whether to stop + restart deliberately. Tested in <code>ARRecorderTest.kt</code>.</p>
 </div>
 
 

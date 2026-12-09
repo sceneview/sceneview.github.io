@@ -2677,7 +2677,7 @@
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="kd">val</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/file.glb"</span><span class="p">)</span><span class="w">  </span><span class="c1">// null while loading</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="kd">val</span><span class="w"> </span><span class="nv">env</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="n">createHDREnvironment</span><span class="p">(</span><span class="s">"environments/sky.hdr"</span><span class="p">)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="n">environmentLoader</span><span class="p">.</span><span class="na">createHDREnvironment</span><span class="p">(</span><span class="s">"environments/sky.hdr"</span><span class="p">)</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">        </span><span class="o">?:</span><span class="w"> </span><span class="n">createEnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">)</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">}</span>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
@@ -2754,8 +2754,8 @@ object looks for one and while it is moved, then fade once it stands (<code>stat
 </span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">placement</span><span class="p">,</span>
 </span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
 </span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="n">surface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PlacementSurface</span><span class="p">.</span><span class="na">SURFACE</span><span class="p">,</span><span class="w"> </span><span class="c1">// WALL accepts vertical planes directly</span>
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="n">onPlaced</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="cm">/* result.anchor, result.plane, result.pose */</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="n">surface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PlacementSurface</span><span class="p">.</span><span class="na">SURFACE</span><span class="p">,</span><span class="w"> </span><span class="c1">// WALL accepts vertical planes, depth hits, and floor-seam walls</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="n">onPlaced</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="cm">/* result.anchor, result.planeOrNull, result.pose */</span><span class="w"> </span><span class="p">},</span>
 </span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">-&gt;</span>
 </span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">    </span><span class="n">model</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">AutoPlacementModel</span><span class="p">(</span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">placement</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.3f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="p">}</span>
@@ -2803,13 +2803,16 @@ The no-surface and recovery deadlines are both ten seconds. A controller manages
 object; repeated requests while placed are ignored. Multi-object hosts explicitly own
 separate requests/controllers; tapping empty space never places.</p>
 <p><strong>Manual-placement compatibility:</strong> <code>PlacementScene</code>, <code>WallPlacementScene</code>
-(<code>WallPlacement</code>), <code>onTapOnPlane</code>, <code>ReticleNode</code> and the placement-reticle options remain
+(<code>WallPlacement</code>), <code>ReticleNode</code> and the placement-reticle options remain
 manual-placement APIs. Their published defaults and tap behavior are unchanged. Use
 them for deliberate manual interactions or diagnostics; new placement flows should
 use <code>AutoPlacementScene</code>.</p>
 <h3 id="direct-wall-placement">Direct wall placement<a class="headerlink" href="#direct-wall-placement" title="Permanent link">&para;</a></h3>
-<p>Use <code>surface = PlacementSurface.WALL</code>: detection is vertical-only, with no floor,
-seam alignment or placement tap. The first usable wall creates one real plane anchor.
+<p>Use <code>surface = PlacementSurface.WALL</code>: plane finding runs in <code>HORIZONTAL_AND_VERTICAL</code>
+mode with <code>DepthMode.AUTOMATIC</code> enabled (no placement tap). It accepts vertical planes
+(including hits up to 1 m outside the polygon), depth hits on upright surfaces, and walls
+inferred from the floor↔wall seam. For depth or floor-seam hits there is no ARCore plane
+(<code>result.planeOrNull</code> is <code>null</code>; reading <code>result.plane</code> throws).
 New plane detections never move a standing object; drag to a valid alternative wall or
 reset explicitly. Tracking loss retains that placement and enters recovery.</p>
 <p>Author wall models with <strong>+Y up and +Z front</strong> (or supply <code>assetRotation</code>).
@@ -2944,7 +2947,7 @@ under a full-screen <code>dialog()</code>): with the host lifecycle the camera w
 </span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">recorder</span><span class="p">.</span><span class="na">stopRecording</span><span class="p">()</span><span class="w">                                 </span><span class="c1">// SceneRecording? (file, size, duration)</span>
 </span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="n">recorder</span><span class="p">.</span><span class="na">overlay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CaptureOverlay</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">canvas</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="cm">/* watermark, photo + video (API 29+) */</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
-<p>Lower level: <code>rememberSurfaceMirrorer()</code> + <code>startMirroring(surface, width, height)</code> /
+<p>Lower level: <code>rememberSurfaceMirrorer()</code> + <code>startMirroring(surface, width, height)</code> (any thread) /
 <code>stopMirroring(surface)</code> (main thread) mirrors the frames to your own encoder surface.</p>
 <h3 id="camera-exposure-override">Camera exposure override<a class="headerlink" href="#camera-exposure-override" title="Permanent link">&para;</a></h3>
 <p><code>cameraExposure</code> is Filament's <strong>absolute exposure scale</strong> (the single-<code>Float</code> <code>setExposure</code>
@@ -3007,7 +3010,7 @@ mechanism (EV-stop post-process via CIColorControls) — do not copy values acro
 </tr>
 <tr>
 <td data-label="Node"><code>ViewNode</code></td>
-<td data-label="Key Parameters"><code>windowManager</code>, <code>unlit</code>, <code>position</code>, <code>rotation</code>, <code>scale</code>, <code>isVisible</code>, <code>cameraPositionProvider</code>, content = <code>@Composable</code></td>
+<td data-label="Key Parameters"><code>windowManager</code>, <code>unlit</code>, <code>position</code>, <code>rotation</code>, <code>scale</code>, <code>isVisible</code>, <code>cameraPositionProvider</code>, <code>viewContent:<wbr> @Composable (<wbr>) -&gt; Unit</code></td>
 </tr>
 <tr>
 <td data-label="Node"><code>TextNode</code></td>
@@ -3039,7 +3042,7 @@ mechanism (EV-stop post-process via CIColorControls) — do not copy values acro
 </tr>
 <tr>
 <td data-label="Node"><code>PhysicsNode</code></td>
-<td data-label="Key Parameters"><code>node</code>, <code>restitution</code>, <code>linearVelocity</code>, <code>floorY</code>, <code>radius</code>, <code>floorProvider</code> (<code>mass</code> overload is deprecated — no-op)</td>
+<td data-label="Key Parameters"><code>node</code>, <code>restitution</code>, <code>linearVelocity</code>, <code>floorY</code>, <code>radius</code> (<code>floorProvider</code> and <code>gravity</code> require explicit <code>import io.<wbr>github.<wbr>sceneview.<wbr>node.<wbr>PhysicsNode</code>; <code>mass</code> overload is deprecated — no-op)</td>
 </tr>
 <tr>
 <td data-label="Node"><code>MeshNode</code></td>
@@ -3244,14 +3247,14 @@ each using the platform-native audio / vibration backend:</p>
 <tbody>
 <tr>
 <td data-label="Feature"><strong>Spatial Audio</strong></td>
-<td data-label="Android"><code>SpatialAudioNode { }</code> composable</td>
-<td data-label="Web (sceneview-web)"><code>io.<wbr>github.<wbr>sceneview.<wbr>web.<wbr>audio.<wbr>SpatialAudioNode</code> — a real Kotlin/JS class backed by the Web Audio <code>PannerNode</code> (HRTF panning + distance falloff). Load assets with <code>loadAudioSource(<wbr>url)</code> / <code>loadAudioSourcePromise(<wbr>url)</code>; drive the listener with <code>setSpatialAudioListenerPose(<wbr>.<wbr>.<wbr>.<wbr>)</code>. <strong>Exposed to Kotlin/JS consumers</strong> — it is <em>not</em> <code>@JsExport</code>-ed to a plain-JavaScript <code>sceneview.<wbr>js</code> global (the module uses <code>suspend</code>, <code>external</code> Web Audio declarations and a <code>sealed interface</code>, none <code>@JsExport</code>-compatible). The web Spatial Audio demo uses this API.</td>
+<td data-label="Android"><code>SpatialAudioNode(<wbr>source =<wbr> …)</code> composable</td>
+<td data-label="Web (sceneview-web)"><code>io.<wbr>github.<wbr>sceneview.<wbr>web.<wbr>audio.<wbr>SpatialAudioNode</code> — a real Kotlin/JS class backed by the Web Audio <code>PannerNode</code> (HRTF panning + distance falloff). Load assets with <code>loadAudioSource(<wbr>url)</code> / <code>loadAudioSourcePromise(<wbr>url)</code>; drive the listener with <code>setSpatialAudioListenerPose(<wbr>.<wbr>.<wbr>.<wbr>)</code>. <strong>Exposed to Kotlin/JS consumers</strong> — it is <em>not</em> <code>@JsExport</code>-ed to a plain-JavaScript <code>sceneview.<wbr>js</code> global (the module uses <code>suspend</code>, <code>external</code> Web Audio declarations and a <code>sealed interface</code>, none <code>@JsExport</code>-compatible).</td>
 <td data-label="iOS"><code>SpatialAudioNode.<wbr>spatial(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
 </tr>
 <tr>
 <td data-label="Feature"><strong>Haptic Feedback</strong></td>
 <td data-label="Android"><code>rememberHapticFeedback(<wbr>)</code> → <code>SceneViewHaptic</code></td>
-<td data-label="Web (sceneview-web)"><code>io.<wbr>github.<wbr>sceneview.<wbr>web.<wbr>haptic.<wbr>SceneViewHaptic</code> — semantic presets via the <a href="https://developer.mozilla.org/docs/Web/API/Navigator/vibrate">Web Vibration API</a> (<code>navigator.<wbr>vibrate</code>). <strong><code>@JsExport</code>-ed</strong> — callable from plain JavaScript as <code>sceneview.<wbr>haptic.<wbr>light(<wbr>)</code> / <code>.<wbr>success(<wbr>)</code> / <code>.<wbr>continuous(<wbr>intensity,<wbr> durationMs)</code> etc. Durations only — <code>intensity</code> / <code>sharpness</code> are accepted for cross-platform parity but ignored at runtime (the Vibration API has no amplitude control). Silent no-op on browsers without <code>navigator.<wbr>vibrate</code> (most desktop, Safari iOS).</td>
+<td data-label="Web (sceneview-web)"><code>io.<wbr>github.<wbr>sceneview.<wbr>web.<wbr>haptic.<wbr>SceneViewHaptic</code> — semantic presets via the <a href="https://developer.mozilla.org/docs/Web/API/Navigator/vibrate">Web Vibration API</a> (<code>navigator.<wbr>vibrate</code>). <strong><code>@JsExport</code>-ed</strong> — callable from plain JavaScript as <code>sceneview.<wbr>haptic.<wbr>light(<wbr>)</code> / <code>.<wbr>success(<wbr>)</code> / <code>.<wbr>continuous(<wbr>intensity,<wbr> durationMs)</code> etc. Durations only — <code>intensity</code> is accepted for cross-platform parity but ignored at runtime (the Vibration API has no amplitude control). Silent no-op on browsers without <code>navigator.<wbr>vibrate</code> (most desktop, Safari iOS).</td>
 <td data-label="iOS"><code>SceneViewHaptic(<wbr>)</code> (Core Haptics)</td>
 </tr>
 </tbody>

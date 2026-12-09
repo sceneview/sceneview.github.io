@@ -2326,17 +2326,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#10-current-xr-avd-on-this-machine" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Current XR AVD on this machine
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2696,7 +2685,7 @@ You can navigate the space using mouse and keyboard.</p>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>├── XR Runtime (spatial tracking, passthrough)
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>├── Subspace (3D spatial container)
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>│   ├── SpatialPanel (2D surface in 3D space)
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>│   │   └── SceneView SceneView {} (Filament renderer)
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>│   │   └── SceneView {} (Filament renderer)
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>│   │       ├── ModelNode (glTF/GLB models)
 </span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>│   │       ├── LightNode (PBR lighting)
 </span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>│   │       └── ... (all SceneView nodes work)
@@ -2805,19 +2794,6 @@ procedural geometry, lighting) work unchanged inside the panel.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="10-current-xr-avd-on-this-machine">10. Current XR AVD on this machine<a class="headerlink" href="#10-current-xr-avd-on-this-machine" title="Permanent link">&para;</a></h2>
-<p>An AVD named <code>Android_XR</code> has been created with:</p>
-<ul>
-<li><strong>System image</strong>: <code>system-images;android-34;google-xr;arm64-v8a</code> (revision 7)</li>
-<li><strong>RAM</strong>: 4096 MB</li>
-<li><strong>GPU</strong>: host mode (hardware acceleration)</li>
-<li><strong>Heap</strong>: 512 MB</li>
-<li><strong>Emulator</strong>: v35.6.11 (meets the &gt;= 35.6.7 requirement)</li>
-</ul>
-<p>Launch it with:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nv">$ANDROID_HOME</span>/emulator/emulator<span class="w"> </span>-avd<span class="w"> </span>Android_XR<span class="w"> </span>-gpu<span class="w"> </span>host
-</span></code></pre></div>
-<p>Or from Android Studio Device Manager.</p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://developer.android.com/develop/xr/jetpack-xr-sdk/get-studio">Install Android Studio for XR</a></li>

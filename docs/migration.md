@@ -335,7 +335,7 @@ The callback you drive from keeps the loop awake; the callback you watch from do
 | `SceneView(onFrame = …)` | after its frame was presented | **none** — it is an observer |
 | `node.onFrame = { … }` | before the frame is drawn | **pins** — a non-null slot asks for a frame every tick |
 
-`Node.onFrame` is a *driver*: `PhysicsNode` steps its simulation there, and a driver that only runs
+`Node.onFrame` is a *driver*: custom per-frame simulations and procedural motion step there, and a driver that only runs
 when a frame happens could never produce the first one. So setting it is read as "keep rendering",
 and `node.onFrame = null` is how you stop asking. A transform written there is on screen in the same
 frame — it runs ahead of the GPU submit, not after it.
@@ -594,9 +594,7 @@ SceneView { root in
 
 ---
 
-## SceneView 3.6.x to 4.0.0 (Release Candidate)
-
-**Status:** `v4.0.0` is live as a release candidate. Maven Central and Swift Package Manager artifacts are **not** built from the RC tag — pin to the tag manually to test, or wait for the `v4.0.0` stable tag.
+## SceneView 3.6.x to 4.0.0
 
 4.0.0 is a **strictly additive** release for the SDK side. Existing 3.6.x code compiles and runs unchanged. The version bump reflects two new capabilities, not breaking changes.
 
@@ -657,10 +655,10 @@ Update your Gradle / SPM / pubspec / package.json references:
 
 ```kotlin
 // Before
-implementation("io.github.sceneview:sceneview:4.79.0")
-implementation("io.github.sceneview:arsceneview:4.79.0")
+implementation("io.github.sceneview:sceneview:3.6.2")
+implementation("io.github.sceneview:arsceneview:3.6.2")
 
-// After (4.0.0)
+// After (4.0.0+)
 implementation("io.github.sceneview:sceneview:4.79.0")
 implementation("io.github.sceneview:arsceneview:4.79.0")
 ```
@@ -801,11 +799,11 @@ Both are now available directly in the `SceneView { }` DSL:
 SceneView {
     ShapeNode(
         polygonPath = listOf(Position2(0f, 0f), Position2(1f, 0f), Position2(0.5f, 1f)),
-        color = Color(0xFF2196F3.toInt())
+        color = colorOf(0xFF2196F3.toInt())
     )
-    PhysicsNode(gravity = -9.81f, floorY = 0f) {
-        SphereNode(radius = 0.1f, materialInstance = mat)
-    }
+    var sphere by remember { mutableStateOf<io.github.sceneview.node.SphereNode?>(null) }
+    SphereNode(radius = 0.1f, materialInstance = mat, apply = { sphere = this })
+    sphere?.let { PhysicsNode(node = it, restitution = 0.6f, floorY = 0f, radius = 0.1f) }
 }
 ```
 
@@ -1155,12 +1153,10 @@ class MainActivity : ComponentActivity() {
 
 ### 9. Sceneform / legacy Java classes
 
-All classes that were still present under `com.google.ar.sceneform.*` and
-`io.github.sceneview.collision.*` as Java files have been converted to Kotlin. The class names
-and package paths are unchanged — only the file extension changes from `.java` to `.kt`.
-
-If you were importing these classes directly (e.g. `com.google.ar.sceneform.rendering.Color`),
-the imports continue to work. No action required.
+The legacy `com.google.ar.sceneform.*` packages are gone in 4.x — replace imports such as
+`com.google.ar.sceneform.rendering.Color` with `io.github.sceneview.math.Color` / `colorOf(...)`.
+The collision types under `io.github.sceneview.collision.*` remain in Kotlin (in `sceneview-core`)
+under the same package path.
 
 ---
 
@@ -1168,7 +1164,7 @@ the imports continue to work. No action required.
 
 | Change | Action |
 |---|---|
-| Bump dependency to `4.0.0` | Update `build.gradle` |
+| Bump dependency to `4.79.0` | Update `build.gradle` |
 | Remove `childNodes = rememberNodes { }` | Move node declarations into `SceneView { }` |
 | Replace `add(ModelNode(...))` | Use `ModelNode(...)` composable directly |
 | Replace `addChildNode(...)` | Use nested `NodeScope` content lambda |
