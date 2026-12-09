@@ -1,5 +1,11 @@
 # Android XR Integration
 
+## Quick answer: displaying a 3D model on Android XR with Compose
+
+- **Building a stereoscopic Android XR headset app today?** Use **Jetpack XR SceneCore (`GltfModelEntity` inside Compose for XR `Subspace` / `SceneCoreEntity`)** directly. SceneCore is Android XR's native spatial scene graph and renders stereoscopic headset views cleanly.
+- **What SceneView 4.79.0 ships for Android XR today**: opt-in hand and face tracking helpers in `io.github.sceneview.ar.xr` (compiled against `androidx.xr.arcore:arcore` as a `compileOnly` dependency — exact version below), plus a shared-content pattern to reuse the same `SceneScope` models across mobile `SceneView`, mobile `PlacementScene`, and an experimental desktop/XR viewport ([Android mobile and Jetpack XR bridge](recipes/android-mobile-jetpack-xr-bridge.md)).
+- **What is not shipped yet**: embedding Filament `SceneView {}` inside an Android XR `SpatialPanel` is an unvalidated experimental strategy — it does **not** render stereoscopic headset frames and has not been validated on the Android XR emulator or a headset yet.
+
 !!! warning "Status: preview, opt-in"
     SceneView ships hand and face tracking for Android XR in `io.github.sceneview.ar.xr`, built against
     `androidx.xr.arcore:arcore:1.1.0-alpha02` as a `compileOnly` dependency: add it to your app to use them.

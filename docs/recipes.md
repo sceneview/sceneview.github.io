@@ -7,6 +7,7 @@ Copy-paste patterns for common SceneView tasks, using **SceneView 4.79.0** and J
 
 ## Standalone recipes
 
+- [Tap to place a 3D model with ARCore in Jetpack Compose](recipes/tap-to-place-ar-compose.md)
 - [Share scene content between Android mobile and Jetpack XR](recipes/android-mobile-jetpack-xr-bridge.md)
 - [Blender asset pipeline](recipes/blender-pipeline.md)
 - [Measure your AR funnel](recipes/measure-ar-funnel.md)

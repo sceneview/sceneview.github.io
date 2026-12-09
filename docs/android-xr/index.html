@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Use SceneView with Android XR: opt-in hand and face tracking (preview) and an experimental strategy for rendering SceneView inside a SpatialPanel.">
+        <meta name="description" content="How to display a 3D model in an Android XR spatial app with Compose: when to use Jetpack XR SceneCore GltfModelEntity directly, and what SceneView 4.79.0 ships today.">
       
       
       
@@ -114,12 +114,12 @@ function __md_analytics() {
     
   
   <script src="/assets/theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Use SceneView with Android XR: opt-in hand and face tracking (preview) and an experimental strategy for rendering SceneView inside a SpatialPanel.", "headline": "Android XR", "inLanguage": "en", "url": "https://sceneview.dev/docs/android-xr/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "How to display a 3D model in an Android XR spatial app with Compose: when to use Jetpack XR SceneCore GltfModelEntity directly, and what SceneView 4.79.0 ships today.", "headline": "Android XR", "inLanguage": "en", "url": "https://sceneview.dev/docs/android-xr/"}]}</script>
 
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Android XR - SceneView" />
-<meta property="og:description" content="Use SceneView with Android XR: opt-in hand and face tracking (preview) and an experimental strategy for rendering SceneView inside a SpatialPanel." />
+<meta property="og:description" content="How to display a 3D model in an Android XR spatial app with Compose: when to use Jetpack XR SceneCore GltfModelEntity directly, and what SceneView 4.79.0 ships today." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/android-xr.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -127,7 +127,7 @@ function __md_analytics() {
 <meta property="og:url" content="https://sceneview.dev/docs/android-xr/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="Android XR - SceneView" />
-<meta property="twitter:description" content="Use SceneView with Android XR: opt-in hand and face tracking (preview) and an experimental strategy for rendering SceneView inside a SpatialPanel." />
+<meta property="twitter:description" content="How to display a 3D model in an Android XR spatial app with Compose: when to use Jetpack XR SceneCore GltfModelEntity directly, and what SceneView 4.79.0 ships today." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/android-xr.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/android-xr.md">
 </head>
@@ -664,6 +664,8 @@ function __md_analytics() {
       
         
       
+        
+      
     
     
     
@@ -723,6 +725,34 @@ function __md_analytics() {
     
   
     Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/tap-to-place-ar-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tap to place a 3D model in AR
   
 
     
@@ -1052,6 +1082,17 @@ function __md_analytics() {
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-answer-displaying-a-3d-model-on-android-xr-with-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick answer: displaying a 3D model on Android XR with Compose
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#what-is-android-xr" class="md-nav__link">
@@ -2365,6 +2406,17 @@ function __md_analytics() {
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#quick-answer-displaying-a-3d-model-on-android-xr-with-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick answer: displaying a 3D model on Android XR with Compose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-is-android-xr" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2584,6 +2636,12 @@ function __md_analytics() {
 
 
 <h1 id="android-xr-integration">Android XR Integration<a class="headerlink" href="#android-xr-integration" title="Permanent link">&para;</a></h1>
+<h2 id="quick-answer-displaying-a-3d-model-on-android-xr-with-compose">Quick answer: displaying a 3D model on Android XR with Compose<a class="headerlink" href="#quick-answer-displaying-a-3d-model-on-android-xr-with-compose" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Building a stereoscopic Android XR headset app today?</strong> Use <strong>Jetpack XR SceneCore (<code>GltfModelEntity</code> inside Compose for XR <code>Subspace</code> / <code>SceneCoreEntity</code>)</strong> directly. SceneCore is Android XR's native spatial scene graph and renders stereoscopic headset views cleanly.</li>
+<li><strong>What SceneView 4.79.0 ships for Android XR today</strong>: opt-in hand and face tracking helpers in <code>io.github.sceneview.ar.xr</code> (compiled against <code>androidx.xr.arcore:arcore</code> as a <code>compileOnly</code> dependency — exact version below), plus a shared-content pattern to reuse the same <code>SceneScope</code> models across mobile <code>SceneView</code>, mobile <code>PlacementScene</code>, and an experimental desktop/XR viewport (<a href="../recipes/android-mobile-jetpack-xr-bridge/">Android mobile and Jetpack XR bridge</a>).</li>
+<li><strong>What is not shipped yet</strong>: embedding Filament <code>SceneView {}</code> inside an Android XR <code>SpatialPanel</code> is an unvalidated experimental strategy — it does <strong>not</strong> render stereoscopic headset frames and has not been validated on the Android XR emulator or a headset yet.</li>
+</ul>
 <div class="admonition warning">
 <p class="admonition-title">Status: preview, opt-in</p>
 <p>SceneView ships hand and face tracking for Android XR in <code>io.github.sceneview.ar.xr</code>, built against
