@@ -54,7 +54,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=0e52445c28b5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=ef4bc9da7cf4">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -62,7 +62,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=0e52445c28b5"></script>
+  <script src="/assets/analytics.js?v=ef4bc9da7cf4"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -113,7 +113,7 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=0e52445c28b5"></script>
+  <script src="/assets/theme.js?v=ef4bc9da7cf4"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Use PlacementScene in SceneView 4.79.0 to hit-test a tap against a detected ARCore plane and display a GLB at the resulting anchor in Jetpack Compose.", "headline": "Tap to place a 3D model with ARCore in Jetpack Compose", "inLanguage": "en", "url": "https://sceneview.dev/docs/recipes/tap-to-place-ar-compose/"}]}</script>
 
   
@@ -220,7 +220,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=0e52445c28b5" defer></script>
+<script src="/assets/site-data.js?v=ef4bc9da7cf4" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -765,7 +765,7 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Tap to place a 3D model in AR
+    Tap to place in AR
   
 
     
@@ -783,7 +783,7 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Tap to place a 3D model in AR
+    Tap to place in AR
   
 
     
@@ -886,7 +886,7 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Detect and visualize ARCore planes
+    ARCore plane detection
   
 
     
@@ -914,7 +914,7 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Place Geospatial anchors by latitude and longitude
+    Geospatial anchors
   
 
     
@@ -2289,7 +2289,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=0e52445c28b5" defer></script>
+<script src="/assets/sponsors-slot.js?v=ef4bc9da7cf4" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2400,6 +2400,10 @@ function __md_analytics() {
 <p>Add <code>implementation("io.github.sceneview:arsceneview:4.79.0")</code> and use <code>PlacementScene</code> in your Compose screen.
 Set <code>instantPlacement = false</code> to wait for a detected plane. In <code>onPlaced</code>, put your model inside an <code>AnchorNode</code> at the tap.
 SceneView 2.x called the underlying composable <code>ARScene</code>. In 4.x it is <code>ARSceneView</code>, and you declare nodes in its content block.</p>
+<div class="admonition note">
+<p class="admonition-title">Upgrading from SceneView 2.x?</p>
+<p>SceneView 4.x renames <code>ARScene</code> to <code>ARSceneView</code> (and <code>Scene</code> to <code>SceneView</code>) and declares child nodes inside the composable content block. See the <a href="../../migration/">Migration guide</a>.</p>
+</div>
 <h2 id="minimal-tap-to-place-with-placementscene">Minimal tap-to-place with <code>PlacementScene</code><a class="headerlink" href="#minimal-tap-to-place-with-placementscene" title="Permanent link">&para;</a></h2>
 <p>Move the phone until the reticle finds a surface, then tap it. Each successful tap gets its own anchor and model instance. Leaving <code>instantPlacement</code> at its default of <code>true</code> also allows approximate placement before ARCore finds a plane.</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">package</span><span class="w"> </span><span class="nn">com.example.placement</span>
@@ -2502,8 +2506,25 @@ SceneView 2.x called the underlying composable <code>ARScene</code>. In 4.x it i
 </ul>
 <p>See the <a href="../../quickstart/">Android quickstart</a>, <a href="../../codelabs/codelab-ar-compose/">AR Compose codelab</a>, <a href="../ar-plane-detection-compose/">plane detection</a> and <a href="../arcore-geospatial-compose/">Geospatial anchors</a>.</p>
 <h2 id="sceneview-or-raw-arcore">SceneView or raw ARCore?<a class="headerlink" href="#sceneview-or-raw-arcore" title="Permanent link">&para;</a></h2>
-<p><code>PlacementScene</code> owns the camera background, frame loop, hit tests and session lifecycle. Its anchor node applies the pose to the model, and Filament loads and renders the glTF materials.</p>
-<p>Choose raw ARCore if you already render with OpenGL or Vulkan. You can reuse your surface, glTF loader and PBR renderer. Starting from scratch means hosting a <code>GLSurfaceView</code> or <code>SurfaceView</code>, drawing the camera background, updating the session each frame, converting the anchor pose to a model matrix, and handling pause and resume. SceneView adds the Filament renderer to the APK. <a href="https://github.com/google-ar/arcore-android-sdk/tree/main/samples/hello_ar_kotlin">Google's Hello AR Kotlin sample</a></p>
+<table class="stacked-table">
+<thead>
+<tr>
+<th data-label="What the app needs">What the app needs</th>
+<th data-label="Which API to use">Which API to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="What the app needs">Compose AR screen with glTF/PBR rendering</td>
+<td data-label="Which API to use"><code>PlacementScene</code> and <code>ARSceneView</code> own the camera background, frame loop, hit tests, session lifecycle, anchor node poses, and Filament glTF PBR rendering. SceneView adds Filament to the APK.</td>
+</tr>
+<tr>
+<td data-label="What the app needs">Existing OpenGL or Vulkan renderer</td>
+<td data-label="Which API to use">Raw ARCore lets you reuse your own rendering surface, glTF loader, and PBR renderer. Starting from scratch means hosting a <code>GLSurfaceView</code> or <code>SurfaceView</code>, drawing the camera background, updating the session each frame, converting the anchor pose to a model matrix, and handling pause and resume.</td>
+</tr>
+</tbody>
+</table>
+<p>Reference implementation: <a href="https://github.com/google-ar/arcore-android-sdk/tree/main/samples/hello_ar_kotlin">Google's Hello AR Kotlin sample</a>.</p>
 
 
 

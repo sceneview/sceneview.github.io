@@ -54,7 +54,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=0e52445c28b5">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=ef4bc9da7cf4">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -62,7 +62,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=0e52445c28b5"></script>
+  <script src="/assets/analytics.js?v=ef4bc9da7cf4"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -113,7 +113,7 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=0e52445c28b5"></script>
+  <script src="/assets/theme.js?v=ef4bc9da7cf4"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Copy-paste code patterns for SceneView: model loading, animations, camera control, gestures, lighting, AR placement, Compose UI integration and materials.", "headline": "Recipes \u2014 SceneView Cookbook", "inLanguage": "en", "url": "https://sceneview.dev/docs/recipes/"}]}</script>
 
   
@@ -220,7 +220,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=0e52445c28b5" defer></script>
+<script src="/assets/site-data.js?v=ef4bc9da7cf4" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -1324,7 +1324,7 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Tap to place a 3D model in AR
+    Tap to place in AR
   
 
     
@@ -1352,7 +1352,7 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Detect and visualize ARCore planes
+    ARCore plane detection
   
 
     
@@ -1380,7 +1380,7 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Place Geospatial anchors by latitude and longitude
+    Geospatial anchors
   
 
     
@@ -2755,7 +2755,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=0e52445c28b5" defer></script>
+<script src="/assets/sponsors-slot.js?v=ef4bc9da7cf4" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3331,14 +3331,40 @@ function __md_analytics() {
 <p>Copy-paste patterns for common SceneView tasks, using <strong>SceneView 4.79.0</strong> and Jetpack Compose.</p>
 <p class="guide-portrait"><img alt="SceneView Android demo home screen with the demo catalog" src="/assets/demos/android-demo-2.jpg" /></p>
 <h2 id="standalone-recipes">Standalone recipes<a class="headerlink" href="#standalone-recipes" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="tap-to-place-ar-compose/">Tap to place a 3D model with ARCore in Jetpack Compose</a></li>
-<li><a href="ar-plane-detection-compose/">Detect and visualize ARCore planes in Jetpack Compose</a></li>
-<li><a href="arcore-geospatial-compose/">Use the ARCore Geospatial API in Jetpack Compose (anchors by latitude and longitude)</a></li>
-<li><a href="android-mobile-jetpack-xr-bridge/">Share scene content between Android mobile and Jetpack XR</a></li>
-<li><a href="blender-pipeline/">Blender asset pipeline</a></li>
-<li><a href="measure-ar-funnel/">Measure your AR funnel</a></li>
-</ul>
+<table class="stacked-table">
+<thead>
+<tr>
+<th data-label="Recipe">Recipe</th>
+<th data-label="What it covers">What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Recipe"><a href="tap-to-place-ar-compose/">Tap to place a 3D model with ARCore in Jetpack Compose</a></td>
+<td data-label="What it covers">Anchor a GLB on a detected plane with <code>PlacementScene</code> or multi-anchor <code>ARSceneView</code>.</td>
+</tr>
+<tr>
+<td data-label="Recipe"><a href="ar-plane-detection-compose/">Detect and visualize ARCore planes in Jetpack Compose</a></td>
+<td data-label="What it covers">Track horizontal/vertical surfaces and attach custom <code>PlaneNode</code> markers.</td>
+</tr>
+<tr>
+<td data-label="Recipe"><a href="arcore-geospatial-compose/">Use the ARCore Geospatial API in Jetpack Compose (anchors by latitude and longitude)</a></td>
+<td data-label="What it covers">Wait for <code>Earth</code> tracking and place WGS84, Terrain, or Rooftop anchors.</td>
+</tr>
+<tr>
+<td data-label="Recipe"><a href="android-mobile-jetpack-xr-bridge/">Share scene content between Android mobile and Jetpack XR</a></td>
+<td data-label="What it covers">Reuse <code>SceneScope</code> models across mobile <code>SceneView</code>, <code>PlacementScene</code>, and XR.</td>
+</tr>
+<tr>
+<td data-label="Recipe"><a href="blender-pipeline/">Blender asset pipeline</a></td>
+<td data-label="What it covers">Export scale-accurate, lightweight PBR GLB assets from Blender.</td>
+</tr>
+<tr>
+<td data-label="Recipe"><a href="measure-ar-funnel/">Measure your AR funnel</a></td>
+<td data-label="What it covers">Instrument plane detection, model placement, and AR conversion events.</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="loading-display">Loading &amp; Display<a class="headerlink" href="#loading-display" title="Permanent link">&para;</a></h2>
 <h3 id="load-a-model-from-a-url">Load a model from a URL<a class="headerlink" href="#load-a-model-from-a-url" title="Permanent link">&para;</a></h3>
