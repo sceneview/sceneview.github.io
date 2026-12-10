@@ -18,7 +18,7 @@
         <link rel="prev" href="../ar-plane-detection-compose/">
       
       
-        <link rel="next" href="../android-mobile-jetpack-xr-bridge/">
+        <link rel="next" href="../ar-furniture-placement-compose/">
       
       
         
@@ -54,7 +54,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=ef4bc9da7cf4">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=41751e409d49">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -62,7 +62,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=ef4bc9da7cf4"></script>
+  <script src="/assets/analytics.js?v=41751e409d49"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -113,7 +113,7 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=ef4bc9da7cf4"></script>
+  <script src="/assets/theme.js?v=41751e409d49"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Use ARSceneView in SceneView 4.79.0 to wait for Earth tracking and place a model at a latitude and longitude using a WGS84, Terrain or Rooftop anchor.", "headline": "Use the ARCore Geospatial API in Jetpack Compose (anchors by latitude and longitude)", "inLanguage": "en", "url": "https://sceneview.dev/docs/recipes/arcore-geospatial-compose/"}]}</script>
 
   
@@ -220,7 +220,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=ef4bc9da7cf4" defer></script>
+<script src="/assets/site-data.js?v=41751e409d49" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -672,6 +672,8 @@ function __md_analytics() {
       
         
       
+        
+      
     
     
     
@@ -923,6 +925,34 @@ function __md_analytics() {
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar-furniture-placement-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR furniture placement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2289,7 +2319,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=ef4bc9da7cf4" defer></script>
+<script src="/assets/sponsors-slot.js?v=41751e409d49" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2553,7 +2583,7 @@ SceneView 2.x used <code>ARScene</code>. In 4.x the composable is <code>ARSceneV
 <li>Enable the <strong>ARCore API</strong> in your Google Cloud project. For keyless authorization, register an Android OAuth client with your application ID and signing certificate's SHA-1, and add <code>com.google.android.gms:play-services-auth</code> (version 16 or later) to the app module, with the minification rules Google lists (<a href="https://developers.google.com/ar/develop/authorization">ARCore authorization</a>). For API-key authorization, restrict the key to your Android app and the ARCore API, and set the application metadata <code>com.google.android.ar.API_KEY</code> to that key. <a href="https://developers.google.com/ar/develop/java/geospatial/enable">Geospatial setup</a></li>
 <li>Add <code>implementation("com.google.android.gms:play-services-location:21.4.0")</code> to the app module. SceneView reports <code>ARSessionFailure.GooglePlayServicesLocationLibraryNotLinked</code> if it is missing.</li>
 <li>Declare <code>CAMERA</code>, <code>INTERNET</code>, <code>ACCESS_COARSE_LOCATION</code> and <code>ACCESS_FINE_LOCATION</code> under the <code>android.permission</code> namespace. Request camera access and both location permissions at runtime. Show Google's Geospatial data-use prompt and mount the scene after the user grants precise location. <a href="https://developers.google.com/ar/develop/java/geospatial/enable">Permissions and data use</a></li>
-<li>For an AR-required app, declare the <code>android.hardware.camera.ar</code> feature and <code>com.google.ar.core</code> application metadata with value <code>required</code>. Use a Geospatial-capable device with Google Play Services for AR, internet access and an outdoor location where ARCore can localize.</li>
+<li>For an AR-required app, declare the <code>android.hardware.camera.ar</code> feature and <code>com.google.ar.core</code> application metadata with value <code>required</code>. <code>arsceneview</code> already declares it <code>optional</code>, so add <code>tools:replace="android:value"</code> on that <code>&lt;meta-data&gt;</code> (with <code>xmlns:tools</code> on <code>&lt;manifest&gt;</code>), or the manifest merger fails (<a href="../../quickstart/#ar-manifest">AR required setup</a>). Use a Geospatial-capable device with Google Play Services for AR, internet access and an outdoor location where ARCore can localize.</li>
 <li>Put a binary glTF model in <code>app/src/main/assets/models/marker.glb</code>. Test with nearby coordinates. Check <code>earth.earthState</code> for service or authorization errors if tracking never starts.</li>
 </ul>
 <p>See the <a href="../../quickstart/">Android quickstart</a>, <a href="../../codelabs/codelab-ar-compose/">AR Compose codelab</a>, <a href="../tap-to-place-ar-compose/">tap-to-place recipe</a> and <a href="../ar-plane-detection-compose/">plane detection</a>.</p>

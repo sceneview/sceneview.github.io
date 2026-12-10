@@ -54,7 +54,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=ef4bc9da7cf4">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=41751e409d49">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -62,7 +62,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=ef4bc9da7cf4"></script>
+  <script src="/assets/analytics.js?v=41751e409d49"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -113,7 +113,7 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=ef4bc9da7cf4"></script>
+  <script src="/assets/theme.js?v=41751e409d49"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Copy-paste code patterns for SceneView: model loading, animations, camera control, gestures, lighting, AR placement, Compose UI integration and materials.", "headline": "Recipes \u2014 SceneView Cookbook", "inLanguage": "en", "url": "https://sceneview.dev/docs/recipes/"}]}</script>
 
   
@@ -220,7 +220,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=ef4bc9da7cf4" defer></script>
+<script src="/assets/site-data.js?v=41751e409d49" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -657,6 +657,8 @@ function __md_analytics() {
   
     
     
+      
+        
       
         
       
@@ -1381,6 +1383,34 @@ function __md_analytics() {
     
   
     Geospatial anchors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ar-furniture-placement-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR furniture placement
   
 
     
@@ -2755,7 +2785,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=ef4bc9da7cf4" defer></script>
+<script src="/assets/sponsors-slot.js?v=41751e409d49" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3350,6 +3380,10 @@ function __md_analytics() {
 <tr>
 <td data-label="Recipe"><a href="arcore-geospatial-compose/">Use the ARCore Geospatial API in Jetpack Compose (anchors by latitude and longitude)</a></td>
 <td data-label="What it covers">Wait for <code>Earth</code> tracking and place WGS84, Terrain, or Rooftop anchors.</td>
+</tr>
+<tr>
+<td data-label="Recipe"><a href="ar-furniture-placement-compose/">Build an AR furniture placement app on Android with Jetpack Compose</a></td>
+<td data-label="What it covers">Real-size GLB furniture, a Compose catalog, floor dragging, vertical-axis rotation, contact shadows and removable pieces.</td>
 </tr>
 <tr>
 <td data-label="Recipe"><a href="android-mobile-jetpack-xr-bridge/">Share scene content between Android mobile and Jetpack XR</a></td>
@@ -4028,7 +4062,8 @@ defaults to <code>false</code> on <code>ModelNode</code>. To drag a node across 
 <hr />
 <h2 id="ar-patterns">AR Patterns<a class="headerlink" href="#ar-patterns" title="Permanent link">&para;</a></h2>
 <h3 id="tap-to-place-on-a-plane">Tap-to-place on a plane<a class="headerlink" href="#tap-to-place-on-a-plane" title="Permanent link">&para;</a></h3>
-<p>Tap the screen to place a model on a detected AR plane.</p>
+<p>Tap the screen to place a model on a detected AR plane.
+For real-size product placement with a furniture catalog, see <a href="ar-furniture-placement-compose/">AR furniture placement in Compose</a>.</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nd">@Composable</span>
 </span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">TapToPlaceScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEngine</span><span class="p">()</span>
