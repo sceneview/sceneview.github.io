@@ -1,42 +1,42 @@
 @layer roles, base, pages, chrome, components;
 /* Shared generated roles; v3 art direction may refine them locally. */
-@import url('/assets/design-tokens.css?v=aec4b3a06cae') layer(roles);
-@import url('/assets/home.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/ai-3d-ar-app-android.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/ai-3d.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/companies.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/credits.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/embed.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/furniture-fit-stairs-doors.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/geometry-demo.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/go-android.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/go-chatgpt.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/go-claude.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/go-codex.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/go-discord.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/go-github.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/go-ios.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/go-mcp.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/go-npm.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/go-sponsor.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/go-web.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/go.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/open.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/photo-to-3d-shopify.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/platforms-showcase.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/preview-embed.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/preview.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/privacy.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/rerun.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/scene-lab.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/showcase.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/use-cases.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/view.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/pages/web.css?v=aec4b3a06cae') layer(pages);
-@import url('/shopify/shopify.css?v=aec4b3a06cae') layer(pages);
-@import url('/assets/scene-gate.css?v=aec4b3a06cae') layer(pages);
+@import url('/assets/design-tokens.css?v=512e1d76f063') layer(roles);
+@import url('/assets/home.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/ai-3d-ar-app-android.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/ai-3d.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/companies.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/credits.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/embed.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/furniture-fit-stairs-doors.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/geometry-demo.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/go-android.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/go-chatgpt.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/go-claude.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/go-codex.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/go-discord.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/go-github.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/go-ios.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/go-mcp.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/go-npm.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/go-sponsor.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/go-web.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/go.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/open.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/photo-to-3d-shopify.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/platforms-showcase.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/preview-embed.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/preview.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/privacy.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/rerun.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/scene-lab.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/showcase.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/use-cases.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/view.css?v=512e1d76f063') layer(pages);
+@import url('/assets/pages/web.css?v=512e1d76f063') layer(pages);
+@import url('/shopify/shopify.css?v=512e1d76f063') layer(pages);
+@import url('/assets/scene-gate.css?v=512e1d76f063') layer(pages);
 
-@import url('/assets/chrome.css?v=aec4b3a06cae') layer(chrome);
+@import url('/assets/chrome.css?v=512e1d76f063') layer(chrome);
 
 @layer base {
 
@@ -707,8 +707,8 @@ body #viewer-stage.scene-pending #viewer-status{justify-content:flex-end;padding
 }
 /* /playground: Neutral and Circuit leave the canvas transparent, so the frame behind it is their backdrop (art
    direction, 10/12): a soft studio halo that follows the theme, and a night circuit glow on its own night base in both
-   themes. Dark and Light paint their studio wall in the canvas (data-backdrop). A sample's poster (transparent, but for
-   the dragon's) covers the frame while its model loads: it carries the preset's backdrop, so a reload never flashes
+   themes. Dark and Light paint their studio wall in the canvas (data-backdrop). A sample's poster (its first frame, on a
+   transparent background) covers the frame while its model loads: it carries the preset's backdrop, so a reload never flashes
    the page color. While the frame waits for "View in 3D" the canvas is hidden and the poster lets the frame show
    through, in flow or not. */
 .lab-stage[data-environment="neutral"] .scene-viewport,.lab-stage[data-environment="neutral"] .scene-viewport>.playground-poster{background:radial-gradient(ellipse 72% 65% at 50% 48%,#283044 0%,#151A26 68%,#0E121C 100%);}
