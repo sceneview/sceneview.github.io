@@ -54,7 +54,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=81e78aecdce2">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=68f967afd67c">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -62,7 +62,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=81e78aecdce2"></script>
+  <script src="/assets/analytics.js?v=68f967afd67c"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -113,7 +113,7 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=81e78aecdce2"></script>
+  <script src="/assets/theme.js?v=68f967afd67c"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Compare glTF and GLB support across SceneView platforms, including the final Apple release, and see how SceneView detects USD, OBJ, STL, PLY, and 3MF files.", "headline": "3D model formats in SceneView \u2014 glTF, GLB, OBJ, STL, PLY, 3MF", "inLanguage": "en", "url": "https://sceneview.dev/docs/formats/"}]}</script>
 
   
@@ -220,7 +220,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=81e78aecdce2" defer></script>
+<script src="/assets/site-data.js?v=68f967afd67c" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2407,7 +2407,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=81e78aecdce2" defer></script>
+<script src="/assets/sponsors-slot.js?v=68f967afd67c" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2557,39 +2557,39 @@ the bytes, not from the file name</strong> — a file shared into your app with 
 <tbody>
 <tr>
 <td data-label="Format"><strong>glTF / GLB</strong></td>
-<td data-label="Extensions"><code>.<wbr>gltf</code>, <code>.<wbr>glb</code></td>
+<td data-label="Extensions"><code>.gltf</code>, <code>.glb</code></td>
 <td data-label="Where it works">Android · Web · Desktop · TV · Apple (iOS, macOS, visionOS) · Flutter and React Native 3D viewers on Android, and on iOS for a bundled model (and a remote GLB URL in Flutter)</td>
 <td data-label="Notes">Android and Web support skeletal and morph animations, PBR materials, Draco meshes, and embedded WebP textures. On Apple, <code>try await ModelNode.<wbr>load(<wbr>"models/<wbr>fox.<wbr>glb")</code> uses SceneViewSwift's glTF 2.0 importer.</td>
 </tr>
 <tr>
 <td data-label="Format"><strong>USDZ / Reality / USD</strong></td>
-<td data-label="Extensions"><code>.<wbr>usdz</code>, <code>.<wbr>reality</code>, <code>.<wbr>usd</code>, <code>.<wbr>usda</code>, <code>.<wbr>usdc</code></td>
+<td data-label="Extensions"><code>.usdz</code>, <code>.reality</code>, <code>.usd</code>, <code>.usda</code>, <code>.usdc</code></td>
 <td data-label="Where it works">Apple (iOS · macOS · visionOS), Flutter / React Native on iOS</td>
 <td data-label="Notes">Loaded by RealityKit through <code>SceneViewSwift</code>, already in meters.</td>
 </tr>
 <tr>
 <td data-label="Format"><strong>STL</strong></td>
-<td data-label="Extensions"><code>.<wbr>stl</code> (binary + ASCII)</td>
+<td data-label="Extensions"><code>.stl</code> (binary + ASCII)</td>
 <td data-label="Where it works">Android · Apple</td>
 <td data-label="Notes">Android converts to GLB in memory; Apple reads it through ModelIO. No unit in the file: millimeters assumed.</td>
 </tr>
 <tr>
 <td data-label="Format"><strong>OBJ</strong></td>
-<td data-label="Extensions"><code>.<wbr>obj</code> (+ <code>.<wbr>mtl</code>)</td>
+<td data-label="Extensions"><code>.obj</code> (+ <code>.mtl</code>)</td>
 <td data-label="Where it works">Android · Apple</td>
-<td data-label="Notes">Android converts to GLB with material colors; Apple reads it through ModelIO with its sidecar <code>.<wbr>mtl</code>.</td>
+<td data-label="Notes">Android converts to GLB with material colors; Apple reads it through ModelIO with its sidecar <code>.mtl</code>.</td>
 </tr>
 <tr>
 <td data-label="Format"><strong>PLY</strong></td>
-<td data-label="Extensions"><code>.<wbr>ply</code> (binary + ASCII)</td>
+<td data-label="Extensions"><code>.ply</code> (binary + ASCII)</td>
 <td data-label="Where it works">Android · Apple</td>
 <td data-label="Notes">Android converts to GLB; both keep vertex colors.</td>
 </tr>
 <tr>
 <td data-label="Format"><strong>3MF</strong></td>
-<td data-label="Extensions"><code>.<wbr>3mf</code></td>
+<td data-label="Extensions"><code>.3mf</code></td>
 <td data-label="Where it works">Android · Web · Apple</td>
-<td data-label="Notes">Android and <code>sceneview-web</code> convert <code>.<wbr>3mf</code> to GLB in memory via <code>ThreeMfLoader</code> (parser in <code>sceneview-core</code>, Kotlin Multiplatform); Apple parses it in <code>SceneViewSwift</code>. Declared units are honored. On the web, <code>loadModel</code> and <code>modelViewer</code> accept <code>.<wbr>3mf</code> URLs directly, and <code>sceneview.<wbr>isThreeMf(<wbr>bytes)</code> / <code>sceneview.<wbr>threeMfToGlb(<wbr>bytes)</code> are also exported for raw bytes.</td>
+<td data-label="Notes">Android and <code>sceneview-web</code> convert <code>.3mf</code> to GLB in memory via <code>ThreeMfLoader</code> (parser in <code>sceneview-core</code>, Kotlin Multiplatform); Apple parses it in <code>SceneViewSwift</code>. Declared units are honored. On the web, <code>loadModel</code> and <code>modelViewer</code> accept <code>.3mf</code> URLs directly, and <code>sceneview.<wbr>isThreeMf(<wbr>bytes)</code> / <code>sceneview.<wbr>threeMfToGlb(<wbr>bytes)</code> are also exported for raw bytes.</td>
 </tr>
 </tbody>
 </table>

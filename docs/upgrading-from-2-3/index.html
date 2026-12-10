@@ -54,7 +54,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=81e78aecdce2">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=68f967afd67c">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -62,7 +62,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=81e78aecdce2"></script>
+  <script src="/assets/analytics.js?v=68f967afd67c"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -113,7 +113,7 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=81e78aecdce2"></script>
+  <script src="/assets/theme.js?v=68f967afd67c"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Move an Android app from SceneView 2.x to current 4.x: API changes with before/after code, the Filament and ARCore updates, and the Engine.nDestroyEngine ANR.", "headline": "Upgrading from 2.3.x", "inLanguage": "en", "url": "https://sceneview.dev/docs/upgrading-from-2-3/"}]}</script>
 
   
@@ -220,7 +220,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=81e78aecdce2" defer></script>
+<script src="/assets/site-data.js?v=68f967afd67c" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2578,7 +2578,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=81e78aecdce2" defer></script>
+<script src="/assets/sponsors-slot.js?v=68f967afd67c" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2917,7 +2917,7 @@ older than the 1.68.2 of 2.3.2 to 2.3.4.</p>
 </tr>
 <tr>
 <td data-label="SceneView 2.x"><code>github.<wbr>com/<wbr>SceneView/<wbr>sceneview-android</code></td>
-<td data-label="SceneView 4.x"><code>github.<wbr>com/<wbr>sceneview/<wbr>sceneview</code> — the same repository, renamed; old links redirect. Docs: <code>https:<wbr>/<wbr>/<wbr>sceneview.<wbr>dev/<wbr></code></td>
+<td data-label="SceneView 4.x"><code>github.<wbr>com/<wbr>sceneview/<wbr>sceneview</code> — the same repository, renamed; old links redirect. Docs: <code>https:<wbr>//sceneview.<wbr>dev/<wbr></code></td>
 </tr>
 <tr>
 <td data-label="SceneView 2.x"><code>Scene(<wbr>…)</code> (<code>io.<wbr>github.<wbr>sceneview.<wbr>Scene</code>)</td>
@@ -2928,60 +2928,60 @@ older than the 1.68.2 of 2.3.2 to 2.3.4.</p>
 <td data-label="SceneView 4.x"><code>ARSceneView(<wbr>…) { … }</code> (<code>io.<wbr>github.<wbr>sceneview.<wbr>ar.<wbr>ARSceneView</code>); <code>ARScene</code> is deprecated</td>
 </tr>
 <tr>
-<td data-label="SceneView 2.x"><code>childNodes =<wbr> rememberNodes { add(<wbr>node) }</code>, <code>childNodes =<wbr> listOf(<wbr>rememberNode { … })</code>, <code>val childNodes =<wbr> rememberNodes(<wbr>)</code> then <code>childNodes +=<wbr> node</code></td>
+<td data-label="SceneView 2.x"><code>childNodes = rememberNodes { add(<wbr>node) }</code>, <code>childNodes = listOf(<wbr>rememberNode { … })</code>, <code>val childNodes = rememberNodes(<wbr>)</code> then <code>childNodes += node</code></td>
 <td data-label="SceneView 4.x">declare each node as a composable in the trailing block: <code>SceneView { ModelNode(<wbr>…) }</code></td>
 </tr>
 <tr>
-<td data-label="SceneView 2.x"><code>ModelNode(<wbr>modelInstance =<wbr> modelLoader.<wbr>createModelInstance(<wbr>assetFileLocation =<wbr> "models/<wbr>x.<wbr>glb"),<wbr> …)</code></td>
-<td data-label="SceneView 4.x"><code>rememberModelInstance(<wbr>modelLoader,<wbr> "models/<wbr>x.<wbr>glb")?.<wbr>let { ModelNode(<wbr>modelInstance =<wbr> it,<wbr> …) }</code> — <code>null</code> while loading or after a failure; <code>rememberModelLoadState</code> tells them apart</td>
+<td data-label="SceneView 2.x"><code>ModelNode(<wbr>modelInstance = modelLoader.<wbr>createModelInstance(<wbr>assetFileLocation = "models/<wbr>x.<wbr>glb"),<wbr> …)</code></td>
+<td data-label="SceneView 4.x"><code>rememberModelInstance(<wbr>modelLoader,<wbr> "models/<wbr>x.<wbr>glb")?.let { ModelNode(<wbr>modelInstance = it,<wbr> …) }</code> — <code>null</code> while loading or after a failure; <code>rememberModelLoadState</code> tells them apart</td>
 </tr>
 <tr>
-<td data-label="SceneView 2.x"><code>rememberModelNode(<wbr>modelLoader,<wbr> modelFileLocation =<wbr> …)</code></td>
-<td data-label="SceneView 4.x">the <code>rememberModelInstance(<wbr>…)?.<wbr>let { ModelNode(<wbr>…) }</code> form above</td>
+<td data-label="SceneView 2.x"><code>rememberModelNode(<wbr>modelLoader,<wbr> modelFileLocation = …)</code></td>
+<td data-label="SceneView 4.x">the <code>rememberModelInstance(<wbr>…)?.let { ModelNode(<wbr>…) }</code> form above</td>
 </tr>
 <tr>
 <td data-label="SceneView 2.x"><code>modelLoader.<wbr>loadModelInstance(<wbr>url)</code> in a <code>LaunchedEffect</code>, <code>loadModelInstanceAsync(<wbr>url)</code></td>
-<td data-label="SceneView 4.x"><code>rememberModelInstance(<wbr>modelLoader,<wbr> "https:<wbr>/<wbr>/<wbr>…/<wbr>x.<wbr>glb")</code> — the same call takes a URL</td>
+<td data-label="SceneView 4.x"><code>rememberModelInstance(<wbr>modelLoader,<wbr> "https:<wbr>//…/x.<wbr>glb")</code> — the same call takes a URL</td>
 </tr>
 <tr>
 <td data-label="SceneView 2.x"><code>import io.<wbr>github.<wbr>sceneview.<wbr>node.<wbr>ModelNode</code>, <code>import io.<wbr>github.<wbr>sceneview.<wbr>ar.<wbr>node.<wbr>AnchorNode</code> to build nodes</td>
 <td data-label="SceneView 4.x">no import: <code>ModelNode</code>, <code>AnchorNode</code>, <code>CubeNode</code>… are members of the <code>SceneView { }</code> / <code>ARSceneView { }</code> block</td>
 </tr>
 <tr>
-<td data-label="SceneView 2.x"><code>AnchorNode(<wbr>engine =<wbr> engine,<wbr> anchor =<wbr> anchor)</code> + <code>anchorNode.<wbr>addChildNode(<wbr>modelNode)</code></td>
-<td data-label="SceneView 4.x"><code>AnchorNode(<wbr>anchor =<wbr> anchor) { ModelNode(<wbr>…) }</code> — children go in the parent's trailing block</td>
+<td data-label="SceneView 2.x"><code>AnchorNode(<wbr>engine = engine,<wbr> anchor = anchor)</code> + <code>anchorNode.<wbr>addChildNode(<wbr>modelNode)</code></td>
+<td data-label="SceneView 4.x"><code>AnchorNode(<wbr>anchor = anchor) { ModelNode(<wbr>…) }</code> — children go in the parent's trailing block</td>
 </tr>
 <tr>
-<td data-label="SceneView 2.x"><code>childNodes -=<wbr> node; node.<wbr>destroy(<wbr>)</code>, <code>childNodes.<wbr>clear(<wbr>)</code></td>
+<td data-label="SceneView 2.x"><code>childNodes -= node; node.<wbr>destroy(<wbr>)</code>, <code>childNodes.<wbr>clear(<wbr>)</code></td>
 <td data-label="SceneView 4.x">remove the item from the state the block reads; a node that leaves composition is destroyed</td>
 </tr>
 <tr>
-<td data-label="SceneView 2.x"><code>node.<wbr>apply { isEditable =<wbr> true; isScaleEditable =<wbr> false }</code> on a constructed node</td>
-<td data-label="SceneView 4.x"><code>ModelNode(<wbr>…,<wbr> isEditable =<wbr> true,<wbr> apply =<wbr> { isScaleEditable =<wbr> false })</code></td>
+<td data-label="SceneView 2.x"><code>node.<wbr>apply { isEditable = true; isScaleEditable = false }</code> on a constructed node</td>
+<td data-label="SceneView 4.x"><code>ModelNode(<wbr>…, isEditable = true,<wbr> apply = { isScaleEditable = false })</code></td>
 </tr>
 <tr>
-<td data-label="SceneView 2.x">tap to place: <code>onGestureListener =<wbr> rememberOnGestureListener(<wbr>onSingleTapConfirmed =<wbr> { e,<wbr> _ -&gt; frame.<wbr>hitTest(<wbr>e.<wbr>x,<wbr> e.<wbr>y)…createAnchorOrNull(<wbr>) … childNodes +=<wbr> AnchorNode(<wbr>…) })</code></td>
-<td data-label="SceneView 4.x"><code>PlacementScene(<wbr>onPlaced =<wbr> { anchor -&gt; AnchorNode(<wbr>anchor =<wbr> anchor) { ModelNode(<wbr>…) } })</code> (<code>io.<wbr>github.<wbr>sceneview.<wbr>ar.<wbr>PlacementScene</code>). With your own hit test in <code>ARSceneView</code>, keep the anchors in state (<code>mutableStateListOf&lt;Anchor&gt;(<wbr>)</code>) and declare <code>AnchorNode(<wbr>anchor =<wbr> it) { … }</code> in the block</td>
+<td data-label="SceneView 2.x">tap to place: <code>onGestureListener = rememberOnGestureListener(<wbr>onSingleTapConfirmed = { e,<wbr> _ -&gt; frame.<wbr>hitTest(<wbr>e.<wbr>x,<wbr> e.<wbr>y)…createAnchorOrNull(<wbr>) … childNodes += AnchorNode(<wbr>…) })</code></td>
+<td data-label="SceneView 4.x"><code>PlacementScene(<wbr>onPlaced = { anchor -&gt; AnchorNode(<wbr>anchor = anchor) { ModelNode(<wbr>…) } })</code> (<code>io.<wbr>github.<wbr>sceneview.<wbr>ar.<wbr>PlacementScene</code>). With your own hit test in <code>ARSceneView</code>, keep the anchors in state (<code>mutableStateListOf&lt;Anchor&gt;()</code>) and declare <code>AnchorNode(<wbr>anchor = it) { … }</code> in the block</td>
 </tr>
 <tr>
-<td data-label="SceneView 2.x"><code>ARSceneView(<wbr>view =<wbr> rememberView(<wbr>engine))</code>, <code>ARScene(<wbr>view =<wbr> rememberView(<wbr>engine))</code></td>
-<td data-label="SceneView 4.x">omit <code>view =<wbr></code>, or pass <code>rememberARView(<wbr>engine)</code> (<code>io.<wbr>github.<wbr>sceneview.<wbr>rememberARView</code>): <code>rememberView</code> gives the 3D look (PBR Neutral, SSAO, bloom) and oversaturates the camera feed</td>
+<td data-label="SceneView 2.x"><code>ARSceneView(<wbr>view = rememberView(<wbr>engine))</code>, <code>ARScene(<wbr>view = rememberView(<wbr>engine))</code></td>
+<td data-label="SceneView 4.x">omit <code>view =</code>, or pass <code>rememberARView(<wbr>engine)</code> (<code>io.<wbr>github.<wbr>sceneview.<wbr>rememberARView</code>): <code>rememberView</code> gives the 3D look (PBR Neutral, SSAO, bloom) and oversaturates the camera feed</td>
 </tr>
 <tr>
-<td data-label="SceneView 2.x"><code>cameraManipulator =<wbr> rememberCameraManipulator(<wbr>)</code> to get orbit and zoom</td>
+<td data-label="SceneView 2.x"><code>cameraManipulator = rememberCameraManipulator(<wbr>)</code> to get orbit and zoom</td>
 <td data-label="SceneView 4.x">nothing: <code>SceneView</code> orbits on drag, zooms on pinch and pans on two fingers by default</td>
 </tr>
 <tr>
-<td data-label="SceneView 2.x"><code>environment =<wbr> environmentLoader.<wbr>createHDREnvironment(<wbr>"environments/<wbr>x.<wbr>hdr")!!</code></td>
-<td data-label="SceneView 4.x"><code>environment =<wbr> rememberEnvironment(<wbr>environmentLoader) { environmentLoader.<wbr>createHDREnvironment(<wbr>"environments/<wbr>x.<wbr>hdr") ?:<wbr> createEnvironment(<wbr>environmentLoader) }</code></td>
+<td data-label="SceneView 2.x"><code>environment = environmentLoader.<wbr>createHDREnvironment(<wbr>"environments/<wbr>x.<wbr>hdr")!!</code></td>
+<td data-label="SceneView 4.x"><code>environment = rememberEnvironment(<wbr>environmentLoader) { environmentLoader.<wbr>createHDREnvironment(<wbr>"environments/<wbr>x.<wbr>hdr") ?: createEnvironment(<wbr>environmentLoader) }</code></td>
 </tr>
 <tr>
 <td data-label="SceneView 2.x">depth occlusion, "the property name depends on your version"</td>
-<td data-label="SceneView 4.x"><code>ARSceneView(<wbr>depthMode =<wbr> Config.<wbr>DepthMode.<wbr>AUTOMATIC,<wbr> sceneUnderstanding =<wbr> SceneUnderstanding(<wbr>occlusion =<wbr> true))</code> (<code>io.<wbr>github.<wbr>sceneview.<wbr>ar.<wbr>scene.<wbr>SceneUnderstanding</code>)</td>
+<td data-label="SceneView 4.x"><code>ARSceneView(<wbr>depthMode = Config.<wbr>DepthMode.<wbr>AUTOMATIC,<wbr> sceneUnderstanding = SceneUnderstanding(<wbr>occlusion = true))</code> (<code>io.<wbr>github.<wbr>sceneview.<wbr>ar.<wbr>scene.<wbr>SceneUnderstanding</code>)</td>
 </tr>
 <tr>
-<td data-label="SceneView 2.x"><code>sessionConfiguration =<wbr> { session,<wbr> config -&gt; config.<wbr>planeFindingMode =<wbr> …; config.<wbr>depthMode =<wbr> … }</code></td>
-<td data-label="SceneView 4.x">still works; <code>ARSceneView(<wbr>planeFindingMode =<wbr> …,<wbr> depthMode =<wbr> …,<wbr> instantPlacementMode =<wbr> …,<wbr> focusMode =<wbr> …)</code> is the short form</td>
+<td data-label="SceneView 2.x"><code>sessionConfiguration = { session,<wbr> config -&gt; config.<wbr>planeFindingMode = …; config.<wbr>depthMode = … }</code></td>
+<td data-label="SceneView 4.x">still works; <code>ARSceneView(<wbr>planeFindingMode = …, depthMode = …, instantPlacementMode = …, focusMode = …)</code> is the short form</td>
 </tr>
 </tbody>
 </table>
@@ -3433,12 +3433,12 @@ section 1.8). Nothing to change in your code.</p>
 </tr>
 <tr>
 <td data-label="From">2.3.0 / 2.3.1</td>
-<td data-label="Change">Recompile your own <code>.<wbr>filamat</code> for Filament 1.68.2</td>
+<td data-label="Change">Recompile your own <code>.filamat</code> for Filament 1.68.2</td>
 <td data-label="Section">1.3</td>
 </tr>
 <tr>
 <td data-label="From">2.3.0</td>
-<td data-label="Change"><code>KTX1Loader.<wbr>create*(<wbr>…)</code> → <code>.<wbr>indirectLight</code> / <code>.<wbr>skybox</code></td>
+<td data-label="Change"><code>KTX1Loader.<wbr>create*(…)</code> → <code>.indirectLight</code> / <code>.skybox</code></td>
 <td data-label="Section">1.3</td>
 </tr>
 <tr>
@@ -3458,7 +3458,7 @@ section 1.8). Nothing to change in your code.</p>
 </tr>
 <tr>
 <td data-label="From">2.3.4</td>
-<td data-label="Change">Recompile your own <code>.<wbr>filamat</code> for Filament 1.77.3</td>
+<td data-label="Change">Recompile your own <code>.filamat</code> for Filament 1.77.3</td>
 <td data-label="Section">2.2</td>
 </tr>
 <tr>

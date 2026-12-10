@@ -54,7 +54,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=81e78aecdce2">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=68f967afd67c">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -62,7 +62,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=81e78aecdce2"></script>
+  <script src="/assets/analytics.js?v=68f967afd67c"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -113,7 +113,7 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=81e78aecdce2"></script>
+  <script src="/assets/theme.js?v=68f967afd67c"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Quick reference for SceneView\u0027s most-used Android APIs: composable nodes, resource loading, camera, gestures and AR.", "headline": "API Cheatsheet \u2014 SceneView Android", "inLanguage": "en", "url": "https://sceneview.dev/docs/cheatsheet/"}]}</script>
 
   
@@ -220,7 +220,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=81e78aecdce2" defer></script>
+<script src="/assets/site-data.js?v=68f967afd67c" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2579,7 +2579,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=81e78aecdce2" defer></script>
+<script src="/assets/sponsors-slot.js?v=68f967afd67c" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3192,7 +3192,7 @@ different mechanism (EV-stop post-process via CIColorControls) — do not copy v
 </tr>
 <tr>
 <td data-label="Node"><code>LightNode</code></td>
-<td data-label="Key Parameters"><code>type:<wbr> LightManager.<wbr>Type</code>, <code>apply =<wbr> { intensity(<wbr>); color(<wbr>); castShadows(<wbr>) }</code></td>
+<td data-label="Key Parameters"><code>type:<wbr> LightManager.<wbr>Type</code>, <code>apply = { intensity(<wbr>); color(<wbr>); castShadows(<wbr>) }</code></td>
 </tr>
 <tr>
 <td data-label="Node"><code>ImageNode</code></td>
@@ -3204,7 +3204,7 @@ different mechanism (EV-stop post-process via CIColorControls) — do not copy v
 </tr>
 <tr>
 <td data-label="Node"><code>ViewNode</code></td>
-<td data-label="Key Parameters"><code>windowManager</code>, <code>unlit</code>, <code>position</code>, <code>rotation</code>, <code>scale</code>, <code>isVisible</code>, <code>cameraPositionProvider</code>, <code>viewContent:<wbr> @Composable (<wbr>) -&gt; Unit</code></td>
+<td data-label="Key Parameters"><code>windowManager</code>, <code>unlit</code>, <code>position</code>, <code>rotation</code>, <code>scale</code>, <code>isVisible</code>, <code>cameraPositionProvider</code>, <code>viewContent:<wbr> @Composable () -&gt; Unit</code></td>
 </tr>
 <tr>
 <td data-label="Node"><code>TextNode</code></td>
@@ -3360,12 +3360,12 @@ failures (unloadable, empty box, <code>KHR_mesh_quantization</code>, nothing dra
 </thead>
 <tbody>
 <tr>
-<td data-label="Safe"><code>rememberModelInstance(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
-<td data-label="Unsafe"><code>modelLoader.<wbr>createModelInstance(<wbr>.<wbr>.<wbr>.<wbr>)</code> on IO</td>
+<td data-label="Safe"><code>rememberModelInstance(<wbr>...)</code></td>
+<td data-label="Unsafe"><code>modelLoader.<wbr>createModelInstance(<wbr>...)</code> on IO</td>
 </tr>
 <tr>
-<td data-label="Safe"><code>loadModelInstanceAsync(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
-<td data-label="Unsafe"><code>materialLoader.<wbr>createMaterial(<wbr>.<wbr>.<wbr>.<wbr>)</code> on IO</td>
+<td data-label="Safe"><code>loadModelInstanceAsync(<wbr>...)</code></td>
+<td data-label="Unsafe"><code>materialLoader.<wbr>createMaterial(<wbr>...)</code> on IO</td>
 </tr>
 <tr>
 <td data-label="Safe">Any composable in <code>SceneView { }</code></td>
@@ -3405,7 +3405,7 @@ scrub-and-replay debugging.</p>
 <tr>
 <td data-label="Mode">Save</td>
 <td data-label="Sidecar command"><code>python rerun-bridge.<wbr>py --save</code></td>
-<td data-label="Shareable?">Yes — writes a <code>.<wbr>rrd</code> file</td>
+<td data-label="Shareable?">Yes — writes a <code>.rrd</code> file</td>
 </tr>
 </tbody>
 </table>
@@ -3443,14 +3443,14 @@ end-of-life SwiftUI package:</p>
 <tbody>
 <tr>
 <td data-label="Feature"><strong>Spatial Audio</strong></td>
-<td data-label="Android"><code>SpatialAudioNode(<wbr>source =<wbr> …)</code> composable</td>
-<td data-label="Web (sceneview-web)"><code>io.<wbr>github.<wbr>sceneview.<wbr>web.<wbr>audio.<wbr>SpatialAudioNode</code> — a real Kotlin/JS class backed by the Web Audio <code>PannerNode</code> (HRTF panning + distance falloff). Load assets with <code>loadAudioSource(<wbr>url)</code> / <code>loadAudioSourcePromise(<wbr>url)</code>; drive the listener with <code>setSpatialAudioListenerPose(<wbr>.<wbr>.<wbr>.<wbr>)</code>. <strong>Exposed to Kotlin/JS consumers</strong> — it is <em>not</em> <code>@JsExport</code>-ed to a plain-JavaScript <code>sceneview.<wbr>js</code> global (the module uses <code>suspend</code>, <code>external</code> Web Audio declarations and a <code>sealed interface</code>, none <code>@JsExport</code>-compatible).</td>
-<td data-label="iOS (end of life)"><code>SpatialAudioNode.<wbr>spatial(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
+<td data-label="Android"><code>SpatialAudioNode(<wbr>source = …)</code> composable</td>
+<td data-label="Web (sceneview-web)"><code>io.<wbr>github.<wbr>sceneview.<wbr>web.<wbr>audio.<wbr>SpatialAudioNode</code> — a real Kotlin/JS class backed by the Web Audio <code>PannerNode</code> (HRTF panning + distance falloff). Load assets with <code>loadAudioSource(<wbr>url)</code> / <code>loadAudioSourcePromise(<wbr>url)</code>; drive the listener with <code>setSpatialAudioListenerPose(<wbr>...)</code>. <strong>Exposed to Kotlin/JS consumers</strong> — it is <em>not</em> <code>@JsExport</code>-ed to a plain-JavaScript <code>sceneview.<wbr>js</code> global (the module uses <code>suspend</code>, <code>external</code> Web Audio declarations and a <code>sealed interface</code>, none <code>@JsExport</code>-compatible).</td>
+<td data-label="iOS (end of life)"><code>SpatialAudioNode.<wbr>spatial(<wbr>...)</code></td>
 </tr>
 <tr>
 <td data-label="Feature"><strong>Haptic Feedback</strong></td>
 <td data-label="Android"><code>rememberHapticFeedback(<wbr>)</code> → <code>SceneViewHaptic</code></td>
-<td data-label="Web (sceneview-web)"><code>io.<wbr>github.<wbr>sceneview.<wbr>web.<wbr>haptic.<wbr>SceneViewHaptic</code> — semantic presets via the <a href="https://developer.mozilla.org/docs/Web/API/Navigator/vibrate">Web Vibration API</a> (<code>navigator.<wbr>vibrate</code>). <strong><code>@JsExport</code>-ed</strong> — callable from plain JavaScript as <code>sceneview.<wbr>haptic.<wbr>light(<wbr>)</code> / <code>.<wbr>success(<wbr>)</code> / <code>.<wbr>continuous(<wbr>intensity,<wbr> durationMs)</code> etc. Durations only — <code>intensity</code> is accepted for cross-platform parity but ignored at runtime (the Vibration API has no amplitude control). Silent no-op on browsers without <code>navigator.<wbr>vibrate</code> (most desktop, Safari iOS).</td>
+<td data-label="Web (sceneview-web)"><code>io.<wbr>github.<wbr>sceneview.<wbr>web.<wbr>haptic.<wbr>SceneViewHaptic</code> — semantic presets via the <a href="https://developer.mozilla.org/docs/Web/API/Navigator/vibrate">Web Vibration API</a> (<code>navigator.<wbr>vibrate</code>). <strong><code>@JsExport</code>-ed</strong> — callable from plain JavaScript as <code>sceneview.<wbr>haptic.<wbr>light(<wbr>)</code> / <code>.success(<wbr>)</code> / <code>.continuous(<wbr>intensity,<wbr> durationMs)</code> etc. Durations only — <code>intensity</code> is accepted for cross-platform parity but ignored at runtime (the Vibration API has no amplitude control). Silent no-op on browsers without <code>navigator.<wbr>vibrate</code> (most desktop, Safari iOS).</td>
 <td data-label="iOS (end of life)"><code>SceneViewHaptic(<wbr>)</code> (Core Haptics)</td>
 </tr>
 </tbody>

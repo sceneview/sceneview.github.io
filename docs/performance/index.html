@@ -54,7 +54,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=81e78aecdce2">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=68f967afd67c">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -62,7 +62,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=81e78aecdce2"></script>
+  <script src="/assets/analytics.js?v=68f967afd67c"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -113,7 +113,7 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=81e78aecdce2"></script>
+  <script src="/assets/theme.js?v=68f967afd67c"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Profile and optimize SceneView 3D and AR scenes on Android: per-frame allocations, model and texture budgets, lights, post-processing, Compose integration, AR callbacks and device tiers.", "headline": "Performance", "inLanguage": "en", "url": "https://sceneview.dev/docs/performance/"}]}</script>
 
   
@@ -220,7 +220,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=81e78aecdce2" defer></script>
+<script src="/assets/site-data.js?v=68f967afd67c" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2685,7 +2685,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=81e78aecdce2" defer></script>
+<script src="/assets/sponsors-slot.js?v=68f967afd67c" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3148,8 +3148,8 @@ per-node loop.</p>
 <tbody>
 <tr>
 <td data-label="Avoid per frame">Setting <code>node.<wbr>position</code>, <code>node.<wbr>quaternion</code>, and <code>node.<wbr>scale</code> all separately in the same frame</td>
-<td data-label="Use instead">Build a <code>Transform</code> (<code>Mat4</code>) and assign <code>node.<wbr>transform =<wbr> …</code> <strong>once</strong> when updating all three together (or stick to component setters when animating only one)</td>
-<td data-label="Why">Each component setter pushes a separate JNI transform update; note that <code>node.<wbr>transform =<wbr> …</code> decomposes once to keep cached TRS in sync</td>
+<td data-label="Use instead">Build a <code>Transform</code> (<code>Mat4</code>) and assign <code>node.<wbr>transform = …</code> <strong>once</strong> when updating all three together (or stick to component setters when animating only one)</td>
+<td data-label="Why">Each component setter pushes a separate JNI transform update; note that <code>node.<wbr>transform = …</code> decomposes once to keep cached TRS in sync</td>
 </tr>
 <tr>
 <td data-label="Avoid per frame"><code>Mat4.<wbr>toColumnsFloatArray(<wbr>)</code> for a per-frame uniform / <code>TransformManager.<wbr>setTransform</code> upload</td>
@@ -3188,7 +3188,7 @@ automatically when the transform or parenting changes.</p>
 <td data-label="Why"><code>Pose.<wbr>transform</code> uses a <code>ThreadLocal</code> scratch buffer but still builds a new <code>Transform</code> (<code>Mat4</code>); <code>toTransform(<wbr>scratch)</code> avoids the <code>ThreadLocal</code> lookup, and <code>PoseNode</code> setters avoid extra matrix work</td>
 </tr>
 <tr>
-<td data-label="Avoid per frame">Allocating collections — <code>frame.<wbr>getUpdatedPlanes(<wbr>).<wbr>map { … }</code>, <code>listOf(<wbr>.<wbr>.<wbr>.<wbr>)</code>, <code>filter</code> — every frame</td>
+<td data-label="Avoid per frame">Allocating collections — <code>frame.<wbr>getUpdatedPlanes(<wbr>).<wbr>map { … }</code>, <code>listOf(<wbr>...)</code>, <code>filter</code> — every frame</td>
 <td data-label="Use instead">Hoist the references out of the callback; iterate without building new lists</td>
 <td data-label="Why"><code>onSessionUpdated</code> runs every frame; per-frame collections are pure GC pressure</td>
 </tr>
@@ -3209,7 +3209,7 @@ rather than reading <code>pose.transform</code> yourself.</p>
 <tbody>
 <tr>
 <td data-label="Avoid per frame">A fresh <code>Ray(<wbr>origin,<wbr> direction)</code> per pick/cast</td>
-<td data-label="Use instead">Reuse one <code>Ray</code> and <code>setOrigin(<wbr>.<wbr>.<wbr>.<wbr>)</code> / <code>setDirection(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
+<td data-label="Use instead">Reuse one <code>Ray</code> and <code>setOrigin(<wbr>...)</code> / <code>setDirection(<wbr>...)</code></td>
 <td data-label="Why">Each <code>Ray</code> and each <code>getOrigin(<wbr>)</code> / <code>getDirection(<wbr>)</code> returns a <strong>new <code>Vector3</code> copy</strong></td>
 </tr>
 <tr>
@@ -3231,7 +3231,7 @@ rather than reading <code>pose.transform</code> yourself.</p>
 </thead>
 <tbody>
 <tr>
-<td data-label="Avoid per frame">Fresh <code>[x,<wbr> y,<wbr> z]</code> / <code>float3(<wbr>.<wbr>.<wbr>.<wbr>)</code> / mat4 array literals every <code>requestAnimationFrame</code> tick</td>
+<td data-label="Avoid per frame">Fresh <code>[x,<wbr> y,<wbr> z]</code> / <code>float3(<wbr>...)</code> / mat4 array literals every <code>requestAnimationFrame</code> tick</td>
 <td data-label="Use instead">Preallocate scratch arrays once and <strong>mutate in place</strong> before the call</td>
 <td data-label="Why">Filament.js reads the array synchronously, so reuse is safe; fresh literals = GC sawtooth on Safari</td>
 </tr>

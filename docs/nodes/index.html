@@ -54,7 +54,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=81e78aecdce2">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=68f967afd67c">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -62,7 +62,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=81e78aecdce2"></script>
+  <script src="/assets/analytics.js?v=68f967afd67c"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -113,7 +113,7 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=81e78aecdce2"></script>
+  <script src="/assets/theme.js?v=68f967afd67c"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "The most-used node composables of SceneView and ARSceneView on Android: what each is, its parameters, a copy-paste example and the traps around lifecycle, recomposition and threading.", "headline": "SceneView nodes reference \u2014 ModelNode, AnchorNode, LightNode and the most-used node composables", "inLanguage": "en", "url": "https://sceneview.dev/docs/nodes/"}]}</script>
 
   
@@ -220,7 +220,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=81e78aecdce2" defer></script>
+<script src="/assets/site-data.js?v=68f967afd67c" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -3077,7 +3077,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=81e78aecdce2" defer></script>
+<script src="/assets/sponsors-slot.js?v=68f967afd67c" defer></script>
 </nav>
                   </div>
                 </div>
@@ -4065,7 +4065,7 @@ function __md_analytics() {
 <td data-label="Purpose">Unlit flat color (no lighting needed)</td>
 </tr>
 <tr>
-<td data-label="Method"><code>createTextureInstance(<wbr>texture,<wbr> .<wbr>.<wbr>.<wbr>)</code></td>
+<td data-label="Method"><code>createTextureInstance(<wbr>texture,<wbr> ...)</code></td>
 <td data-label="Purpose">Textured PBR material</td>
 </tr>
 <tr>
@@ -4970,27 +4970,27 @@ Drive these parameters directly from state; no <code>key</code> or node recreati
 <tr>
 <td data-label="Mistake"><code>LightNode { intensity(<wbr>…) }</code> using trailing lambda</td>
 <td data-label="Symptom">Won't compile</td>
-<td data-label="Fix">Use <code>apply =<wbr> { intensity(<wbr>…) }</code></td>
+<td data-label="Fix">Use <code>apply = { intensity(<wbr>…) }</code></td>
 </tr>
 <tr>
 <td data-label="Mistake">Forgetting <code>viewNodeWindowManager</code> on <code>SceneView</code></td>
 <td data-label="Symptom">ViewNode renders a black rectangle</td>
-<td data-label="Fix">Pass <code>viewNodeWindowManager =<wbr> rememberViewNodeManager(<wbr>)</code></td>
+<td data-label="Fix">Pass <code>viewNodeWindowManager = rememberViewNodeManager(<wbr>)</code></td>
 </tr>
 <tr>
 <td data-label="Mistake">No light and no environment + PBR material</td>
 <td data-label="Symptom">Everything renders black</td>
-<td data-label="Fix">Add a <code>LightNode</code>, or an <code>Environment</code>, or switch to <code>createUnlitColorInstance(<wbr>.<wbr>.<wbr>.<wbr>)</code></td>
+<td data-label="Fix">Add a <code>LightNode</code>, or an <code>Environment</code>, or switch to <code>createUnlitColorInstance(<wbr>...)</code></td>
 </tr>
 <tr>
 <td data-label="Mistake">Creating material instances inline</td>
 <td data-label="Symptom">Leaks, slow recomposition</td>
-<td data-label="Fix"><code>remember(<wbr>materialLoader) { materialLoader.<wbr>create*(<wbr>…) }</code></td>
+<td data-label="Fix"><code>remember(<wbr>materialLoader) { materialLoader.<wbr>create*(…) }</code></td>
 </tr>
 <tr>
 <td data-label="Mistake">Calling <code>modelLoader.<wbr>createModel*</code> from <code>Dispatchers.<wbr>IO</code></td>
 <td data-label="Symptom">Native crash</td>
-<td data-label="Fix">Use <code>rememberModelInstance(<wbr>.<wbr>.<wbr>.<wbr>)</code> or <code>withContext(<wbr>Dispatchers.<wbr>Main)</code></td>
+<td data-label="Fix">Use <code>rememberModelInstance(<wbr>...)</code> or <code>withContext(<wbr>Dispatchers.<wbr>Main)</code></td>
 </tr>
 <tr>
 <td data-label="Mistake">Storing <code>Frame</code> in <code>mutableStateOf</code> for AR</td>
@@ -4998,7 +4998,7 @@ Drive these parameters directly from state; no <code>key</code> or node recreati
 <td data-label="Fix">Store only derived facts (<code>anchors</code>, <code>detectedImages</code>) and diff before assign</td>
 </tr>
 <tr>
-<td data-label="Mistake"><code>ModelNode(<wbr>scaleToUnits =<wbr> 1f,<wbr> scale =<wbr> Scale(<wbr>2f))</code></td>
+<td data-label="Mistake"><code>ModelNode(<wbr>scaleToUnits = 1f,<wbr> scale = Scale(<wbr>2f))</code></td>
 <td data-label="Symptom"><code>scale</code> is silently ignored</td>
 <td data-label="Fix">Pick one — they are mutually exclusive</td>
 </tr>
@@ -5010,17 +5010,17 @@ Drive these parameters directly from state; no <code>key</code> or node recreati
 <tr>
 <td data-label="Mistake">Not handling <code>rememberModelInstance</code> returning <code>null</code></td>
 <td data-label="Symptom">Conditional branches crash at launch</td>
-<td data-label="Fix">Use <code>?.<wbr>let { }</code> or <code>if (<wbr>instance !=<wbr> null)</code> guards</td>
+<td data-label="Fix">Use <code>?.let { }</code> or <code>if (instance != null)</code> guards</td>
 </tr>
 <tr>
 <td data-label="Mistake">Showing a loading state on <code>null</code> and switching locations</td>
 <td data-label="Symptom">No loading gap — the previous instance is returned until the new one loads</td>
-<td data-label="Fix">Wrap the call in <code>key(<wbr>location) { rememberModelInstance(<wbr>.<wbr>.<wbr>.<wbr>) }</code> so <code>null</code> is observed during the switch</td>
+<td data-label="Fix">Wrap the call in <code>key(<wbr>location) { rememberModelInstance(<wbr>...) }</code> so <code>null</code> is observed during the switch</td>
 </tr>
 <tr>
 <td data-label="Mistake">glTF with WebP-encoded textures (<code>EXT_texture_webp</code>)</td>
 <td data-label="Symptom">Model loads/animates but renders untextured; Logcat shows <code>Missing texture provider for image/<wbr>webp</code></td>
-<td data-label="Fix">Android and the web build both convert embedded WebP textures automatically, and Android also converts separate <code>.<wbr>webp</code> files beside a <code>.<wbr>gltf</code> — the message survives only for those on the web; re-encode them to PNG/JPEG/KTX2 (<a href="../troubleshooting/#model-loads-but-renders-untextured-webp-textures">details</a>)</td>
+<td data-label="Fix">Android and the web build both convert embedded WebP textures automatically, and Android also converts separate <code>.webp</code> files beside a <code>.gltf</code> — the message survives only for those on the web; re-encode them to PNG/JPEG/KTX2 (<a href="../troubleshooting/#model-loads-but-renders-untextured-webp-textures">details</a>)</td>
 </tr>
 <tr>
 <td data-label="Mistake">Calling <code>node.<wbr>destroy(<wbr>)</code> manually</td>

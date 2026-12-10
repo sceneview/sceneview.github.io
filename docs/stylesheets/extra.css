@@ -1,5 +1,5 @@
-@import url("/assets/design-tokens.css?v=81e78aecdce2");
-@import url("/assets/chrome.css?v=81e78aecdce2");
+@import url("/assets/design-tokens.css?v=68f967afd67c");
+@import url("/assets/chrome.css?v=68f967afd67c");
 
 :root { --grid:var(--size-page-max); --gutter:var(--space-16); --md-text-font:"Inter"; --md-code-font:"JetBrains Mono"; }
 [data-md-color-scheme] {
@@ -11,6 +11,12 @@
   --md-accent-fg-color--transparent:color-mix(in srgb,var(--accent) 10%,transparent);
   --md-code-bg-color:var(--surface); --md-code-fg-color:var(--text); --md-typeset-a-color:var(--brand-sceneview-text);
   --md-typeset-table-color:var(--hairline); --md-footer-bg-color:var(--page); --md-footer-fg-color:var(--text);
+}
+
+/* Material's light code colors read 4.43 to 4.45:1 on --surface (#F1F3F5): a shade darker passes 4.5:1. */
+[data-md-color-scheme=default] {
+  --md-code-hl-keyword-color:#3d6bc2; --md-code-hl-function-color:#a444b5;
+  --md-code-hl-number-color:#d61355; --md-code-hl-special-color:#d61355;
 }
 
 /* Material retains its search dialog, drawer and generated reference layout. */
