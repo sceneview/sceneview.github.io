@@ -1,42 +1,42 @@
 @layer roles, base, pages, chrome, components;
 /* Shared generated roles; v3 art direction may refine them locally. */
-@import url('/assets/design-tokens.css?v=dbc45cd7d33a') layer(roles);
-@import url('/assets/home.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/ai-3d-ar-app-android.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/ai-3d.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/companies.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/credits.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/embed.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/furniture-fit-stairs-doors.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/geometry-demo.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/go-android.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/go-chatgpt.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/go-claude.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/go-codex.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/go-discord.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/go-github.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/go-ios.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/go-mcp.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/go-npm.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/go-sponsor.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/go-web.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/go.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/open.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/photo-to-3d-shopify.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/platforms-showcase.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/preview-embed.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/preview.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/privacy.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/rerun.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/scene-lab.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/showcase.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/use-cases.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/view.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/pages/web.css?v=dbc45cd7d33a') layer(pages);
-@import url('/shopify/shopify.css?v=dbc45cd7d33a') layer(pages);
-@import url('/assets/scene-gate.css?v=dbc45cd7d33a') layer(pages);
+@import url('/assets/design-tokens.css?v=c98b8f4368e9') layer(roles);
+@import url('/assets/home.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/ai-3d-ar-app-android.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/ai-3d.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/companies.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/credits.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/embed.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/furniture-fit-stairs-doors.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/geometry-demo.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/go-android.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/go-chatgpt.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/go-claude.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/go-codex.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/go-discord.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/go-github.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/go-ios.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/go-mcp.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/go-npm.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/go-sponsor.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/go-web.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/go.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/open.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/photo-to-3d-shopify.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/platforms-showcase.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/preview-embed.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/preview.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/privacy.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/rerun.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/scene-lab.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/showcase.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/use-cases.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/view.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/pages/web.css?v=c98b8f4368e9') layer(pages);
+@import url('/shopify/shopify.css?v=c98b8f4368e9') layer(pages);
+@import url('/assets/scene-gate.css?v=c98b8f4368e9') layer(pages);
 
-@import url('/assets/chrome.css?v=dbc45cd7d33a') layer(chrome);
+@import url('/assets/chrome.css?v=c98b8f4368e9') layer(chrome);
 
 @layer base {
 
@@ -273,7 +273,7 @@ code{font:var(--web-code);font-variant-ligatures:none;color:var(--text);}
 .stage-bottom>span{flex-shrink:0;}
 /* The gesture words appear only once the scene answers (spatial.js). Until then their place is kept, invisible, so the
    credit beside or under them wraps the same way before and after: the stage does not grow when the scene appears. */
-.stage-bottom>[data-gesture-hint]:empty::before{content:"Drag to orbit · scroll to zoom";visibility:hidden;}
+.stage-bottom>[data-gesture-hint]:empty::before{content:"Drag to orbit · Ctrl + scroll to zoom";visibility:hidden;}
 @media(pointer:coarse){.stage-bottom>[data-gesture-hint]:empty::before{content:"Drag to orbit · pinch to zoom";}}
 .stage-bottom a{text-align:right;min-width:0;overflow-wrap:anywhere;max-width:75%;font:var(--web-body);}
 .stage-bottom a:hover{color:var(--text);}
@@ -1321,7 +1321,7 @@ body[data-sheet-credits] .credits-card__files{font:var(--web-small);color:var(--
 .sdk-scan-layout video{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:var(--surface);border-radius:var(--radius-media);}
 .play-badge{display:inline-block;}
 .play-badge img{display:block;width:180px;height:auto;}
-[data-apps].app-grid{padding:var(--space-24) 0;grid-template-columns:repeat(2,minmax(0,1fr));}
+[data-apps].app-grid{padding:var(--space-24) 0;max-width:min(var(--grid),calc(100% - var(--gutter) * 2));grid-template-columns:repeat(2,minmax(0,1fr));}
 .app-destinations{display:flex;flex-direction:column;gap:var(--space-8);font:var(--web-small);}
 .app-check{display:block;margin-top:calc(var(--space-8) * -.5);color:var(--text-dim);}
 .playground-code{grid-column:1/-1;min-width:0;}
@@ -1396,6 +1396,9 @@ body[data-sheet-privacy] .privacy-hero :is(h1,p),body[data-sheet-privacy] .priva
 .masthead--app nav{display:flex;align-items:center;gap:var(--space-16);margin-left:auto;font:var(--web-small);}
 .masthead--app nav a{padding:var(--space-8) 0;color:var(--text-dim);text-decoration:none;}
 .masthead--app nav a:hover{color:var(--text);}
+/* Below 406 px the app header holds the brand, the way back to sceneview.dev and the theme button on one row; Plans and FAQ
+   are sections of this same page, reached by scrolling. */
+@media(max-width:405px){.masthead--app nav{display:none;}}
 
 @layer pages {
 .sdk-home .comparison-table{width:100%;border-collapse:collapse;}
@@ -1471,4 +1474,18 @@ body[data-sheet-privacy] .privacy-hero :is(h1,p),body[data-sheet-privacy] .priva
  [data-built-apps] .app-shot{height:360px;}
 }
 @media(prefers-reduced-motion:reduce){.hero-v4 *,.hero-cube-art{scroll-behavior:auto;transition:none;animation:none;}}
+/* An intro card that is the page itself (the /go/ pages) keeps the page gutter around it, as the cards inside <main> do. */
+body:has(> .masthead)>.page.page-intro{width:calc(100% - 2 * var(--gutter));}
+/* The comparison table: side by side, a column is never narrower than its longest word, so on a phone "embedded" or "Foundation" stays whole. */
+.sdk-home .comparison-table :is(th,td){overflow-wrap:break-word;}
+.sdk-home .comparison-table td:not(:last-child){padding-right:var(--space-12);}
+/* Up to 480 px a capability and its two answers do not fit side by side in whole words: the capability becomes the row's
+   title, its two answers share the row under it, and the column titles name the two answers. */
+@media(max-width:480px){
+.sdk-home .comparison-table,.sdk-home .comparison-table :is(thead,tbody){display:block;}
+.sdk-home .comparison-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-12);border-bottom:1px solid var(--hairline);}
+.sdk-home .comparison-table :is(th,td),.sdk-home .comparison-table td:not(:last-child){border-bottom:0;padding-right:0;}
+.sdk-home .comparison-table tbody tr>th{grid-column:1/-1;padding-bottom:0;}
+.sdk-home .comparison-table thead tr>th:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+}
 }
