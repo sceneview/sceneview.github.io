@@ -1,5 +1,5 @@
-@import url("/assets/design-tokens.css?v=7a2e207e5ba0");
-@import url("/assets/chrome.css?v=7a2e207e5ba0");
+@import url("/assets/design-tokens.css?v=a71770b02496");
+@import url("/assets/chrome.css?v=a71770b02496");
 
 :root { --grid:var(--size-page-max); --gutter:var(--space-16); --md-text-font:"Inter"; --md-code-font:"JetBrains Mono"; }
 [data-md-color-scheme] {
