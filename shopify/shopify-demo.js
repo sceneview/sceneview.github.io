@@ -94,7 +94,7 @@
     if (!qrBox) return;
 
     const req = ++qrGeneration;
-    import('/js/qrcode-min.js?v=d73ddd148283')
+    import('/js/qrcode-min.js?v=0e297b32c87b')
       .then(mod => mod.renderQrSvg(arUrl, { size: 112, padding: 1 }))
       .then(svg => {
         if (disposed || req !== qrGeneration) return;
