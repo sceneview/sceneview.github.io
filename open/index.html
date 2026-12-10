@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Site analytics — GA4 loader shared by every static page (G-HX1JWGSMTH).
        Synchronous on purpose: /go/* interstitials call gtag() right after it. -->
-  <script src="/assets/analytics.js?v=00722b04c84f"></script>
+  <script src="/assets/analytics.js?v=81e78aecdce2"></script>
   <title>Open in SceneView Demo</title>
   <meta name="description" content="Open this demo in the SceneView Demo app.">
   <meta name="robots" content="noindex">
@@ -28,10 +28,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
 
-<script src="/assets/scene-gate.js?v=00722b04c84f"></script><link rel="stylesheet" href="/assets/v2.css?v=00722b04c84f">
+<script src="/assets/scene-gate.js?v=81e78aecdce2"></script><link rel="stylesheet" href="/assets/v2.css?v=81e78aecdce2">
 
-<script src="/assets/theme.js?v=00722b04c84f"></script>
-<script src="/assets/site-data.js?v=00722b04c84f" defer></script>
+<script src="/assets/theme.js?v=81e78aecdce2"></script>
+<script src="/assets/site-data.js?v=81e78aecdce2" defer></script>
 <link rel="canonical" href="https://sceneview.dev/open/">
 <meta property="og:url" content="https://sceneview.dev/open/">
 </head>
@@ -210,6 +210,10 @@
     const params = new URLSearchParams(location.search);
     const demoParam = (params.get('demo') || '').trim().toLowerCase();
     const demoId = ALLOWED_DEMOS.has(demoParam) ? demoParam : null;
+    // A demo's page does not offer a button back to the same demo ("3D Scan demo" on ?demo=ar-rerun).
+    if (demoId) document.querySelectorAll('.actions a[href^="/open/?demo="]').forEach(a => {
+      if (DEMO_TITLES[new URL(a.href).searchParams.get('demo')] === DEMO_TITLES[demoId]) a.hidden = true;
+    });
 
     // ─── Detect platform ─────────────────────────────────────────────────
     const ua = navigator.userAgent || '';
@@ -338,7 +342,7 @@
       // anywhere else that wants a small QR (e.g. the Rerun viewer's
       // future "Open in app" prompt). 2 kB gzipped, no DOM deps.
       try {
-        const mod = await import('../js/qrcode-min.js?v=00722b04c84f');
+        const mod = await import('../js/qrcode-min.js?v=81e78aecdce2');
         const svg = await mod.renderQrSvg(location.href, { size: 200, padding: 0 });
         document.getElementById('qr').innerHTML = svg;
       } catch (e) {
@@ -360,8 +364,8 @@
     // call — never to create a viewer — so the site's own Filament build
     // (`filamentWebsite`, a different pin from the one the bundle compiles
     // against) is the only renderer on the page, and the two never meet.
-    const VIEWER_SCRIPTS = ['/js/filament/filament.js?v=00722b04c84f', '/js/sceneview.js?v=00722b04c84f'];
-    const THREEMF_SCRIPT = '/js/sceneview-web.js?v=00722b04c84f';
+    const VIEWER_SCRIPTS = ['/js/filament/filament.js?v=81e78aecdce2', '/js/sceneview.js?v=81e78aecdce2'];
+    const THREEMF_SCRIPT = '/js/sceneview-web.js?v=81e78aecdce2';
 
     let viewerScriptsPromise = null;
     let threeMfScriptPromise = null;

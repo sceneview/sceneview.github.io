@@ -13,7 +13,7 @@ Artifact versions: `io.github.sceneview:sceneview:4.79.0` and `io.github.scenevi
 
 ---
 
-## Table of contents
+## Index
 
 **Scene composables**
 
@@ -879,7 +879,7 @@ The same on `BillboardNode`, `TextNode` and [ViewNode](#viewnode), which all tak
 - **Yaw only**, for an upright sign: report the camera leveled with the node,
   `{ cameraNode.worldPosition.copy(y = signHeight) }`.
 - **Parallel to the screen**, for a card off the view axis that must stay a rectangle (facing the
-  eye shows it as a parallelogram, [#4396](https://github.com/sceneview/sceneview/issues/4396)):
+  eye shows it as a parallelogram, [#4396](https://github.com/sceneview/sceneview/pull/4396)):
   report a point offset from the node the way the camera is offset from what it looks at,
   `{ node.worldPosition + (cameraNode.worldPosition - target) }`, with `target` the camera's
   orbit or look-at target. Facing the eye suits a label near the view center that should turn

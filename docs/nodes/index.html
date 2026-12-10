@@ -54,7 +54,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=00722b04c84f">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=81e78aecdce2">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -62,7 +62,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=00722b04c84f"></script>
+  <script src="/assets/analytics.js?v=81e78aecdce2"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -113,7 +113,7 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=00722b04c84f"></script>
+  <script src="/assets/theme.js?v=81e78aecdce2"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "The most-used node composables of SceneView and ARSceneView on Android: what each is, its parameters, a copy-paste example and the traps around lifecycle, recomposition and threading.", "headline": "SceneView nodes reference \u2014 ModelNode, AnchorNode, LightNode and the most-used node composables", "inLanguage": "en", "url": "https://sceneview.dev/docs/nodes/"}]}</script>
 
   
@@ -220,7 +220,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=00722b04c84f" defer></script>
+<script src="/assets/site-data.js?v=81e78aecdce2" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -660,10 +660,10 @@ function __md_analytics() {
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#table-of-contents" class="md-nav__link">
+  <a href="#index" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Table of contents
+        Index
       
     </span>
   </a>
@@ -3077,7 +3077,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=00722b04c84f" defer></script>
+<script src="/assets/sponsors-slot.js?v=81e78aecdce2" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3104,10 +3104,10 @@ function __md_analytics() {
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#table-of-contents" class="md-nav__link">
+  <a href="#index" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Table of contents
+        Index
       
     </span>
   </a>
@@ -3892,7 +3892,7 @@ function __md_analytics() {
 <p>All examples assume you are inside a <code>SceneView { … }</code> or <code>ARSceneView { … }</code> block (for AR nodes). Import the <code>io.github.sceneview.*</code> / <code>io.github.sceneview.ar.*</code> packages as needed.</p>
 <p>Artifact versions: <code>io.github.sceneview:sceneview:4.79.0</code> and <code>io.github.sceneview:arsceneview:4.79.0</code>.</p>
 <hr />
-<h2 id="table-of-contents">Table of contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<h2 id="index">Index<a class="headerlink" href="#index" title="Permanent link">&para;</a></h2>
 <p><strong>Scene composables</strong></p>
 <ul>
 <li><a href="#sceneview">SceneView</a> — the entry-point composable</li>
@@ -4615,7 +4615,7 @@ re-orients itself every frame. It faces the camera only when given a <code>camer
 <li><strong>Yaw only</strong>, for an upright sign: report the camera leveled with the node,
   <code>{ cameraNode.worldPosition.copy(y = signHeight) }</code>.</li>
 <li><strong>Parallel to the screen</strong>, for a card off the view axis that must stay a rectangle (facing the
-  eye shows it as a parallelogram, <a href="https://github.com/sceneview/sceneview/issues/4396">#4396</a>):
+  eye shows it as a parallelogram, <a href="https://github.com/sceneview/sceneview/pull/4396">#4396</a>):
   report a point offset from the node the way the camera is offset from what it looks at,
   <code>{ node.worldPosition + (cameraNode.worldPosition - target) }</code>, with <code>target</code> the camera's
   orbit or look-at target. Facing the eye suits a label near the view center that should turn
