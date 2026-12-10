@@ -11,7 +11,7 @@
 //   - website-static/rerun/index.html — future "open in app" prompts
 //
 // Public API:
-//   import { renderQrSvg } from './qrcode-min.js?v=e9ae36058710';
+//   import { renderQrSvg } from './qrcode-min.js?v=50ca1e2d11a7';
 //   const svgString = await renderQrSvg('https://…', { size: 200 });
 //   container.innerHTML = svgString;
 
@@ -30,7 +30,7 @@ function ensureVendor() {
     const s = document.createElement('script');
     // Resolve relative to *this* module so callers don't have to know
     // where the vendor file lives.
-    s.src = new URL('./qrcode-vendor.js?v=e9ae36058710', import.meta.url).href;
+    s.src = new URL('./qrcode-vendor.js?v=50ca1e2d11a7', import.meta.url).href;
     s.onload = () => {
       if (typeof window.qrcode === 'function') resolve(window.qrcode);
       else reject(new Error('qrcode-min: vendor script loaded but window.qrcode is missing'));
