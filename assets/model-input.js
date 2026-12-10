@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var threeMfScript;
-  var THREEMF_SCRIPT = '/js/sceneview-web.js?v=6a715c603780';
+  var THREEMF_SCRIPT = '/js/sceneview-web.js?v=96d61f67a053';
   function fail(code, detail) { return new Error(detail || 'Could not prepare the model (' + code + ').'); }
   function fileNameOf(url) { return url.pathname.split('/').pop() || url.hostname; }
   function blobUrl(bytes, type) { return URL.createObjectURL(new Blob([bytes], { type: type })); }
