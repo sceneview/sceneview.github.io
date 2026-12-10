@@ -1,42 +1,42 @@
 @layer roles, base, pages, chrome, components;
 /* Shared generated roles; v3 art direction may refine them locally. */
-@import url('/assets/design-tokens.css?v=a71770b02496') layer(roles);
-@import url('/assets/home.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/ai-3d-ar-app-android.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/ai-3d.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/companies.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/credits.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/embed.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/furniture-fit-stairs-doors.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/geometry-demo.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/go-android.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/go-chatgpt.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/go-claude.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/go-codex.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/go-discord.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/go-github.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/go-ios.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/go-mcp.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/go-npm.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/go-sponsor.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/go-web.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/go.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/open.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/photo-to-3d-shopify.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/platforms-showcase.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/preview-embed.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/preview.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/privacy.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/rerun.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/scene-lab.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/showcase.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/use-cases.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/view.css?v=a71770b02496') layer(pages);
-@import url('/assets/pages/web.css?v=a71770b02496') layer(pages);
-@import url('/shopify/shopify.css?v=a71770b02496') layer(pages);
-@import url('/assets/scene-gate.css?v=a71770b02496') layer(pages);
+@import url('/assets/design-tokens.css?v=6ed92cd4bca6') layer(roles);
+@import url('/assets/home.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/ai-3d-ar-app-android.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/ai-3d.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/companies.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/credits.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/embed.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/furniture-fit-stairs-doors.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/geometry-demo.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/go-android.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/go-chatgpt.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/go-claude.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/go-codex.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/go-discord.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/go-github.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/go-ios.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/go-mcp.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/go-npm.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/go-sponsor.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/go-web.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/go.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/open.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/photo-to-3d-shopify.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/platforms-showcase.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/preview-embed.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/preview.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/privacy.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/rerun.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/scene-lab.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/showcase.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/use-cases.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/view.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/pages/web.css?v=6ed92cd4bca6') layer(pages);
+@import url('/shopify/shopify.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/scene-gate.css?v=6ed92cd4bca6') layer(pages);
 
-@import url('/assets/chrome.css?v=a71770b02496') layer(chrome);
+@import url('/assets/chrome.css?v=6ed92cd4bca6') layer(chrome);
 
 @layer base {
 
@@ -689,7 +689,7 @@ body :is(#viewer-stage,#vp-stage).scene-pending>.scene-activate{position:absolut
 .sdk-demo-stage.scene-slot.scene-pending>.scene-activate{position:absolute;bottom:var(--space-16);left:50%;transform:translateX(-50%);margin:0;z-index:2;}
 body #viewer-stage.scene-pending #viewer-status{justify-content:flex-end;padding-bottom:var(--space-12);}
 /* /embed/ and /preview/: the same, centered on the 3D frame (here, not in their page sheets, which sit in an earlier layer). */
-:is(body[data-sheet-embed] #viewer-container,body[data-sheet-preview] .viewer-frame).scene-pending>.scene-activate{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;}
+:is(body[data-sheet-embed] #viewer-container,body[data-sheet-preview] .viewer-frame,body[data-sheet-preview-embed] #viewer-frame).scene-pending>.scene-activate{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;}
 .scene-slot{height:auto;min-height:0;display:flex;flex-direction:column;}
 .scene-slot>.scene-poster{height:auto;min-height:0;aspect-ratio:4/3;object-fit:contain;}
 .scene-slot.scene-pending{min-height:0;aspect-ratio:auto;}
