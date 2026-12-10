@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=50ca1e2d11a7">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=701edc70c0a1">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=50ca1e2d11a7"></script>
+  <script src="/assets/analytics.js?v=701edc70c0a1"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -105,7 +105,7 @@ function __md_analytics() {
     
     
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js?v=50ca1e2d11a7"></script>
+  <script src="/assets/theme.js?v=701edc70c0a1"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Move an Android app from SceneView 2.x to current 4.x: API changes with before/after code, the Filament and ARCore updates, and the Engine.nDestroyEngine ANR.", "headline": "Upgrading from 2.3.x", "inLanguage": "en", "url": "https://sceneview.dev/docs/upgrading-from-2-3/"}]}</script>
 
   
@@ -212,7 +212,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=50ca1e2d11a7" defer></script>
+<script src="/assets/site-data.js?v=701edc70c0a1" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2570,7 +2570,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=50ca1e2d11a7" defer></script>
+<script src="/assets/sponsors-slot.js?v=701edc70c0a1" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2890,6 +2890,14 @@ The two sections below separate historical patch fixes from the current API migr
 <li><strong>2.3.4 → 4.x.</strong> The Compose-only API. More work, covered here in summary and in detail in the
    <a href="../migration/#sceneview-2x-to-3x">Migration Guide</a>.</li>
 </ol>
+<div class="admonition warning">
+<p class="admonition-title">SceneView 2.2.1 and older: Google Play deadline</p>
+<p>SceneView 2.2.1 and older pull Filament 1.52 or older, whose native library is aligned on 4 KB
+pages. From <strong>1 February 2027</strong>, Google Play blocks updates of apps targeting Android 15+ that do
+not support 16 KB memory pages (<a href="https://developer.android.com/guide/practices/page-sizes">Android guide</a>).
+2.3.0 and every later release are 16 KB aligned. If your app is on 2.2.x or older, move to
+4.79.0 before that date.</p>
+</div>
 <p>Go straight from 2.3.4 to the latest 4.x. Do not stop at 3.x: 3.0.0 ships Filament <strong>1.56.0</strong>,
 older than the 1.68.2 of 2.3.2 to 2.3.4.</p>
 <h2 id="sceneview-2x-to-4x-name-by-name">SceneView 2.x to 4.x, name by name<a class="headerlink" href="#sceneview-2x-to-4x-name-by-name" title="Permanent link">&para;</a></h2>
