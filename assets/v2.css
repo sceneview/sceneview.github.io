@@ -1,42 +1,42 @@
 @layer roles, base, pages, chrome, components;
 /* Shared generated roles; v3 art direction may refine them locally. */
-@import url('/assets/design-tokens.css?v=276c54909292') layer(roles);
-@import url('/assets/home.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/ai-3d-ar-app-android.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/ai-3d.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/companies.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/credits.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/embed.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/furniture-fit-stairs-doors.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/geometry-demo.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/go-android.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/go-chatgpt.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/go-claude.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/go-codex.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/go-discord.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/go-github.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/go-ios.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/go-mcp.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/go-npm.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/go-sponsor.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/go-web.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/go.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/open.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/photo-to-3d-shopify.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/platforms-showcase.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/preview-embed.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/preview.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/privacy.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/rerun.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/scene-lab.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/showcase.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/use-cases.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/view.css?v=276c54909292') layer(pages);
-@import url('/assets/pages/web.css?v=276c54909292') layer(pages);
-@import url('/shopify/shopify.css?v=276c54909292') layer(pages);
-@import url('/assets/scene-gate.css?v=276c54909292') layer(pages);
+@import url('/assets/design-tokens.css?v=df315fd24502') layer(roles);
+@import url('/assets/home.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/ai-3d-ar-app-android.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/ai-3d.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/companies.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/credits.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/embed.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/furniture-fit-stairs-doors.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/geometry-demo.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/go-android.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/go-chatgpt.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/go-claude.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/go-codex.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/go-discord.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/go-github.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/go-ios.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/go-mcp.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/go-npm.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/go-sponsor.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/go-web.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/go.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/open.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/photo-to-3d-shopify.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/platforms-showcase.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/preview-embed.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/preview.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/privacy.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/rerun.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/scene-lab.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/showcase.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/use-cases.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/view.css?v=df315fd24502') layer(pages);
+@import url('/assets/pages/web.css?v=df315fd24502') layer(pages);
+@import url('/shopify/shopify.css?v=df315fd24502') layer(pages);
+@import url('/assets/scene-gate.css?v=df315fd24502') layer(pages);
 
-@import url('/assets/chrome.css?v=276c54909292') layer(chrome);
+@import url('/assets/chrome.css?v=df315fd24502') layer(chrome);
 
 @layer base {
 
@@ -821,7 +821,7 @@ body .web-demo__badge{position:static;inset:auto;margin:var(--space-12);align-se
 body[data-sheet-scene-lab] .stage.scene-pending{min-height:0;}
 :is(.scene-slot,.web-demo__canvas-wrap).scene-pending>.scene-poster{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;}
 .web-demo__canvas-wrap.scene-pending>.scene-poster{background:transparent;}
-/* The geometry canvas is 420 px tall at the top of a taller stage: the still takes the same box, so the scene keeps its scale. */
+/* The geometry canvas is 420 px tall, as is its stage (chrome.css): the still takes the same box, so the scene keeps its scale. */
 .geometry-stage.scene-pending>.geometry-poster-frame{position:absolute;inset:0 0 auto;width:100%;height:420px;min-height:0;aspect-ratio:auto;}
 .scene-slot.scene-pending>.ai3d-preview__badge{position:relative;inset:auto;z-index:1;}
 :is(.scene-slot,.geometry-stage,body[data-sheet-scene-lab] .stage).scene-pending>.scene-activate{position:absolute;bottom:var(--space-16);left:50%;transform:translateX(-50%);margin:0;z-index:2;}
