@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Fixes for common SceneView problems: build errors, a model that does not load or a null ModelInstance, runtime errors, performance, and the usual mistakes.">
+        <meta name="description" content="Fixes for common SceneView problems: build errors, a model that does not load or a null ModelInstance, runtime errors, performance, battery drain and crashes around the screen lifecycle.">
       
       
       
@@ -54,7 +54,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=a455b917f514">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=00722b04c84f">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -62,7 +62,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=a455b917f514"></script>
+  <script src="/assets/analytics.js?v=00722b04c84f"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -113,13 +113,13 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=a455b917f514"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Fixes for common SceneView problems: build errors, a model that does not load or a null ModelInstance, runtime errors, performance, and the usual mistakes.", "headline": "Troubleshooting SceneView \u2014 build errors, models not loading, AR and performance", "inLanguage": "en", "url": "https://sceneview.dev/docs/troubleshooting/"}]}</script>
+  <script src="/assets/theme.js?v=00722b04c84f"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Fixes for common SceneView problems: build errors, a model that does not load or a null ModelInstance, runtime errors, performance, battery drain and crashes around the screen lifecycle.", "headline": "Troubleshooting SceneView \u2014 build errors, models not loading, AR and performance", "inLanguage": "en", "url": "https://sceneview.dev/docs/troubleshooting/"}]}</script>
 
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Troubleshooting SceneView — build errors, models not loading, AR and performance - SceneView" />
-<meta property="og:description" content="Fixes for common SceneView problems: build errors, a model that does not load or a null ModelInstance, runtime errors, performance, and the usual mistakes." />
+<meta property="og:description" content="Fixes for common SceneView problems: build errors, a model that does not load or a null ModelInstance, runtime errors, performance, battery drain and crashes around the screen lifecycle." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/troubleshooting.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -127,7 +127,7 @@ function __md_analytics() {
 <meta property="og:url" content="https://sceneview.dev/docs/troubleshooting/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="Troubleshooting SceneView — build errors, models not loading, AR and performance - SceneView" />
-<meta property="twitter:description" content="Fixes for common SceneView problems: build errors, a model that does not load or a null ModelInstance, runtime errors, performance, and the usual mistakes." />
+<meta property="twitter:description" content="Fixes for common SceneView problems: build errors, a model that does not load or a null ModelInstance, runtime errors, performance, battery drain and crashes around the screen lifecycle." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/troubleshooting.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/troubleshooting.md">
 </head>
@@ -220,7 +220,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=a455b917f514" defer></script>
+<script src="/assets/site-data.js?v=00722b04c84f" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -1224,6 +1224,67 @@ function __md_analytics() {
     <span class="md-ellipsis">
       
         High memory usage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle-background-closing-the-screen-destroyed-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle: background, closing the screen, destroyed nodes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lifecycle: background, closing the screen, destroyed nodes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#high-cpu-or-battery-drain-while-the-scene-is-idle-or-in-the-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High CPU or battery drain while the scene is idle or in the background
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crash-in-displayhelperupdatedisplayinfo-when-closing-a-sceneview-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crash in DisplayHelper.updateDisplayInfo when closing a SceneView screen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-node-moves-rotates-or-scales-the-wrong-way-after-other-nodes-were-destroyed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A node moves, rotates or scales the wrong way after other nodes were destroyed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#app-not-responding-anr-when-leaving-a-3d-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        App not responding (ANR) when leaving a 3D screen
       
     </span>
   </a>
@@ -2557,7 +2618,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=a455b917f514" defer></script>
+<script src="/assets/sponsors-slot.js?v=00722b04c84f" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2733,6 +2794,67 @@ function __md_analytics() {
     <span class="md-ellipsis">
       
         High memory usage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle-background-closing-the-screen-destroyed-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle: background, closing the screen, destroyed nodes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lifecycle: background, closing the screen, destroyed nodes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#high-cpu-or-battery-drain-while-the-scene-is-idle-or-in-the-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High CPU or battery drain while the scene is idle or in the background
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crash-in-displayhelperupdatedisplayinfo-when-closing-a-sceneview-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crash in DisplayHelper.updateDisplayInfo when closing a SceneView screen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-node-moves-rotates-or-scales-the-wrong-way-after-other-nodes-were-destroyed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A node moves, rotates or scales the wrong way after other nodes were destroyed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#app-not-responding-anr-when-leaving-a-3d-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        App not responding (ANR) when leaving a 3D screen
       
     </span>
   </a>
@@ -3034,6 +3156,50 @@ on the wrong thread.</p>
   <code>modelLoader.destroyModel(instance.model)</code> (and <code>modelNode.destroy()</code> for a <code>ModelNode</code>) in
   imperative code.</li>
 </ul>
+<hr />
+<h2 id="lifecycle-background-closing-the-screen-destroyed-nodes">Lifecycle: background, closing the screen, destroyed nodes<a class="headerlink" href="#lifecycle-background-closing-the-screen-destroyed-nodes" title="Permanent link">&para;</a></h2>
+<p>Most lifecycle reports from SceneView users were bugs that a later release fixed. Check your
+version first.</p>
+<h3 id="high-cpu-or-battery-drain-while-the-scene-is-idle-or-in-the-background">High CPU or battery drain while the scene is idle or in the background<a class="headerlink" href="#high-cpu-or-battery-drain-while-the-scene-is-idle-or-in-the-background" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Since 4.38.0, <code>SceneView</code> renders on demand by default (<code>FrameRatePolicy.OnDemand()</code>). It keeps
+  the display's cadence while something changes (a gesture, an animation, physics, a video, an
+  async load), then parks the render loop. Older releases drew every frame for as long as the
+  scene was composed (<a href="https://github.com/sceneview/sceneview/issues/3108">#3108</a>).</li>
+<li>Since 4.77.0, a paused <code>ARSceneView</code> (activity in the background) no longer wakes up every
+  16 ms, and a paused <code>SceneView</code> no longer wakes up every 100 ms
+  (<a href="https://github.com/sceneview/sceneview/issues/5330">#5330</a>).</li>
+</ul>
+<p>If the loop still never parks on a current release, look for what keeps it awake:</p>
+<ul>
+<li><code>frameRatePolicy = FrameRatePolicy.Continuous()</code> draws every frame. Use it only if you need it.</li>
+<li>A non-null <code>onAnimationFrame</code> driver keeps the loop awake. Pass <code>null</code> when you are done.
+  <code>SceneView(onFrame = …)</code> only observes presented frames and does not keep the loop awake. A
+  non-null <code>node.onFrame</code> does: set it to <code>null</code> when the node is done.</li>
+<li>An active node (a playing animation, a physics body, a video) keeps it awake on purpose.</li>
+</ul>
+<p><code>ARSceneView</code> takes no <code>frameRatePolicy</code> and never parks while resumed: a live camera feed is
+never idle.</p>
+<h3 id="crash-in-displayhelperupdatedisplayinfo-when-closing-a-sceneview-screen">Crash in <code>DisplayHelper.updateDisplayInfo</code> when closing a SceneView screen<a class="headerlink" href="#crash-in-displayhelperupdatedisplayinfo-when-closing-a-sceneview-screen" title="Permanent link">&para;</a></h3>
+<p>A <code>NullPointerException</code> inside Filament's <code>DisplayHelper</code> when the screen closes is a Filament
+race (<a href="https://github.com/sceneview/sceneview/issues/2709">#2709</a>). The Filament update that
+fixes it ships with SceneView 4.23.0 and later: update SceneView.</p>
+<h3 id="a-node-moves-rotates-or-scales-the-wrong-way-after-other-nodes-were-destroyed">A node moves, rotates or scales the wrong way after other nodes were destroyed<a class="headerlink" href="#a-node-moves-rotates-or-scales-the-wrong-way-after-other-nodes-were-destroyed" title="Permanent link">&para;</a></h3>
+<p>Before 4.30.0, a node could keep a stale transform handle after another node was destroyed, so
+its transform reads and writes went to another entity: the node froze on screen, or another node moved, with no error
+(<a href="https://github.com/sceneview/sceneview/issues/2977">#2977</a>,
+<a href="https://github.com/sceneview/sceneview/issues/3123">#3123</a>). Update SceneView.</p>
+<p>Nodes declared inside <code>SceneView { }</code> are destroyed when they leave composition. Do not keep them
+in a <code>ViewModel</code> or another long-lived field to reuse them later: keep your own state (which
+model, where) and let the composable create the node again.</p>
+<h3 id="app-not-responding-anr-when-leaving-a-3d-screen">App not responding (ANR) when leaving a 3D screen<a class="headerlink" href="#app-not-responding-anr-when-leaving-a-3d-screen" title="Permanent link">&para;</a></h3>
+<p>Filament objects are released on the main thread when a SceneView screen goes away. On a slow
+device with a heavy scene this can take long enough to show up as an ANR, with
+<code>nDestroyRenderer</code> or <code>Engine.destroy</code> in the stack. The unbounded wait behind <code>nDestroyRenderer</code>
+was removed by 4.73.0 (<a href="https://github.com/sceneview/sceneview/issues/4969">#4969</a>): update
+first. <code>Engine.destroy</code> can still block the main thread; that part is tracked in
+<a href="https://github.com/sceneview/sceneview/issues/5240">#5240</a>. If your Play vitals show such a stack
+on a current release, please add it there.</p>
 <hr />
 <h2 id="common-mistakes">Common mistakes<a class="headerlink" href="#common-mistakes" title="Permanent link">&para;</a></h2>
 <h3 id="lightnode-apply-is-a-named-parameter">LightNode: <code>apply</code> is a named parameter<a class="headerlink" href="#lightnode-apply-is-a-named-parameter" title="Permanent link">&para;</a></h3>
