@@ -1,42 +1,42 @@
 @layer roles, base, pages, chrome, components;
 /* Shared generated roles; v3 art direction may refine them locally. */
-@import url('/assets/design-tokens.css?v=6ed92cd4bca6') layer(roles);
-@import url('/assets/home.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/ai-3d-ar-app-android.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/ai-3d.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/companies.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/credits.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/embed.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/furniture-fit-stairs-doors.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/geometry-demo.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/go-android.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/go-chatgpt.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/go-claude.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/go-codex.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/go-discord.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/go-github.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/go-ios.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/go-mcp.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/go-npm.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/go-sponsor.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/go-web.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/go.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/open.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/photo-to-3d-shopify.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/platforms-showcase.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/preview-embed.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/preview.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/privacy.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/rerun.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/scene-lab.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/showcase.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/use-cases.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/view.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/pages/web.css?v=6ed92cd4bca6') layer(pages);
-@import url('/shopify/shopify.css?v=6ed92cd4bca6') layer(pages);
-@import url('/assets/scene-gate.css?v=6ed92cd4bca6') layer(pages);
+@import url('/assets/design-tokens.css?v=45f7cd58365b') layer(roles);
+@import url('/assets/home.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/ai-3d-ar-app-android.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/ai-3d.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/companies.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/credits.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/embed.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/furniture-fit-stairs-doors.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/geometry-demo.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/go-android.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/go-chatgpt.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/go-claude.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/go-codex.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/go-discord.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/go-github.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/go-ios.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/go-mcp.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/go-npm.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/go-sponsor.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/go-web.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/go.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/open.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/photo-to-3d-shopify.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/platforms-showcase.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/preview-embed.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/preview.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/privacy.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/rerun.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/scene-lab.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/showcase.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/use-cases.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/view.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/pages/web.css?v=45f7cd58365b') layer(pages);
+@import url('/shopify/shopify.css?v=45f7cd58365b') layer(pages);
+@import url('/assets/scene-gate.css?v=45f7cd58365b') layer(pages);
 
-@import url('/assets/chrome.css?v=6ed92cd4bca6') layer(chrome);
+@import url('/assets/chrome.css?v=45f7cd58365b') layer(chrome);
 
 @layer base {
 
@@ -698,6 +698,13 @@ body #viewer-stage.scene-pending #viewer-status{justify-content:flex-end;padding
 .scene-pending:has(>.scene-activate){padding-bottom:0;}
 :is(.geometry-stage,.stage,.scene-viewport,.web-demo__canvas-wrap).scene-pending{display:flex;flex-direction:column;height:auto!important;aspect-ratio:auto;min-height:0;background-image:none;}
 :is(.geometry-stage,.stage,.scene-viewport,.web-demo__canvas-wrap).scene-pending>img{position:relative;inset:auto;height:auto;width:100%;object-fit:contain;aspect-ratio:auto;min-height:0;}
+/* /playground: a poster that is the scene's first frame stays where the canvas will draw it, in a frame of the scene's own height, with the button at its foot. */
+/* Without :has() the frame cannot keep that height: the poster then stays in the flow, as before. */
+@supports selector(:has(*)){
+.lab-stage .scene-viewport.scene-pending>.playground-poster.is-scene-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.lab-stage .scene-viewport.scene-pending:has(>.playground-poster.is-scene-frame)>.scene-activate{position:absolute;bottom:var(--space-16);left:50%;transform:translateX(-50%);margin:0;z-index:2;}
+@media(max-width:760px){.lab-stage .scene-viewport.scene-pending:has(>.playground-poster.is-scene-frame){height:min(110vw,460px)!important;}}
+}
 .scene-pending>.status{display:none;}
 .ai3d-preview__badge.badge{position:static;align-self:flex-end;margin:var(--space-8);}
 .example-card__viewer{height:auto;min-height:0;aspect-ratio:auto;}

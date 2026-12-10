@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Site analytics — GA4 loader shared by every static page (G-HX1JWGSMTH).
        Synchronous on purpose: /go/* interstitials call gtag() right after it. -->
-  <script src="/assets/analytics.js?v=6ed92cd4bca6"></script>
+  <script src="/assets/analytics.js?v=45f7cd58365b"></script>
   <title>AR Session Viewer — SceneView</title>
   <meta name="description" content="View and share AR debug sessions captured with SceneView. Powered by Rerun.io.">
   <meta name="robots" content="noindex">
@@ -27,10 +27,10 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
 
-<link rel="stylesheet" href="/assets/v2.css?v=6ed92cd4bca6">
+<link rel="stylesheet" href="/assets/v2.css?v=45f7cd58365b">
 
-<script src="/assets/theme.js?v=6ed92cd4bca6"></script>
-<script src="/assets/site-data.js?v=6ed92cd4bca6" defer></script>
+<script src="/assets/theme.js?v=45f7cd58365b"></script>
+<script src="/assets/site-data.js?v=45f7cd58365b" defer></script>
 <link rel="canonical" href="https://sceneview.dev/rerun/">
 <meta property="og:url" content="https://sceneview.dev/rerun/">
 <meta name="twitter:image" content="https://sceneview.dev/og-image.png">
@@ -298,7 +298,7 @@
       //    avoid the network/CPU cost of rendering it on small viewports)
       const isSmall = window.matchMedia('(max-width: 720px)').matches;
       if (!isSmall) {
-        import('../js/qrcode-min.js?v=6ed92cd4bca6')
+        import('../js/qrcode-min.js?v=45f7cd58365b')
           .then((mod) => mod.renderQrSvg(OPEN_URL, { size: 168, padding: 0 }))
           .then((svg) => { $('qr').innerHTML = svg; })
           .catch((e) => {
