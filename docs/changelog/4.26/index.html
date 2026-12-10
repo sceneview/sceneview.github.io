@@ -50,7 +50,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=c98b8f4368e9">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=dca58df5e0cb">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -58,7 +58,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=c98b8f4368e9"></script>
+  <script src="/assets/analytics.js?v=dca58df5e0cb"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -109,7 +109,7 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=c98b8f4368e9"></script>
+  <script src="/assets/theme.js?v=dca58df5e0cb"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.26.x release highlights (2026-08-04): iOS port: Cloud Anchors (ar-cloud-anchor).", "headline": "SceneView 4.26.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.26/"}]}</script>
 
   
@@ -216,7 +216,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=c98b8f4368e9" defer></script>
+<script src="/assets/site-data.js?v=dca58df5e0cb" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2213,7 +2213,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=c98b8f4368e9" defer></script>
+<script src="/assets/sponsors-slot.js?v=dca58df5e0cb" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2325,12 +2325,12 @@ function __md_analytics() {
 <ul>
 <li>Point &amp; Ask demo: answers are now anchored in world space — a tap that lands on a tracked horizontal surface pins its answer card there (<code>frame.hitTest</code> → <code>createAnchor()</code> → <code>AnchorNode</code> + <code>ViewNode</code>), so it stays on the object it describes while the camera moves around it.</li>
 <li>iOS port: Cloud Anchors (<code>ar-cloud-anchor</code>).</li>
-<li>Honest unavailable state, no fake success. <code>SceneViewSwift</code> deliberately does not vendor Google's <code>arcore-ios-sdk</code>, and neither does the demo app, so there is no <code>GARSession</code> to reach the ARCore Cloud service with.</li>
+<li>A clear unavailable state instead of a fake success. <code>SceneViewSwift</code> deliberately does not vendor Google's <code>arcore-ios-sdk</code>, and neither does the demo app, so there is no <code>GARSession</code> to reach the ARCore Cloud service with.</li>
 <li>iOS port: Pose Placement (<code>ar-pose</code>).</li>
 <li>iOS port of the <code>ar-depth-collider</code> demo — drops small bouncy balls (5 cm spheres, SceneView brand blue) in front of the live camera pose and lets them bounce off the real floor / table / wall via <code>SceneReconstructionNode.enablePhysics</code> (ARKit scene reconstruction / LiDAR), the RealityKit analog of Android's <code>DepthCollider</code>.</li>
 <li>iOS demo: ported Android's <code>placement-scene</code> demo — the "one-line tap-to-place AR" showcase for <code>PlacementScene</code>'s batteries-included bundle (coaching overlay, a placement reticle, an instant-placement-style raycast, and a contact shadow under each model).</li>
 <li>iOS port of the <code>wall-placement</code> demo — the iOS demo app now mounts a procedural TV on a real wall instead of showing a coming-soon card.</li>
-<li>Honest gap, stated in the demo's own settings sheet: Android's procedural <code>ContactShadowContext.Wall</code> pool is not mirrored.</li>
+<li>Known gap, stated in the demo's own settings sheet: Android's procedural <code>ContactShadowContext.Wall</code> pool is not mirrored.</li>
 <li>iOS port: AR Placement Reticle Preview.</li>
 <li><code>SceneView.framingMargin(_:)</code> (iOS/macOS/visionOS) — scales the distance the auto-fit pass picks.</li>
 <li><code>SceneView.cameraOrbit(azimuth:elevation:)</code> (iOS/macOS/visionOS) — seeds the initial orbit pose.</li>
@@ -2398,10 +2398,10 @@ function __md_analytics() {
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>ViewNode</code>: documented the gotchas its off-screen window creates — the content inherits no <code>CompositionLocal</code>s (re-apply your theme inside, or Material 3 defaults silently win) and has no parent to measure against (give it an explicit size).</li>
-<li>Documented honestly that the Web renderer cannot recycle Filament entity ids: the pinned <code>filament.js</code> 1.52.3 usably binds only <code>EntityManager.get()</code>/<code>create()</code> — its runtime <code>destroy()</code> is a no-op on the id pool (verified by an in-browser probe: 2000 create/destroy/create yields zero id reuse) and <code>isAlive()</code> is unbound.</li>
+<li>Documented that the Web renderer cannot recycle Filament entity ids: the pinned <code>filament.js</code> 1.52.3 usably binds only <code>EntityManager.get()</code>/<code>create()</code> — its runtime <code>destroy()</code> is a no-op on the id pool (verified by an in-browser probe: 2000 create/destroy/create yields zero id reuse) and <code>isAlive()</code> is unbound.</li>
 <li>Fixed the <code>MeshNode</code> / <code>GeometryNode</code> KDoc example, which referenced an undefined <code>renderable</code> variable and showed low-level manual entity creation; it now shows real node usage and notes that letting the node own its entity is preferred.</li>
 <li>iOS Cloud Anchor docs made skim-safe so AI-generated code stays correct.</li>
-<li><code>rememberCameraManipulator</code>: <code>orbitHomePosition</code> is now documented truthfully — the old KDoc made an AI generate a camera framing that is ~2× wrong whenever the target is not the origin.</li>
+<li><code>rememberCameraManipulator</code>: <code>orbitHomePosition</code> is now documented correctly — the old KDoc made an AI generate a camera framing that is ~2× wrong whenever the target is not the origin.</li>
 <li><code>rememberCameraManipulator</code>: the "returns on double-tap" claim is removed — no such gesture exists.</li>
 <li><code>autoCenterContent</code>: the docs said the content centroid "lands at the orbit pivot" — it lands on the world origin.</li>
 <li>The CC-BY indicate-changes note names the artifact that actually changed.</li>

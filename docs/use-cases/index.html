@@ -54,7 +54,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=c98b8f4368e9">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=dca58df5e0cb">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -62,7 +62,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=c98b8f4368e9"></script>
+  <script src="/assets/analytics.js?v=dca58df5e0cb"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -113,7 +113,7 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=c98b8f4368e9"></script>
+  <script src="/assets/theme.js?v=dca58df5e0cb"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Starting points for SceneView apps: 3D product viewers, AR placement, room measurement, room capture inspection and procedural geometry, with the guides for each.", "headline": "Use Cases", "inLanguage": "en", "url": "https://sceneview.dev/docs/use-cases/"}]}</script>
 
   
@@ -220,7 +220,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=c98b8f4368e9" defer></script>
+<script src="/assets/site-data.js?v=dca58df5e0cb" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2319,7 +2319,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=c98b8f4368e9" defer></script>
+<script src="/assets/sponsors-slot.js?v=dca58df5e0cb" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2439,14 +2439,16 @@ size matters; scaling a model to fit a viewport is suitable for browsing, but ch
 its apparent real-world size. Follow the <a href="../codelabs/codelab-ar-compose/">AR Compose codelab</a>
 and <a href="../nodes/#anchornode">anchor reference</a>.</p>
 <h2 id="measurement-room-size-and-clearance">Measurement: room size and clearance<a class="headerlink" href="#measurement-room-size-and-clearance" title="Permanent link">&para;</a></h2>
-<p><img alt="Room measurement in the existing AR product demo" src="/assets/demos/use-case-room-size-light.jpg" /></p>
+<p><img alt="Room measurement in the existing AR product demo" src="/assets/demos/use-case-room-size-light.jpg#only-light" />
+<img alt="Room measurement in the existing AR product demo" src="/assets/demos/use-case-room-size-dark.jpg#only-dark" /></p>
 <p>Use surface hit tests and anchors to present measured distances or a known-size volume.
 AR tracking is approximate: show units and tracking state and let the user retry a
 measurement. Start with <a href="../nodes/#anchornode">AR anchors and hit testing</a>.
 The <a href="/use-cases.html">room scan page</a> walks through three room examples with captures
 from the demo app and the code behind each one.</p>
 <h2 id="architecture-inspect-a-room-capture">Architecture: inspect a room capture<a class="headerlink" href="#architecture-inspect-a-room-capture" title="Permanent link">&para;</a></h2>
-<p><img alt="Room map shown in the existing room capture demo" src="/assets/demos/use-case-room-map-light.jpg" /></p>
+<p><img alt="Room map shown in the existing room capture demo" src="/assets/demos/use-case-room-map-light.jpg#only-light" />
+<img alt="Room map shown in the existing room capture demo" src="/assets/demos/use-case-room-map-dark.jpg#only-dark" /></p>
 <p>Let users inspect a captured room or building model before opening AR. SceneView
 provides rendering, camera controls and model picking; your app supplies the capture,
 annotations and editing rules. Follow <a href="../recipes/#loading-display">model loading</a> and

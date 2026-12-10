@@ -50,7 +50,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=c98b8f4368e9">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=dca58df5e0cb">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -58,7 +58,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=c98b8f4368e9"></script>
+  <script src="/assets/analytics.js?v=dca58df5e0cb"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -109,7 +109,7 @@ function __md_analytics() {
     
     
   
-  <script src="/assets/theme.js?v=c98b8f4368e9"></script>
+  <script src="/assets/theme.js?v=dca58df5e0cb"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.11.x release highlights (2026-05-21): arsceneview: AR depth-of-field driven by ARCore environment depth.", "headline": "SceneView 4.11.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.11/"}]}</script>
 
   
@@ -216,7 +216,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=c98b8f4368e9" defer></script>
+<script src="/assets/site-data.js?v=dca58df5e0cb" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2213,7 +2213,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=c98b8f4368e9" defer></script>
+<script src="/assets/sponsors-slot.js?v=dca58df5e0cb" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2444,7 +2444,7 @@ function __md_analytics() {
 <li><code>ARDepthColliderDemo</code>: collapsed the per-ball <code>apply.onFrame</code> fan-out into a single Scene-level <code>onSessionUpdated</code> callback — <code>publishCollisionRegion</code> now runs ONCE per AR frame (was N times for N balls → ~300 transient <code>FloatArray</code>/sec at 5 balls × 60 fps).</li>
 <li><code>arsceneview</code>: harden <code>ARRecorder</code> + <code>cameraConfigFilter</code> + playback wiring against five privacy / misuse / threading regressions: <code>ARSceneView(playbackDatasetUri = …)</code> now allowlists <code>content://</code> and <code>file://</code> schemes only (rejects <code>https://</code>, <code>data:</code>, custom schemes at the SceneView boundary instead of handing them silently to ARCore — caller-side permission requirements documented on the KDoc); <code>cameraConfigFilter { targetFps = emptySet() }</code> raises <code>IllegalArgumentException</code> at builder time (was silently degrading to the session default camera config, which on Augmented Faces sessions is front-facing — a developer requesting back-only got the front camera with no signal) and the runtime catch is narrowed to ARCore's documented <code>RuntimeException</code> failure point (<code>Session.getSupportedCameraConfigs</code>) so builder errors propagate to dev-time tests; <code>ARRecorder.recordFrame</code> IO_ERROR transition now commits <code>state</code> + <code>errorMessage</code> inside a <code>Snapshot.withMutableSnapshot { }</code> so Compose readers can no longer observe the in-between <code>state == RECORDING</code> paired with a non-null <code>errorMessage</code>; <code>ARRecorder.recordTrack(handle, …)</code> short-circuits to <code>false</code> when <code>handle</code> was not registered via <code>addTrack</code> on the same recorder (was forwarding to ARCore — cross-recorder reuse leaked packets between unrelated recordings); <code>ARRecorder.addTrack</code> is bounded to <code>MAX_PENDING_TRACKS = 64</code> and a new <code>clearTracks()</code> API drops the in-memory registry (prevents the <code>addTrack(UUID.randomUUID(), …)</code> leak when wired into a recomposing block — unique UUIDs bypass the idempotent dedup, the cap surfaces the misuse at the call site).</li>
 <li><code>HitResultNode</code> defaults to plane-only.</li>
-<li>Strip lying "implemented" badges from the Flutter demo.</li>
+<li>Remove inaccurate "implemented" badges from the Flutter demo.</li>
 <li><code>sceneview-web</code> <code>SCENEVIEW_VERSION</code> constant lagged 2 releases (<code>4.9.0</code> while shipping <code>4.11.1</code>).</li>
 </ul>
 <h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>

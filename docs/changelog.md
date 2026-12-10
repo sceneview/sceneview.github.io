@@ -324,7 +324,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 3.6.x](changelog/3.6.md) — 2026-04-07
 
-    Extract SceneRenderer — shared render loop between SceneView and ARSceneView.
+    3.6.1: Extract SceneRenderer — shared render loop between SceneView and ARSceneView. 3.6.2 fixes a crash in `AugmentedFaceNode` on zero-size mesh buffers and stale face updates, and updates dependencies; its notes are on [GitHub Releases](https://github.com/sceneview/sceneview/releases/tag/v3.6.2).
 
 - [SceneView 3.5.x](changelog/3.5.md) — 2026-03-29
 
