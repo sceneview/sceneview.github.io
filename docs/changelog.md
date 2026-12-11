@@ -260,7 +260,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.15.x](changelog/4.15.md) — 2026-05-26
 
-    Maintenance and stability updates.
+    SceneMeshNode adds classified ARCore Streetscape Geometry meshes, alongside iOS camera modes and demo updates.
 
 - [SceneView 4.14.x](changelog/4.14.md) — 2026-05-21
 
@@ -296,7 +296,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.6.x](changelog/4.6.md) — 2026-05-16
 
-    Maintenance and stability updates.
+    Unified demo titles and subtitles across Android and iOS, plus fixes for material and environment loader leaks.
 
 - [SceneView 4.5.x](changelog/4.5.md) — 2026-05-15
 
