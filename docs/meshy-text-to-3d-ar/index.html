@@ -1,0 +1,2960 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+  
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A native Android app that turns a sentence into a textured 3D model with the Meshy API and places it in AR with SceneView. Real numbers, real costs, and what didn't work.">
+      
+      
+      
+        <link rel="canonical" href="https://sceneview.dev/docs/meshy-text-to-3d-ar/">
+      
+      
+        <link rel="prev" href="../ar-recording/">
+      
+      
+        <link rel="next" href="../performance/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+  
+
+    <title>From a text prompt to a 3D model on my floor in AR, with Meshy and SceneView</title>
+
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=54d64ade1074">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  <script src="/assets/analytics.js?v=54d64ade1074"></script>
+<script id="__analytics">
+function __md_analytics() {
+  var property = "G-HX1JWGSMTH";
+  function emit() {
+    if (typeof window.gtag === "function") {
+      window.gtag.apply(window, arguments);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    if (document.forms.search && document.forms.search.query) {
+      document.forms.search.query.addEventListener("blur", function () {
+        if (this.value) emit("event", "search", { search_term: this.value });
+      });
+    }
+    if (typeof document$ !== "undefined" && document$.subscribe) {
+      document$.subscribe(function () {
+        var feedback = document.forms.feedback;
+        if (typeof feedback === "undefined") return;
+        for (var btn of feedback.querySelectorAll("[type=submit]")) {
+          btn.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            var page = document.location.pathname;
+            var data = this.getAttribute("data-md-value");
+            emit("event", "feedback", { page: page, data: data });
+            feedback.firstElementChild.disabled = true;
+            var note = feedback.querySelector(".md-feedback__note [data-md-value='" + data + "']");
+            if (note) note.hidden = false;
+          });
+        }
+        feedback.hidden = false;
+      });
+    }
+  });
+}
+</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/assets/theme.js?v=54d64ade1074"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "A native Android app that turns a sentence into a textured 3D model with the Meshy API and places it in AR with SceneView. Real numbers, real costs, and what didn\u0027t work.", "headline": "From a text prompt to a 3D model on my floor in AR, with Meshy and SceneView", "inLanguage": "en", "url": "https://sceneview.dev/docs/meshy-text-to-3d-ar/"}]}</script>
+
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="From a text prompt to a 3D model on my floor in AR, with Meshy and SceneView - SceneView" />
+<meta property="og:description" content="A native Android app that turns a sentence into a textured 3D model with the Meshy API and places it in AR with SceneView. Real numbers, real costs, and what didn't work." />
+<meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/meshy-text-to-3d-ar.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sceneview.dev/docs/meshy-text-to-3d-ar/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="From a text prompt to a 3D model on my floor in AR, with Meshy and SceneView - SceneView" />
+<meta property="twitter:description" content="A native Android app that turns a sentence into a textured 3D model with the Meshy API and places it in AR with SceneView. Real numbers, real costs, and what didn't work." />
+<meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/meshy-text-to-3d-ar.png" />
+  <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/meshy-text-to-3d-ar.md">
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#how-i-turned-a-text-prompt-into-a-3d-model-standing-on-my-floor-in-ar-with-meshy-and-sceneview" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      <header class="masthead" data-md-component="header">
+<div class="nav-shell">
+<a class="brand" href="/" aria-label="SceneView home"><svg class="mark" viewBox="27 22 54 61" aria-hidden="true"><polygon points="54,24.5 77,37.8 54,51.1 31,37.8" fill="currentColor"/><polygon points="29.7,40.3 52.7,53.6 52.7,80.2 29.7,66.9" fill="currentColor" opacity=".62"/><polygon points="78.3,40.3 78.3,66.9 55.3,80.2 55.3,53.6" fill="currentColor" opacity=".3"/></svg><span>SceneView</span></a>
+<button class="theme-button nav-toggle" type="button" aria-label="Open main navigation" aria-expanded="false">Menu</button>
+<nav aria-label="Main navigation">
+<a href="/">Home</a>
+<a href="/demos/">Demos</a>
+<a href="/docs/" aria-current="page">Docs</a>
+<a href="/production.html">Production</a>
+<a href="/sponsors.html">Sponsors</a></nav>
+
+<button class="theme-button docs-search-desktop" type="button" data-docs-toggle="__search" aria-label="Search documentation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
+<label for="__search" hidden></label>
+
+<a class="header-github" data-github href="https://github.com/sceneview/sceneview" aria-label="SceneView on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.54 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.3-2.63 5.25-5.13 5.53.4.35.76 1.03.76 2.08v3.09c0 .3.21.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span data-github-stars>1.4k</span></a>
+<button class="theme-button" id="theme-toggle" type="button" aria-label="Switch color theme"><span aria-hidden="true">◐</span></button></div></header>
+<div class="docs-tools" aria-label="Documentation tools"><button class="theme-button docs-drawer" type="button" data-docs-toggle="__drawer" aria-label="Open documentation navigation"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2"/></svg>Sections</button>
+
+<button class="theme-button docs-search-mobile" type="button" data-docs-toggle="__search" aria-label="Search documentation">Search</button>
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="/assets/site-data.js?v=54d64ade1074" defer></script>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://sceneview.dev/" title="SceneView" class="md-nav__button md-logo" aria-label="SceneView" data-md-component="logo">
+      
+  <img src="../assets/images/logo-sceneview.svg" alt="logo">
+
+    </a>
+    SceneView
+  </label>
+  
+    <div class="md-nav__source">
+      
+<a href="https://github.com/sceneview/sceneview" class="md-source" aria-label="SceneView source on GitHub">Source on GitHub</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3d-ar-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Which 3D & AR library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart (Web)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart-tv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart (TV)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose-multiplatform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart (Desktop)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sceneform-replacement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sceneform replacement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Cheatsheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nodes Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recipes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/tap-to-place-ar-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tap to place in AR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/ar-plane-detection-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ARCore plane detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/arcore-geospatial-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geospatial anchors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/ar-furniture-placement-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR furniture placement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/ar-product-viewer-unity-or-native/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR product viewer (Unity or native)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/android-mobile-jetpack-xr-bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Android mobile and Jetpack XR bridge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/blender-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blender asset pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/measure-ar-funnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measure your AR funnel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-ar-android/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR button on Android (Scene Viewer)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../android-xr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Android XR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar-recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR Recording & Playback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Text to 3D to AR with Meshy
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Text to 3D to AR with Meshy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-the-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is the project?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-meshy-and-what-was-hard-before" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Meshy, and what was hard before?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-i-did-it-with-meshy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How I did it with Meshy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How I did it with Meshy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-explore-in-the-web-app-first-text-to-image-then-image-to-3d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Explore in the web app first (Text to Image, then Image to 3D)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-remesh-for-a-phone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Remesh for a phone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-move-generation-to-the-api-behind-a-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Move generation to the API, behind a proxy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-two-tasks-text-to-3d-then-retexture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Two tasks, Text to 3D then Retexture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-show-the-model-with-sceneview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Show the model with SceneView
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-place-it-in-ar-at-meshys-estimated-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Place it in AR at Meshy's estimated size
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-worked-and-what-didnt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What worked and what didn't
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tips-for-someone-starting-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tips for someone starting out
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-id-like-meshy-to-improve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What I'd like Meshy to improve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-it-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it yourself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#about-me" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        About me
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../showcase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why SceneView
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use with AI Coding Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vs. Alternatives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../codelabs/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codelabs
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Codelabs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/codelab-3d-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D with Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/codelab-ar-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR with Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-dynamic-sky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic sky and fog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-reflection-probes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection probes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelabs/guide-lines-text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lines, paths, and text labels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://sceneview.dev/api/sceneview/latest/sceneview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API (3D — sceneview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://sceneview.dev/api/sceneview/latest/arsceneview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API (AR — arsceneview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://sceneview.dev/llms.txt" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt (AI-first reference)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Samples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../samples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../try/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Try the Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../community/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrading-from-2-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading from 2.3.x
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-of-life/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End of life
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js?v=54d64ade1074" defer></script>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-the-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is the project?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-meshy-and-what-was-hard-before" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Meshy, and what was hard before?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-i-did-it-with-meshy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How I did it with Meshy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How I did it with Meshy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-explore-in-the-web-app-first-text-to-image-then-image-to-3d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Explore in the web app first (Text to Image, then Image to 3D)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-remesh-for-a-phone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Remesh for a phone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-move-generation-to-the-api-behind-a-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Move generation to the API, behind a proxy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-two-tasks-text-to-3d-then-retexture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Two tasks, Text to 3D then Retexture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-show-the-model-with-sceneview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Show the model with SceneView
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-place-it-in-ar-at-meshys-estimated-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Place it in AR at Meshy's estimated size
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-worked-and-what-didnt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What worked and what didn't
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tips-for-someone-starting-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tips for someone starting out
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-id-like-meshy-to-improve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What I'd like Meshy to improve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-it-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it yourself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#about-me" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        About me
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/sceneview/sceneview/edit/main/docs/docs/meshy-text-to-3d-ar.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="how-i-turned-a-text-prompt-into-a-3d-model-standing-on-my-floor-in-ar-with-meshy-and-sceneview">How I turned a text prompt into a 3D model standing on my floor in AR, with Meshy and SceneView<a class="headerlink" href="#how-i-turned-a-text-prompt-into-a-3d-model-standing-on-my-floor-in-ar-with-meshy-and-sceneview" title="Permanent link">&para;</a></h1>
+<p><em>Thomas Gorisse, December 2026</em></p>
+<p>I maintain SceneView, an open-source 3D and AR library for Android. One of the questions I hear most from developers has nothing to do with rendering: "Where do I get a 3D model?" Most apps that want a "view it in your room" button have no 3D artist and no budget for one. So I built a small Android app that turns a sentence into an AR object: type what you want, get a textured model, and stand it on your floor at the size Meshy estimates.</p>
+<p>This guide is the story of that build: what I did in the Meshy web app, what I moved to the <a href="https://www.meshy.ai/api">Meshy API</a>, and what surprised me along the way. The complete code is open source under Apache 2.0 at <a href="https://github.com/sceneview/sceneview-meshy-ar">github.com/sceneview/sceneview-meshy-ar</a>.</p>
+<video controls muted playsinline preload="metadata" width="360" poster="../assets/images/meshy/guide1-step6-ar-pixel4a.jpg">
+  <source src="../assets/images/meshy/guide1-pixel4a.mp4" type="video/mp4">
+</video>
+
+<p><em>On a Pixel 4a, 29 s: the prompt, the preview mesh, Add textures, then the model the app has just generated, placed in a room at Meshy's 1.80 m estimate and brought down to 25 cm with one tap. The phone renders the model and its shadow live over a recorded ARCore session; the room and the camera movement come from that recording.</em></p>
+<h2 id="what-is-the-project">What is the project?<a class="headerlink" href="#what-is-the-project" title="Permanent link">&para;</a></h2>
+<p>A sample Android app in Kotlin and Jetpack Compose, for developers who want generated 3D in their own app:</p>
+<ol>
+<li>The user types a prompt, for example "a wooden dining chair".</li>
+<li>The app shows an untextured preview mesh in a 3D viewer.</li>
+<li><strong>Add textures</strong> starts a PBR texture pass, while <strong>Discard</strong> stops there and saves credits.</li>
+<li>The textured GLB is downloaded, and its estimated height is shown in meters.</li>
+<li>The camera opens, the floor is detected, and a tap places the model at scale 1:1.</li>
+</ol>
+<p>It has three parts: the Android app (with a plain-Kotlin Meshy client), a small Cloudflare Worker that holds the API key, and the same client in TypeScript for server-side use. SceneView does the rendering: the 3D viewer and the AR placement.</p>
+<h2 id="why-meshy-and-what-was-hard-before">Why Meshy, and what was hard before?<a class="headerlink" href="#why-meshy-and-what-was-hard-before" title="Permanent link">&para;</a></h2>
+<p>Before this, my AR samples shipped with the same few CC0 models: a chair, a helmet and a fox. They prove the renderer works, but "bring your own model" stops most developers at the first step: they don't have one.</p>
+<p>I needed three things from a generator: a GLB that a mobile renderer loads as-is, PBR materials (so the model reacts to real-world lighting in AR), and a size in meters, so the model doesn't land on the floor as a 40 cm chair or a 3 m mug. Meshy covers all three: GLB output, PBR textures, and an <code>auto_size</code> option that estimates the real-world size from the prompt. It also has a public REST API with documented task states, which matters on mobile, where an app can go to the background at any moment.</p>
+<h2 id="how-i-did-it-with-meshy">How I did it with Meshy<a class="headerlink" href="#how-i-did-it-with-meshy" title="Permanent link">&para;</a></h2>
+<h3 id="step-1-explore-in-the-web-app-first-text-to-image-then-image-to-3d">Step 1: Explore in the web app first (Text to Image, then Image to 3D)<a class="headerlink" href="#step-1-explore-in-the-web-app-first-text-to-image-then-image-to-3d" title="Permanent link">&para;</a></h3>
+<p>I started in the Meshy web app, to see what Meshy 7.5 produces before writing any code. In the workspace, I wrote a prompt, generated a reference image with <strong>Text to Image</strong>, and sent it to <strong>Image to 3D</strong> with textures on. The three models I kept:</p>
+<ul>
+<li>"a stylized chibi astronaut toy with a glossy orange suit, reflective gold visor and small backpack, vinyl collectible figure";</li>
+<li>"a small coiled dragon carved from translucent green jade with gold inlays, sitting on a round stone base";</li>
+<li>"a retro-futuristic hover scooter, cream and teal paint, chrome trim, 1960s space age design".</li>
+</ul>
+<p>I picked them to stress a renderer (a glossy visor, translucent-looking stone, chrome). Each took a couple of minutes.</p>
+<p><img alt="The astronaut in the Meshy workspace" src="../assets/images/meshy/step1-meshy-workspace-astronaut.jpg" /></p>
+<p><em>The astronaut in the Meshy workspace: Meshy 7.5, 1,429,956 triangles, straight out of Image to 3D.</em></p>
+<h3 id="step-2-remesh-for-a-phone">Step 2: Remesh for a phone<a class="headerlink" href="#step-2-remesh-for-a-phone" title="Permanent link">&para;</a></h3>
+<p>Meshy 7.5 is generous with geometry: the astronaut came out at 1.43 million triangles, the dragon at 2.86 million and the scooter at 1.54 million, with GLB files from 46 to 95 MB. That's plenty of detail, but far too heavy for a mobile app.</p>
+<p><strong>Remesh</strong> fixed it in about a minute per model in the web app, with no extra credits (through the API, a Remesh task costs 5 credits). With a fixed target of 30,000 triangles, the textured GLBs dropped to 9.1 MB (astronaut), 11.8 MB (scooter) and 15.8 MB (dragon). In the viewer, the silhouettes and materials held up: the textures carry most of the detail, and most of the remaining file size.</p>
+<p><img alt="Remesh with a fixed 30K-triangle target" src="../assets/images/meshy/step2-meshy-remesh-30k.jpg" /></p>
+<p><em>Remesh: a fixed 30K-triangle target, about a minute, 0 credits in the web app.</em></p>
+<p>One more setting matters for AR: <strong>size</strong>. A model exported from the web app may not come out at the size you want. My first AR test put a 1.90 m astronaut in the room, a vinyl toy taller than me. The download dialog has a <strong>Resize</strong> option to set the height you want; through the API, <code>auto_size</code> does it for you. At 25 cm, the toy is toy-sized.</p>
+<p><img alt="The same astronaut at 1.90 m and at 25 cm, next to an office chair" src="../assets/images/meshy/ar-size-1-90-m-vs-25-cm.jpg" /></p>
+<p><em>The same Meshy astronaut in one frame, on one anchor: 1.90 m as exported from the web app, and 25 cm after resizing, with a real office chair for scale (Pixel 4a, replaying a recorded ARCore session).</em></p>
+<h3 id="step-3-move-generation-to-the-api-behind-a-proxy">Step 3: Move generation to the API, behind a proxy<a class="headerlink" href="#step-3-move-generation-to-the-api-behind-a-proxy" title="Permanent link">&para;</a></h3>
+<p>For the app, I moved to the API. The first rule is that the API key never ships in the APK: anything in an APK can be extracted. A small Cloudflare Worker holds the key and accepts four routes only: create a Text to 3D task, create a Retexture task, read a task, delete a task. It also rebuilds every generation request from the prompt alone, so a client can't ask my endpoint for 8K textures or extra formats.</p>
+<p><img alt="Architecture: the app, the Worker that holds the key, and Meshy" src="../assets/images/meshy/architecture.png" /></p>
+<p><em>The app never sees the Meshy key: a Worker holds it, and the GLB comes straight from Meshy's signed URL.</em></p>
+<h3 id="step-4-two-tasks-text-to-3d-then-retexture">Step 4: Two tasks, Text to 3D then Retexture<a class="headerlink" href="#step-4-two-tasks-text-to-3d-then-retexture" title="Permanent link">&para;</a></h3>
+<p>The app uses <strong>Text to 3D</strong> with Smart Topology (<code>ai_model: meshy-t2.5</code>, <code>target_polycount: 30000</code>) and <code>should_texture: false</code> for an untextured preview mesh (5 credits), and the user reviews it in a 3D viewer. Smart Topology builds the mesh at a phone-friendly face count from the start, so models made through the API skip the Remesh step. If it looks right, <strong>Add textures</strong> starts a <strong>Retexture</strong> task on that mesh (10 credits, PBR, 2K). If not, <strong>Discard</strong> costs nothing more. Meshy's docs describe this split as a way "to check the mesh before you texture it", and it works well on a phone screen.</p>
+<p>On the phone, a coroutine polls the task until it ends and shows Meshy's progress. A preview can still be textured for three days; after that, Retexture fails with <code>input_task_expired</code>, and the app says so.</p>
+<p>In my test runs, the preview took 28 to 56 seconds and the texture pass 29 seconds to 2 minutes, with no wait in the queue.</p>
+<div class="grid">
+<p><img alt="The untextured preview with Add textures and Discard" src="../assets/images/meshy/guide1-step4-preview-pixel4a.jpg" width="300" /></p>
+<p><img alt="The textured model with Meshy's estimated height" src="../assets/images/meshy/guide1-step4-textured-pixel4a.jpg" width="300" /></p>
+</div>
+<p><em>On a Pixel 4a: the untextured preview with Add textures and Discard, then the textured model with Meshy's estimated height.</em></p>
+<h3 id="step-5-show-the-model-with-sceneview">Step 5: Show the model with SceneView<a class="headerlink" href="#step-5-show-the-model-with-sceneview" title="Permanent link">&para;</a></h3>
+<p>A downloaded GLB is just a local file, so SceneView loads it like a bundled asset. In Compose, it's a <code>SceneView</code> with a <code>ModelNode</code>, <code>autoFitContent</code> to frame any size, a studio HDR light so the gold visor and the glossy paint catch highlights, and a soft contact shadow under the model so it looks grounded. The estimated height on the stage comes from the model's bounding box, in meters, which is where Meshy's <code>auto_size</code> estimate pays off.</p>
+<video controls muted playsinline loop preload="metadata" width="480">
+  <source src="/assets/meshy/astronaut-turntable.mp4" type="video/mp4">
+</video>
+
+<p><em>Bonus: the full-detail astronaut from Step 1 rendered by SceneView's Filament engine, as a studio turntable.</em></p>
+<h3 id="step-6-place-it-in-ar-at-meshys-estimated-size">Step 6: Place it in AR at Meshy's estimated size<a class="headerlink" href="#step-6-place-it-in-ar-at-meshys-estimated-size" title="Permanent link">&para;</a></h3>
+<p>The AR screen is an <code>ARSceneView</code> with horizontal plane detection. A tap hit-tests the camera frame, keeps only hits on a tracked floor plane, and anchors the model there. Two choices make placement look right: Meshy's scale stays as is (one unit is one meter), and the origin moves to the bottom of the bounding box so the model rests on the floor. Gestures are split between the anchor (drag) and the model (pinch and twist). A dock at the bottom shows the size: <strong>25 cm</strong> shrinks the model to desk-toy size in one tap, and <strong>100%</strong> brings back Meshy's estimate. One catch: SceneView's <code>centerOrigin</code> is a one-time offset, so scaling the model node afterwards lifts it off the floor. The app scales a parent node instead, and the feet stay on the anchor.</p>
+<p><img alt="The generated astronaut on the floor at 25 cm, after one tap" src="../assets/images/meshy/guide1-step6-ar-pixel4a.jpg" width="360" /></p>
+<p><em>The astronaut the app has just generated. Meshy estimated it at 1.80 m, as tall as a person; one tap on 25 cm makes it the desk toy it is. See "What didn't" below.</em></p>
+<h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Three showcase models from three prompts, and a mobile version of each with Remesh: 30,000 triangles, 9 to 16 MB.</li>
+<li>A generation flow that costs 15 credits for each model you keep through the API (5 for the preview, 10 for the textures), and 5 for a discarded one.</li>
+<li>A sample with unit tests, and a CI job that places a Meshy model on a replayed ARCore floor in an Android emulator, without spending credits.</li>
+</ul>
+<div class="grid">
+<p><img alt="The astronaut rendered by SceneView" src="/assets/meshy/astronaut-hero.webp" /></p>
+<p><img alt="The jade dragon rendered by SceneView" src="/assets/meshy/dragon-jade-hero.webp" /></p>
+</div>
+<p><em>Two of the three Meshy models after Remesh, rendered by SceneView. More on the <a href="https://sceneview.dev/meshy/">Meshy showcase page</a>.</em></p>
+<h2 id="what-worked-and-what-didnt">What worked and what didn't<a class="headerlink" href="#what-worked-and-what-didnt" title="Permanent link">&para;</a></h2>
+<p><strong>What worked.</strong> PBR textures look right under SceneView's lighting, in the viewer and in AR, with no material tweaks. When the size estimate is right, AR placement feels natural: a chair is chair-sized.</p>
+<p><strong>What didn't, and the workarounds.</strong></p>
+<ul>
+<li>The size is an estimate from the prompt, not a measurement, and it can be wrong. In my last run, Meshy estimated the "vinyl collectible figure" astronaut at 1.80 m, so it stood on my floor as tall as a person. The app shows the estimate on screen and lets the user pinch to scale or tap 25 cm; putting the size in the prompt ("a 25 cm vinyl figure") also helps.</li>
+<li>The Retexture pass can move the model's origin to its center. In AR, that put half the model under the floor. The fix is one line on the SceneView side: move the origin to the bottom of the bounding box at display time. The GLB file keeps Meshy's origin.</li>
+<li>A web export comes in at an arbitrary size (my astronaut stood 1.90 m tall in AR). Use Resize in the download dialog, or <code>auto_size</code> through the API.</li>
+<li>Two tasks mean two waits in Meshy's queue. The review step is worth it, but the app has to make the wait clear.</li>
+<li>The API doesn't offer GLB compression yet. If download size matters, compress on your server.</li>
+<li>One API key serves every user, and on the Pro plan an account can have at most 10 tasks pending or running at once. A public app needs its own queue and a quota per user on the server; a monthly credit limit on the key caps the worst case.</li>
+</ul>
+<h2 id="tips-for-someone-starting-out">Tips for someone starting out<a class="headerlink" href="#tips-for-someone-starting-out" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Try your prompts in the web app before you write code.</li>
+<li>Keep the key on a server from day one. A small Worker is enough.</li>
+<li>Split preview and texture if a human can review the mesh: it saves credits on the models nobody keeps.</li>
+<li>Remesh before you ship to phones. 30,000 triangles is a good start for a single hero model.</li>
+<li>Don't normalize the model's size in AR. Meshy's estimate is the point, but let the user correct it.</li>
+<li>Cache the GLB under your own file name. The download URLs are signed, they expire, and Meshy keeps API results for three days.</li>
+</ol>
+<h2 id="what-id-like-meshy-to-improve">What I'd like Meshy to improve<a class="headerlink" href="#what-id-like-meshy-to-improve" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A compressed GLB option (Meshopt or Draco geometry, KTX2 textures) for mobile apps.</li>
+<li>A concurrency cap per API key. Each key can already have its own monthly credit limit, but all keys share the account's task queue, so a busy test environment can fill the queue and block production requests.</li>
+<li>An option to keep the bottom-center origin after Retexture, like the Text to 3D output.</li>
+</ul>
+<h2 id="run-it-yourself">Run it yourself<a class="headerlink" href="#run-it-yourself" title="Permanent link">&para;</a></h2>
+<p>The sample, its Worker and its tests are at <a href="https://github.com/sceneview/sceneview-meshy-ar">github.com/sceneview/sceneview-meshy-ar</a>. The README covers the mock mode (no Meshy account needed), running with a real key behind the Worker, and the AR bench that replays a recorded room. For SceneView itself, start with the <a href="../quickstart/">Quickstart</a> and <a href="../ar-recording/">AR Recording &amp; Playback</a>.</p>
+<h2 id="about-me">About me<a class="headerlink" href="#about-me" title="Permanent link">&para;</a></h2>
+<p>I'm Thomas Gorisse, an Android developer and the creator of SceneView, an open-source 3D and AR library for Android and Jetpack Compose. The sample is at <a href="https://github.com/sceneview/sceneview-meshy-ar">github.com/sceneview/sceneview-meshy-ar</a> and the library at <a href="https://github.com/sceneview/sceneview">github.com/sceneview/sceneview</a>.</p>
+<p><em>Meshy provided the API credits and a Pro plan used to build and test this guide.</em></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+  <form class="md-feedback" name="feedback" hidden>
+    <fieldset>
+      <legend class="md-feedback__title">
+        Was this page helpful?
+      </legend>
+      <div class="md-feedback__inner">
+        <div class="md-feedback__list">
+          
+            <button class="md-feedback__icon md-icon" type="submit" title="This page was helpful" data-md-value="1">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8m2 0a10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10M10 9.5c0 .8-.7 1.5-1.5 1.5S7 10.3 7 9.5 7.7 8 8.5 8s1.5.7 1.5 1.5m7 0c0 .8-.7 1.5-1.5 1.5S14 10.3 14 9.5 14.7 8 15.5 8s1.5.7 1.5 1.5m-5 7.73c-1.75 0-3.29-.73-4.19-1.81L9.23 14c.45.72 1.52 1.23 2.77 1.23s2.32-.51 2.77-1.23l1.42 1.42c-.9 1.08-2.44 1.81-4.19 1.81"/></svg>
+            </button>
+          
+            <button class="md-feedback__icon md-icon" type="submit" title="This page could be improved" data-md-value="0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8m2 0a10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10m-6.5-4c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5-1.5-.7-1.5-1.5.7-1.5 1.5-1.5M10 9.5c0 .8-.7 1.5-1.5 1.5S7 10.3 7 9.5 7.7 8 8.5 8s1.5.7 1.5 1.5m2 4.5c1.75 0 3.29.72 4.19 1.81l-1.42 1.42C14.32 16.5 13.25 16 12 16s-2.32.5-2.77 1.23l-1.42-1.42C8.71 14.72 10.25 14 12 14"/></svg>
+            </button>
+          
+        </div>
+        <div class="md-feedback__note">
+          
+            <div data-md-value="1" hidden>
+              
+              
+                
+              
+              
+              
+                
+                
+              
+              Thanks for your feedback!
+            </div>
+          
+            <div data-md-value="0" hidden>
+              
+              
+                
+              
+              
+              
+                
+                
+              
+              Thanks, we'll work on improving this page.
+            </div>
+          
+        </div>
+      </div>
+    </fieldset>
+  </form>
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="site-footer">
+<div class="footer-top">
+<a class="brand" href="/"><svg class="mark" viewBox="27 22 54 61" aria-hidden="true"><polygon points="54,24.5 77,37.8 54,51.1 31,37.8" fill="currentColor"/><polygon points="29.7,40.3 52.7,53.6 52.7,80.2 29.7,66.9" fill="currentColor" opacity=".62"/><polygon points="78.3,40.3 78.3,66.9 55.3,80.2 55.3,53.6" fill="currentColor" opacity=".3"/></svg><span>SceneView<small>Make room for another dimension.</small></span></a>
+<div class="footer-links">
+<div><p>Build</p><a href="/docs/">Docs</a><a href="/docs/samples/">Samples</a><a href="/api/sceneview/latest/sceneview/">API reference</a><a href="/api/sceneview/latest/arsceneview/">AR API reference</a><a href="/docs/migration/">Migration guide</a><a href="/llms.txt">llms.txt</a><a href="/docs/quickstart/">Android quickstart</a><a href="/docs/quickstart-web/">Web quickstart</a><a href="/docs/compose-multiplatform/">Desktop quickstart</a><a href="/web.html">SceneView Web</a><a href="/ai-3d.html">AI assistants</a></div>
+<div><p>Demos</p><a href="/demos/">Overview</a><a href="/showcase.html">Showcase</a><a href="/view.html">Open a model</a><a href="/web-demo/">Web demo</a></div>
+<div><p>Community</p><a href="/docs/contributing/">Contributing</a><a href="https://discord.gg/UbNDDBTNqb">Discord</a><a href="/docs/changelog/">Changelog</a><a href="/sponsors.html">Sponsors</a><a href="/production.html">Production</a></div>
+<div><p>Companies</p><a href="/companies.html">For companies</a><a href="/teams.html">Paid support</a></div>
+</div></div>
+<div class="footer-bottom"><span>Open source · Apache 2.0</span>
+<div>
+<a href="/privacy.html">Privacy</a>
+<a href="/credits.html">Credits</a></div><span>Built with SceneView + Filament</span></div></footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+  
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "/docs/", "features": ["navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

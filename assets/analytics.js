@@ -8,7 +8,7 @@
  * privacy, the /preview/ viewer, the /go/ hub — reported nothing at all. One file means
  * one measurement id, one event vocabulary, and no page can drift out of the funnel.
  *
- * Load it SYNCHRONOUSLY (`<script src="/assets/analytics.js?v=afda6d7ffee3"></script>`, no `defer`,
+ * Load it SYNCHRONOUSLY (`<script src="/assets/analytics.js?v=54d64ade1074"></script>`, no `defer`,
  * no `async`) from every page's `<head>`. The `/go/*` redirect interstitials call
  * `gtag()` from their own inline script right after this one, so `gtag` must already be
  * defined when their script runs. The gtag *library* is still fetched asynchronously —
