@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=701edc70c0a1">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=3a0745f085d4">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=701edc70c0a1"></script>
+  <script src="/assets/analytics.js?v=3a0745f085d4"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -105,7 +105,7 @@ function __md_analytics() {
     
     
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js?v=701edc70c0a1"></script>
+  <script src="/assets/theme.js?v=3a0745f085d4"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Set up SceneView in your Android project in 10 minutes. Add a 3D model viewer with orbit camera, HDR lighting, and gesture controls using Jetpack Compose.", "headline": "Android Quickstart \u2014 SceneView 3D \u0026 AR SDK", "inLanguage": "en", "url": "https://sceneview.dev/docs/quickstart/"}]}</script>
 
   
@@ -212,7 +212,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=701edc70c0a1" defer></script>
+<script src="/assets/site-data.js?v=3a0745f085d4" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2460,7 +2460,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=701edc70c0a1" defer></script>
+<script src="/assets/sponsors-slot.js?v=3a0745f085d4" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2719,7 +2719,7 @@ Check the requirements below, then follow Steps 1 to 5.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Older toolchain?</strong> If the app cannot move to compileSdk 37 / AGP 9 yet (AGP 8.x, compileSdk 36, Kotlin 2.2, JVM target 17), use SceneView <strong>4.18.0</strong>: the newest release that builds there, with the same API as above. Do not fall back to 2.x: its API (<code>Scene</code>, <code>ARScene</code>, class-based nodes) is a different generation. The floor comes from Filament 1.76+ and Compose 1.12, which themselves declare <code>minCompileSdk=37</code>.</p>
+<p><strong>Older toolchain?</strong> On compileSdk 36 with AGP 8.9+, use SceneView <strong>4.34.0</strong> (Kotlin 2.3) or <strong>4.18.0</strong> (Kotlin 2.2), still with JVM target 21; both build the screens on this page, checked in CI by <code>consumer-floor.yml</code>. On Kotlin 2.1 or older, move Kotlin first. Do not fall back to 2.x: its API (<code>Scene</code>, <code>ARScene</code>, class-based nodes) is a different generation, and 2.2.1 and older are not 16 KB aligned.</p>
 <p>In the app module's <code>build.gradle.kts</code>:</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">org.jetbrains.kotlin.gradle.dsl.JvmTarget</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>

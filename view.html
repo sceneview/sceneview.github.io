@@ -21,7 +21,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Site analytics — GA4 loader shared by every static page (G-HX1JWGSMTH).
        Synchronous on purpose: /go/* interstitials call gtag() right after it. -->
-  <script src="/assets/analytics.js?v=701edc70c0a1"></script>
+  <script src="/assets/analytics.js?v=3a0745f085d4"></script>
   <title>Open a 3D model from a link — SceneView</title>
   <meta name="description" content="Open a .glb, .gltf or .3mf model from any https link, in 3D in the browser, then in AR on Android with the free 3D AR Viewer app. Free, no upload, no account.">
   <meta name="robots" content="index, follow">
@@ -42,9 +42,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 
-<script src="/assets/theme.js?v=701edc70c0a1"></script><script src="/assets/v2.js?v=701edc70c0a1" defer></script><script src="/assets/scene-gate.js?v=701edc70c0a1"></script><link rel="stylesheet" href="/assets/v2.css?v=701edc70c0a1">
+<script src="/assets/theme.js?v=3a0745f085d4"></script><script src="/assets/v2.js?v=3a0745f085d4" defer></script><script src="/assets/scene-gate.js?v=3a0745f085d4"></script><link rel="stylesheet" href="/assets/v2.css?v=3a0745f085d4">
 
-<script src="/assets/site-data.js?v=701edc70c0a1" defer></script>
+<script src="/assets/site-data.js?v=3a0745f085d4" defer></script>
 <meta name="twitter:image" content="https://sceneview.dev/og-image.png?v=bca55ea65f06">
 </head>
 <body data-sheet-view>
@@ -339,7 +339,7 @@
 <a href="/privacy.html">Privacy</a>
 <a href="/credits.html">Credits</a></div><span>Built with SceneView + Filament</span></div></footer>
 
-  <script src="script.js?v=701edc70c0a1"></script>
+  <script src="script.js?v=3a0745f085d4"></script>
 
   <!-- 3D viewer by link. No eval, no innerHTML from input: every string that comes
        from the query string reaches the DOM through textContent or a validated URL. -->
@@ -348,10 +348,10 @@
     'use strict';
 
     // Same pair /open/ loads: the site's Filament build and the sceneview.js viewer.
-    var VIEWER_SCRIPTS = ['/js/filament/filament.js?v=701edc70c0a1', '/js/sceneview.js?v=701edc70c0a1'];
+    var VIEWER_SCRIPTS = ['/js/filament/filament.js?v=3a0745f085d4', '/js/sceneview.js?v=3a0745f085d4'];
     // The compiled SceneView KMP core, loaded ONLY to convert a .3mf into a GLB
     // (`sceneview.threeMfToGlb`), exactly as /open/ does. It never renders.
-    var THREEMF_SCRIPT = '/js/sceneview-web.js?v=701edc70c0a1';
+    var THREEMF_SCRIPT = '/js/sceneview-web.js?v=3a0745f085d4';
     // The 3D AR Viewer app declares a verified App Link on https://ar.sceneview.dev/open?url=
     // (VIEW + BROWSABLE, autoVerify), so an Android intent can hand it the model.
     var ARMV_PACKAGE = 'com.gorisse.thomas.arcamera';
@@ -972,7 +972,7 @@
         var box = $('vp-qr');
         if (!box.hidden) { box.hidden = true; return; }
         box.hidden = false;
-        import('/js/qrcode-min.js?v=701edc70c0a1')
+        import('/js/qrcode-min.js?v=3a0745f085d4')
           .then(function (mod) { return mod.renderQrSvg(share, { size: 128, padding: 0 }); })
           .then(function (svg) {
             // renderQrSvg returns SVG markup it generates itself from the encoded bits.
