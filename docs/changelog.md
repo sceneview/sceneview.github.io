@@ -8,7 +8,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.78.x](changelog/4.78.md) — 2026-11-30
 
-    Demo app and sample updates; no library change among the highlights. Two tabs that say what they hold, 3D and AR.
+    Demo app and sample updates; no library change among the highlights. 3D and AR demos now have separate tabs.
 
 - [SceneView 4.77.x](changelog/4.77.md) — 2026-11-30
 
