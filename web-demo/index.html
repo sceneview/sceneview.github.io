@@ -14,7 +14,7 @@
     <!-- GA4, the site's one loader (website-static/assets/analytics.js). Synchronous on
          purpose: it only defines the gtag() shim, the library itself loads async. It is
          served from the site root, so a local run gets a harmless 404. -->
-    <script src="/assets/analytics.js?v=83244a3e15f8"></script>
+    <script src="/assets/analytics.js?v=d8070192091a"></script>
     <title>SceneView web demo: 3D in your browser</title>
     <meta name="description" content="Try SceneView in the browser: realistic 3D models in a photo studio, procedural geometry, lights, animation, 3D text, a physics demo and spatial audio, rendered by Filament (WebGL2 and WebAssembly).">
     <meta name="theme-color" content="#F9F9FF" media="(prefers-color-scheme: light)">
@@ -48,9 +48,9 @@
          the engine; it still loads the viewer as /js/sceneview.js?v=4.79.0).
          Both load `async`: the page and its model cards paint while the engine (5 MB with its
          wasm) downloads, and initSceneView() waits for the two before it creates the 3D view. -->
-    <script src="/js/filament/filament.js?v=83244a3e15f8" async id="filament-js" onload="this.dataset.settled=1" onerror="this.dataset.settled=1"></script>
+    <script src="/js/filament/filament.js?v=d8070192091a" async id="filament-js" onload="this.dataset.settled=1" onerror="this.dataset.settled=1"></script>
     <!-- SceneView.js — website-static/js/sceneview.js (see README). -->
-    <script src="/js/sceneview.js?v=83244a3e15f8" async id="sceneview-js" onload="this.dataset.settled=1" onerror="this.dataset.settled=1"></script>
+    <script src="/js/sceneview.js?v=d8070192091a" async id="sceneview-js" onload="this.dataset.settled=1" onerror="this.dataset.settled=1"></script>
 
     <style>
         /* ---- Design tokens --------------------------------------------------------
@@ -1134,7 +1134,7 @@
     </div>
 
     <!-- Source-agnostic model catalog layer (Sketchfab | Icosa | Poly Haven | bundled samples). -->
-    <script src="js/model-sources.js?v=83244a3e15f8"></script>
+    <script src="js/model-sources.js?v=d8070192091a"></script>
     <script>
     (function() {
       'use strict';
