@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Site analytics — GA4 loader shared by every static page (G-HX1JWGSMTH).
        Synchronous on purpose: /go/* interstitials call gtag() right after it. -->
-  <script src="/assets/analytics.js?v=cbf1f8e561f2"></script>
+  <script src="/assets/analytics.js?v=9db833022744"></script>
   <title>AI-Powered 3D — SceneView</title>
   <meta name="description" content="See the prompt, the SceneView code an AI assistant writes through the SceneView MCP server, and the model in interactive 3D.">
   <meta name="robots" content="index, follow">
@@ -47,9 +47,9 @@
 
   <!-- Filament.js v1.72.1 WASM engine (required by SceneView Web) — version pinned by
        gradle/libs.versions.toml `filamentWebsite` + js/filament/RUNTIME.json (#2783) -->
-  <script type="text/plain" data-scene-src="js/filament/filament.js?v=cbf1f8e561f2"></script>
+  <script type="text/plain" data-scene-src="js/filament/filament.js?v=9db833022744"></script>
   <!-- SceneView Web library -->
-  <script type="text/plain" data-scene-src="js/sceneview.js?v=cbf1f8e561f2"></script>
+  <script type="text/plain" data-scene-src="js/sceneview.js?v=9db833022744"></script>
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -58,9 +58,9 @@
 
 
 
-<script src="/assets/theme.js?v=cbf1f8e561f2"></script><script src="/assets/v2.js?v=cbf1f8e561f2" defer></script><script src="/assets/scene-gate.js?v=cbf1f8e561f2"></script><link rel="stylesheet" href="/assets/v2.css?v=cbf1f8e561f2">
+<script src="/assets/theme.js?v=9db833022744"></script><script src="/assets/v2.js?v=9db833022744" defer></script><script src="/assets/scene-gate.js?v=9db833022744"></script><link rel="stylesheet" href="/assets/v2.css?v=9db833022744">
 
-<script src="/assets/site-data.js?v=cbf1f8e561f2" defer></script></head>
+<script src="/assets/site-data.js?v=9db833022744" defer></script></head>
 <body data-sheet-ai-3d>
 
   <!-- ===== NAVIGATION ===== -->
@@ -144,6 +144,7 @@
 
           <h2 class="ai3d-examples__title">Try it yourself</h2>
           <p class="ai3d-examples__subtitle lead">Each example shows a prompt and what an assistant generates. Tap <strong>View in 3D</strong> on a card to open its scene, then drag to orbit.</p>
+          <p class="ai3d-examples__subtitle">Gradle (SceneView 4.79.0): <code>implementation("io.github.sceneview:sceneview:4.79.0")</code> for 3D, or <code>implementation("io.github.sceneview:arsceneview:4.79.0")</code> for AR.</p>
         </div>
 
         <div class="ai3d-examples__grid">
@@ -163,7 +164,20 @@
                 View code
               </button>
               <div class="example-card__code">
-                <pre class="code"><code><span class="kw">val</span> engine = <span class="fn">rememberEngine</span>()
+                <pre class="code"><code><span class="cm">// Gradle: io.github.sceneview:sceneview:4.79.0</span>
+<span class="kw">import</span> androidx.compose.foundation.layout.fillMaxSize
+<span class="kw">import</span> androidx.compose.ui.Modifier
+<span class="kw">import</span> io.github.sceneview.SceneView
+<span class="kw">import</span> io.github.sceneview.createEnvironment
+<span class="kw">import</span> io.github.sceneview.math.Position
+<span class="kw">import</span> io.github.sceneview.rememberCameraNode
+<span class="kw">import</span> io.github.sceneview.rememberEngine
+<span class="kw">import</span> io.github.sceneview.rememberEnvironment
+<span class="kw">import</span> io.github.sceneview.rememberEnvironmentLoader
+<span class="kw">import</span> io.github.sceneview.rememberModelInstance
+<span class="kw">import</span> io.github.sceneview.rememberModelLoader
+
+<span class="kw">val</span> engine = <span class="fn">rememberEngine</span>()
 <span class="kw">val</span> modelLoader = <span class="fn">rememberModelLoader</span>(engine)
 <span class="kw">val</span> environmentLoader = <span class="fn">rememberEnvironmentLoader</span>(engine)
 
@@ -203,7 +217,17 @@
                 View code
               </button>
               <div class="example-card__code">
-                <pre class="code"><code><span class="kw">val</span> engine = <span class="fn">rememberEngine</span>()
+                <pre class="code"><code><span class="cm">// Gradle: io.github.sceneview:sceneview:4.79.0</span>
+<span class="kw">import</span> androidx.compose.foundation.layout.fillMaxSize
+<span class="kw">import</span> androidx.compose.ui.Modifier
+<span class="kw">import</span> io.github.sceneview.SceneView
+<span class="kw">import</span> io.github.sceneview.math.Position
+<span class="kw">import</span> io.github.sceneview.rememberCameraNode
+<span class="kw">import</span> io.github.sceneview.rememberEngine
+<span class="kw">import</span> io.github.sceneview.rememberModelInstance
+<span class="kw">import</span> io.github.sceneview.rememberModelLoader
+
+<span class="kw">val</span> engine = <span class="fn">rememberEngine</span>()
 <span class="kw">val</span> modelLoader = <span class="fn">rememberModelLoader</span>(engine)
 
 <span class="kw">SceneView</span>(
@@ -242,7 +266,17 @@
                 View code
               </button>
               <div class="example-card__code">
-                <pre class="code"><code><span class="kw">val</span> engine = <span class="fn">rememberEngine</span>()
+                <pre class="code"><code><span class="cm">// Gradle: io.github.sceneview:sceneview:4.79.0</span>
+<span class="kw">import</span> androidx.compose.foundation.layout.fillMaxSize
+<span class="kw">import</span> androidx.compose.ui.Modifier
+<span class="kw">import</span> io.github.sceneview.SceneView
+<span class="kw">import</span> io.github.sceneview.math.Position
+<span class="kw">import</span> io.github.sceneview.rememberCameraNode
+<span class="kw">import</span> io.github.sceneview.rememberEngine
+<span class="kw">import</span> io.github.sceneview.rememberModelInstance
+<span class="kw">import</span> io.github.sceneview.rememberModelLoader
+
+<span class="kw">val</span> engine = <span class="fn">rememberEngine</span>()
 <span class="kw">val</span> modelLoader = <span class="fn">rememberModelLoader</span>(engine)
 
 <span class="kw">SceneView</span>(
@@ -280,7 +314,15 @@
                 View code
               </button>
               <div class="example-card__code">
-                <pre class="code"><code><span class="kw">val</span> engine = <span class="fn">rememberEngine</span>()
+                <pre class="code"><code><span class="cm">// Gradle: io.github.sceneview:arsceneview:4.79.0</span>
+<span class="kw">import</span> androidx.compose.foundation.layout.fillMaxSize
+<span class="kw">import</span> androidx.compose.ui.Modifier
+<span class="kw">import</span> io.github.sceneview.ar.PlacementScene
+<span class="kw">import</span> io.github.sceneview.rememberEngine
+<span class="kw">import</span> io.github.sceneview.rememberModelInstance
+<span class="kw">import</span> io.github.sceneview.rememberModelLoader
+
+<span class="kw">val</span> engine = <span class="fn">rememberEngine</span>()
 <span class="kw">val</span> modelLoader = <span class="fn">rememberModelLoader</span>(engine)
 
 <span class="kw">PlacementScene</span>(
@@ -389,7 +431,7 @@
 <a href="/privacy.html">Privacy</a>
 <a href="/credits.html">Credits</a></div><span>Built with SceneView + Filament</span></div></footer>
 
-  <script src="script.js?v=cbf1f8e561f2"></script>
+  <script src="script.js?v=9db833022744"></script>
   <script>
     SVSceneGate.modelViewer('viewer-1', 'models/platforms/perseverance_rover.glb');
     SVSceneGate.modelViewer('viewer-2', 'models/platforms/WaterBottle.glb');
