@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=ed380fe822b6">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=e25407dcd37e">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=ed380fe822b6"></script>
+  <script src="/assets/analytics.js?v=e25407dcd37e"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -97,7 +97,7 @@ function __md_analytics() {
     
     
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js?v=ed380fe822b6"></script>
+  <script src="/assets/theme.js?v=e25407dcd37e"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Compare glTF and GLB support across SceneView platforms, including the final Apple release, and see how SceneView detects USD, OBJ, STL, PLY, and 3MF files.", "headline": "3D model formats in SceneView \u2014 glTF, GLB, OBJ, STL, PLY, 3MF", "inLanguage": "en", "url": "https://sceneview.dev/docs/formats/"}]}</script>
 
   
@@ -214,7 +214,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=ed380fe822b6" defer></script>
+<script src="/assets/site-data.js?v=e25407dcd37e" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2432,7 +2432,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=ed380fe822b6" defer></script>
+<script src="/assets/sponsors-slot.js?v=e25407dcd37e" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2583,7 +2583,7 @@ the bytes, not from the file name</strong> — a file shared into your app with 
 <tr>
 <td data-label="Format"><strong>glTF / GLB</strong></td>
 <td data-label="Extensions"><code>.gltf</code>, <code>.glb</code></td>
-<td data-label="Where it works">Android · Web · Desktop · TV · Apple (iOS, macOS, visionOS) · Flutter and React Native 3D viewers on Android, and on iOS for a bundled model (and a remote GLB URL in Flutter)</td>
+<td data-label="Where it works">Android · Web · Desktop · TV · Apple (iOS, macOS, visionOS) · Flutter and React Native 3D viewers on Android and iOS</td>
 <td data-label="Notes">Android and Web support skeletal and morph animations, PBR materials, Draco meshes, and embedded WebP textures. On Apple, <code>try await ModelNode.<wbr>load(<wbr>"models/<wbr>fox.<wbr>glb")</code> uses SceneViewSwift's glTF 2.0 importer.</td>
 </tr>
 <tr>
@@ -2623,6 +2623,10 @@ extension second, and <code>MeshAsset.load(contentsOf:)</code> opens the STL / O
 <p>The Apple glTF importer shows the base mesh for morph targets and skips point and line
 primitives. If a file requires Draco, meshopt, or another unsupported extension, loading
 throws <code>UnsupportedModelExtensionError</code>.</p>
+<p>On iOS, the Flutter and React Native 3D viewers load bundled glTF models. Keep any
+external buffers and images alongside the model. Flutter also accepts an HTTP(S)
+URL for a self-contained GLB or <code>.gltf</code>. In Flutter AR, use USD or <code>.reality</code> on
+iOS. The AR bridge rejects <code>.glb</code> and <code>.gltf</code> before they reach the importer.</p>
 <hr />
 <p>Apple, Flutter and React Native support describes their final release: these platforms are <a href="../end-of-life/">end of life</a>.</p>
 <h2 id="3mf-3d-print-packages">3MF — 3D-print packages<a class="headerlink" href="#3mf-3d-print-packages" title="Permanent link">&para;</a></h2>
