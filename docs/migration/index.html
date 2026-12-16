@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=c7fe5b5fed77">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=d8e6681039c0">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=c7fe5b5fed77"></script>
+  <script src="/assets/analytics.js?v=d8e6681039c0"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -97,7 +97,7 @@ function __md_analytics() {
     
     
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/assets/theme.js?v=c7fe5b5fed77"></script>
+  <script src="/assets/theme.js?v=d8e6681039c0"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Upgrade SceneView: what to read from 2.x, 3.x, an older 4.x release, Sceneform or an end-of-life platform, then the release-to-release notes, newest first.", "headline": "Migration Guide", "inLanguage": "en", "url": "https://sceneview.dev/docs/migration/"}]}</script>
 
   
@@ -214,7 +214,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=c7fe5b5fed77" defer></script>
+<script src="/assets/site-data.js?v=d8e6681039c0" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2273,6 +2273,17 @@ function __md_analytics() {
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#sceneview-479x-4800-android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SceneView 4.79.x → 4.80.0 (Android)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sceneview-469x-to-4700-android-camera-permission-recovery-settingswithrequest" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3003,7 +3014,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=c7fe5b5fed77" defer></script>
+<script src="/assets/sponsors-slot.js?v=d8e6681039c0" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3028,6 +3039,17 @@ function __md_analytics() {
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sceneview-479x-4800-android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SceneView 4.79.x → 4.80.0 (Android)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#sceneview-469x-to-4700-android-camera-permission-recovery-settingswithrequest" class="md-nav__link">
@@ -3742,6 +3764,11 @@ while targeting the current 4.x dependency.</p>
 <p>SceneView is open source and maintained by its community. If your app ships with it, you can
 support the project on <a href="https://opencollective.com/sceneview">Open Collective</a>.</p>
 <hr />
+<h2 id="sceneview-479x-4800-android">SceneView 4.79.x → 4.80.0 (Android)<a class="headerlink" href="#sceneview-479x-4800-android" title="Permanent link">&para;</a></h2>
+<p>SceneView now declares <code>dev.romainguy:kotlin-math</code> 1.6.0, Compose BOM 2026.06.01
+and <code>androidx.core:core-ktx</code> 1.18.0. If your app relied on SceneView to supply
+kotlin-math 1.7+, Compose 1.12 or Core 1.19, declare the versions you use in
+your app's <code>dependencies</code> block. Keep <code>compileSdk</code> at 37 or higher for Filament.</p>
 <h2 id="sceneview-469x-to-4700-android-camera-permission-recovery-settingswithrequest">SceneView 4.69.x to 4.70.0 (Android) — camera permission recovery <code>SettingsWithRequest</code><a class="headerlink" href="#sceneview-469x-to-4700-android-camera-permission-recovery-settingswithrequest" title="Permanent link">&para;</a></h2>
 <p>Replace <code>ARCameraPermissionRecovery.RequestWithSettings</code> (4.69.6 and 4.69.7) with
 <code>ARCameraPermissionRecovery.SettingsWithRequest</code>. Settings remains the primary action and
