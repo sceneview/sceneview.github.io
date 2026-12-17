@@ -2,6 +2,10 @@
 
 Release highlights, grouped by minor version. Dates and summaries describe the latest patch in each group. On each page, a version number links to its notes on [GitHub Releases](https://github.com/sceneview/sceneview/releases) where the release has them.
 
+- [SceneView 4.81.x](changelog/4.81.md) — 2026-12-17
+
+    Recenter in AR. Call state.recenter() to bring the placed object back in front of the camera on a tracked or estimated floor.
+
 - [SceneView 4.80.x](changelog/4.80.md) — 2026-12-17
 
     Compile four representative cold Gemini and Claude SceneView 2.x answers against the 4.x compatibility layer in :snippets-check.
