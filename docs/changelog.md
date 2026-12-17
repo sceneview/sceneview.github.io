@@ -2,6 +2,10 @@
 
 Release highlights, grouped by minor version. Dates and summaries describe the latest patch in each group. On each page, a version number links to its notes on [GitHub Releases](https://github.com/sceneview/sceneview/releases) where the release has them.
 
+- [SceneView 4.80.x](changelog/4.80.md) — 2026-12-17
+
+    Compile four representative cold Gemini and Claude SceneView 2.x answers against the 4.x compatibility layer in :snippets-check.
+
 - [SceneView 4.79.x](changelog/4.79.md) — 2026-12-02
 
     Record PlacementScene AR sessions by passing a SceneRecorder surface mirrorer to capture the camera feed and placed virtual content together.

@@ -14,7 +14,7 @@
 
 ```kotlin
 dependencies {
-    implementation("io.github.sceneview:arsceneview:4.79.0")
+    implementation("io.github.sceneview:arsceneview:4.80.0")
 }
 ```
 
@@ -289,7 +289,7 @@ Box(modifier = Modifier.fillMaxSize()) {
 ## Step 9 — Complete code
 
 The whole screen as one file, imports included. It compiles as is against `arsceneview`
-4.79.0; put the model at `src/main/assets/models/toy_car.glb`.
+4.80.0; put the model at `src/main/assets/models/toy_car.glb`.
 
 ```kotlin
 import androidx.compose.animation.AnimatedVisibility

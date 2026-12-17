@@ -1,0 +1,2847 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+  
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="SceneView 4.80.x release highlights (2026-12-17).">
+      
+      
+      
+        <link rel="canonical" href="https://sceneview.dev/docs/changelog/4.80/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+  
+
+    <title>SceneView 4.80.x release notes</title>
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=49db86d72fe7">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  <script src="/assets/analytics.js?v=49db86d72fe7"></script>
+<script id="__analytics">
+function __md_analytics() {
+  var property = "G-HX1JWGSMTH";
+  function emit() {
+    if (typeof window.gtag === "function") {
+      window.gtag.apply(window, arguments);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    if (document.forms.search && document.forms.search.query) {
+      document.forms.search.query.addEventListener("blur", function () {
+        if (this.value) emit("event", "search", { search_term: this.value });
+      });
+    }
+    if (typeof document$ !== "undefined" && document$.subscribe) {
+      document$.subscribe(function () {
+        var feedback = document.forms.feedback;
+        if (typeof feedback === "undefined") return;
+        for (var btn of feedback.querySelectorAll("[type=submit]")) {
+          btn.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            var page = document.location.pathname;
+            var data = this.getAttribute("data-md-value");
+            emit("event", "feedback", { page: page, data: data });
+            feedback.firstElementChild.disabled = true;
+            var note = feedback.querySelector(".md-feedback__note [data-md-value='" + data + "']");
+            if (note) note.hidden = false;
+          });
+        }
+        feedback.hidden = false;
+      });
+    }
+  });
+}
+</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/assets/theme.js?v=49db86d72fe7"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.80.x release highlights (2026-12-17).", "headline": "SceneView 4.80.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.80/"}]}</script>
+
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="SceneView 4.80.x release notes - SceneView" />
+<meta property="og:description" content="SceneView 4.80.x release highlights (2026-12-17)." />
+<meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.80.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sceneview.dev/docs/changelog/4.80/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="SceneView 4.80.x release notes - SceneView" />
+<meta property="twitter:description" content="SceneView 4.80.x release highlights (2026-12-17)." />
+<meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.80.png" />
+  <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/changelog/4.80.md">
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sceneview-480x" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      <header class="masthead" data-md-component="header">
+<div class="nav-shell">
+<a class="brand" href="/" aria-label="SceneView home"><svg class="mark" viewBox="27 22 54 61" aria-hidden="true"><polygon points="54,24.5 77,37.8 54,51.1 31,37.8" fill="currentColor"/><polygon points="29.7,40.3 52.7,53.6 52.7,80.2 29.7,66.9" fill="currentColor" opacity=".62"/><polygon points="78.3,40.3 78.3,66.9 55.3,80.2 55.3,53.6" fill="currentColor" opacity=".3"/></svg><span>SceneView</span></a>
+<button class="theme-button nav-toggle" type="button" aria-label="Open main navigation" aria-expanded="false">Menu</button>
+<nav aria-label="Main navigation">
+<a href="/">Home</a>
+<a href="/demos/">Demos</a>
+<a href="/docs/" aria-current="page">Docs</a>
+<a href="/production.html">Production</a>
+<a href="/sponsors.html">Sponsors</a></nav>
+
+<button class="theme-button docs-search-desktop" type="button" data-docs-toggle="__search" aria-label="Search documentation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
+<label for="__search" hidden></label>
+
+<a class="header-github" data-github href="https://github.com/sceneview/sceneview" aria-label="SceneView on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.54 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.3-2.63 5.25-5.13 5.53.4.35.76 1.03.76 2.08v3.09c0 .3.21.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span data-github-stars>1.4k</span></a>
+<button class="theme-button" id="theme-toggle" type="button" aria-label="Switch color theme"><span aria-hidden="true">◐</span></button></div></header>
+<script>
+  (() => {
+    const masthead = document.querySelector(".masthead");
+    const updateScrollOffset = () => document.documentElement.style.setProperty(
+      "--docs-masthead-height", `${masthead.getBoundingClientRect().height}px`
+    );
+    updateScrollOffset();
+    new ResizeObserver(updateScrollOffset).observe(masthead, { box: "border-box" });
+  })();
+</script>
+<div class="docs-tools" aria-label="Documentation tools"><button class="theme-button docs-drawer" type="button" data-docs-toggle="__drawer" aria-label="Open documentation navigation"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2"/></svg>Sections</button>
+
+<button class="theme-button docs-search-mobile" type="button" data-docs-toggle="__search" aria-label="Search documentation">Search</button>
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="/assets/site-data.js?v=49db86d72fe7" defer></script>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+
+<nav class="md-nav md-nav--primary md-nav--changelog-version" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://sceneview.dev/" title="SceneView" class="md-nav__button md-logo" aria-label="SceneView" data-md-component="logo">
+      
+  <img src="../../assets/images/logo-sceneview.svg" alt="logo">
+
+    </a>
+    SceneView
+  </label>
+  
+    <div class="md-nav__source">
+      
+<a href="https://github.com/sceneview/sceneview" class="md-source" aria-label="SceneView source on GitHub">Source on GitHub</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3d-ar-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Which 3D & AR library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart (Web)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart-tv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart (TV)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../compose-multiplatform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart (Desktop)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sceneform-replacement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sceneform replacement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Cheatsheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nodes Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recipes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/tap-to-place-ar-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tap to place in AR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/ar-plane-detection-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ARCore plane detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/arcore-geospatial-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geospatial anchors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/ar-furniture-placement-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR furniture placement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/ar-product-viewer-unity-or-native/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR product viewer (Unity or native)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/android-mobile-jetpack-xr-bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Android mobile and Jetpack XR bridge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/blender-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blender asset pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/measure-ar-funnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measure your AR funnel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../web-ar-android/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR button on Android (Scene Viewer)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../android-xr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Android XR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ar-recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR Recording & Playback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meshy-text-to-3d-ar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Text to 3D to AR with Meshy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../showcase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why SceneView
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use with AI Coding Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vs. Alternatives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../codelabs/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codelabs
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Codelabs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codelabs/codelab-3d-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D with Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codelabs/codelab-ar-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR with Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codelabs/guide-physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codelabs/guide-dynamic-sky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic sky and fog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codelabs/guide-reflection-probes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection probes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codelabs/guide-lines-text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lines, paths, and text labels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://sceneview.dev/api/sceneview/latest/sceneview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API (3D — sceneview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://sceneview.dev/api/sceneview/latest/arsceneview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API (AR — arsceneview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://sceneview.dev/llms.txt" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt (AI-first reference)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Samples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../samples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../try/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Try the Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../community/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrading-from-2-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading from 2.3.x
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../end-of-life/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End of life
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+  <div class="sv-sponsors" data-sponsors-slot data-sponsors-src="/assets/data/sponsors.json" data-sponsors-tiers="gold" role="group" aria-labelledby="sv-sponsors-title">
+  <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
+  <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
+</div>
+<script src="/assets/sponsors-slot.js?v=49db86d72fe7" defer></script>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#v4800-2026-12-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v4.80.0 — 2026-12-17
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v4.80.0 — 2026-12-17">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sceneview-480x">SceneView 4.80.x<a class="headerlink" href="#sceneview-480x" title="Permanent link">&para;</a></h1>
+<p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/releases">GitHub Releases</a></p>
+<p>Highlights of each release. Where a release has notes on GitHub, its version number links to them.</p>
+<h2 id="v4800-2026-12-17"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.80.0">v4.80.0</a> — 2026-12-17<a class="headerlink" href="#v4800-2026-12-17" title="Permanent link">&para;</a></h2>
+<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Demo app: Meshy Voyage. Follow three Meshy-generated models through a lit, bloomed space voyage and a warp into live AR, where a 25 cm explorer lands, walks and waves beside a 20 cm beacon.</li>
+<li>Compile four representative cold Gemini and Claude SceneView 2.x answers against the 4.x compatibility layer in <code>:snippets-check</code>.</li>
+<li>Keep the generated <code>Scene</code>, <code>ARScene</code>, node-list, camera, model-loading, and imperative node patterns covered as deprecated source-compatible APIs.</li>
+<li><code>sceneview-mcp</code>: <code>generate_3d_model</code> can generate with Meshy.</li>
+<li>Android demo credits Gold and Silver sponsors in About.</li>
+<li>Two calls that AI assistants commonly generate for SceneView now compile.</li>
+<li><code>ModelNode.stopAnimation()</code> compiles without an import.</li>
+<li>Docs: Meshy text to 3D to AR guide. A first-person guide (<code>/docs/meshy-text-to-3d-ar/</code>) on generating a model with the Meshy API and placing it in AR with SceneView on Android, with a Pixel 4a clip and the real credit costs.</li>
+<li>SceneView MCP exposes published Android Kotlin signatures.</li>
+<li>French AR guidance in <code>arsceneview</code>. Built-in AR help text is now available in French.</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Replace text-baked <code>Materials</code> sample preview thumbnails (<code>preview_materials_dark.webp</code> / <code>preview_materials_light.webp</code>) with clean PBR sphere compositions for EN/FR consistency (D-10).</li>
+<li>Aligned the image stabilization demo title with the app's majority English spelling.</li>
+<li>Corrected the People Occlusion searching status to name the armchair and removed misleading outdoor guidance.</li>
+<li>Reworded the spatial-answer AR scale note without developer-facing payload terminology.</li>
+<li>Unified Scene Semantics mask, legend, and percentage-bar colors and hid zero-percent classes.</li>
+<li>Replaced the depth visualization legend's plain line with the overlay's false-color ramp.</li>
+<li>Removed the indeterminate spinner from Depth Occlusion's steady on/off status.</li>
+<li><code>sceneview-mcp</code> 4.5.1 released to npm: it now reports SceneView 4.79.0 as the latest release in install snippets and <code>analyze_project</code>, and carries the <code>scene-missing-engine</code> false-positive fix.</li>
+<li>Demo app: links to the website open sceneview.dev.</li>
+<li>Demo app: a distinct subject for each scene. Open the Model Viewer on the Chronograph Watch, shuffle through eleven offline subjects, and explore lighting, cameras, contact shadows and AR with their own models.</li>
+<li>Demo app: screen-specific lighting and a watch on Home.</li>
+<li>Demo app: centered subjects and matching guidance.</li>
+<li>iOS demo app: The app icon now matches the Android demo and its Play Store icon: the same three-face cube in light tints on blue, in light and dark appearance.</li>
+<li><code>sceneview-mcp</code> 4.6.0 released to npm: <code>generate_3d_model</code> gains Meshy as a third bring-your-own-key provider, with the README describing Meshy API v2 as it runs.</li>
+<li>Demo app: face the watch dial in Lighting, match Contact Shadows to dark mode, and drop the last car pictures.</li>
+<li>Web demo: the page and its model cards show in under a second on a phone, before the 3D engine has downloaded.</li>
+<li>Docs for external developers.</li>
+<li>sceneview.dev everywhere. Canonical, <code>og:url</code>, sitemap, robots, <code>llms.txt</code>, JSON-LD and the docs <code>site_url</code> use https://sceneview.dev.</li>
+<li>One way to open a model.</li>
+<li>End of life said once.</li>
+<li>One truth per platform in the docs.</li>
+<li>Docs snippets that compile.</li>
+<li>One camera rule. <code>SceneView</code> orbits, zooms and pans by default.</li>
+<li>Demo tools on a phone.</li>
+<li>Android TV in every platform summary.</li>
+<li>Migration guide and changelog read as public pages.</li>
+<li>A Quickstart that compiles as written.</li>
+<li>Facts that match the repository.</li>
+<li>Demo app: one showcase model set, no chairs.</li>
+<li>Demo app: opens on the car.</li>
+<li>Demo app: show real Pixel 4a captures for ten set A catalog cards and describe the car consistently in Surface rendering.</li>
+<li>Hide the demo Park scene without a Sketchfab key and open a single model for direct Park requests.</li>
+<li>Demo app: View in AR opens on the model’s name with fewer controls, twenty seconds of floor guidance and a calm Keep scanning or View in 3D choice.</li>
+<li>Android demo: Measure your space and Ask in AR now show real captures (two measured points and their dimension; the handwritten answer in the room), so they return to Featured AR.</li>
+<li>Web 3D viewers: interaction &amp; version coherence.</li>
+<li>Demo app: double-tap for a close-up, then double-tap to return home.</li>
+<li>Removed obsolete platform checks, an unused internal light accessor, and redundant audio and geometry parameters while preserving SDK behavior and public APIs.</li>
+<li>Android AR removes redundant ARCore checks for flash mode and light estimation with no behavior change.</li>
+<li>Context7 indexes less noise.</li>
+<li>One bounds calculation, one XR pose reader, no double error wrapper.</li>
+<li><code>Cube</code> now builds its vertices and indices from the cross-platform <code>generateCube</code>, so Android and the other platforms share one cube generator.</li>
+<li>AR: the collaborative-session and Rerun wire formats now share one set of internal JSON-lines helpers.</li>
+<li>Docs: Inter and JetBrains Mono come from the site's own files, not from Google Fonts.</li>
+<li>SceneView lowers its Android build requirements.</li>
+<li>Migration. If your app relied on SceneView to bring in kotlin-math 1.7+, Compose 1.12 or AndroidX Core 1.19, declare the versions you need directly in your app.</li>
+<li>iOS demo 4.69.8, a listing refresh.</li>
+<li>Android demo: Meshy Voyage has a picture in the catalog.</li>
+<li>Play notes in French. The weekly demo build 4.79.0.10 ships its own "What's new" in English and French; the Play publish and promotion now send every translation written next to the curated English notes.</li>
+<li>AR cards in the demo catalog. The 12 AR demos that had an empty card (face, body, people, hand, outdoor, printed-target and depth demos) now show a generated picture of what they do.</li>
+<li>3D cards in the demo catalog.</li>
+<li>Demo — Place a model, redesigned. Preview an object and its size in a live 3D showroom with blue selection cues, soft floor shadows and a dedicated wall backdrop.</li>
+<li>iOS demo — built with Xcode 27.</li>
+</ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The model credits page now shows rendered thumbnails for Car Concept and Night Circuit.</li>
+<li>Showcase: The Web Demo now has a single-line “Try in browser” button with a globe icon.</li>
+<li>Docs navigation. Release notes highlight Changelog in the sidebar, and the API reference links back to the SceneView website and documentation home.</li>
+<li>Website: consistent preview and embed scenes.</li>
+<li>Keep the Water Bottle poster centered at the live scene's scale on narrow frames, and remove its capture's translucent background veil so it blends with light, dark and custom embed backgrounds.</li>
+<li>Demo app: Samples scrolling. Scrolling content stays below the Samples header and status bar from the first movement.</li>
+<li>Demo app: Opening Cosmos. Samples fades away before Cosmos appears, keeping its controls off the previous screen and its card text intact.</li>
+<li>Demo app: AR featured cards. Featured AR demos use a compact two-column grid with landscape previews and complete subtitles, all four visible on the first screen and aligned with the rest of the vertically scrolling catalog.</li>
+<li>Demo app: Model Viewer. If your file cannot be opened, you can retry or choose a built-in model.</li>
+<li>Demo app: Home. Retry if the first 3D frame fails or takes over 12 seconds.</li>
+<li>Demo app: Home controls. Open Models and Light during loading.</li>
+<li>Demo app: Model Viewer navigation. The back arrow and Android Back now take the same steps through panels, the Park scene and model changes.</li>
+<li>Docs: the Claude Code plugin is described as it ships, with two skills (Android and web) and no server; the MCP server is added with <code>claude mcp add</code>.</li>
+<li>The agent skills' web examples pass the required <code>onReady</code> callback to <code>SceneView.create</code>, so they compile as written; the Android migration table no longer passes a model instance to <code>rememberModelInstance</code>, and the web one documents the JavaScript node exports.</li>
+<li>Demo app: consistent typography on every screen.</li>
+<li><code>sceneview-mcp</code> 4.5.2: the 3D widget loads again since the website moved to sceneview.dev.</li>
+<li>Demo › Materials: the camera stays where you put it.</li>
+<li>MCP docs: the README describes Meshy as it now works.</li>
+<li>Docs: the release notes pages leave out how the website looks.</li>
+<li>Docs: the changelog pages no longer publish test-bench notes, bare labels or repeated highlights.</li>
+<li>Docs: pages agree with each other, with the code and with the site.</li>
+<li>Docs: entry pages and <code>llms.txt</code> follow the evidence.</li>
+<li>Docs read as user documentation.</li>
+<li>Docs: recipes, codelabs and upgrade guides match the API.</li>
+<li>Reference docs match ARCore, Jetpack XR and the SDK.</li>
+<li>The documentation search opens again. The Search buttons in the documentation header did nothing, on desktop and on phones, while each page still downloaded the search index.</li>
+<li>Docs: claims match their evidence. Sceneform was archived by Google in 2020, not 2021, and Sceneform Maintained supports 16 KB page sizes since its November 2026 release (the comparison said the opposite).</li>
+<li>/embed/ and /preview/ show the model in their frame again.</li>
+<li>/embed/ honors <code>?bg=</code>, and a failed model says so once.</li>
+<li>MCP: the desktop setup guide points at <code>sceneview-compose</code>.</li>
+<li>Maven metadata: valid SCM URLs, current descriptions and the <code>ARSceneView</code> name.</li>
+<li>Scene Lab and the AR session viewer show what they claim.</li>
+<li>Website: links to an older API reference version keep working.</li>
+<li>Docs: Do Not Track and Global Privacy Control turn analytics off on every docs page, as on the rest of the site.</li>
+<li>Website and docs code examples compile and run against the published 4.79.0 artifacts.</li>
+<li>Website and docs: pages agree with each other and with the repository.</li>
+<li>Website: /go/web opens the web demo instead of the empty /preview/ viewer, the /ai-3d call to action for the MCP server opens its setup guide, /view titles a catalog model with its product name, and the /view, /rerun and /embed code cards no longer clip or crowd their content.</li>
+<li><code>/shopify/</code> promises only what its links and samples deliver.</li>
+<li>/open/ downloads a linked model once, and a phone sees its View in 3D button.</li>
+<li>Privacy policy: the Android demo after 4.79 asks nothing at launch.</li>
+<li>Website and docs: claims match what ships and what was measured.</li>
+<li>Website and docs tell the truth about AR on the web and on Android.</li>
+<li>Website: <code>/open/</code> starts from a clean state and handles overlapping drops.</li>
+<li>Web demo (/web-demo/): it no longer presents iOS as a shipping platform (iOS reached end of life with 4.68.0), the spatial audio note says what the page really uses, and the "View in your space" and "Enter VR" buttons are gone: Scene Viewer has been down on Google's side since October (<a href="https://github.com/google/model-viewer/issues/5210">model-viewer issue 5210</a>) and the WebXR sessions they opened rendered nothing.</li>
+<li>Docs: the sidebar has the sponsor logo slot that the Gold tier promises.</li>
+<li>Website: the home page's Compose example compiles when copied.</li>
+<li>Website (<code>web.html</code>): the CDN snippets load Filament's <code>filament.js</code> before <code>sceneview-web.js</code>.</li>
+<li>Website: <code>/preview/embed</code> shows the "View in 3D" button on a phone.</li>
+<li>Docs changelog wording and dates. Clarify the 4.78 demo tab summary, show the GitHub release date for 3.6.0, and explain that demo class names reflect the sample code at the time of release.</li>
+<li>The documentation header stays visible while scrolling at every screen width.</li>
+<li>Demo app: Home shortcuts show the full catalog again.</li>
+<li>Demo app: Catalog search counts the online gallery.</li>
+<li>iOS demo: Keep viewer glass readable in light mode.</li>
+<li>SceneViewSwift: a Radiance HDR brighter than half-float range no longer feeds infinite texels to the IBL.</li>
+<li>iOS demo: Rerun replay frames the point cloud.</li>
+<li>iOS demo: the What's new row reads "N new or updated since …".</li>
+<li>iOS demo: a close button on the What's new sheets.</li>
+<li>Android AR keeps the last camera view visible through system overlays.</li>
+<li>Demo snackbars no longer blink when AR coaching flaps.</li>
+<li>Demo app: Floor marks around the placed subject in AR Surfaces.</li>
+<li>sceneview-web: the default lighting loads again.</li>
+<li><code>sceneview-mcp</code> 4.5.3: the direct <code>?modelUrl=</code> preview of the 3D widget also reads a model URL on the former site host from <code>sceneview.dev</code>.</li>
+<li>sceneview-web (published versions): <code>sceneview.github.io</code> answers again instead of redirecting.</li>
+<li>AR shadows darken the camera background without an orange halo.</li>
+<li>Migration: bright saturated models in AR retain more color instead of fading towards white.</li>
+<li>Website: <code>sceneview-web</code>'s <code>DEFAULT_SKYBOX_URL</code> resolves.</li>
+<li>Android demo images stay consistent across discovery surfaces.</li>
+<li>Weekly Android demo releases: manual Play builds accept a three- or four-part numeric version name without syncing the listing.</li>
+<li>Website: analytics store no cookies and stay apart from the SDK's telemetry.</li>
+<li>Demo app: The AR tab now shows four featured demos with real posters, keeping demos awaiting a capture in All AR demos.</li>
+<li>Demo app: The Rerun poster now excludes the camera inset so its label cannot be clipped.</li>
+<li>Demo app: Returning to the 3D tab keeps your last view and the controls steady until the live scene appears, even when the old rendering surface clears during navigation.</li>
+<li>MCP 3D model generation.</li>
+<li>Demo app: steadier viewer controls while models load.</li>
+<li>Collaborative AR: a malformed message no longer crashes the app.</li>
+<li>Collaborative AR: non-finite transforms are refused.</li>
+<li>iOS demo: the Rerun replay no longer crashes on a hostile <code>.rrd</code> or <code>.svscan</code>.</li>
+<li><code>MaterialLoader.loadMaterialAsync</code> no longer crashes the app on a failed load.</li>
+<li><code>Node.worldScale = …</code> gives the right scale under a moved or rotated parent.</li>
+<li>Preserve sparse glTF indices on Apple platforms.</li>
+<li>Ignore out-of-range animation indices on Android and Apple platforms.</li>
+<li><code>rememberSplatCloud</code> no longer crashes the app on a large or forged <code>.spz</code> file.</li>
+<li>Web model node ownership. Multiple model nodes loading the same URL now keep independent assets.</li>
+<li>Web canvas and video texture updates. A failed texture upload now retries with one new texture and propagates a persistent error instead of recursively blocking the main thread.</li>
+<li>Web model destruction during resource loading.</li>
+<li>iOS scene recording preserves existing captures.</li>
+<li>iOS demo screen recording stops after a delayed start when the last demo closes.</li>
+<li>iOS: a large 3MF opens in a moment, and same-named nodes restore each to its own place.</li>
+<li>Android demo: a <code>.svscan</code> whose manifest declares a photo range outside its media archive — two large bounds whose sum overflows included — is now rejected before any decode or copy, in the replay, the dense cloud, the thumbnail and the share copy.</li>
+<li>Spatial audio starts at its spatial gain on Android.</li>
+<li>Demo app: a gallery model that cannot be decoded shows the error card.</li>
+<li>iOS demo: bounded Rerun imports and reliable exports.</li>
+<li><code>rememberCollaborativeSession</code> no longer closes the transport when <code>displayName</code> or <code>poseRateHz</code> changes.</li>
+<li>Android demo: the Location anchors and Streetscape screens now ask for the approximate and the precise location in one request, at first and on retry — asked alone, the precise location is ignored on some releases of Android 12, which left the screen on its permission card.</li>
+<li>iOS Rerun bridge: reuse waiting connections, isolate socket generations and finish pending save/share callbacks exactly once on disconnect, failure, EOF or ACK timeout.</li>
+<li>iOS depth visualization: rotate sensor depth for the presenting window in all four interface orientations, then apply one centered aspect-fill crop over the camera.</li>
+<li>iOS demo: an old Explore load no longer changes the next one.</li>
+<li>The MCP server's HTTP surface no longer reads its host's disk, and a Rerun recording name with quotes no longer breaks the generated script.</li>
+<li><code>sceneview-compose</code> on desktop: <code>ModelSource.Asset</code> now loads a multi-file <code>.gltf</code>.</li>
+<li><code>import { createViewer } from "sceneview-web"</code> returns the function, and the CDN example starts on a blank page.</li>
+<li>Web node destruction: destroying a parent releases every descendant, including splat resources.</li>
+<li>Web model loading: <code>loadModel()</code> and <code>addModelNode()</code> reject their JavaScript promises on HTTP, parse or resource failures and on cancellation, replacement or viewer disposal.</li>
+<li>Web planes: plane geometry uses the configured X/Z dimensions and upward-facing normals and winding, matching its picking bounds without changing native geometry generators.</li>
+<li>Demo app: Geospatial Anchors, Measure and Point &amp; Ask.</li>
+<li>Web 3MF loading checks the model part's size before decoding and enforces a 128 MiB output limit during inflation.</li>
+<li>Static Kotlin/JS node scenes stop submitting GPU frames after settling and repaint when a node moves or is destroyed.</li>
+<li>MCP project scans. The MCPize bridge hides and refuses <code>analyze_project</code> to protect its host's files.</li>
+<li>Rerun Python sidecar. Custom viewer URLs support apostrophes and Unicode.</li>
+<li>Web npm viewer. Vite and webpack 5 can bundle the named imports and create a viewer with the initialized Filament renderer.</li>
+<li>Android spatial audio applies pitch changes as soon as playback starts.</li>
+<li>Demo app: The gallery reuses completed files when retrying an interrupted download.</li>
+<li>Up to 64 desktop model downloads can run at once, or fewer if the app sets a lower <code>kotlinx.coroutines.io.parallelism</code>.</li>
+<li>Bundled desktop glTF models resolve buffer and image URIs and preserve metadata URIs.</li>
+<li>Android demo — Streetscape opens when you return from Settings after enabling precise location.</li>
+<li>iOS demo. If an Explore refresh is canceled before it starts, the active feed request now keeps its loading indicator and displays its models when it finishes.</li>
+<li><code>rememberCollaborativeSession</code> now uses the outgoing transport's own <code>closeTransportOnDispose</code> value when both arguments change together.</li>
+<li>iOS demo captures in Files. Find and delete saved scene photos and videos under On My iPhone → SceneView → captures, including captures from earlier versions.</li>
+<li>iOS demo model handoff to AR. A model opened from Files keeps the same working copy when switching between 3D and AR.</li>
+<li>A settled web scene repaints when an unregistered ancestor moves a visible node.</li>
+<li>The web helpers <code>modelViewer</code> and <code>modelViewerAutoRotate</code> resolve after the initial model loads.</li>
+<li>Android demo: Back from View in AR now returns to the 3D view it came from, instead of the "Place a model" chooser the user never opened.</li>
+<li>Android demo donations. The app labels each one-time Google Play donation and explains that every feature stays free.</li>
+<li>The MCP build embeds the full API reference from <code>llms-full.txt</code> or the legacy <code>llms.txt</code> and skips compact indexes.</li>
+<li>Strict Android glTF loads report unsupported required material extensions.</li>
+<li>Model thumbnails wait for confirmed GPU completion.</li>
+<li>MCP vertical packages no longer commit a stale dist/.</li>
+<li>Website: <code>/view</code> links on a phone show the "View in 3D" button.</li>
+<li>Web viewer releases primitive geometry when the scene is cleared or a model is loaded.</li>
+<li>Website: <code>/preview/embed</code> loads models from any https host.</li>
+<li>Model credits match the files we ship.</li>
+<li>Game Boy Classic credits. The iOS demo now credits Georg Klein (kleingeo) in both the bundled model caption and the camera path demo, matching the <a href="https://github.com/sceneview/sceneview/pull/5661">asset catalog</a>.</li>
+<li>llms.txt: the Web row and the CDN model list are true again.</li>
+<li>SceneView Web recipes. The CDN model examples now list <code>Duck.glb</code> in place of the unavailable <code>Avocado.glb</code>.</li>
+<li>Docs on phones: the drawer's "Source on GitHub" row is a real row.</li>
+<li>Demo app: readable product measurements.</li>
+<li>Demo app: keep every sample in its category. Featured shortcuts avoid repeating the first catalog card when other shortcuts are available.</li>
+<li>Demos Tools layout. Present the AR session viewer as a full-width horizontal card with a replay icon and a clear call to action, stacking its content on mobile in both themes.</li>
+<li>Give production app logos intrinsic dimensions in both the static cards and JSON renderer, preserving their aspect ratios before images load.</li>
+<li>AR replay camera grading. The harness waits for a visible, textured camera background before taking the grading screenshot and measuring brightness.</li>
+<li>Android demo — View in AR places the colorway you chose on the Product page.</li>
+<li>Android demo: Meshy Voyage enables “Place in AR” once the orbit is ready and removes it in AR.</li>
+<li>Android demo: Meshy Voyage downloads show which of the three models is loading.</li>
+<li>Demo app: Cosmos stays visible when animation is off.</li>
+<li>Demo app: Stay on Home after leaving a linked demo.</li>
+<li>Demo app: Cosmos remembers the scene and autoplay setting.</li>
+<li>Android AR camera feed on repeat visits.</li>
+<li>Demo app: Home labels fit at larger text sizes.</li>
+<li>Demo app: Home stays clean when you leave Samples or About, and a tap outside the search field closes the keyboard.</li>
+<li>Demo app: Model Viewer and the Home hero reframe the model at once when the screen rotates, instead of easing in from the old framing.</li>
+<li>Demo app: Back returns to the watch on the first try.</li>
+<li>Demo app: Cosmos keeps the star in frame when you switch from Galaxy to Gravity.</li>
+<li>Demo app: Going back while Cosmos loads from a link no longer flashes white.</li>
+<li>Android demo — French AR placement. The floor option now stays “Sol” when the camera opens.</li>
+<li>Demo app: Cosmos shows a shorter black gap on the first switch from Galaxy to Gravity.</li>
+<li>Android AR depth surface.</li>
+<li>Android nodes without a material.</li>
+<li>Demo app: French AR copy. Clearer French instructions for scanning surfaces and moving, resizing and rotating objects in AR.</li>
+<li>Demo app: Show real-world dimensions in feet and inches for US English and metric units elsewhere, honor the selected measurement system, and format point, vertex and triangle counts in the app language.</li>
+<li>Demo app: Accept width, depth and height in French descriptions, omit trailing zeros on pool measurements and show zero altitude correctly.</li>
+<li>Demo app: Home controls return as the sheet slides down.</li>
+<li>Demo app: the Showroom lighting tile reads in full in French at large font sizes.</li>
+<li>Android demo — In portrait, the model stays steady as Models, Light or Settings opens over the Home rail.</li>
+<li>Demo app: Cosmos clears the previous caption as soon as you pick a different scene.</li>
+<li>Demo app: The Models sheet slides down as your selection loads.</li>
+<li>The demo APK attached to GitHub Releases is a release build.</li>
+</ul>
+<h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Update vulnerable npm dependencies in the MCP servers, telemetry Worker, React Native bridge, and demo lockfiles to patched versions.</li>
+<li>Patch vulnerable npm dependencies. Update the MCP servers, React Native package and demo, web demo, and telemetry worker lockfiles to patched dependency versions without changing declared dependency ranges.</li>
+<li>Demo apps: keep the Sketchfab API token on the server.</li>
+<li><code>sceneview-mcp</code> 4.6.1 released to npm: the hosted MCPize bridge can no longer reach the host disk, <code>analyze_project</code> only runs locally, and Rerun share URLs and sidecar recording names are escaped.</li>
+<li>iOS demo 4.69.9, a security-only build. 4.69.8 shipped before and still carried the Sketchfab token; 4.69.9 is built from main, where Sketchfab goes through the server proxy, so the token can be revoked.</li>
+</ul>
+<h3 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Web demo: smaller animated models. Reduce dragon, butterfly, and phoenix downloads by 2.67 MB in total by sharing identical data blocks and recompressing textures.</li>
+<li>Android demo Home animations. Home can lower the 3D resolution under load during playback or spin.</li>
+</ul>
+<h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Unused internal plane-depth mesher and camera-image-to-view mapping removed.</li>
+</ul>
+<h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="https://sceneview.dev/docs/android-xr/">Display a GLB on Android XR and on a phone</a>.</li>
+<li><code>llms.txt</code> lists the apps built with SceneView, each with a link to its page.</li>
+<li>README: Rendr (Legendr) added to "Used in", confirmed by the team.</li>
+<li>Public texts match what ships.</li>
+<li>The release notes pages keep library, privacy and docs notes that mention the website.</li>
+<li>Sourced Android 3D and AR comparison. Added dated repository, sample size, runtime memory, and AAR download figures to the alternatives guide.</li>
+<li>iOS demo previews: stale entries removed.</li>
+<li>Facing the camera: the screen-parallel form in the nodes reference.</li>
+<li>Start with SceneView 4.x. The README, AI references, Android quickstart and upgrade guide now open with the current Gradle dependency and a complete Compose model viewer, including imports.</li>
+<li>Docs match the 4.79 API. Codelabs, guides, recipes, reference pages and public KDoc now give the real signatures, defaults and behaviors, and their snippets compile against 4.79.</li>
+<li>Website, docs and <code>llms.txt</code> read in American English.</li>
+<li>The release notes pages tell a privacy fact from a privacy page element.</li>
+<li>Answer-first pages for tap-to-place, plane detection, Geospatial anchors and Android XR.</li>
+<li><code>llms.txt</code> lists the four answer-first AR/XR pages.</li>
+<li>AR furniture placement page.</li>
+<li>README opens on the current release.</li>
+<li>Release notes in public words, 3.6.1 under its own number, dark-mode captures and a reachable drawer on phones.</li>
+<li>Answer-first pages for Compose Multiplatform 3D and for Unity versus native AR product viewers.</li>
+<li>glTF on Apple platforms.</li>
+<li>glTF and GLB on Apple platforms are documented as they work.</li>
+<li>Google's Scene Viewer closes on open on Android since late October 2026.</li>
+<li><code>ShapeNode</code> reference docs now say the shape is a flat, triangulated mesh with no thickness, instead of an extrusion.</li>
+<li>Troubleshooting: a lifecycle section covering battery drain in the background, the crash when closing a screen, wrong transforms after destroyed nodes, and ANRs on teardown.</li>
+<li>SceneView 2.2.1 and older miss the Google Play 16 KB deadline.</li>
+<li>A toolchain matrix, up front, instead of one fallback.</li>
+<li>The 4.79 → 4.80 migration guide covers all three breaking changes: the build floor, AR camera colors with a custom color grading, and the <code>ModelNode.stopAnimation()</code> member.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+  <form class="md-feedback" name="feedback" hidden>
+    <fieldset>
+      <legend class="md-feedback__title">
+        Was this page helpful?
+      </legend>
+      <div class="md-feedback__inner">
+        <div class="md-feedback__list">
+          
+            <button class="md-feedback__icon md-icon" type="submit" title="This page was helpful" data-md-value="1">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8m2 0a10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10M10 9.5c0 .8-.7 1.5-1.5 1.5S7 10.3 7 9.5 7.7 8 8.5 8s1.5.7 1.5 1.5m7 0c0 .8-.7 1.5-1.5 1.5S14 10.3 14 9.5 14.7 8 15.5 8s1.5.7 1.5 1.5m-5 7.73c-1.75 0-3.29-.73-4.19-1.81L9.23 14c.45.72 1.52 1.23 2.77 1.23s2.32-.51 2.77-1.23l1.42 1.42c-.9 1.08-2.44 1.81-4.19 1.81"/></svg>
+            </button>
+          
+            <button class="md-feedback__icon md-icon" type="submit" title="This page could be improved" data-md-value="0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8m2 0a10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10m-6.5-4c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5-1.5-.7-1.5-1.5.7-1.5 1.5-1.5M10 9.5c0 .8-.7 1.5-1.5 1.5S7 10.3 7 9.5 7.7 8 8.5 8s1.5.7 1.5 1.5m2 4.5c1.75 0 3.29.72 4.19 1.81l-1.42 1.42C14.32 16.5 13.25 16 12 16s-2.32.5-2.77 1.23l-1.42-1.42C8.71 14.72 10.25 14 12 14"/></svg>
+            </button>
+          
+        </div>
+        <div class="md-feedback__note">
+          
+            <div data-md-value="1" hidden>
+              
+              
+                
+              
+              
+              
+                
+                
+              
+              Thanks for your feedback!
+            </div>
+          
+            <div data-md-value="0" hidden>
+              
+              
+                
+              
+              
+              
+                
+                
+              
+              Thanks, we'll work on improving this page.
+            </div>
+          
+        </div>
+      </div>
+    </fieldset>
+  </form>
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="site-footer">
+<div class="footer-top">
+<a class="brand" href="/"><svg class="mark" viewBox="27 22 54 61" aria-hidden="true"><polygon points="54,24.5 77,37.8 54,51.1 31,37.8" fill="currentColor"/><polygon points="29.7,40.3 52.7,53.6 52.7,80.2 29.7,66.9" fill="currentColor" opacity=".62"/><polygon points="78.3,40.3 78.3,66.9 55.3,80.2 55.3,53.6" fill="currentColor" opacity=".3"/></svg><span>SceneView<small>Make room for another dimension.</small></span></a>
+<div class="footer-links">
+<div><p>Build</p><a href="/docs/">Docs</a><a href="/docs/samples/">Samples</a><a href="/api/sceneview/latest/sceneview/">API reference</a><a href="/api/sceneview/latest/arsceneview/">AR API reference</a><a href="/docs/migration/">Migration guide</a><a href="/llms.txt">llms.txt</a><a href="/docs/quickstart/">Android quickstart</a><a href="/docs/quickstart-web/">Web quickstart</a><a href="/docs/compose-multiplatform/">Desktop quickstart</a><a href="/web.html">SceneView Web</a><a href="/ai-3d.html">AI assistants</a></div>
+<div><p>Demos</p><a href="/demos/">Overview</a><a href="/showcase.html">Showcase</a><a href="/view.html">Open a model</a><a href="/web-demo/">Web demo</a></div>
+<div><p>Community</p><a href="/docs/contributing/">Contributing</a><a href="https://discord.gg/UbNDDBTNqb">Discord</a><a href="/docs/changelog/">Changelog</a><a href="/sponsors.html">Sponsors</a><a href="/production.html">Production</a></div>
+<div><p>Companies</p><a href="/companies.html">For companies</a><a href="/teams.html">Paid support</a></div>
+</div></div>
+<div class="footer-bottom"><span>Open source · Apache 2.0</span>
+<div>
+<a href="/privacy.html">Privacy</a>
+<a href="/credits.html">Credits</a></div><span>Built with SceneView + Filament</span></div></footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+  
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "/docs/", "features": ["navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "toc.follow", "announce.dismiss"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

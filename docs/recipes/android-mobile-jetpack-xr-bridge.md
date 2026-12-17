@@ -17,7 +17,7 @@ entities. It has not been tested on a headset.
 
 ## Shared content and mobile hosts
 
-Use `implementation("io.github.sceneview:arsceneview:4.79.0")`, which includes
+Use `implementation("io.github.sceneview:arsceneview:4.80.0")`, which includes
 3D. Follow the [Android setup](../quickstart.md) for the toolchain and AR
 manifest. Put a GLB at `app/src/main/assets/models/model.glb`.
 

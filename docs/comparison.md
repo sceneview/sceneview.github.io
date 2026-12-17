@@ -36,7 +36,7 @@ includes open pull requests in that field.
 
     ```kotlin
     // build.gradle
-    implementation("io.github.sceneview:arsceneview:4.79.0")
+    implementation("io.github.sceneview:arsceneview:4.80.0")
 
     // One composable
     @Composable

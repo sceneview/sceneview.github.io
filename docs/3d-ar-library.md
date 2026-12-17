@@ -13,12 +13,12 @@ apps, Philips Hue, Medal and IKEA.
 
 | You are building with | Dependency | Entry point |
 |---|---|---|
-| Jetpack Compose, 3D | `io.github.sceneview:sceneview:4.79.0` | `SceneView { }` |
-| Jetpack Compose, AR (ARCore) | `io.github.sceneview:arsceneview:4.79.0` | `ARSceneView { }`, `PlacementScene`, `AutoPlacementScene` |
+| Jetpack Compose, 3D | `io.github.sceneview:sceneview:4.80.0` | `SceneView { }` |
+| Jetpack Compose, AR (ARCore) | `io.github.sceneview:arsceneview:4.80.0` | `ARSceneView { }`, `PlacementScene`, `AutoPlacementScene` |
 | Android Views / XML layouts | the same artifacts | a `ComposeView` hosting `SceneView { }` |
-| Kotlin / Compose Multiplatform | `io.github.sceneview:sceneview-compose:4.79.0` | `SceneViewer(model = …)` in `commonMain` (viewer, no AR) |
+| Kotlin / Compose Multiplatform | `io.github.sceneview:sceneview-compose:4.80.0` | `SceneViewer(model = …)` in `commonMain` (viewer, no AR) |
 | Web | two script tags: Filament.js, then `sceneview-web` | `sceneview.modelViewer("canvas-id", "model.glb")` |
-| Android TV (Compose for TV) | `io.github.sceneview:sceneview:4.79.0` | `SceneView { }` driven by the D-pad: [TV quickstart](quickstart-tv.md) |
+| Android TV (Compose for TV) | `io.github.sceneview:sceneview:4.80.0` | `SceneView { }` driven by the D-pad: [TV quickstart](quickstart-tv.md) |
 | SwiftUI — iOS, macOS, visionOS (end of life at 4.68.0) | Swift Package `https://github.com/sceneview/sceneview.git` | `SceneView { }`, `ARSceneView(…)` |
 | Flutter / React Native (end of life at 4.68.0) | `flutter_sceneview` / `@sceneview-sdk/react-native` | [Flutter](/docs/end-of-life/), [React Native](/docs/end-of-life/) |
 
@@ -28,7 +28,7 @@ apps, Philips Hue, Medal and IKEA.
 
 ```kotlin
 // app/build.gradle.kts
-implementation("io.github.sceneview:sceneview:4.79.0")
+implementation("io.github.sceneview:sceneview:4.80.0")
 ```
 
 ```kotlin
@@ -52,7 +52,7 @@ Requirements and the step-by-step: [Android quickstart](quickstart.md).
 
 ```kotlin
 // app/build.gradle.kts
-implementation("io.github.sceneview:arsceneview:4.79.0")   // includes the 3D module
+implementation("io.github.sceneview:arsceneview:4.80.0")   // includes the 3D module
 ```
 
 ```kotlin
@@ -101,7 +101,7 @@ container.addView(
 
 ```kotlin
 // commonMain dependencies
-implementation("io.github.sceneview:sceneview-compose:4.79.0")
+implementation("io.github.sceneview:sceneview-compose:4.80.0")
 ```
 
 ```kotlin
@@ -126,7 +126,7 @@ See [End of life](end-of-life.md) for Apple, Flutter and React Native.
 ```html
 <canvas id="viewer" style="width: 100%; height: 480px"></canvas>
 <script src="https://cdn.jsdelivr.net/npm/filament@1.52.3/filament.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sceneview-web@4.79.0/sceneview-web.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sceneview-web@4.80.0/sceneview-web.js"></script>
 <script> sceneview.modelViewer("viewer", "model.glb") </script>
 ```
 

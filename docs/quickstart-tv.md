@@ -9,7 +9,7 @@ Add SceneView to your TV app module:
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("io.github.sceneview:sceneview:4.79.0")
+    implementation("io.github.sceneview:sceneview:4.80.0")
 }
 ```
 
