@@ -944,6 +944,7 @@ $dokka.location:io.github.sceneview.gesture/GestureDetector.SimpleOnGestureListe
 $dokka.location:io.github.sceneview.gesture/GestureDetector///PointingToDeclaration/sceneview/io.github.sceneview.gesture/-gesture-detector/index.html
 $dokka.location:io.github.sceneview.gesture/GestureDetector/GestureDetector/#android.content.Context#io.github.sceneview.gesture.GestureDetector.OnGestureListener?/PointingToDeclaration/sceneview/io.github.sceneview.gesture/-gesture-detector/-gesture-detector.html
 $dokka.location:io.github.sceneview.gesture/GestureDetector/advanceInertia/#kotlin.Float/PointingToDeclaration/sceneview/io.github.sceneview.gesture/-gesture-detector/advance-inertia.html
+$dokka.location:io.github.sceneview.gesture/GestureDetector/emptySpaceEditTarget/#/PointingToDeclaration/sceneview/io.github.sceneview.gesture/-gesture-detector/empty-space-edit-target.html
 $dokka.location:io.github.sceneview.gesture/GestureDetector/isCoasting/#/PointingToDeclaration/sceneview/io.github.sceneview.gesture/-gesture-detector/is-coasting.html
 $dokka.location:io.github.sceneview.gesture/GestureDetector/listener/#/PointingToDeclaration/sceneview/io.github.sceneview.gesture/-gesture-detector/listener.html
 $dokka.location:io.github.sceneview.gesture/GestureDetector/moveCoastSpace/#/PointingToDeclaration/sceneview/io.github.sceneview.gesture/-gesture-detector/move-coast-space.html

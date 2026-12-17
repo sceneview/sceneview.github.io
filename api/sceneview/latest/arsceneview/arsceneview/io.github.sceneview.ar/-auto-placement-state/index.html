@@ -112,7 +112,7 @@
   <div class="breadcrumbs"><a href="../../../index.html">arsceneview</a><span class="delimiter">/</span><a href="../index.html">io.github.sceneview.ar</a><span class="delimiter">/</span><span class="current">AutoPlacementState</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Auto</span><wbr></wbr><span>Placement</span><wbr></wbr><span><span>State</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">AutoPlacementState</a></div></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">AutoPlacementState</a></div><p class="paragraph">State for <a href="../-auto-placement-scene.html">AutoPlacementScene</a>. Only <code class="lang-kotlin">result.planeOrNull != null</code> on the current <a href="../-auto-placement-result/index.html">AutoPlacementResult</a> confirms a measured plane. A settled estimate may still use a guess.</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
@@ -157,7 +157,22 @@
       </div>
       <div data-togglable="PROPERTY">
         <h2 class="tableheader">Properties</h2>
-        <div class="table"><a data-name="-665894506%2FProperties%2F-652796645" anchor-label="allowsScaling" id="-665894506%2FProperties%2F-652796645" data-filterable-set=":arsceneview/main"></a>
+        <div class="table"><a data-name="-2082565624%2FProperties%2F-652796645" anchor-label="allowsOffPolygonFloorDrag" id="-2082565624%2FProperties%2F-652796645" data-filterable-set=":arsceneview/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":arsceneview/main" data-filterable-set=":arsceneview/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="allows-off-polygon-floor-drag.html"><span>allows</span><wbr></wbr><span>Off</span><wbr></wbr><span>Polygon</span><wbr></wbr><span>Floor</span><wbr></wbr><span><span>Drag</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2082565624%2FProperties%2F-652796645"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="allows-off-polygon-floor-drag.html">allowsOffPolygonFloorDrag</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Let a floor placement leave the detected plane polygon while it is dragged. Off by default: until ARCore sees the real floor, its lowest upward-facing plane may be a low table, and extending that plane would leave the object floating past the table edge.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-665894506%2FProperties%2F-652796645" anchor-label="allowsScaling" id="-665894506%2FProperties%2F-652796645" data-filterable-set=":arsceneview/main"></a>
           <div class="table-row table-row_content" data-filterable-current=":arsceneview/main" data-filterable-set=":arsceneview/main">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
@@ -213,6 +228,21 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="camera-height.html">cameraHeight</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The camera's height in ARCore world space (metres), <code class="lang-kotlin">null</code> before the camera tracks. With <a href="floor-height.html">floorHeight</a> it tells a placement on the floor (the camera a standing person's height above it) from one on a table. <a href="../-auto-placement-scene.html">AutoPlacementScene</a> keeps it up to date, in <span data-unresolved-link="io.github.sceneview.ar/AutoPlacementState.Companion/CAMERA_STEP_M/#/PointingToDeclaration/">CAMERA_STEP_M</span> steps so walking around does not recompose whoever reads it every frame.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-792960337%2FProperties%2F-652796645" anchor-label="estimatedFallbackMillis" id="-792960337%2FProperties%2F-652796645" data-filterable-set=":arsceneview/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":arsceneview/main" data-filterable-set=":arsceneview/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="estimated-fallback-millis.html"><span>estimated</span><wbr></wbr><span>Fallback</span><wbr></wbr><span><span>Millis</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-792960337%2FProperties%2F-652796645"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="estimated-fallback-millis.html">estimatedFallbackMillis</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Tracked search time before trying the estimated floor, in milliseconds (600 by default). Set to <code class="lang-kotlin">null</code> to wait for a detected surface. Wall placement always waits for a wall.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -307,6 +337,21 @@
               </div>
             </div>
           </div>
+<a data-name="259714145%2FProperties%2F-652796645" anchor-label="isEstimated" id="259714145%2FProperties%2F-652796645" data-filterable-set=":arsceneview/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":arsceneview/main" data-filterable-set=":arsceneview/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-estimated.html"><span>is</span><wbr></wbr><span><span>Estimated</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="259714145%2FProperties%2F-652796645"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="is-estimated.html">isEstimated</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">The placement uses the estimated floor, including after refinement onto a world anchor.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
 <a data-name="53726242%2FProperties%2F-652796645" anchor-label="isSelected" id="53726242%2FProperties%2F-652796645" data-filterable-set=":arsceneview/main"></a>
           <div class="table-row table-row_content" data-filterable-current=":arsceneview/main" data-filterable-set=":arsceneview/main">
             <div class="main-subrow keyValue ">
@@ -318,6 +363,21 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="is-selected.html">isSelected</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Gesture permission is revoked immediately on tracking loss.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1741159108%2FProperties%2F-652796645" anchor-label="isSettled" id="1741159108%2FProperties%2F-652796645" data-filterable-set=":arsceneview/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":arsceneview/main" data-filterable-set=":arsceneview/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-settled.html"><span>is</span><wbr></wbr><span><span>Settled</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1741159108%2FProperties%2F-652796645"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="is-settled.html">isSettled</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">The placement has a surface, a refined point or a stable estimate. After five seconds of active refinement without a match, it keeps its estimated height and <a href="is-estimated.html">isEstimated</a> stays true.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -467,7 +527,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="shows-contact-shadow.html">showsContactShadow</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Draw a soft contact shadow under the placed <a href="../-auto-placement-model.html">AutoPlacementModel</a> when it stands on a floor or a table, so it reads as resting on the surface rather than hovering above it — whatever the estimated light, which may put the real shadow off to one side or nowhere. On by default; set <code class="lang-kotlin">false</code> to keep only the real shadow (<code class="lang-kotlin">groundShadows</code>) or draw your own. Never drawn for a wall placement.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="shows-contact-shadow.html">showsContactShadow</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Draw a soft contact shadow under the placed <a href="../-auto-placement-model.html">AutoPlacementModel</a> when it stands on a floor or a table, so it reads as resting on the surface rather than hovering above it — whatever the estimated light. Off by default: the bounds-based pool cannot infer actual contact points (for example chair legs) or lighting. <code class="lang-kotlin">groundShadows</code> keeps the light-driven shadow. Enable this with <a href="allows-off-polygon-floor-drag.html">allowsOffPolygonFloorDrag</a> for a shadow beyond the detected polygon. Never drawn for a wall placement.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -482,7 +542,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="shows-plane-guide.html">showsPlaneGuide</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Draw the detected surfaces while the object looks for one and while it moves, then fade them once it stands still (#5209): the rule <a href="guide.html">guide</a> describes. On by default; set <code class="lang-kotlin">false</code> for a scene that should never show the surfaces.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="shows-plane-guide.html">showsPlaneGuide</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Draw the detected surfaces while the object looks for one and while it moves, then fade them once it stands still (#5209): the rule <a href="guide.html">guide</a> describes. On by default; set <code class="lang-kotlin">false</code> for a scene that should never show the surfaces. On surfaces without a session callback, this setting also controls implicit depth. Fading the marks leaves the depth mode unchanged.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -497,7 +557,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="shows-selection-ring.html">showsSelectionRing</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Draw the selection ring — a thin white footprint ring on the surface around the placed <a href="../-auto-placement-model.html">AutoPlacementModel</a> — while <a href="is-selected.html">isSelected</a> (Scene Viewer's selection affordance). On by default; set <code class="lang-kotlin">false</code> to draw your own selection chrome from <a href="is-selected.html">isSelected</a>.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="shows-selection-ring.html">showsSelectionRing</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Draw the selection ring — a thin white footprint ring on the surface around the placed <a href="../-auto-placement-model.html">AutoPlacementModel</a> — while the object is being adjusted. On by default; set <code class="lang-kotlin">false</code> to draw your own selection chrome from <a href="is-selected.html">isSelected</a>.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -701,6 +761,21 @@
               </div>
             </div>
           </div>
+<a data-name="-1491090017%2FFunctions%2F-652796645" anchor-label="recenter" id="-1491090017%2FFunctions%2F-652796645" data-filterable-set=":arsceneview/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":arsceneview/main" data-filterable-set=":arsceneview/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="recenter.html"><span><span>recenter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1491090017%2FFunctions%2F-652796645"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="recenter.html"><span class="token function">recenter</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Requests a new spot in front of the camera on a tracked floor or, if necessary, on the estimated floor. Once a placement confirms the floor, Recenter keeps that height until the object moves more than 2 cm away from it or the placement is reset. Returns <code class="lang-kotlin">true</code> when queued for a frame. Returns <code class="lang-kotlin">false</code> for a wall, without a placement, or while tracking is unavailable. Losing camera tracking cancels a queued move silently. Otherwise the request expires after two seconds. If it expires or runs out of retries, <a href="../-a-r-haptic-feedback.html">ARHapticFeedback</a> signals <span data-unresolved-link="io.github.sceneview.haptic/ARHapticEvent.InvalidMove///PointingToDeclaration/{&amp;quot;org.jetbrains.dokka.links.EnumEntryDRIExtra&amp;quot;:{&amp;quot;key&amp;quot;:&amp;quot;org.jetbrains.dokka.links.EnumEntryDRIExtra&amp;quot;}}">ARHapticEvent.InvalidMove</span>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
 <a data-name="-2002692463%2FFunctions%2F-652796645" anchor-label="requestPlacement" id="-2002692463%2FFunctions%2F-652796645" data-filterable-set=":arsceneview/main"></a>
           <div class="table-row table-row_content" data-filterable-current=":arsceneview/main" data-filterable-set=":arsceneview/main">
             <div class="main-subrow keyValue ">
@@ -801,7 +876,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="toggle-base-scale.html"><span class="token function">toggleBaseScale</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">The double-tap on the placed object: selects it, then animates it back to exactly 100 % if it was resized — or, already at 100 %, back to the size the user had pinched it to before (a toggle, not a one-way reset). Never resized, it plays the 100 % rebound so the tap is acknowledged. While <a href="allows-scaling.html">allowsScaling</a> is <code class="lang-kotlin">false</code> it only selects. Wire it to <code class="lang-kotlin">onDoubleTap</code> when the tapped node is the placed model; <a href="../-auto-placement-scene.html">AutoPlacementScene</a> already does.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="toggle-base-scale.html"><span class="token function">toggleBaseScale</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">A double tap anywhere in <a href="../-auto-placement-scene.html">AutoPlacementScene</a> selects the placed object and returns it to 100 % if it was resized — or, already at 100 %, back to the size the user had pinched it to before (a toggle, not a one-way reset). Never resized, it plays the 100 % rebound so the tap is acknowledged. While <a href="allows-scaling.html">allowsScaling</a> is <code class="lang-kotlin">false</code> it only selects.</p></div></div></div>
                 </div>
               </div>
             </div>
