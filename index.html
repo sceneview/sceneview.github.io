@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' blob: https: http:; worker-src 'self' blob:; base-uri 'self'; object-src 'none'">
-<script src="/assets/analytics.js?v=49db86d72fe7"></script>
+<script src="/assets/analytics.js?v=2726e3dcf6b4"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <title>3D & AR, composed with your UI — SceneView</title>
@@ -16,8 +16,8 @@
 <link rel="icon" href="/favicon.svg">
 <meta name="author" content="SceneView">
 <meta name="robots" content="index, follow">
-<link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Reference for AI">
-<link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Compact API Overview">
+<link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Index">
+<link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Full API Reference">
 <meta name="ai-ready" content="true">
 <meta name="mcp-server" content="npx -y sceneview-mcp">
 <meta name="llms-txt" content="https://sceneview.dev/llms.txt">
@@ -99,26 +99,26 @@
     { "@type": "Question", "name": "Which 3D formats does SceneView support?",
       "acceptedAnswer": { "@type": "Answer", "text": "glTF and GLB, rendered by Filament on Android, desktop and the web. USDZ remains available through the end-of-life SceneViewSwift 4.68.0 package. STL, OBJ, PLY and 3MF files are converted on load." } },
     { "@type": "Question", "name": "Can AI coding assistants use SceneView?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. SceneView publishes an MCP server (sceneview-mcp) and an llms.txt file, so any assistant that supports the Model Context Protocol can read the current API instead of guessing it. The docs give the setup for each client." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. SceneView publishes an MCP server (sceneview-mcp) and an API index (llms.txt), so any assistant that supports the Model Context Protocol can read the current API instead of guessing it. The docs give the setup for each client." } },
     { "@type": "Question", "name": "What is SceneView's license?",
       "acceptedAnswer": { "@type": "Answer", "text": "Apache 2.0. The sample 3D models keep their own licenses, listed on the credits page." } }
   ]
 }
 </script>
-<script src="/assets/theme.js?v=49db86d72fe7"></script>
+<script src="/assets/theme.js?v=2726e3dcf6b4"></script>
 <link rel="preload" href="/assets/home/hero-circuit-1920.webp" imagesrcset="/assets/home/hero-circuit-1280.webp 1280w, /assets/home/hero-circuit-1920.webp 1920w, /assets/home/hero-circuit-2560.webp 2560w" imagesizes="(max-width: 900px) 100vw, 640px" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/v2.css?v=49db86d72fe7">
+<link rel="stylesheet" href="/assets/v2.css?v=2726e3dcf6b4">
 
-<script src="/assets/v2.js?v=49db86d72fe7" defer></script>
+<script src="/assets/v2.js?v=2726e3dcf6b4" defer></script>
 
 
-<script src="/assets/scene-gate.js?v=49db86d72fe7"></script>
-<script type="text/plain" data-scene-src="/js/filament/filament.js?v=49db86d72fe7"></script>
-<script type="text/plain" data-scene-src="/js/sceneview.js?v=49db86d72fe7"></script>
-<script src="/assets/home-demo.js?v=49db86d72fe7" defer></script>
-<script src="/assets/home-interactive.js?v=49db86d72fe7" defer></script>
-<script src="/assets/site-data.js?v=49db86d72fe7" defer></script></head>
+<script src="/assets/scene-gate.js?v=2726e3dcf6b4"></script>
+<script type="text/plain" data-scene-src="/js/filament/filament.js?v=2726e3dcf6b4"></script>
+<script type="text/plain" data-scene-src="/js/sceneview.js?v=2726e3dcf6b4"></script>
+<script src="/assets/home-demo.js?v=2726e3dcf6b4" defer></script>
+<script src="/assets/home-interactive.js?v=2726e3dcf6b4" defer></script>
+<script src="/assets/site-data.js?v=2726e3dcf6b4" defer></script></head>
 <body class="sdk-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
@@ -520,11 +520,11 @@ SceneView(modifier = Modifier.fillMaxSize()) {
 <div>
 <div class="hero-eyebrow"><span class="hero-eyebrow-dot" aria-hidden="true"></span><span>AI-Native SDK Docs</span></div>
 <h2 id="ai-title">MCP server for AI coding assistants</h2>
-<p class="lead">SceneView publishes a dedicated Model Context Protocol server (<code>sceneview-mcp</code>) and an <code>llms.txt</code> spec so Antigravity, Gemini, Claude, Cursor, and Codex can read the current 4.x API instead of guessing old signatures.</p>
+<p class="lead">SceneView publishes a dedicated Model Context Protocol server (<code>sceneview-mcp</code>) and a <a href="/llms-full.txt">full API reference</a> so Antigravity, Gemini, Claude, Cursor, and Codex can read the current 4.x API instead of guessing old signatures.</p>
 <div class="actions">
 <a class="btn btn--secondary" href="/docs/ai-agents/">Setup guide per client</a>
 <a class="btn btn--secondary" href="/ai-3d.html">AI + 3D workflow</a>
-<a class="btn btn--secondary" href="/llms.txt">Read llms.txt</a>
+<a class="btn btn--secondary" href="/llms.txt">Read the API index</a>
 </div>
 </div>
 <div class="card mcp-panel">
@@ -663,7 +663,7 @@ SceneView(modifier = Modifier.fillMaxSize()) {
 <details><summary>Is SceneView the successor of Sceneform?</summary><p>Yes. When Google archived Sceneform, the community kept it going as <code>com.gorisse.thomas.sceneform</code>, and SceneView grew out of that line with a Compose-first API on Filament. The <a href="/docs/migration/">migration guide</a> covers the move from Sceneform.</p></details>
 <details><summary>How is SceneView different from Unity or a game engine?</summary><p>SceneView is a UI library, not an engine you embed. A 3D scene is a Compose component or web canvas inside your existing app, with the same state, navigation and build. A game engine fits full games and editor-driven content; SceneView fits product viewers, AR placement and 3D inside an app’s own UI.</p></details>
 <details><summary>Which 3D formats does SceneView support?</summary><p>glTF and GLB, rendered by Filament on Android, desktop and the web. USDZ remains available through the end-of-life SceneViewSwift 4.68.0 package. STL, OBJ, PLY and 3MF files are converted on load.</p></details>
-<details><summary>Can AI coding assistants use SceneView?</summary><p>Yes. SceneView publishes an MCP server (<code>sceneview-mcp</code>) and an <code>llms.txt</code> file, so any assistant that supports the Model Context Protocol can read the current API instead of guessing it. The <a href="/docs/ai-agents/">docs</a> give the setup for each client.</p></details>
+<details><summary>Can AI coding assistants use SceneView?</summary><p>Yes. SceneView publishes an MCP server (<code>sceneview-mcp</code>) and an API index (<code>llms.txt</code>), so any assistant that supports the Model Context Protocol can read the current API instead of guessing it. The <a href="/docs/ai-agents/">docs</a> give the setup for each client.</p></details>
 <details><summary>What is SceneView’s license?</summary><p>Apache 2.0. The sample 3D models keep their own licenses, listed on the <a href="/credits.html">credits page</a>.</p></details>
 </div>
 <p><a href="/docs/comparison/">Compare with Unity, Sceneform and raw ARCore&nbsp;→</a></p>
