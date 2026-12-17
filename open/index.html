@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Site analytics — GA4 loader shared by every static page (G-HX1JWGSMTH).
        Synchronous on purpose: /go/* interstitials call gtag() right after it. -->
-  <script src="/assets/analytics.js?v=8323c26d1d4c"></script>
+  <script src="/assets/analytics.js?v=81abc1fe5527"></script>
   <title>Open in SceneView Demo — SceneView</title>
   <meta name="description" content="Open this demo in the SceneView Demo app.">
   <meta name="robots" content="noindex">
@@ -28,10 +28,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
 
-<script src="/assets/scene-gate.js?v=8323c26d1d4c"></script><link rel="stylesheet" href="/assets/v2.css?v=8323c26d1d4c">
+<script src="/assets/scene-gate.js?v=81abc1fe5527"></script><link rel="stylesheet" href="/assets/v2.css?v=81abc1fe5527">
 
-<script src="/assets/theme.js?v=8323c26d1d4c"></script>
-<script src="/assets/site-data.js?v=8323c26d1d4c" defer></script>
+<script src="/assets/theme.js?v=81abc1fe5527"></script>
+<script src="/assets/site-data.js?v=81abc1fe5527" defer></script>
 <link rel="canonical" href="https://sceneview.dev/open/">
 <meta property="og:url" content="https://sceneview.dev/open/">
 </head>
@@ -196,7 +196,7 @@
       // card; the app resolves the old id through DeepLinkRouter.DEMO_ID_ALIASES and
       // pre-selects that mode via ALIAS_INITIAL_TAB.
       'ar-streetscape': 'Location anchors',
-      // Samples step 0 — the Free pose mode of `ar-placement`.
+      // On Android this legacy link opens the AR Placement chooser on Floor.
       'ar-pose': 'Place a model',
       'ar-rerun': '3D Scan',
       // Samples step 0 — the Session MP4 mode of `ar-rerun`.
@@ -380,7 +380,7 @@
       // anywhere else that wants a small QR (e.g. the Rerun viewer's
       // future "Open in app" prompt). 2 kB gzipped, no DOM deps.
       try {
-        const mod = await import('../js/qrcode-min.js?v=8323c26d1d4c');
+        const mod = await import('../js/qrcode-min.js?v=81abc1fe5527');
         const svg = await mod.renderQrSvg(location.href, { size: 200, padding: 0 });
         document.getElementById('qr').innerHTML = svg;
       } catch (e) {
@@ -402,8 +402,8 @@
     // call — never to create a viewer — so the site's own Filament build
     // (`filamentWebsite`, a different pin from the one the bundle compiles
     // against) is the only renderer on the page, and the two never meet.
-    const VIEWER_SCRIPTS = ['/js/filament/filament.js?v=8323c26d1d4c', '/js/sceneview.js?v=8323c26d1d4c'];
-    const THREEMF_SCRIPT = '/js/sceneview-web.js?v=8323c26d1d4c';
+    const VIEWER_SCRIPTS = ['/js/filament/filament.js?v=81abc1fe5527', '/js/sceneview.js?v=81abc1fe5527'];
+    const THREEMF_SCRIPT = '/js/sceneview-web.js?v=81abc1fe5527';
 
     let viewerScriptsPromise = null;
     let threeMfScriptPromise = null;
