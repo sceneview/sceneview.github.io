@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=34b27144afee">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=533504a54da2">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=34b27144afee"></script>
+  <script src="/assets/analytics.js?v=533504a54da2"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -99,7 +99,7 @@ function __md_analytics() {
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Index">
   <link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Full API Reference">
-  <script src="/assets/theme.js?v=34b27144afee"></script>
+  <script src="/assets/theme.js?v=533504a54da2"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Quick reference for SceneView\u0027s most-used Android APIs: composable nodes, resource loading, camera, gestures and AR.", "headline": "API Cheatsheet \u2014 SceneView Android", "inLanguage": "en", "url": "https://sceneview.dev/docs/cheatsheet/"}]}</script>
 
   
@@ -216,7 +216,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=34b27144afee" defer></script>
+<script src="/assets/site-data.js?v=533504a54da2" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2636,7 +2636,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=34b27144afee" defer></script>
+<script src="/assets/sponsors-slot.js?v=533504a54da2" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3024,66 +3024,97 @@ AR cameras ignore padding and clipping. The Compose Multiplatform façade does n
 Android options.</p>
 <hr />
 <h2 id="automatic-placement-recommended">Automatic placement (recommended)<a class="headerlink" href="#automatic-placement-recommended" title="Permanent link">&para;</a></h2>
-<p><code>AutoPlacementScene</code> places one object per request. With camera tracking active, it checks
-the center ray, then visible plane centers inside their polygons, at 0.25–3 m. By default,
-<code>SURFACE</code> tries an estimated floor after 600 ms of tracked search without a usable upward-facing
-plane. Set <code>placement.estimatedFallbackMillis = null</code> to wait for a detected surface.
-<code>WALL</code> always waits for a wall.</p>
-<p>A world anchor holds the estimate when you pan away. The model eases onto a plane under
-the object or a refined world anchor. After five seconds without refinement it keeps the
-estimated height. A settled estimate has both <code>placement.isEstimated</code> and <code>placement.isSettled</code>
-set to <code>true</code>. Use <code>result.planeOrNull</code> even for <code>SURFACE</code> and read <code>result.anchor</code> at the
-point of use because refinement, dragging and Recenter can replace it.</p>
-<p>Call <code>placement.recenter()</code> to queue a move in front of the camera on a tracked or estimated
-floor. It returns <code>false</code> for walls, without a placement or when camera tracking is lost.
-There is no reticle. Surface marks appear during discovery and adjustment, then fade (<code>placement.guide</code>).</p>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.ar.*</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kd">val</span><span class="w"> </span><span class="nv">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEngine</span><span class="p">()</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kd">val</span><span class="w"> </span><span class="nv">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="kd">val</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/khronos_toy_car.glb"</span><span class="p">)</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="kd">val</span><span class="w"> </span><span class="nv">placement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberAutoPlacementState</span><span class="p">()</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">AutoPlacementScene</span><span class="p">(</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="n">assetReady</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">placement</span><span class="p">,</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="n">surface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PlacementSurface</span><span class="p">.</span><span class="na">SURFACE</span><span class="p">,</span><span class="w"> </span><span class="c1">// WALL accepts vertical planes, depth hits, and floor-seam walls</span>
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="n">onPlaced</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="cm">/* result.anchor, result.planeOrNull, result.pose */</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">-&gt;</span>
-</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">    </span><span class="n">model</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">AutoPlacementModel</span><span class="p">(</span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">placement</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.3f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="p">}</span>
-</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="c1">// Explicit reset retains the asset and the camera session:</span>
-</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="c1">// placement.resetPlacement(android.os.SystemClock.uptimeMillis())</span>
+<p><code>AutoPlacementScene</code> places one object per request once the asset and camera tracking
+are ready. The default <code>SURFACE</code> flow checks the center ray and visible plane centers
+for a floor or table 0.25–3 m away. After 600 ms of tracked search without a usable
+plane it tries an estimated floor. Set <code>state.estimatedFallbackMillis = null</code> to wait
+for a detected plane. <code>WALL</code> always waits for a wall.</p>
+<p>Drag, twist and pinch anywhere on screen. Double-tap to switch between 100% and the
+last resized scale. Automatic placement has no reticle. The footprint ring appears only
+during adjustment. Surface marks fade over about 0.4 s after placement or release.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.fillMaxSize</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.Composable</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Modifier</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.ar.AutoPlacementModel</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.ar.AutoPlacementScene</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.ar.rememberAutoPlacementState</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.rememberEngine</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.rememberModelInstance</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.rememberModelLoader</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="nd">@Composable</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">ARPlacementScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEngine</span><span class="p">()</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelLoader</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"models/chair.glb"</span><span class="p">)</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberAutoPlacementState</span><span class="p">()</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">    </span><span class="n">AutoPlacementScene</span><span class="p">(</span>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">        </span><span class="n">assetReady</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">instance</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="w">        </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">,</span>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="w">        </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">        </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
+</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">placement</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="w">        </span><span class="n">instance</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">AutoPlacementModel</span><span class="p">(</span><span class="n">placement</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="p">}</span>
 </span></code></pre></div>
-<p><code>AutoPlacementModel</code> grounds the complete model bounds, preserves the contact pivot
-while rotating/scaling, and allows dragging up to 5 m on an estimated floor. On detected
-horizontal planes, drags stay inside polygons within 3 m by default.</p>
-<p>By default, the model keeps its authored size in meters (<strong>Actual size</strong>, as in AR Quick Look
-and Scene Viewer).
-<code>scaleToUnits = 0.3f</code> fits the longest dimension into 0.3 m (<strong>Preview size</strong>, the default
-up to 4.72) for assets whose units are unknown. Without <code>scaleToUnits</code>, a model longer
-than 10 m (a file in centimeters) first shows fitted into 1 m, not at real size;
-<code>size = PlacementSize.RealWorld</code> trusts the authored meters. Scale limits are 25–400% of that base by default;
-set <code>AutoPlacementState.scaleRange</code> (default <code>0.25f..4f</code>) to widen them, e.g. <code>0.25f..16f</code> for a
-1:16 miniature that may be pinched up to real size. <code>AutoPlacementState.cameraHeight</code> is the
-tracked camera's world height in meters (<code>null</code> until it tracks).</p>
-<p>To name the choice, pass <code>size = PlacementSize.RealWorld</code> (authored meters, never rescaled:
-a 1 m cube is 1 m) or <code>size = PlacementSize.FitInto(0.3f)</code> (longest authored axis, before
-<code>assetRotation</code>, fitted into that many meters) instead of <code>scaleToUnits</code>. Either way the
-bottom-center rests on the contact point and the model's dimensions are published in meters:
-<code>AutoPlacementState.baseSize</code> (width, height, depth at 100 % of the axis-aligned box after
-<code>assetRotation</code>, so with <code>FitInto</code> its largest side is the target only for multiples of 90°:
-a 1 m cube at <code>FitInto(1f)</code> turned 45° about Y is about 1.41 × 1 × 1.41 m; <code>null</code> until the
-frame after the model appears, and for an empty asset), <code>placedSize</code> (<code>baseSize * scaleFactor</code>,
-following the pinch) and <code>isAtRealWorldSize</code> (authored size — <code>RealWorld</code>, or the default when the 10 m rule does not apply — and exactly 100 %). Let the user pick
+<p><strong>Read the current anchor.</strong> A world anchor holds an estimate when you pan away. The
+model eases onto a refined world anchor or a plane under the object. After five seconds
+of eligible tracking time without either, it keeps its estimated height. Gestures,
+interrupted moves, tracking loss, session pauses and frame gaps over 250 ms pause the clock.
+A refined world anchor or timed-out estimate can be both <code>state.isEstimated</code> and
+<code>state.isSettled</code>. The Cloud Anchors demo never hosts an estimate.</p>
+<p><code>onPlaced</code> fires once. Read <code>result.anchor</code> and <code>result.planeOrNull</code> at the point of use
+because refinement, dragging and Recenter can replace them. Even for <code>SURFACE</code>,
+<code>result.plane</code> throws when the placement is estimated.</p>
+<p><strong>Recenter.</strong> <code>state.recenter()</code> queues a move in front of the camera on a tracked or
+estimated floor. It returns <code>false</code> for walls, missing placements or unavailable tracking.
+Camera tracking loss cancels a queued move silently. After two seconds or five failed
+attempts, the object stays put. Call <code>ARHapticFeedback(state)</code> for
+<code>ARHapticEvent.InvalidMove</code> feedback on failure.</p>
+<p><strong>Floor dragging.</strong> Detected surfaces limit drags to polygons within 3 m. Set
+<code>state.allowsOffPolygonFloorDrag = true</code> only for floors. The object can then slide
+past the edge at the same height up to 5 m away on the lowest tracked upward-facing
+plane at least 1 m below the camera. A low table can qualify before the floor is visible.
+An estimated floor has no polygon and allows dragging up to 5 m either way.</p>
+<p><strong>Shadows and depth.</strong> <code>groundShadows = true</code> supplies one <code>ShadowReceiverPlane</code> per
+tracked plane after placement, including during adjustment. The marks receive no shadows.
+Set <code>state.showsContactShadow = true</code> for a soft shadow under floor or tabletop models,
+including beyond the polygon. This is off by default.</p>
+<p>On supported devices, <code>state.showsPlaneGuide = true</code> requests depth for surface marks
+throughout the session. Fading the marks stops sampling without changing ARCore depth.
+A <code>sessionConfiguration</code> callback takes over and starts with depth disabled for <code>SURFACE</code>.
+For model occlusion, set <code>config.depthMode = Config.DepthMode.AUTOMATIC</code> there and
+enable <code>cameraStream.isDepthOcclusionEnabled</code>.</p>
+<p><code>AutoPlacementModel</code> keeps the model in contact with the surface as it rotates and scales.
+By default, <code>scaleToUnits</code> is <code>null</code> and the model keeps its authored dimensions in meters
+(<strong>Actual size</strong>). If the longest side exceeds 10 m, as when a file uses centimeters by
+mistake, the default fits it into 1 m. Pass <code>size = PlacementSize.RealWorld</code> to keep even
+large models at actual size. For a 30 cm preview, pass <code>size = PlacementSize.FitInto(0.3f)</code>
+or <code>scaleToUnits = 0.3f</code>.</p>
+<p><code>state.scaleRange</code> defaults to <code>0.25f..4f</code> (25–400% of the base size). <code>state.cameraHeight</code>
+is the camera's world height in meters, or <code>null</code> until tracking starts.</p>
+<p>Pass either <code>size</code> or <code>scaleToUnits</code>. The fit uses the longest authored axis before
+<code>assetRotation</code>. The bottom-center stays on the contact point.</p>
+<ul>
+<li><code>state.baseSize</code> gives the width, height and depth in meters of the axis-aligned box
+  after <code>assetRotation</code> at 100% scale. A 1 m cube at <code>FitInto(1f)</code> turned 45° about Y
+  measures about 1.41 × 1 × 1.41 m. The value is <code>null</code> until the frame after the model
+  appears and for empty assets.</li>
+<li><code>state.placedSize</code> is <code>baseSize * scaleFactor</code> and follows the pinch.</li>
+<li><code>state.isAtRealWorldSize</code> is true at exactly 100% of authored size, with
+  <code>PlacementSize.RealWorld</code> or the default when the 10 m rule does not apply.</li>
+</ul>
+<p>Let the user pick
 a size with <code>state.baseSize?.let { state.scaleTo(2f / it.y) }</code> (2 m tall). <code>scaleTo</code> clamps to
 <code>scaleRange</code> (25–400 % by default) without notice and does nothing while <code>allowsScaling</code> is
 <code>false</code>: a 0.3 m preview asked for 2 m needs ×6.7 and stops at 1.2 m, so widen <code>scaleRange</code>
 (e.g. <code>0.25f..16f</code>) first.</p>
-<p>For asynchronous selection, call <code>placement.selectModel()</code> before loading and attach
-only while <code>placement.acceptsAsset(ticket)</code> is true. Keep the previous rendered model
-until its replacement succeeds. Observe <code>placement.phase</code>; use <code>requestPlacement()</code>,
+<p>For asynchronous selection, save <code>val ticket = state.selectModel()</code> before loading and attach
+only while <code>state.acceptsAsset(ticket)</code> is true. Keep the previous rendered model
+until its replacement succeeds. Observe <code>state.phase</code>; use <code>requestPlacement()</code>,
 <code>resetPlacement(nowMillis)</code> and <code>keepScanning(nowMillis)</code> for explicit actions. Reset
 removes the wrapper-owned anchor without restarting the camera. Interruption freezes
 manipulation and recovers the existing placement; it does not arm a new request.
@@ -3098,39 +3129,47 @@ Hosts driving <code>AutoPlacementState</code> directly should call <code>cameraR
 The no-surface and recovery deadlines are both ten seconds. A controller manages one
 object; repeated requests while placed are ignored. Multi-object hosts explicitly own
 separate requests/controllers; tapping empty space never places.</p>
-<p><strong>Manual-placement compatibility:</strong> <code>PlacementScene</code>, <code>WallPlacementScene</code>
-(<code>WallPlacement</code>), <code>ReticleNode</code> and the placement-reticle options remain
-manual-placement APIs. Their published defaults and tap behavior are unchanged. Use
-them for deliberate manual interactions or diagnostics; new placement flows should
-use <code>AutoPlacementScene</code>.</p>
+<p><strong>Manual placement.</strong> <code>PlacementScene</code> and <code>WallPlacementScene</code> are deprecated with a
+warning. Existing flows that need multiple objects placed by tap can keep using them.
+The manual <code>PlacementScene</code> reticle hides within 15 cm of a visible anchor after placement
+and returns when aimed elsewhere. With <code>planeRenderer = true</code> and no session callback,
+implicit depth stays active for the marks throughout the session on supported devices.
+See <a href="../migration/#from-placementscene-to-autoplacementscene">From PlacementScene to AutoPlacementScene</a>.</p>
 <h3 id="direct-wall-placement">Direct wall placement<a class="headerlink" href="#direct-wall-placement" title="Permanent link">&para;</a></h3>
-<p>Use <code>surface = PlacementSurface.WALL</code>: plane finding runs in <code>HORIZONTAL_AND_VERTICAL</code>
-mode with <code>DepthMode.AUTOMATIC</code> enabled (no placement tap). It accepts vertical planes
-(including hits up to 1 m outside the polygon), depth hits on upright surfaces, and walls
-inferred from the floor↔wall seam. For depth or floor-seam hits there is no ARCore plane
-(<code>result.planeOrNull</code> is <code>null</code>; reading <code>result.plane</code> throws).
-New plane detections never move a standing object; drag to a valid alternative wall or
-reset explicitly. Tracking loss retains that placement and enters recovery.</p>
+<p>Pass <code>surface = PlacementSurface.WALL</code> to place on a wall without a tap. The scene uses
+<code>HORIZONTAL_AND_VERTICAL</code> plane finding and requests <code>DepthMode.AUTOMATIC</code> where supported.
+It accepts vertical planes (including hits up to 1 m outside the polygon), depth hits on
+upright surfaces, and walls inferred from the floor–wall seam. Read <code>result.planeOrNull</code> in
+<code>onPlaced</code>. It returns <code>null</code> for depth hits, inferred walls and estimated floors. Reading
+<code>result.plane</code> in those cases throws.</p>
+<p>The 600 ms estimated-floor fallback and <code>recenter()</code> apply only to horizontal placement.
+New plane detections leave the object in place. Drag it to another valid wall or reset
+explicitly. Tracking loss retains the placement for recovery.</p>
 <p>Author wall models with <strong>+Y up and +Z front</strong> (or supply <code>assetRotation</code>).
 <code>AutoPlacementModel</code> puts the bounding box's back and bottom at the contact pivot and
 faces its front toward the camera side of the wall, even if the detected normal points
-away. Drag projects the grab offset into the destination wall and validates its polygon;
-twist rotates in the wall plane; pinch preserves contact within <code>scaleRange</code> (25–400% of the base size by default).
+away. Drag projects the grab offset onto the destination wall and checks the polygon
+when the wall has one. Twist rotates in the wall plane. Pinch preserves contact within
+<code>scaleRange</code> (25–400% of the base size by default).
 The anchor frame retains the Android surface convention: +Y is the wall normal and
 −Z points up. <code>directWallPose(point, normal, towardViewer)</code> is an additive pure helper
 returning the authored +Y-up/+Z-front frame at the exact wall point; it requires a finite
 normal with a nonzero horizontal component. Legacy <code>wallAnchorPose</code>, <code>wallFacingRotation</code>,
 <code>floorWallSeam</code> and <code>WallPlacementPhase</code> keep their floor/seam semantics unchanged.</p>
-<p>For procedural geometry, <code>AutoPlacementNode(result, placement) { opacity -&gt; … }</code> uses
+<p>For procedural geometry, <code>AutoPlacementNode(placement, state) { opacity -&gt; … }</code> uses
 that same gesture hierarchy. Supply content already sized (demo: 0.3 m longest dimension),
 with bottom at y=0 and back at z=0. Mark selectable children editable, but disable their
 individual position/rotation/scale editing so gestures reach the contact pivot. Apply
 <code>opacity</code> to transparent materials for the 300 ms placement/tracking fade.</p>
 <p>Selected-object accessibility alternatives share the gesture constraints:
-<code>placement.moveBy(x, y)</code> moves in meters right/up on a wall, <code>rotateBy(degrees)</code> twists
+<code>state.moveBy(x, y)</code> moves in meters right/up on a wall, <code>rotateBy(degrees)</code> twists
 around its normal, and <code>scaleTo(factor)</code> changes its base-size multiplier.
 <code>scaleFactor</code> is observable. Keep these controls in a sheet, with <strong>Reset placement</strong>.</p>
 <h2 id="arsceneview-low-level-manual-placement">ARSceneView (low-level / manual placement)<a class="headerlink" href="#arsceneview-low-level-manual-placement" title="Permanent link">&para;</a></h2>
+<p>With no <code>depthMode</code> or <code>sessionConfiguration</code>, supported devices request depth for visible
+marks. Set <code>planeDepthOcclusion = false</code> to opt out. Raw hit tests can include <code>DepthPoint</code>.
+To occlude models, explicitly enable depth and set <code>sceneUnderstanding = SceneUnderstanding(occlusion = true)</code>.
+For ground shadows, add one <code>ShadowReceiverPlane</code> per tracked plane regardless of mark visibility.</p>
 <p>Camera-image ML pipelines place a result by casting a world ray, not through the screen:
 capture <code>camera.pose</code> and <code>camera.imageIntrinsics</code> with the CPU image, map the detector's
 output pixel back to the unrotated image with
@@ -3164,7 +3203,7 @@ output pixel back to the unrotated image with
 </span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="w">        </span><span class="p">}</span>
 </span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="w">    </span><span class="p">},</span>
 </span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="w">    </span><span class="c1">// Return true only to consume the event: it then never reaches the nodes' gestures nor</span>
-</span><span id="__span-5-29"><a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="w">    </span><span class="c1">// onGestureListener. Place models from onGestureListener's onSingleTapConfirmed instead.</span>
+</span><span id="__span-5-29"><a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="w">    </span><span class="c1">// onGestureListener. For a custom tap-driven flow, use onSingleTapConfirmed.</span>
 </span><span id="__span-5-30"><a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="w">    </span><span class="n">onTouchEvent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">event</span><span class="p">,</span><span class="w"> </span><span class="n">hitResult</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-5-31"><a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-5-32"><a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a><span class="w">    </span><span class="c1">// ARSceneScope — declare AR nodes here</span>
