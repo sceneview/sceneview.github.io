@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Site analytics — GA4 loader shared by every static page (G-HX1JWGSMTH).
        Synchronous on purpose: /go/* interstitials call gtag() right after it. -->
-  <script src="/assets/analytics.js?v=fd574278a474"></script>
+  <script src="/assets/analytics.js?v=92657b02a27f"></script>
   <title>Open in SceneView Demo — SceneView</title>
   <meta name="description" content="Open this demo in the SceneView Demo app.">
   <meta name="robots" content="noindex">
@@ -28,10 +28,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
 
-<script src="/assets/scene-gate.js?v=fd574278a474"></script><link rel="stylesheet" href="/assets/v2.css?v=fd574278a474">
+<script src="/assets/scene-gate.js?v=92657b02a27f"></script><link rel="stylesheet" href="/assets/v2.css?v=92657b02a27f">
 
-<script src="/assets/theme.js?v=fd574278a474"></script>
-<script src="/assets/site-data.js?v=fd574278a474" defer></script>
+<script src="/assets/theme.js?v=92657b02a27f"></script>
+<script src="/assets/site-data.js?v=92657b02a27f" defer></script>
 <link rel="canonical" href="https://sceneview.dev/open/">
 <meta property="og:url" content="https://sceneview.dev/open/">
 </head>
@@ -171,7 +171,7 @@
       'collision': 'Select objects',
       'view-node': 'Select objects',
       'physics': 'Rolling balls',
-      'materials': 'Materials',
+      'materials': 'Model Viewer',
       'cosmos': 'Cosmos',
       'post-processing': 'Lighting',
       'custom-mesh': 'Custom geometry',
@@ -236,6 +236,10 @@
     const params = new URLSearchParams(location.search);
     const demoParam = (params.get('demo') || '').trim().toLowerCase();
     const demoId = ALLOWED_DEMOS.has(demoParam) ? demoParam : null;
+    // Mirrors DeepLinkRouter: tab 3 (also "03"), "variants" or "material-variants".
+    const legacyTab = (params.get('tab') || '').trim().toLowerCase();
+    const legacyVariantsTab = (/^[+-]?\d+$/.test(legacyTab) && Number(legacyTab) === 3) ||
+      legacyTab === 'variants' || legacyTab === 'material-variants';
     if (demoId && DEMO_ILLUSTRATIONS[demoId] && !params.get('url') && !params.get('model')) {
       const pic = document.getElementById('demo-illustration');
       pic.src = '/assets/demos/app/' + demoId + '.webp';
@@ -326,7 +330,9 @@
 
     function appSchemeUrl(id) {
       return APP_SCHEME + encodeURIComponent(id) +
-        (id === 'spatial-answer' && answerParam !== null ? '?answer=' + encodeURIComponent(answerParam) : '');
+        (id === 'spatial-answer' && answerParam !== null ? '?answer=' + encodeURIComponent(answerParam) : '') +
+        // The app's router sends a retired Materials link with its Variants tab to Product page (#5764).
+        (id === 'materials' && legacyVariantsTab ? '?tab=' + encodeURIComponent(legacyTab) : '');
     }
 
     function prepareAppButtons(id, android) {
@@ -374,7 +380,7 @@
       // anywhere else that wants a small QR (e.g. the Rerun viewer's
       // future "Open in app" prompt). 2 kB gzipped, no DOM deps.
       try {
-        const mod = await import('../js/qrcode-min.js?v=fd574278a474');
+        const mod = await import('../js/qrcode-min.js?v=92657b02a27f');
         const svg = await mod.renderQrSvg(location.href, { size: 200, padding: 0 });
         document.getElementById('qr').innerHTML = svg;
       } catch (e) {
@@ -396,8 +402,8 @@
     // call — never to create a viewer — so the site's own Filament build
     // (`filamentWebsite`, a different pin from the one the bundle compiles
     // against) is the only renderer on the page, and the two never meet.
-    const VIEWER_SCRIPTS = ['/js/filament/filament.js?v=fd574278a474', '/js/sceneview.js?v=fd574278a474'];
-    const THREEMF_SCRIPT = '/js/sceneview-web.js?v=fd574278a474';
+    const VIEWER_SCRIPTS = ['/js/filament/filament.js?v=92657b02a27f', '/js/sceneview.js?v=92657b02a27f'];
+    const THREEMF_SCRIPT = '/js/sceneview-web.js?v=92657b02a27f';
 
     let viewerScriptsPromise = null;
     let threeMfScriptPromise = null;
@@ -707,6 +713,7 @@
       // resort, but that path is only hit when the registry is stale —
       // ALLOWED_DEMOS already filters anything we don't know about, so in
       // practice the lookup always wins.
+      if (id === 'materials' && legacyVariantsTab) return 'Product page';
       return DEMO_TITLES[id] || id.split('-').map(w =>
         w.length > 2 ? w[0].toUpperCase() + w.slice(1) : w.toUpperCase()
       ).join(' ');
