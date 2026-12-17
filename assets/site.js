@@ -58,7 +58,7 @@
   }
   function loadRuntime() {
     // A failed download is forgotten, so the next tap tries again instead of failing forever.
-    return runtime || (runtime = loadScript('/js/filament/filament.js?v=8b60da9d871c').then(function () { return loadScript('/js/sceneview.js?v=8b60da9d871c'); })
+    return runtime || (runtime = loadScript('/js/filament/filament.js?v=34b27144afee').then(function () { return loadScript('/js/sceneview.js?v=34b27144afee'); })
       .catch(function (e) { runtime = null; throw e; }));
   }
 
