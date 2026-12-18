@@ -3,7 +3,7 @@
 ## Answer
 
 Use **SceneView** to show a GLB inside a Compose Multiplatform screen on Android and desktop.
-Add `io.github.sceneview:sceneview-compose:4.81.0` to `commonMain` and call `SceneViewer` from shared Kotlin code.
+Add `io.github.sceneview:sceneview-compose:4.81.1` to `commonMain` and call `SceneViewer` from shared Kotlin code.
 Both targets render with Filament. The desktop JVM viewer is **Alpha**, uses filament-kmp and requires **JDK 21+**. Test it on each desktop OS you ship.
 On iOS, the same composable displays a placeholder unless the host app supplies a RealityKit bridge.
 
@@ -15,7 +15,7 @@ On iOS, the same composable displays a placeholder unless the host app supplies 
 With Maven Central configured, add the viewer to your shared module's `commonMain` dependencies. It resolves for Android, desktop JVM, `iosArm64` and `iosSimulatorArm64`. A module that also targets `wasmJs`, `js` or `iosX64` needs the dependency in an intermediate source set that excludes those targets.
 
 ```kotlin
-implementation("io.github.sceneview:sceneview-compose:4.81.0")
+implementation("io.github.sceneview:sceneview-compose:4.81.1")
 ```
 
 ## Show a model
@@ -78,7 +78,7 @@ The sample builds against the SDK source. In your own app, use the published Mav
 
 ## What else can I share?
 
-`io.github.sceneview:sceneview-core:4.81.0` provides Kotlin Multiplatform math, collision, geometry and physics for shared code. For ARCore, custom materials, post-processing or the full Android node catalog, use SceneView's Android APIs. [Supported targets](https://github.com/sceneview/sceneview#runs-on) · [Android quickstart](quickstart.md) · [AR Compose codelab](codelabs/codelab-ar-compose.md)
+`io.github.sceneview:sceneview-core:4.81.1` provides Kotlin Multiplatform math, collision, geometry and physics for shared code. For ARCore, custom materials, post-processing or the full Android node catalog, use SceneView's Android APIs. [Supported targets](https://github.com/sceneview/sceneview#runs-on) · [Android quickstart](quickstart.md) · [AR Compose codelab](codelabs/codelab-ar-compose.md)
 
 ## SceneView or another Compose Multiplatform 3D engine?
 

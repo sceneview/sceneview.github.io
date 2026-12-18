@@ -2,7 +2,7 @@
 
 ## Answer
 
-Add `implementation("io.github.sceneview:arsceneview:4.81.0")` and enable Geospatial tracking on `ARSceneView`.
+Add `implementation("io.github.sceneview:arsceneview:4.81.1")` and enable Geospatial tracking on `ARSceneView`.
 Once ARCore's `Earth` is tracking with the accuracy your app needs, create an anchor at the target coordinates and put a `ModelNode` under it.
 SceneView 2.x used `ARScene`. In 4.x the composable is `ARSceneView`.
 

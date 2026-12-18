@@ -9,7 +9,7 @@ A scannable, AI-first reference for the most-used node types exposed by `SceneVi
 
 All examples assume you are inside a `SceneView { … }` or `ARSceneView { … }` block (for AR nodes). Import the `io.github.sceneview.*` / `io.github.sceneview.ar.*` packages as needed.
 
-Artifact versions: `io.github.sceneview:sceneview:4.81.0` and `io.github.sceneview:arsceneview:4.81.0`.
+Artifact versions: `io.github.sceneview:sceneview:4.81.1` and `io.github.sceneview:arsceneview:4.81.1`.
 
 ---
 
