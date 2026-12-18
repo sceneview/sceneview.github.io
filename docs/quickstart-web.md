@@ -19,7 +19,7 @@ load the version the bundle was built against (1.52.3). `filament.js` fetches
         style="width:100%;aspect-ratio:4/3" aria-label="3D product viewer"></canvas>
 <p id="viewer-status" role="status">Loading model…</p>
 <script src="https://cdn.jsdelivr.net/npm/filament@1.52.3/filament.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sceneview-web@4.81.1/sceneview-web.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sceneview-web@4.82.0/sceneview-web.js"></script>
 <script>
   sceneview.createViewer("scene-canvas").then(async (viewer) => {
     await viewer.loadModel("https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb");

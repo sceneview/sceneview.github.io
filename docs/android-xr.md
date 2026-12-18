@@ -3,7 +3,7 @@
 ## Answer
 
 On an Android XR headset in Full Space, use Jetpack Compose for XR's experimental **`SpatialGltfModel` inside a `Subspace`**.
-On a phone, **SceneView 4.81.1** loads the same GLB with `rememberModelInstance` and renders it
+On a phone, **SceneView 4.82.0** loads the same GLB with `rememberModelInstance` and renders it
 with `ModelNode` in a Filament viewport. SceneView does not render native `Subspace` content or convert
 its nodes into SceneCore entities.
 
@@ -20,7 +20,7 @@ SceneView also needs the build settings listed in the quickstart's [Requirements
 
 ```kotlin
 dependencies {
-    implementation("io.github.sceneview:sceneview:4.81.1")
+    implementation("io.github.sceneview:sceneview:4.82.0")
     implementation("androidx.xr.compose:compose:1.0.0-rc01")
     implementation("androidx.xr.scenecore:scenecore:1.0.0")
 }

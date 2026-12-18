@@ -2,6 +2,10 @@
 
 Release highlights, grouped by minor version. Dates and summaries describe the latest patch in each group. On each page, a version number links to its notes on [GitHub Releases](https://github.com/sceneview/sceneview/releases) where the release has them.
 
+- [SceneView 4.82.x](changelog/4.82.md) — 2026-12-18
+
+    Antigravity plugin. The SceneView skills (Android and web) and the sceneview-mcp server install in Antigravity in one command.
+
 - [SceneView 4.81.x](changelog/4.81.md) — 2026-12-18
 
     Android camera auto-fit framed models wrongly since 4.10.0.

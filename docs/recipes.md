@@ -1,6 +1,6 @@
 # Recipes / Cookbook
 
-Copy-paste patterns for common SceneView tasks, using **SceneView 4.81.1** and Jetpack Compose.
+Copy-paste patterns for common SceneView tasks, using **SceneView 4.82.0** and Jetpack Compose.
 
 ![SceneView Android demo home screen with the demo catalog](/assets/demos/android-demo-2.jpg)
 { .guide-portrait }
