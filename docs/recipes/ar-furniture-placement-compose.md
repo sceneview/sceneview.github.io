@@ -2,7 +2,7 @@
 
 ## Answer
 
-Add `implementation("io.github.sceneview:arsceneview:4.82.0")` and use `AutoPlacementScene` to place a piece of furniture automatically.
+Add `implementation("io.github.sceneview:arsceneview:4.82.1")` and use `AutoPlacementScene` to place a piece of furniture automatically.
 A GLB authored in meters appears at real size when you omit `scaleToUnits`.
 Use `ARSceneView` for a Compose catalog where users can choose, arrange and remove several pieces in the same room.
 The 2.x `ARScene` composable became `ARSceneView` in 4.x.
@@ -205,7 +205,7 @@ In a Compose app using the Compose BOM, add SceneView and Material 3 for the cat
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("io.github.sceneview:arsceneview:4.82.0")
+    implementation("io.github.sceneview:arsceneview:4.82.1")
     implementation("androidx.compose.material3:material3")
 }
 ```

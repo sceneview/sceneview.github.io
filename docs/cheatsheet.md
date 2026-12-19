@@ -11,8 +11,8 @@ A quick reference for SceneView's most-used APIs. Print it, pin it, keep it next
 
 ```kotlin
 // build.gradle
-implementation("io.github.sceneview:sceneview:4.82.0")     // 3D
-implementation("io.github.sceneview:arsceneview:4.82.0")    // AR + 3D
+implementation("io.github.sceneview:sceneview:4.82.1")     // 3D
+implementation("io.github.sceneview:arsceneview:4.82.1")    // AR + 3D
 ```
 
 ---
