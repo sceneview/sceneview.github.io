@@ -66,11 +66,14 @@ $dokka.location:io.github.sceneview.ar.arcore//zDirection/com.google.ar.core.Pos
 $dokka.location:io.github.sceneview.ar.arcore/ARSession///PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/index.html
 $dokka.location:io.github.sceneview.ar.arcore/ARSession/ARSession/#android.content.Context#kotlin.collections.Set[com.google.ar.core.Session.Feature]#kotlin.Function1[com.google.ar.core.Session,kotlin.Unit]#kotlin.Function1[com.google.ar.core.Session,kotlin.Unit]#kotlin.Function2[com.google.ar.core.Session,com.google.ar.core.Config,kotlin.Unit]/PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/-a-r-session.html
 $dokka.location:io.github.sceneview.ar.arcore/ARSession/close/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/close.html
+$dokka.location:io.github.sceneview.ar.arcore/ARSession/config/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/config.html
 $dokka.location:io.github.sceneview.ar.arcore/ARSession/configure/#com.google.ar.core.Config/PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/configure.html
 $dokka.location:io.github.sceneview.ar.arcore/ARSession/displayHeight/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/display-height.html
 $dokka.location:io.github.sceneview.ar.arcore/ARSession/displayRotation/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/display-rotation.html
 $dokka.location:io.github.sceneview.ar.arcore/ARSession/displayWidth/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/display-width.html
 $dokka.location:io.github.sceneview.ar.arcore/ARSession/frame/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/frame.html
+$dokka.location:io.github.sceneview.ar.arcore/ARSession/getConfig/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/get-config.html
+$dokka.location:io.github.sceneview.ar.arcore/ARSession/getConfig/#com.google.ar.core.Config/PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/get-config.html
 $dokka.location:io.github.sceneview.ar.arcore/ARSession/hasAugmentedImageDatabase/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/has-augmented-image-database.html
 $dokka.location:io.github.sceneview.ar.arcore/ARSession/isClosed/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/is-closed.html
 $dokka.location:io.github.sceneview.ar.arcore/ARSession/isResumed/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar.arcore/-a-r-session/is-resumed.html
