@@ -94,7 +94,7 @@
     if (!qrBox) return;
 
     const req = ++qrGeneration;
-    import('/js/qrcode-min.js?v=e52f9c00ab0c')
+    import('/js/qrcode-min.js?v=f8cebb894197')
       .then(mod => mod.renderQrSvg(arUrl, { size: 112, padding: 1 }))
       .then(svg => {
         if (disposed || req !== qrGeneration) return;
@@ -203,7 +203,7 @@
         viewer.dispose();
         return;
       }
-      viewer.setPixelRatio(1.5);
+      viewer.setPixelRatio(2);
       fit();
       if (typeof ResizeObserver === 'function') {
         resize = new ResizeObserver(fit);
