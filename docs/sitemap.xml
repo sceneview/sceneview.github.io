@@ -173,6 +173,14 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://sceneview.dev/docs/recipes/animated-model/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://sceneview.dev/docs/recipes/ar-face/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://sceneview.dev/docs/recipes/ar-furniture-placement-compose/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -185,6 +193,10 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://sceneview.dev/docs/recipes/ar-tap-to-place/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://sceneview.dev/docs/recipes/arcore-geospatial-compose/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -193,11 +205,59 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://sceneview.dev/docs/recipes/camera-exposure/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://sceneview.dev/docs/recipes/contact-shadow/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://sceneview.dev/docs/recipes/editable-model/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://sceneview.dev/docs/recipes/environment-lighting/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://sceneview.dev/docs/recipes/ground-shadow-catcher/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://sceneview.dev/docs/recipes/measure-ar-funnel/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://sceneview.dev/docs/recipes/model-viewer/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://sceneview.dev/docs/recipes/multi-model/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://sceneview.dev/docs/recipes/physics/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://sceneview.dev/docs/recipes/point-and-ask/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://sceneview.dev/docs/recipes/procedural-geometry/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://sceneview.dev/docs/recipes/product-page/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://sceneview.dev/docs/recipes/tap-to-place-ar-compose/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://sceneview.dev/docs/recipes/text-labels/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
