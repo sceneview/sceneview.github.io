@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=476a383252f2">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=27a8fa175716">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=476a383252f2"></script>
+  <script src="/assets/analytics.js?v=27a8fa175716"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -99,7 +99,7 @@ function __md_analytics() {
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Index">
   <link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Full API Reference">
-  <script src="/assets/theme.js?v=476a383252f2"></script>
+  <script src="/assets/theme.js?v=27a8fa175716"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Fixes for common SceneView problems: build errors, a model that does not load or a null ModelInstance, runtime errors, performance, battery drain and crashes around the screen lifecycle.", "headline": "Troubleshooting SceneView \u2014 build errors, models not loading, AR and performance", "inLanguage": "en", "url": "https://sceneview.dev/docs/troubleshooting/"}]}</script>
 
   
@@ -216,7 +216,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=476a383252f2" defer></script>
+<script src="/assets/site-data.js?v=27a8fa175716" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -1160,6 +1160,17 @@ function __md_analytics() {
     <span class="md-ellipsis">
       
         Black screen / no rendering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crash-when-a-scene-opens-filenotfoundexception" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crash when a scene opens: FileNotFoundException
       
     </span>
   </a>
@@ -2675,7 +2686,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=476a383252f2" defer></script>
+<script src="/assets/sponsors-slot.js?v=27a8fa175716" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2790,6 +2801,17 @@ function __md_analytics() {
     <span class="md-ellipsis">
       
         Black screen / no rendering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crash-when-a-scene-opens-filenotfoundexception" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crash when a scene opens: FileNotFoundException
       
     </span>
   </a>
@@ -3123,13 +3145,12 @@ the camera.</p>
 <ul>
 <li><strong>Environment and lighting:</strong> <code>SceneView</code> provides a default neutral IBL environment and
   main/fill directional lights out of the box. If you explicitly override them with <code>null</code> lights
-  and an empty environment (or an HDR asset fails to load without a fallback), PBR materials render
-  black. Provide a fallback when loading a custom HDR:</li>
+  and an empty environment, PBR materials render black. Give a custom HDR a fallback:</li>
 </ul>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">environmentLoader</span><span class="p">.</span><span class="na">createHDREnvironment</span><span class="p">(</span><span class="s">"environments/sky_2k.hdr"</span><span class="p">)</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="o">?:</span><span class="w"> </span><span class="n">createEnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">)</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">}</span>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">studioLight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberEnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">)</span><span class="w"> </span><span class="c1">// built in, no file</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1">// null while it loads, or if the file is missing</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kd">val</span><span class="w"> </span><span class="nv">sky</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberHDREnvironment</span><span class="p">(</span><span class="n">environmentLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"environments/sky_2k.hdr"</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">SceneView</span><span class="p">(</span><span class="n">environmentLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">environmentLoader</span><span class="p">,</span><span class="w"> </span><span class="n">environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sky</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">studioLight</span><span class="p">)</span>
 </span></code></pre></div>
 <ul>
 <li><strong>Engine:</strong> <code>SceneView</code> calls <code>rememberEngine()</code> by default; if you pass your own <code>Engine</code>,
@@ -3139,6 +3160,12 @@ the camera.</p>
   works for most cases; switch to <code>SurfaceType.TextureSurface</code> only when overlay compositing is
   required.</li>
 </ul>
+<h3 id="crash-when-a-scene-opens-filenotfoundexception">Crash when a scene opens: <code>FileNotFoundException</code><a class="headerlink" href="#crash-when-a-scene-opens-filenotfoundexception" title="Permanent link">&para;</a></h3>
+<p><code>createHDREnvironment</code>, <code>createKTX1Environment</code> and <code>ImageNode(imageFileLocation = …)</code> read
+<code>src/main/assets/</code> and throw when the file is not there. The <code>?: createEnvironment(environmentLoader)</code>
+often written after <code>createHDREnvironment</code> only covers a file that cannot be decoded. Add the file,
+or use <code>rememberHDREnvironment</code>, which logs the problem and returns <code>null</code>. A missing model does not
+crash: <code>rememberModelInstance</code> logs it and returns <code>null</code>.</p>
 <h3 id="crash-on-background-thread">Crash on background thread<a class="headerlink" href="#crash-on-background-thread" title="Permanent link">&para;</a></h3>
 <p>Filament's JNI layer is <strong>not thread-safe</strong> and must be called on the <strong>main thread</strong>. A crash
 with a native stacktrace (often in <code>libfilament-jni.so</code>) almost always means a Filament call ran
@@ -3271,12 +3298,12 @@ is <code>content</code> (<code>NodeScope</code>, for child nodes), so <code>Ligh
 unless passed via <code>apply = { ... }</code> (or set directly via named parameters like <code>intensity</code>):</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">// WRONG — does not compile (trailing lambda is NodeScope, not LightManager.Builder)</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">LightNode</span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LightManager</span><span class="p">.</span><span class="na">Type</span><span class="p">.</span><span class="na">SUN</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">intensity</span><span class="p">(</span><span class="m">100</span><span class="n">_000f</span><span class="p">)</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">intensity</span><span class="p">(</span><span class="m">30</span><span class="n">_000f</span><span class="p">)</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">}</span>
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c1">// RIGHT — use the named parameter (or pass intensity = 100_000f directly)</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c1">// RIGHT — use the named parameter (or pass intensity = 30_000f directly)</span>
 </span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">LightNode</span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LightManager</span><span class="p">.</span><span class="na">Type</span><span class="p">.</span><span class="na">SUN</span><span class="p">,</span><span class="w"> </span><span class="n">apply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="n">intensity</span><span class="p">(</span><span class="m">100</span><span class="n">_000f</span><span class="p">)</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="n">intensity</span><span class="p">(</span><span class="m">30</span><span class="n">_000f</span><span class="p">)</span>
 </span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="p">})</span>
 </span></code></pre></div>
 <h3 id="missing-null-check-on-model-load">Missing null check on model load<a class="headerlink" href="#missing-null-check-on-model-load" title="Permanent link">&para;</a></h3>

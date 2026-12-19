@@ -96,10 +96,7 @@ SceneView(
         position = Position(0f, 0f, 4f)
     },
     mainLightNode = rememberMainLightNode(engine),
-    environment = rememberEnvironment(environmentLoader) {
-        environmentLoader.createHDREnvironment("environments/studio_small.hdr")
-            ?: createEnvironment(environmentLoader)
-    }
+    environment = rememberEnvironment(environmentLoader)
 ) {
     // ─ nodes go here ─
     rememberModelInstance(modelLoader, "models/helmet.glb")?.let { instance ->
@@ -358,7 +355,7 @@ fun LightNode(
 ```kotlin
 LightNode(
     type = LightManager.Type.DIRECTIONAL,
-    intensity = 100_000f,          // lux for directional/sun
+    intensity = 30_000f,           // lux for directional/sun; the default light has 10,000
     direction = Direction(0f, -1f, -1f)
 )
 ```
@@ -955,10 +952,8 @@ In `ARSceneView`, a probe overrides the entire estimated IBL without blending. E
 
 ```kotlin
 val scene = rememberScene(engine)
-val probeEnv = rememberEnvironment(environmentLoader) {
-    environmentLoader.createHDREnvironment("environments/office.hdr")
-        ?: createEnvironment(environmentLoader)
-}
+val probeEnv = rememberHDREnvironment(environmentLoader, "environments/office.hdr")
+    ?: rememberEnvironment(environmentLoader) // while the file loads, or if it is missing
 val cameraNode = rememberCameraNode(engine)
 var cameraPos by remember { mutableStateOf(Position()) }
 

@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' blob: https: http:; worker-src 'self' blob:; base-uri 'self'; object-src 'none'">
-<script src="/assets/analytics.js?v=476a383252f2"></script>
+<script src="/assets/analytics.js?v=27a8fa175716"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <title>3D & AR, composed with your UI — SceneView</title>
@@ -105,20 +105,20 @@
   ]
 }
 </script>
-<script src="/assets/theme.js?v=476a383252f2"></script>
+<script src="/assets/theme.js?v=27a8fa175716"></script>
 <link rel="preload" href="/assets/home/hero-circuit-1920.webp" imagesrcset="/assets/home/hero-circuit-1280.webp 1280w, /assets/home/hero-circuit-1920.webp 1920w, /assets/home/hero-circuit-2560.webp 2560w" imagesizes="(max-width: 900px) 100vw, 640px" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/v2.css?v=476a383252f2">
+<link rel="stylesheet" href="/assets/v2.css?v=27a8fa175716">
 
-<script src="/assets/v2.js?v=476a383252f2" defer></script>
+<script src="/assets/v2.js?v=27a8fa175716" defer></script>
 
 
-<script src="/assets/scene-gate.js?v=476a383252f2"></script>
-<script type="text/plain" data-scene-src="/js/filament/filament.js?v=476a383252f2"></script>
-<script type="text/plain" data-scene-src="/js/sceneview.js?v=476a383252f2"></script>
-<script src="/assets/home-demo.js?v=476a383252f2" defer></script>
-<script src="/assets/home-interactive.js?v=476a383252f2" defer></script>
-<script src="/assets/site-data.js?v=476a383252f2" defer></script></head>
+<script src="/assets/scene-gate.js?v=27a8fa175716"></script>
+<script type="text/plain" data-scene-src="/js/filament/filament.js?v=27a8fa175716"></script>
+<script type="text/plain" data-scene-src="/js/sceneview.js?v=27a8fa175716"></script>
+<script src="/assets/home-demo.js?v=27a8fa175716" defer></script>
+<script src="/assets/home-interactive.js?v=27a8fa175716" defer></script>
+<script src="/assets/site-data.js?v=27a8fa175716" defer></script></head>
 <body class="sdk-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
@@ -187,30 +187,21 @@
 
 <div class="hero-stage-shell" id="hero-stage-shell" data-stage-mode="circuit">
 <div class="hero-relight-code">
-<div class="hero-relight-code-bar"><span>Jetpack Compose · SceneView 4.82.1</span><button class="hero-copy-btn" type="button" data-copy-text="import io.github.sceneview.SceneView&#10;import io.github.sceneview.createEnvironment&#10;import io.github.sceneview.rememberEngine&#10;import io.github.sceneview.rememberEnvironment&#10;import io.github.sceneview.rememberEnvironmentLoader&#10;import io.github.sceneview.rememberMainLightNode&#10;import io.github.sceneview.rememberModelInstance&#10;import io.github.sceneview.rememberModelLoader&#10;&#10;val engine = rememberEngine()&#10;val modelLoader = rememberModelLoader(engine)&#10;val environmentLoader = rememberEnvironmentLoader(engine)&#10;&#10;SceneView(&#10;    engine = engine,&#10;    modelLoader = modelLoader,&#10;    environmentLoader = environmentLoader,&#10;    environment = rememberEnvironment(environmentLoader) {&#10;        environmentLoader.createHDREnvironment(&quot;sky_2k.hdr&quot;)&#10;            ?: createEnvironment(environmentLoader)&#10;    },&#10;    mainLightNode = rememberMainLightNode(engine) {&#10;        intensity = 100_000f&#10;    }&#10;) {&#10;    rememberModelInstance(modelLoader, &quot;circuit.glb&quot;)&#10;        ?.let { ModelNode(it, scaleToUnits = 1f) }&#10;}">Copy</button></div>
+<div class="hero-relight-code-bar"><span>Jetpack Compose · SceneView 4.82.1</span><button class="hero-copy-btn" type="button" data-copy-text="import io.github.sceneview.SceneView&#10;import io.github.sceneview.rememberEngine&#10;import io.github.sceneview.rememberMainLightNode&#10;import io.github.sceneview.rememberModelInstance&#10;import io.github.sceneview.rememberModelLoader&#10;&#10;val engine = rememberEngine()&#10;val modelLoader = rememberModelLoader(engine)&#10;&#10;SceneView(&#10;    engine = engine,&#10;    modelLoader = modelLoader,&#10;    mainLightNode = rememberMainLightNode(engine) {&#10;        intensity = 20_000f&#10;    }&#10;) {&#10;    rememberModelInstance(modelLoader, &quot;circuit.glb&quot;)&#10;        ?.let { ModelNode(it, scaleToUnits = 1f) }&#10;}">Copy</button></div>
 <pre tabindex="0"><code><span class="k">import</span> io.github.sceneview.SceneView
-<span class="k">import</span> io.github.sceneview.createEnvironment
 <span class="k">import</span> io.github.sceneview.rememberEngine
-<span class="k">import</span> io.github.sceneview.rememberEnvironment
-<span class="k">import</span> io.github.sceneview.rememberEnvironmentLoader
 <span class="k">import</span> io.github.sceneview.rememberMainLightNode
 <span class="k">import</span> io.github.sceneview.rememberModelInstance
 <span class="k">import</span> io.github.sceneview.rememberModelLoader
 
 <span class="k">val</span> engine = <span class="f">rememberEngine</span>()
 <span class="k">val</span> modelLoader = <span class="f">rememberModelLoader</span>(engine)
-<span class="k">val</span> environmentLoader = <span class="f">rememberEnvironmentLoader</span>(engine)
 
 <span class="f">SceneView</span>(
     engine = engine,
     modelLoader = modelLoader,
-    environmentLoader = environmentLoader,
-    environment = <span class="f">rememberEnvironment</span>(environmentLoader) {
-        environmentLoader.<span class="f">createHDREnvironment</span>(<span class="s">"sky_2k.hdr"</span>)
-            ?: <span class="f">createEnvironment</span>(environmentLoader)
-    },
     mainLightNode = <span class="f">rememberMainLightNode</span>(engine) {
-        intensity = 100_000f
+        intensity = 20_000f
     }
 ) {
     <span class="f">rememberModelInstance</span>(modelLoader, <span class="s">"circuit.glb"</span>)
