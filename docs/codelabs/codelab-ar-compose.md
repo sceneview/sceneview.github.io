@@ -218,9 +218,6 @@ ARSceneView(
 
         // Light estimation — matches virtual lighting to the real room (default)
         config.lightEstimationMode = Config.LightEstimationMode.ENVIRONMENTAL_HDR
-
-        // Instant placement — model appears immediately, then locks to plane
-        config.instantPlacementMode = Config.InstantPlacementMode.LOCAL_Y_UP
     }
 )
 ```
@@ -251,7 +248,7 @@ ARSceneView(
     onGestureListener = rememberOnGestureListener(
         onSingleTapConfirmed = { event, _ ->
             // Tap to clear the anchor; the next plane update re-anchors the model at the plane center
-            anchor?.detach()
+            // The AnchorNode leaves the scene and detaches its anchor
             anchor = null
         }
     )
@@ -354,7 +351,7 @@ fun ARViewerScreen() {
             },
             onGestureListener = rememberOnGestureListener(
                 onSingleTapConfirmed = { _, _ ->
-                    anchor?.detach(); anchor = null
+                    anchor = null
                 }
             )
         ) {
