@@ -362,6 +362,6 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
     Compose-native rewrite: the entire public API is redesigned around Jetpack Compose. Includes breaking changes.
 
-- [SceneView 2.3.x](changelog/2.3.md) — 2026-10-10
+- [SceneView 2.3.x](changelog/2.3.md) — 2026-12-22
 
-    2.3.0: Filament 1.56.0 / ARCore 1.48.0. 2.3.1 to 2.3.4 are maintenance releases of the View-based 2.x line; their notes are on [GitHub Releases](https://github.com/sceneview/sceneview/releases/tag/v2.3.4).
+    2.3.0: Filament 1.56.0 / ARCore 1.48.0. 2.3.1 to 2.3.5 are maintenance releases of the View-based 2.x line; their notes are on [GitHub Releases](https://github.com/sceneview/sceneview/releases/tag/v2.3.5).
