@@ -58,7 +58,7 @@
   }
   function loadRuntime() {
     // A failed download is forgotten, so the next tap tries again instead of failing forever.
-    return runtime || (runtime = loadScript('/js/filament/filament.js?v=2a99605a17b4').then(function () { return loadScript('/js/sceneview.js?v=2a99605a17b4'); })
+    return runtime || (runtime = loadScript('/js/filament/filament.js?v=04d9fe93e4be').then(function () { return loadScript('/js/sceneview.js?v=04d9fe93e4be'); })
       .catch(function (e) { runtime = null; throw e; }));
   }
 
@@ -440,10 +440,7 @@
       });
     });
 
-    /* One source for numbers that change: the star count is the data-metric
-       anchor (refreshed weekly), the version is the Android install line. */
-    var stars = $('[data-metric="stars"]');
-    if (stars) $$('[data-stars]').forEach(function (el) { el.textContent = (el.dataset.starsPrefix || '') + stars.textContent.trim(); });
+    /* The release link follows the version in the Android install line. */
     var ver = /sceneview:sceneview:(\d+)\.(\d+)\.(\d+)/.exec(($('#ins-android') || {}).textContent || '');
     if (ver) $$('[data-release]').forEach(function (a) {
       a.textContent = 'Latest release: v' + ver[1] + '.' + ver[2];
