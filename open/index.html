@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Site analytics — GA4 loader shared by every static page (G-HX1JWGSMTH).
        Synchronous on purpose: /go/* interstitials call gtag() right after it. -->
-  <script src="/assets/analytics.js?v=f1ef0cb2695e"></script>
+  <script src="/assets/analytics.js?v=70f39a8e44fc"></script>
   <title>Open in SceneView Demo — SceneView</title>
   <meta name="description" content="Open this demo in the SceneView Demo app.">
   <meta name="robots" content="noindex">
@@ -28,10 +28,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
 
-<script src="/assets/scene-gate.js?v=f1ef0cb2695e"></script><link rel="stylesheet" href="/assets/v2.css?v=f1ef0cb2695e">
+<script src="/assets/scene-gate.js?v=70f39a8e44fc"></script><link rel="stylesheet" href="/assets/v2.css?v=70f39a8e44fc">
 
-<script src="/assets/theme.js?v=f1ef0cb2695e"></script>
-<script src="/assets/site-data.js?v=f1ef0cb2695e" defer></script>
+<script src="/assets/theme.js?v=70f39a8e44fc"></script>
+<script src="/assets/site-data.js?v=70f39a8e44fc" defer></script>
 <link rel="canonical" href="https://sceneview.dev/open/">
 <meta property="og:url" content="https://sceneview.dev/open/">
 </head>
@@ -385,7 +385,7 @@
       // anywhere else that wants a small QR (e.g. the Rerun viewer's
       // future "Open in app" prompt). 2 kB gzipped, no DOM deps.
       try {
-        const mod = await import('../js/qrcode-min.js?v=f1ef0cb2695e');
+        const mod = await import('../js/qrcode-min.js?v=70f39a8e44fc');
         const svg = await mod.renderQrSvg(location.href, { size: 200, padding: 0 });
         document.getElementById('qr').innerHTML = svg;
       } catch (e) {
@@ -407,8 +407,8 @@
     // call — never to create a viewer — so the site's own Filament build
     // (`filamentWebsite`, a different pin from the one the bundle compiles
     // against) is the only renderer on the page, and the two never meet.
-    const VIEWER_SCRIPTS = ['/js/filament/filament.js?v=f1ef0cb2695e', '/js/sceneview.js?v=f1ef0cb2695e'];
-    const THREEMF_SCRIPT = '/js/sceneview-web.js?v=f1ef0cb2695e';
+    const VIEWER_SCRIPTS = ['/js/filament/filament.js?v=70f39a8e44fc', '/js/sceneview.js?v=70f39a8e44fc'];
+    const THREEMF_SCRIPT = '/js/sceneview-web.js?v=70f39a8e44fc';
 
     let viewerScriptsPromise = null;
     let threeMfScriptPromise = null;
