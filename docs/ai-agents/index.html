@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=c084e1956568">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=c420552cbdb1">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=c084e1956568"></script>
+  <script src="/assets/analytics.js?v=c420552cbdb1"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -99,7 +99,7 @@ function __md_analytics() {
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Index">
   <link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Full API Reference">
-  <script src="/assets/theme.js?v=c084e1956568"></script>
+  <script src="/assets/theme.js?v=c420552cbdb1"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "One-step setup for SceneView 4.x in Claude Code, Codex, Cursor, Gemini CLI, and any AGENTS.md-compatible coding agent.", "headline": "Use SceneView with your AI coding agent", "inLanguage": "en", "url": "https://sceneview.dev/docs/ai-agents/"}]}</script>
 
   
@@ -216,7 +216,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=c084e1956568" defer></script>
+<script src="/assets/site-data.js?v=c420552cbdb1" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2137,6 +2137,17 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
+  <a href="#first-android-project-with-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First Android project with MCP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reference-and-prompts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3001,7 +3012,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=c084e1956568" defer></script>
+<script src="/assets/sponsors-slot.js?v=c420552cbdb1" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3087,6 +3098,17 @@ function __md_analytics() {
     <span class="md-ellipsis">
       
         Other coding agents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#first-android-project-with-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First Android project with MCP
       
     </span>
   </a>
@@ -3240,6 +3262,13 @@ see <a href="../privacy/">Privacy</a>.</p>
 <h2 id="other-coding-agents">Other coding agents<a class="headerlink" href="#other-coding-agents" title="Permanent link">&para;</a></h2>
 <p>Paste <a href="https://github.com/sceneview/sceneview/blob/main/agents/AGENTS-snippet.md">SceneView project instructions</a> into your project's <code>AGENTS.md</code> (or <code>CLAUDE.md</code>, <code>GEMINI.md</code>, or <code>.github/copilot-instructions.md</code>).</p>
 <p>For tool access (API lookup, samples, <code>validate_code</code>), connect <code>npx -y sceneview-mcp</code> in your client.</p>
+<h2 id="first-android-project-with-mcp">First Android project with MCP<a class="headerlink" href="#first-android-project-with-mcp" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Call <code>get_setup</code> with <code>type: "3d"</code> for a 3D viewer or <code>type: "ar"</code> for 3D plus optional AR. The response includes the complete Gradle project and a URL-backed launcher.</li>
+<li>Call <code>search_models</code> for other assets. Public SceneView, Icosa Gallery and Poly Haven results include reachable file URLs, author, license, size when known and Kotlin loader code. No API key is needed.</li>
+<li>Call <code>get_sample</code> for a screen, such as <code>model-viewer</code>, <code>animated-model</code> (single-clip pause and resume) or <code>ar-model-viewer</code> (automatic placement). Read <code>get_api_surface</code> for exact signatures.</li>
+<li>Call <code>validate_code</code> before building. It checks SDK usage; compile the app with Gradle and run it on the target device.</li>
+</ol>
 <h2 id="reference-and-prompts">Reference and prompts<a class="headerlink" href="#reference-and-prompts" title="Permanent link">&para;</a></h2>
 <p>If your assistant lacks MCP support, give it one of these links with your prompt.</p>
 <ul>

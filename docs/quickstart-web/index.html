@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Install sceneview-web and load a GLB using its exported JavaScript viewer API.">
+        <meta name="description" content="Show a GLB on a web page with SceneView, from two script tags, from React, or from any bundler.">
       
       
       
@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=c084e1956568">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=c420552cbdb1">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=c084e1956568"></script>
+  <script src="/assets/analytics.js?v=c420552cbdb1"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -99,13 +99,13 @@ function __md_analytics() {
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Index">
   <link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Full API Reference">
-  <script src="/assets/theme.js?v=c084e1956568"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Install sceneview-web and load a GLB using its exported JavaScript viewer API.", "headline": "Web quickstart (Alpha)", "inLanguage": "en", "url": "https://sceneview.dev/docs/quickstart-web/"}]}</script>
+  <script src="/assets/theme.js?v=c420552cbdb1"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Show a GLB on a web page with SceneView, from two script tags, from React, or from any bundler.", "headline": "Web quickstart (Alpha)", "inLanguage": "en", "url": "https://sceneview.dev/docs/quickstart-web/"}]}</script>
 
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Web quickstart (Alpha) - SceneView" />
-<meta property="og:description" content="Install sceneview-web and load a GLB using its exported JavaScript viewer API." />
+<meta property="og:description" content="Show a GLB on a web page with SceneView, from two script tags, from React, or from any bundler." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/quickstart-web.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -113,7 +113,7 @@ function __md_analytics() {
 <meta property="og:url" content="https://sceneview.dev/docs/quickstart-web/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="Web quickstart (Alpha) - SceneView" />
-<meta property="twitter:description" content="Install sceneview-web and load a GLB using its exported JavaScript viewer API." />
+<meta property="twitter:description" content="Show a GLB on a web page with SceneView, from two script tags, from React, or from any bundler." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/quickstart-web.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/quickstart-web.md">
 </head>
@@ -216,7 +216,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=c084e1956568" defer></script>
+<script src="/assets/site-data.js?v=c420552cbdb1" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -489,10 +489,10 @@ function __md_analytics() {
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#install" class="md-nav__link">
+  <a href="#a-page-no-build-step" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Install
+        A page, no build step
       
     </span>
   </a>
@@ -500,10 +500,10 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#exported-javascript-api" class="md-nav__link">
+  <a href="#react" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exported JavaScript API
+        React
       
     </span>
   </a>
@@ -511,10 +511,43 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#add-and-transform-nodes" class="md-nav__link">
+  <a href="#vue-svelte-plain-javascript" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Add and transform nodes
+        Vue, Svelte, plain JavaScript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-viewer-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the viewer does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ar-from-a-web-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AR from a web page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gaussian-splats-3mf-and-picking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gaussian splats, 3MF and picking
       
     </span>
   </a>
@@ -2957,7 +2990,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=c084e1956568" defer></script>
+<script src="/assets/sponsors-slot.js?v=c420552cbdb1" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2984,10 +3017,10 @@ function __md_analytics() {
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#install" class="md-nav__link">
+  <a href="#a-page-no-build-step" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Install
+        A page, no build step
       
     </span>
   </a>
@@ -2995,10 +3028,10 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#exported-javascript-api" class="md-nav__link">
+  <a href="#react" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exported JavaScript API
+        React
       
     </span>
   </a>
@@ -3006,10 +3039,43 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#add-and-transform-nodes" class="md-nav__link">
+  <a href="#vue-svelte-plain-javascript" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Add and transform nodes
+        Vue, Svelte, plain JavaScript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-viewer-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the viewer does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ar-from-a-web-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AR from a web page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gaussian-splats-3mf-and-picking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gaussian splats, 3MF and picking
       
     </span>
   </a>
@@ -3042,40 +3108,74 @@ function __md_analytics() {
 
 
 <h1 id="web-quickstart-alpha">Web quickstart (Alpha)<a class="headerlink" href="#web-quickstart-alpha" title="Permanent link">&para;</a></h1>
-<p>SceneView Web renders glTF and GLB using Filament.js and WebAssembly. WebGL2 is
-required. The Web target is <strong>Alpha</strong>; test model loading, memory use and input on
-your target browsers before adopting it.</p>
+<p>SceneView draws glTF and GLB in the browser with Filament.js, the engine of SceneView Android
+compiled to WebAssembly. It needs WebGL2. The Web target is <strong>Alpha</strong>: test loading, memory use
+and touch on your target browsers before adopting it.</p>
 <p><img alt="A KitchenAid stand mixer rendered in the SceneView browser demo" src="../assets/images/web-demo-browser.jpg" /></p>
 <p><em>The KitchenAid stand mixer in the SceneView web demo.</em> <a href="/web-demo/">Open the Web demo</a></p>
-<h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
-<p>Load Filament.js, then the published browser bundle. Filament is not inside the bundle:
-load the version the bundle was built against (1.52.3). <code>filament.js</code> fetches
-<code>filament.wasm</code> from its own folder.</p>
-<div class="language-html highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">&lt;</span><span class="nt">canvas</span> <span class="na">id</span><span class="o">=</span><span class="s">"scene-canvas"</span> <span class="na">width</span><span class="o">=</span><span class="s">"640"</span> <span class="na">height</span><span class="o">=</span><span class="s">"480"</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        <span class="na">style</span><span class="o">=</span><span class="s">"width:100%;aspect-ratio:4/3"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"3D product viewer"</span><span class="p">&gt;&lt;/</span><span class="nt">canvas</span><span class="p">&gt;</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"viewer-status"</span> <span class="na">role</span><span class="o">=</span><span class="s">"status"</span><span class="p">&gt;</span>Loading model…<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/filament@1.52.3/filament.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/sceneview-web@4.82.1/sceneview-web.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nx">sceneview</span><span class="p">.</span><span class="nx">createViewer</span><span class="p">(</span><span class="s2">"scene-canvas"</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">viewer</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">viewer</span><span class="p">.</span><span class="nx">loadModel</span><span class="p">(</span><span class="s2">"https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb"</span><span class="p">);</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="nx">viewer</span><span class="p">.</span><span class="nx">setAutoRotate</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"viewer-status"</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Drag to orbit; pinch to zoom."</span><span class="p">;</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="nb">window</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"pagehide"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">viewer</span><span class="p">.</span><span class="nx">dispose</span><span class="p">(),</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">once</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="p">}).</span><span class="k">catch</span><span class="p">((</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"viewer-status"</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Unable to open the 3D viewer."</span><span class="p">;</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">error</span><span class="p">);</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">  </span><span class="p">});</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<h2 id="a-page-no-build-step">A page, no build step<a class="headerlink" href="#a-page-no-build-step" title="Permanent link">&para;</a></h2>
+<div class="language-html highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">&lt;</span><span class="nt">canvas</span> <span class="na">id</span><span class="o">=</span><span class="s">"viewer"</span> <span class="na">style</span><span class="o">=</span><span class="s">"display:block;width:100%;height:480px"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Toy car in 3D"</span><span class="p">&gt;&lt;/</span><span class="nt">canvas</span><span class="p">&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"viewer-status"</span> <span class="na">role</span><span class="o">=</span><span class="s">"status"</span><span class="p">&gt;</span>Loading model…<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://sceneview.dev/js/filament/filament.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://sceneview.dev/js/sceneview.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"viewer-status"</span><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nx">SceneView</span><span class="p">.</span><span class="nx">modelViewer</span><span class="p">(</span><span class="s2">"viewer"</span><span class="p">,</span><span class="w"> </span><span class="s2">"https://sceneview.dev/models/platforms/ToyCar.glb"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">studio</span><span class="o">:</span><span class="w"> </span><span class="s2">"light"</span><span class="w"> </span><span class="p">})</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="p">.</span><span class="nx">then</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">status</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Drag to orbit; pinch or scroll to zoom."</span><span class="p">;</span><span class="w"> </span><span class="p">})</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="p">.</span><span class="k">catch</span><span class="p">((</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">status</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Unable to open the 3D viewer."</span><span class="p">;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">error</span><span class="p">);</span><span class="w"> </span><span class="p">});</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 </span></code></pre></div>
-<p>The example model is the Khronos Toy Car (CC0).</p>
-<p>Serve the page over HTTP or HTTPS. Replace the model URL with your own GLB. Assets on
-another origin need CORS headers. Keep a real model poster and an explicit activation
-button on mobile or when the visitor requests reduced motion or data savings.</p>
-<h2 id="exported-javascript-api">Exported JavaScript API<a class="headerlink" href="#exported-javascript-api" title="Permanent link">&para;</a></h2>
-<p>The package registers <strong><code>window.sceneview</code></strong> (lowercase). Factory calls return a promise
-of a viewer. The separate <code>SceneView</code> helper used by this site's own examples has a
-different API; its methods cannot be mixed with this package.</p>
+<p>The example model is the Khronos Toy Car (CC0). Keep the two scripts in this order: the first is
+Filament.js, and it fetches <code>filament.wasm</code> from its own folder. Serve the page over HTTP or
+HTTPS. A model on another origin needs CORS headers.</p>
+<h2 id="react">React<a class="headerlink" href="#react" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">From sceneview-web 4.83</p>
+<p><code>sceneview-web/react</code> and <code>sceneview-web/viewer</code> are in the package from version 4.83.
+<code>npm view sceneview-web version</code> prints the current one. Before 4.83, use the script tags.</p>
+</div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>npm<span class="w"> </span>install<span class="w"> </span>sceneview-web
+</span></code></pre></div>
+<div class="language-tsx highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useRef</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"react"</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ModelViewer</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"sceneview-web/react"</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">SceneView</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"sceneview-web/viewer"</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Product</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">viewer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useRef</span><span class="p">&lt;</span><span class="nt">SceneView</span><span class="p">&gt;(</span><span class="kc">null</span><span class="p">);</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="p">&lt;&gt;</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">      </span><span class="p">&lt;</span><span class="nt">ModelViewer</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">        </span><span class="na">ref</span><span class="o">=</span><span class="p">{</span><span class="nx">viewer</span><span class="p">}</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">        </span><span class="na">src</span><span class="o">=</span><span class="s">"https://sceneview.dev/models/platforms/SheenChair.glb"</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">        </span><span class="na">alt</span><span class="o">=</span><span class="s">"Velvet armchair"</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">        </span><span class="na">studio</span><span class="o">=</span><span class="s">"light"</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">        </span><span class="na">style</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">height</span><span class="o">:</span><span class="w"> </span><span class="kt">480</span><span class="w"> </span><span class="p">}}</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">        </span><span class="na">loading</span><span class="o">=</span><span class="s">"Loading…"</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">        </span><span class="na">error</span><span class="o">=</span><span class="s">"This model cannot be shown."</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">        </span><span class="na">onLoad</span><span class="o">=</span><span class="p">{(</span><span class="nx">it</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">it</span><span class="p">.</span><span class="nx">getMaterialNames</span><span class="p">())}</span><span class="w"> </span><span class="err">//</span><span class="w"> </span><span class="na">the</span><span class="w"> </span><span class="na">names</span><span class="w"> </span><span class="na">setMaterial</span><span class="w"> </span><span class="na">takes</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">      </span><span class="p">/&gt;</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">      </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">viewer</span><span class="p">.</span><span class="nx">current</span><span class="o">?</span><span class="p">.</span><span class="nx">setMaterial</span><span class="p">(</span><span class="s2">"wood Brown"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">baseColor</span><span class="o">:</span><span class="w"> </span><span class="s2">"#E8D9B5"</span><span class="w"> </span><span class="p">})}&gt;</span><span class="nx">Pale</span><span class="w"> </span><span class="nx">wood</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="p">&lt;/&gt;</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">  </span><span class="p">);</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>The component needs a height. A new <code>src</code> replaces the model, and the viewer is released on
+unmount. It works in Next.js, in client and server components alike.</p>
+<h2 id="vue-svelte-plain-javascript">Vue, Svelte, plain JavaScript<a class="headerlink" href="#vue-svelte-plain-javascript" title="Permanent link">&para;</a></h2>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">modelViewer</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"sceneview-web/viewer"</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kd">const</span><span class="w"> </span><span class="nx">viewer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">modelViewer</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"canvas"</span><span class="p">),</span><span class="w"> </span><span class="s2">"/models/chair.glb"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">studio</span><span class="o">:</span><span class="w"> </span><span class="s2">"light"</span><span class="w"> </span><span class="p">});</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1">// when the canvas leaves the page:</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nx">viewer</span><span class="p">.</span><span class="nx">dispose</span><span class="p">();</span>
+</span></code></pre></div>
+<p>Pass the canvas or its id; it needs a CSS size. Vite, webpack 5 and Next.js emit
+<code>filament.wasm</code> and the lighting by themselves. For another bundler, copy the <code>.wasm</code> and <code>.ktx</code>
+files of <code>node_modules/sceneview-web/viewer/</code> to a public folder and call
+<code>setAssetsUrl("/sceneview/")</code> first.</p>
+<h2 id="what-the-viewer-does">What the viewer does<a class="headerlink" href="#what-the-viewer-does" title="Permanent link">&para;</a></h2>
+<p>The same viewer is behind the script tags, the module and the React <code>ref</code>. The scripts follow the
+site; from 4.83 you can pin them on jsDelivr, with
+<code>https://cdn.jsdelivr.net/gh/sceneview/sceneview@v&lt;version&gt;/website-static/js/</code> as the folder.</p>
 <table class="stacked-table">
 <thead>
 <tr>
@@ -3085,62 +3185,76 @@ different API; its methods cannot be mixed with this package.</p>
 </thead>
 <tbody>
 <tr>
-<td data-label="Call"><code>sceneview.<wbr>createViewer(<wbr>canvasId)</code></td>
-<td data-label="Purpose">Create an empty viewer with orbit controls</td>
+<td data-label="Call"><code>loadModel(<wbr>url)</code></td>
+<td data-label="Purpose">Show a model; it replaces the previous one</td>
 </tr>
 <tr>
-<td data-label="Call"><code>sceneview.<wbr>modelViewer(<wbr>canvasId,<wbr> modelUrl)</code></td>
-<td data-label="Purpose">Create a viewer and load a model; rejects when the model cannot be loaded</td>
+<td data-label="Call"><code>addModel(<wbr>url,<wbr> { position,<wbr> rotation,<wbr> scale })</code></td>
+<td data-label="Purpose">Add a model next to the others</td>
 </tr>
 <tr>
-<td data-label="Call"><code>viewer.<wbr>loadModel(<wbr>url)</code></td>
-<td data-label="Purpose">Load a model; await completion</td>
+<td data-label="Call"><code>whenReady(<wbr>)</code></td>
+<td data-label="Purpose">Resolves once textures and lighting are in</td>
 </tr>
 <tr>
-<td data-label="Call"><code>viewer.<wbr>setEnvironment(<wbr>iblUrl)</code></td>
-<td data-label="Purpose">Apply a Filament KTX environment</td>
+<td data-label="Call"><code>getMaterialNames(<wbr>)</code>, <code>setMaterial(<wbr>name,<wbr> { baseColor,<wbr> roughness,<wbr> metallic,<wbr> emissive })</code></td>
+<td data-label="Purpose">Recolor a part: <code>baseColor</code> takes <code>"#RRGGBB"</code></td>
 </tr>
 <tr>
-<td data-label="Call"><code>viewer.<wbr>setEnvironmentWithSkybox(<wbr>iblUrl,<wbr> skyboxUrl)</code></td>
-<td data-label="Purpose">Apply environment and skybox</td>
+<td data-label="Call"><code>getAnimationNames(<wbr>)</code>, <code>playAnimation(<wbr>name)</code>, <code>pauseAnimation(<wbr>)</code>, <code>resumeAnimation(<wbr>)</code></td>
+<td data-label="Purpose">Play the animations of the file</td>
 </tr>
 <tr>
-<td data-label="Call"><code>viewer.<wbr>setAutoRotate(<wbr>enabled)</code></td>
-<td data-label="Purpose">Toggle camera auto-rotation</td>
+<td data-label="Call"><code>setStudio(<wbr>"light" \| "dark" \| false)</code></td>
+<td data-label="Purpose">A photo-studio backdrop with a contact shadow</td>
 </tr>
 <tr>
-<td data-label="Call"><code>viewer.<wbr>setCameraOrbit(<wbr>theta,<wbr> phi,<wbr> distance)</code></td>
-<td data-label="Purpose">Set orbit angles in radians and distance in meters</td>
+<td data-label="Call"><code>setBackgroundColor(<wbr>r,<wbr> g,<wbr> b,<wbr> a)</code></td>
+<td data-label="Purpose">sRGB from 0 to 1; pass <code>transparent:<wbr> true</code> at creation to show the page behind</td>
 </tr>
 <tr>
-<td data-label="Call"><code>viewer.<wbr>fitToModels(<wbr>margin)</code></td>
-<td data-label="Purpose">Frame loaded content</td>
+<td data-label="Call"><code>setCameraOrbit(<wbr>{ angle,<wbr> height,<wbr> radius })</code>, <code>frameModel(<wbr>{ fill })</code></td>
+<td data-label="Purpose">Place the camera</td>
 </tr>
 <tr>
-<td data-label="Call"><code>viewer.<wbr>dispose(<wbr>)</code></td>
-<td data-label="Purpose">Release the viewer when the page/component leaves</td>
+<td data-label="Call"><code>setAutoRotate(<wbr>enabled)</code></td>
+<td data-label="Purpose">Turn the camera around the model</td>
+</tr>
+<tr>
+<td data-label="Call"><code>setRenderMode(<wbr>"onDemand")</code></td>
+<td data-label="Purpose">Draw only while something moves</td>
+</tr>
+<tr>
+<td data-label="Call"><code>dispose(<wbr>)</code></td>
+<td data-label="Purpose">Release the viewer and its WebGL context</td>
 </tr>
 </tbody>
 </table>
-<h2 id="add-and-transform-nodes">Add and transform nodes<a class="headerlink" href="#add-and-transform-nodes" title="Permanent link">&para;</a></h2>
-<div class="language-javascript highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">viewer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">sceneview</span><span class="p">.</span><span class="nx">createViewer</span><span class="p">(</span><span class="s2">"scene-canvas"</span><span class="p">);</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">viewer</span><span class="p">.</span><span class="nx">addModelNode</span><span class="p">(</span><span class="s2">"https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb"</span><span class="p">);</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nx">model</span><span class="p">.</span><span class="nx">setPosition</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nx">model</span><span class="p">.</span><span class="nx">setRotation</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">45</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span><span class="w"> </span><span class="c1">// Euler degrees</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nx">model</span><span class="p">.</span><span class="nx">setScaleUniform</span><span class="p">(</span><span class="mf">1.5</span><span class="p">);</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nx">viewer</span><span class="p">.</span><span class="nx">fitToModels</span><span class="p">();</span><span class="w"> </span><span class="c1">// nodes are not framed by themselves</span>
+<p>The <a href="https://github.com/sceneview/sceneview/blob/main/sceneview-web/npm/viewer/index.d.mts">type declarations</a>
+list everything, and the <a href="https://sceneview.dev/llms-full.txt">full API reference</a> explains it.</p>
+<h2 id="ar-from-a-web-page">AR from a web page<a class="headerlink" href="#ar-from-a-web-page" title="Permanent link">&para;</a></h2>
+<p>This viewer has no AR and no VR. For "view in your space" from a page, use
+<a href="https://modelviewer.dev/"><code>&lt;model-viewer&gt;</code></a> with <code>ar ar-modes="webxr quick-look"</code>; see
+<a href="../web-ar-android/">why Scene Viewer does not open</a>.</p>
+<h2 id="gaussian-splats-3mf-and-picking">Gaussian splats, 3MF and picking<a class="headerlink" href="#gaussian-splats-3mf-and-picking" title="Permanent link">&para;</a></h2>
+<p>The main entry of the package, <code>import { createViewer } from "sceneview-web"</code>, is another viewer
+with another API. Use it for what the one above does not have: Gaussian splats
+(<code>addSplatNode</code>, <code>.ply</code> and <code>.spz</code>), 3MF files, and picking (<code>hitTest</code>).</p>
+<div class="language-html highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">&lt;</span><span class="nt">canvas</span> <span class="na">id</span><span class="o">=</span><span class="s">"scene-canvas"</span> <span class="na">style</span><span class="o">=</span><span class="s">"display:block;width:100%;height:480px"</span><span class="p">&gt;&lt;/</span><span class="nt">canvas</span><span class="p">&gt;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/filament@1.52.3/filament.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/sceneview-web@4.82.1/sceneview-web.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nx">sceneview</span><span class="p">.</span><span class="nx">createViewer</span><span class="p">(</span><span class="s2">"scene-canvas"</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">viewer</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">car</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">viewer</span><span class="p">.</span><span class="nx">addModelNode</span><span class="p">(</span><span class="s2">"https://sceneview.dev/models/platforms/ToyCar.glb"</span><span class="p">);</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="nx">car</span><span class="p">.</span><span class="nx">setRotation</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">45</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span><span class="w"> </span><span class="c1">// Euler degrees</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="nx">viewer</span><span class="p">.</span><span class="nx">fitToModels</span><span class="p">();</span><span class="w">      </span><span class="c1">// nodes are not framed by themselves</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">  </span><span class="p">}).</span><span class="k">catch</span><span class="p">(</span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">);</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 </span></code></pre></div>
-<p><code>addNode</code>, <code>addCubeNode(size)</code>, <code>addSphereNode(radius)</code> and
-<code>addLightNode("directional")</code> return handles synchronously. <code>addModelNode(url)</code> and
-<code>addSplatNode(url)</code> return promises. Handles support transforms, visibility,
-parent/child relationships and <code>destroy()</code>. Use <code>viewer.hitTest(x, y)</code> with canvas-pixel
-coordinates to pick nodes.</p>
-<p>Gaussian splats accept INRIA binary little-endian <code>.ply</code> and Niantic <code>.spz</code> files.
-The Web renderer currently uses isotropic billboards and degree-zero color.
-The package has no AR and no VR: for WebXR, use a library made for it, such as
-<a href="https://modelviewer.dev/"><code>&lt;model-viewer&gt;</code></a>.</p>
-<p><a href="https://sceneview.dev/web-demo/">Open the Web demo</a> or browse the
-<a href="https://github.com/sceneview/sceneview/blob/main/sceneview-web/sceneview-web.d.ts">JavaScript API declarations</a>.</p>
+<p>It has its own Filament.js (1.52.3): do not mix the scripts of the two
+viewers. Here <code>loadModel(url)</code> adds to the scene instead of replacing the model, and nothing sets
+a color, a material or an animation. Splats are drawn as isotropic billboards with degree-zero
+color. See its <a href="https://github.com/sceneview/sceneview/blob/main/sceneview-web/sceneview-web.d.ts">declarations</a>.</p>
 
 
 
