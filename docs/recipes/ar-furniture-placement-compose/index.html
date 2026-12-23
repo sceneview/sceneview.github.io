@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=10a316f7d568">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=f1ef0cb2695e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=10a316f7d568"></script>
+  <script src="/assets/analytics.js?v=f1ef0cb2695e"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -99,7 +99,7 @@ function __md_analytics() {
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Index">
   <link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Full API Reference">
-  <script src="/assets/theme.js?v=10a316f7d568"></script>
+  <script src="/assets/theme.js?v=f1ef0cb2695e"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Place a GLB at real size with SceneView 4.82.1, then build a Compose catalog with floor dragging, rotation, contact shadows and individually removable pieces.", "headline": "Build an AR furniture placement app on Android with Jetpack Compose", "inLanguage": "en", "url": "https://sceneview.dev/docs/recipes/ar-furniture-placement-compose/"}]}</script>
 
   
@@ -216,7 +216,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=10a316f7d568" defer></script>
+<script src="/assets/site-data.js?v=f1ef0cb2695e" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -3018,7 +3018,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=10a316f7d568" defer></script>
+<script src="/assets/sponsors-slot.js?v=f1ef0cb2695e" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3215,8 +3215,12 @@ The 2.x <code>ARScene</code> composable became <code>ARSceneView</code> in 4.x.<
 <li><strong>Bounding box.</strong> On the loaded <code>ModelNode</code>, <code>extents</code> gives the full rest-pose dimensions of its local <code>boundingBox</code>. Read <code>worldSize.x</code>, <code>worldSize.y</code> and <code>worldSize.z</code> for width, height and depth in meters including parent scale. For a sofa rotated in the room, <code>worldBoundingBox</code> gives the world-axis-aligned box around it. <a href="../../codelabs/codelab-ar-compose/#real-size-product-placement">Real-size product placement</a></li>
 </ul>
 <h3 id="contact-shadows">Contact shadows<a class="headerlink" href="#contact-shadows" title="Permanent link">&para;</a></h3>
-<p><code>AutoPlacementScene</code> draws a soft contact shadow under the chair by default. It follows the
-chair beyond a detected floor's edge if you also set <code>allowsOffPolygonFloorDrag = true</code>.
+<p><code>AutoPlacementScene</code> draws a soft contact shadow under the chair by default. It captures the
+static model's lowest opaque and masked surfaces once, giving the feet dark patches and the raised seat a paler pool.
+The fade extends up to 12 cm across the real floor as the chair is resized, with a shorter
+fade for small models. For a model whose file holds an animation, a skin or a morph target, or when the footprint cannot be captured, a soft rounded rectangle
+grounds the chair. It follows the chair beyond a detected floor's edge if you also set
+<code>allowsOffPolygonFloorDrag = true</code>.
 Only enable that extension for floors. A low table can look like the floor until ARCore sees
 the room's floor.</p>
 <p>Pass <code>groundShadows = true</code> to add the shadow cast by the room's estimated light. The scene
