@@ -22,7 +22,7 @@ SceneView also needs the build settings listed in the quickstart's [Requirements
 dependencies {
     implementation("io.github.sceneview:sceneview:4.82.1")
     implementation("androidx.xr.compose:compose:1.0.0-rc02")
-    implementation("androidx.xr.scenecore:scenecore:1.0.0")
+    implementation("androidx.xr.scenecore:scenecore:1.0.1")
 }
 ```
 
