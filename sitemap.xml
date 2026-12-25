@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sceneview.dev/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://sceneview.dev/16kb/</loc>
@@ -17,12 +17,16 @@
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>
+    <loc>https://sceneview.dev/convert/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
     <loc>https://sceneview.dev/credits.html</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://sceneview.dev/demos/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://sceneview.dev/docs/</loc>
@@ -58,7 +62,7 @@
   </url>
   <url>
     <loc>https://sceneview.dev/production.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://sceneview.dev/shopify/</loc>
@@ -101,6 +105,10 @@
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>
+    <loc>https://sceneview.dev/stl-viewer/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
     <loc>https://sceneview.dev/teams.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
@@ -110,7 +118,7 @@
   </url>
   <url>
     <loc>https://sceneview.dev/view</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://sceneview.dev/web-demo/</loc>
