@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView 4.82.1 ships SceneViewer, a commonMain composable that renders 3D models with Filament on Android and desktop JVM (Alpha, JDK 21+).">
+        <meta name="description" content="SceneView 4.82.1 ships SceneViewer, a commonMain composable that renders 3D models with Filament on Android and desktop JVM (Alpha, JDK 21+). What iOS gets, what sceneview-core shares, and when filament-kmp, Kool, Korender or KorGE fits better.">
       
       
       
@@ -18,7 +18,7 @@
         <link rel="prev" href="../quickstart-tv/">
       
       
-        <link rel="next" href="../sceneform-replacement/">
+        <link rel="next" href="../filament-jetpack-compose/">
       
       
         
@@ -29,7 +29,7 @@
     
   
 
-    <title>Which open-source 3D engine works with Compose Multiplatform on Android and desktop? — SceneView</title>
+    <title>Which 3D engine works with Kotlin and Compose Multiplatform? — SceneView</title>
 
     
       <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=a1f578481252">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=b591e5f7d3ed">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=a1f578481252"></script>
+  <script src="/assets/analytics.js?v=b591e5f7d3ed"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -99,21 +99,21 @@ function __md_analytics() {
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Index">
   <link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Full API Reference">
-  <script src="/assets/theme.js?v=a1f578481252"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.82.1 ships SceneViewer, a commonMain composable that renders 3D models with Filament on Android and desktop JVM (Alpha, JDK 21+).", "headline": "Which open-source 3D engine works with Compose Multiplatform on Android and desktop?", "inLanguage": "en", "url": "https://sceneview.dev/docs/compose-multiplatform/"}]}</script>
+  <script src="/assets/theme.js?v=b591e5f7d3ed"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.82.1 ships SceneViewer, a commonMain composable that renders 3D models with Filament on Android and desktop JVM (Alpha, JDK 21+). What iOS gets, what sceneview-core shares, and when filament-kmp, Kool, Korender or KorGE fits better.", "headline": "Which 3D engine works with Kotlin and Compose Multiplatform?", "inLanguage": "en", "url": "https://sceneview.dev/docs/compose-multiplatform/"}]}</script>
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Which open-source 3D engine works with Compose Multiplatform on Android and desktop? - SceneView" />
-<meta property="og:description" content="SceneView 4.82.1 ships SceneViewer, a commonMain composable that renders 3D models with Filament on Android and desktop JVM (Alpha, JDK 21+)." />
+<meta property="og:title" content="Which 3D engine works with Kotlin and Compose Multiplatform? - SceneView" />
+<meta property="og:description" content="SceneView 4.82.1 ships SceneViewer, a commonMain composable that renders 3D models with Filament on Android and desktop JVM (Alpha, JDK 21+). What iOS gets, what sceneview-core shares, and when filament-kmp, Kool, Korender or KorGE fits better." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/compose-multiplatform.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://sceneview.dev/docs/compose-multiplatform/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="Which open-source 3D engine works with Compose Multiplatform on Android and desktop? - SceneView" />
-<meta property="twitter:description" content="SceneView 4.82.1 ships SceneViewer, a commonMain composable that renders 3D models with Filament on Android and desktop JVM (Alpha, JDK 21+)." />
+<meta property="twitter:title" content="Which 3D engine works with Kotlin and Compose Multiplatform? - SceneView" />
+<meta property="twitter:description" content="SceneView 4.82.1 ships SceneViewer, a commonMain composable that renders 3D models with Filament on Android and desktop JVM (Alpha, JDK 21+). What iOS gets, what sceneview-core shares, and when filament-kmp, Kool, Korender or KorGE fits better." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/compose-multiplatform.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/compose-multiplatform.md">
 </head>
@@ -135,7 +135,7 @@ function __md_analytics() {
     <div data-md-component="skip">
       
         
-        <a href="#which-open-source-3d-engine-works-with-compose-multiplatform-on-android-and-desktop" class="md-skip">
+        <a href="#which-3d-engine-works-with-kotlin-and-compose-multiplatform" class="md-skip">
           Skip to content
         </a>
       
@@ -216,7 +216,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=a1f578481252" defer></script>
+<script src="/assets/site-data.js?v=b591e5f7d3ed" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -292,6 +292,10 @@ function __md_analytics() {
   
     
     
+      
+        
+      
+        
       
         
       
@@ -501,7 +505,7 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Quickstart (Desktop)
+    Kotlin & Compose Multiplatform
   
 
     
@@ -519,7 +523,7 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Quickstart (Desktop)
+    Kotlin & Compose Multiplatform
   
 
     
@@ -628,10 +632,10 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#sceneview-or-another-compose-multiplatform-3d-engine" class="md-nav__link">
+  <a href="#sceneview-or-another-kotlin-multiplatform-3d-engine" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SceneView or another Compose Multiplatform 3D engine?
+        SceneView or another Kotlin Multiplatform 3D engine?
       
     </span>
   </a>
@@ -642,6 +646,62 @@ function __md_analytics() {
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filament-jetpack-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filament in Jetpack Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar-android-phone-sceneview-or-jetpack-xr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phone AR: SceneView or Jetpack XR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -828,10 +888,10 @@ function __md_analytics() {
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_11" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_13" >
         
           
-          <label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_13" id="__nav_2_13_label" tabindex="0">
             
   
   
@@ -849,8 +909,8 @@ function __md_analytics() {
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_11">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_13">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1163,10 +1223,10 @@ function __md_analytics() {
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_11_10" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_13_10" >
         
           
-          <label class="md-nav__link" for="__nav_2_11_10" id="__nav_2_11_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_13_10" id="__nav_2_13_10_label" tabindex="0">
             
   
   
@@ -1184,8 +1244,8 @@ function __md_analytics() {
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_11_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_11_10">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_13_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_13_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1433,7 +1493,7 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    Model Viewer
+    Display a 3D GLB model in Jetpack Compose
   
 
     
@@ -3018,7 +3078,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=a1f578481252" defer></script>
+<script src="/assets/sponsors-slot.js?v=b591e5f7d3ed" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3128,10 +3188,10 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#sceneview-or-another-compose-multiplatform-3d-engine" class="md-nav__link">
+  <a href="#sceneview-or-another-kotlin-multiplatform-3d-engine" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SceneView or another Compose Multiplatform 3D engine?
+        SceneView or another Kotlin Multiplatform 3D engine?
       
     </span>
   </a>
@@ -3163,12 +3223,11 @@ function __md_analytics() {
   
 
 
-<h1 id="which-open-source-3d-engine-works-with-compose-multiplatform-on-android-and-desktop">Which open-source 3D engine works with Compose Multiplatform on Android and desktop?<a class="headerlink" href="#which-open-source-3d-engine-works-with-compose-multiplatform-on-android-and-desktop" title="Permanent link">&para;</a></h1>
+<h1 id="which-3d-engine-works-with-kotlin-and-compose-multiplatform">Which 3D engine works with Kotlin and Compose Multiplatform?<a class="headerlink" href="#which-3d-engine-works-with-kotlin-and-compose-multiplatform" title="Permanent link">&para;</a></h1>
 <h2 id="answer">Answer<a class="headerlink" href="#answer" title="Permanent link">&para;</a></h2>
-<p>Use <strong>SceneView</strong> to show a GLB inside a Compose Multiplatform screen on Android and desktop.
-Add <code>io.github.sceneview:sceneview-compose:4.82.1</code> to <code>commonMain</code> and call <code>SceneViewer</code> from shared Kotlin code.
-Both targets render with Filament. The desktop JVM viewer is <strong>Alpha</strong>, uses filament-kmp and requires <strong>JDK 21+</strong>. Test it on each desktop OS you ship.
-On iOS, the same composable displays a placeholder unless the host app supplies a RealityKit bridge.</p>
+<p>Use <strong>SceneView</strong> to show a 3D model (GLB) inside a Compose Multiplatform screen on Android and desktop: add <code>io.github.sceneview:sceneview-compose:4.82.1</code> to <code>commonMain</code> and call <code>SceneViewer</code> from shared Kotlin code.
+Both targets render with Filament. The desktop JVM viewer is <strong>Alpha</strong>, uses filament-kmp and requires <strong>JDK 21+</strong>.
+On iOS, the same composable displays a placeholder unless the host app supplies a RealityKit bridge. To render the same Kotlin scene on iOS too, look at <a href="#sceneview-or-another-kotlin-multiplatform-3d-engine">filament-kmp</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Platform maturity: Alpha (JDK 21+ desktop, placeholder on iOS)</p>
 <p>Desktop JVM rendering is <strong>Alpha</strong> and requires <strong>JDK 21+</strong> (test on each desktop OS you ship). On iOS, <code>SceneViewer</code> renders a visible placeholder unless the host registers a <code>SceneViewerBridge</code>.</p>
@@ -3189,16 +3248,36 @@ On iOS, the same composable displays a placeholder unless the host app supplies 
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nd">@Composable</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">ModelScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">modelUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/"</span><span class="w"> </span><span class="o">+</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="s">"main/Models/ToyCar/glTF-Binary/ToyCar.glb"</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="n">SceneViewer</span><span class="p">(</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ModelSource</span><span class="p">.</span><span class="na">Url</span><span class="p">(</span><span class="n">modelUrl</span><span class="p">),</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">        </span><span class="n">onError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Model load failed: </span><span class="si">$</span><span class="n">error</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">    </span><span class="p">)</span>
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="p">}</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="n">SceneViewer</span><span class="p">(</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ModelSource</span><span class="p">.</span><span class="na">Url</span><span class="p">(</span><span class="s">"https://sceneview.dev/models/platforms/ToyCar.glb"</span><span class="p">),</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">        </span><span class="n">onError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Model load failed: </span><span class="si">${</span><span class="n">error</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="p">)</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>Drag to orbit the Khronos Toy Car (CC0), or zoom in to inspect it. Replace the URL with your own HTTPS GLB. Keep <code>onError</code> so your UI can distinguish a failed load from one still in progress. The viewer also exposes lighting, environments and model tap detection.</p>
+<p>Drag to orbit the Khronos Toy Car (CC0), or zoom in to inspect it. Replace the URL with your own HTTPS GLB. Keep <code>onError</code> so your UI can distinguish a failed load from one still in progress.</p>
+<p>Camera, light and taps are parameters of the same composable:</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">package</span><span class="w"> </span><span class="nn">com.example.viewer</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.fillMaxSize</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.Composable</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Modifier</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.compose.Lighting</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.compose.ModelSource</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.compose.SceneViewer</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.compose.rememberCameraState</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nd">@Composable</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">InteractiveModelScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="n">SceneViewer</span><span class="p">(</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ModelSource</span><span class="p">.</span><span class="na">Url</span><span class="p">(</span><span class="s">"https://sceneview.dev/models/platforms/ToyCar.glb"</span><span class="p">),</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">        </span><span class="n">camera</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCameraState</span><span class="p">(</span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3f</span><span class="p">,</span><span class="w"> </span><span class="n">elevation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">25f</span><span class="p">),</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">        </span><span class="n">lighting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Lighting</span><span class="p">(</span><span class="n">intensity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">80</span><span class="n">_000f</span><span class="p">),</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">        </span><span class="n">onTap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">hit</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hit</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Tapped the model at </span><span class="si">${</span><span class="n">hit</span><span class="p">.</span><span class="na">position</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="p">)</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="p">}</span>
+</span></code></pre></div>
 <h3 id="package-assets-and-limit-downloads">Package assets and limit downloads<a class="headerlink" href="#package-assets-and-limit-downloads" title="Permanent link">&para;</a></h3>
 <p>On desktop, package a multi-file <code>.gltf</code> with its buffers and images alongside it
 in the JAR. The viewer resolves relative URIs in <code>buffers</code> and <code>images</code> and
@@ -3216,9 +3295,9 @@ A PNG named <code>.webp</code> therefore loads as PNG when the model omits <code
 </div>
 <h2 id="run-the-sample">Run the sample<a class="headerlink" href="#run-the-sample" title="Permanent link">&para;</a></h2>
 <p>The desktop sample includes a complete Compose Desktop host. Run it from a source checkout with JDK 21 or later. <a href="https://github.com/sceneview/sceneview/tree/main/samples/desktop-demo">Desktop sample</a></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/sceneview/sceneview.git
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>sceneview
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>./gradlew<span class="w"> </span>:samples:desktop-demo:run
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/sceneview/sceneview.git
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>sceneview
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>./gradlew<span class="w"> </span>:samples:desktop-demo:run
 </span></code></pre></div>
 <p>The sample builds against the SDK source. In your own app, use the published Maven dependency above.</p>
 <h2 id="what-ios-gets">What iOS gets<a class="headerlink" href="#what-ios-gets" title="Permanent link">&para;</a></h2>
@@ -3227,8 +3306,9 @@ A PNG named <code>.webp</code> therefore loads as PNG when the model omits <code
 <p>Adding the Maven dependency alone gives an iOS app no renderer: the iOS implementation draws a visible notice until the host registers <code>SceneViewerBridge.factory</code> before first composition. Compose then calls the factory to create and update the native <code>UIView</code> that renders the scene. The retained RealityKit host uses SceneViewSwift, whose final release was <code>v4.68.0</code>, and opens a GLB through its own glTF importer since RealityKit itself does not read glTF (morph targets show the base shape). <a href="https://github.com/sceneview/sceneview/blob/main/sceneview-compose/src/iosMain/kotlin/io/github/sceneview/compose/SceneViewer.ios.kt">iOS implementation</a> · <a href="https://github.com/sceneview/sceneview/blob/main/sceneview-compose/src/iosMain/kotlin/io/github/sceneview/compose/SceneViewerBridge.kt">Bridge contract</a> · <a href="../end-of-life/">Apple SDK end of life</a></p>
 </div>
 <h2 id="what-else-can-i-share">What else can I share?<a class="headerlink" href="#what-else-can-i-share" title="Permanent link">&para;</a></h2>
-<p><code>io.github.sceneview:sceneview-core:4.82.1</code> provides Kotlin Multiplatform math, collision, geometry and physics for shared code. For ARCore, custom materials, post-processing or the full Android node catalog, use SceneView's Android APIs. <a href="https://github.com/sceneview/sceneview#runs-on">Supported targets</a> · <a href="../quickstart/">Android quickstart</a> · <a href="../codelabs/codelab-ar-compose/">AR Compose codelab</a></p>
-<h2 id="sceneview-or-another-compose-multiplatform-3d-engine">SceneView or another Compose Multiplatform 3D engine?<a class="headerlink" href="#sceneview-or-another-compose-multiplatform-3d-engine" title="Permanent link">&para;</a></h2>
+<p><code>io.github.sceneview:sceneview-core:4.82.1</code> provides Kotlin Multiplatform math, collision, geometry, physics, and 3MF and Gaussian splat parsing for shared code, on Android, desktop JVM, iOS and JS. It draws nothing: with an <code>expect</code> composable, you can pair it with SceneView on Android and RealityKit on iOS.</p>
+<p>For ARCore, custom materials, post-processing or the full Android node catalog, use SceneView's Android APIs. <a href="https://github.com/sceneview/sceneview#runs-on">Supported targets</a> · <a href="../quickstart/">Android quickstart</a> · <a href="../filament-jetpack-compose/">Filament in Jetpack Compose</a> · <a href="../codelabs/codelab-ar-compose/">AR Compose codelab</a></p>
+<h2 id="sceneview-or-another-kotlin-multiplatform-3d-engine">SceneView or another Kotlin Multiplatform 3D engine?<a class="headerlink" href="#sceneview-or-another-kotlin-multiplatform-3d-engine" title="Permanent link">&para;</a></h2>
 <table class="stacked-table">
 <thead>
 <tr>
@@ -3242,6 +3322,11 @@ A PNG named <code>.webp</code> therefore loads as PNG when the model omits <code
 <td data-label="Project"><strong>SceneView</strong> · Apache 2.0</td>
 <td data-label="Renderer and targets">Filament on Android and desktop JVM (Alpha). iOS needs an app-supplied bridge.</td>
 <td data-label="Where it draws and when to choose it">Use the <code>SceneViewer</code> composable when the model shares a screen with ordinary Compose controls. <a href="https://github.com/sceneview/sceneview#runs-on">SceneView</a></td>
+</tr>
+<tr>
+<td data-label="Project"><strong>filament-kmp</strong> · Apache 2.0</td>
+<td data-label="Renderer and targets">Community Kotlin API over Filament for Android, iOS, desktop JVM and web, not affiliated with Google. SceneView's desktop viewer is built on it.</td>
+<td data-label="Where it draws and when to choose it">Its <code>FilamentSceneView</code> composable declares the camera, lights and glTF models in shared code. Choose it when iOS or the web must render the same Kotlin scene. <a href="https://github.com/Erkko68/filament-kmp#readme">filament-kmp</a></td>
 </tr>
 <tr>
 <td data-label="Project"><strong>Kool</strong> · Apache 2.0</td>

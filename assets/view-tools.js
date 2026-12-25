@@ -12,7 +12,7 @@
   var TOOLS = window.SVModelTools;
   if (!TOOLS) return;
 
-  var VIEWER_SCRIPTS = ['/js/filament/filament.js?v=a1f578481252', '/js/sceneview.js?v=a1f578481252'];
+  var VIEWER_SCRIPTS = ['/js/filament/filament.js?v=b591e5f7d3ed', '/js/sceneview.js?v=b591e5f7d3ed'];
   var ARMV_PACKAGE = 'com.gorisse.thomas.arcamera';
   var ARMV_LINK_HOST = 'ar.sceneview.dev';
   var ARMV_PLAY_URL =
@@ -447,7 +447,7 @@
         ? 'Scan with Android or iPhone to open this model in 3D AR Viewer.'
         : 'Scan with an Android phone to get 3D AR Viewer on Google Play. On iPhone, use the App Store button. Your file stays on this device.';
     }
-    import('/js/qrcode-min.js?v=a1f578481252')
+    import('/js/qrcode-min.js?v=b591e5f7d3ed')
       .then(function (mod) { return mod.renderQrSvg(targetUrl, { size: 128, padding: 0 }); })
       .then(function (svg) { codeHost.innerHTML = svg; })
       .catch(function () { codeHost.textContent = 'QR unavailable'; });
