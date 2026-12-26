@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Site analytics — GA4 loader shared by every static page (G-HX1JWGSMTH).
        Synchronous on purpose: /go/* interstitials call gtag() right after it. -->
-  <script src="/assets/analytics.js?v=5b9f4f8e29cb"></script>
+  <script src="/assets/analytics.js?v=9d958b7efce1"></script>
   <title>AR Session Viewer — SceneView</title>
   <meta name="description" content="View and share AR debug sessions captured with SceneView. Powered by Rerun.io.">
   <meta name="robots" content="noindex">
@@ -27,10 +27,10 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
 
-<link rel="stylesheet" href="/assets/v2.css?v=5b9f4f8e29cb">
+<link rel="stylesheet" href="/assets/v2.css?v=9d958b7efce1">
 
-<script src="/assets/theme.js?v=5b9f4f8e29cb"></script>
-<script src="/assets/site-data.js?v=5b9f4f8e29cb" defer></script>
+<script src="/assets/theme.js?v=9d958b7efce1"></script>
+<script src="/assets/site-data.js?v=9d958b7efce1" defer></script>
 <link rel="canonical" href="https://sceneview.dev/rerun/">
 <meta property="og:url" content="https://sceneview.dev/rerun/">
 <meta name="twitter:image" content="https://sceneview.dev/og-image.png?v=bca55ea65f06">
@@ -240,7 +240,7 @@
             <div class="panel primary card">
 
               <h2 class="panel-title">Capture a session on your phone</h2>
-              <p class="panel-body">Open the 3D Scan demo in the SceneView app, record an AR session, then save &amp; share it.</p>
+              <p class="panel-body">Open the 3D Scan demo in the SceneView app, scan a space, then export its recording as an .rrd file.</p>
 
               <div class="qr-wrap" id="qr"><div class="qr-skeleton"></div></div>
               <p class="qr-caption">Scan with your phone camera</p>
@@ -298,7 +298,7 @@
       //    avoid the network/CPU cost of rendering it on small viewports)
       const isSmall = window.matchMedia('(max-width: 720px)').matches;
       if (!isSmall) {
-        import('../js/qrcode-min.js?v=5b9f4f8e29cb')
+        import('../js/qrcode-min.js?v=9d958b7efce1')
           .then((mod) => mod.renderQrSvg(OPEN_URL, { size: 168, padding: 0 }))
           .then((svg) => { $('qr').innerHTML = svg; })
           .catch((e) => {
