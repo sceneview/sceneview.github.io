@@ -21,7 +21,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Site analytics — GA4 loader shared by every static page (G-HX1JWGSMTH).
        Synchronous on purpose: /go/* interstitials call gtag() right after it. -->
-  <script src="/assets/analytics.js?v=b32ea5d51e96"></script>
+  <script src="/assets/analytics.js?v=5b9f4f8e29cb"></script>
   <title>3D Model Viewer, Print Checker &amp; Converter — SceneView</title>
   <meta name="description" content="Open STL, 3MF, OBJ, PLY, glTF, GLB, or ZIP 3D files locally in your browser with zero upload. Check dimensions, volume, open edges and 3D printer bed fit, or convert between GLB and STL.">
   <meta name="robots" content="index, follow">
@@ -57,11 +57,11 @@
   }
   </script>
 
-<script src="/assets/theme.js?v=b32ea5d51e96"></script><script src="/assets/v2.js?v=b32ea5d51e96" defer></script><script src="/assets/scene-gate.js?v=b32ea5d51e96"></script><link rel="stylesheet" href="/assets/v2.css?v=b32ea5d51e96">
+<script src="/assets/theme.js?v=5b9f4f8e29cb"></script><script src="/assets/v2.js?v=5b9f4f8e29cb" defer></script><script src="/assets/scene-gate.js?v=5b9f4f8e29cb"></script><link rel="stylesheet" href="/assets/v2.css?v=5b9f4f8e29cb">
 
-<script src="/assets/site-data.js?v=b32ea5d51e96" defer></script>
-<script src="/assets/model-tools.js?v=b32ea5d51e96" defer></script>
-<script src="/assets/view-tools.js?v=b32ea5d51e96" defer></script>
+<script src="/assets/site-data.js?v=5b9f4f8e29cb" defer></script>
+<script src="/assets/model-tools.js?v=5b9f4f8e29cb" defer></script>
+<script src="/assets/view-tools.js?v=5b9f4f8e29cb" defer></script>
 <meta name="twitter:image" content="https://sceneview.dev/og-image.png?v=bca55ea65f06">
 </head>
 <body data-sheet-view data-tool-mode="view">
@@ -535,7 +535,7 @@
 <a href="/privacy.html">Privacy</a>
 <a href="/credits.html">Credits</a></div><span>Built with SceneView + Filament</span></div></footer>
 
-  <script src="script.js?v=b32ea5d51e96"></script>
+  <script src="script.js?v=5b9f4f8e29cb"></script>
 
   <!-- 3D viewer by link. No eval, no innerHTML from input: every string that comes
        from the query string reaches the DOM through textContent or a validated URL. -->
@@ -544,7 +544,7 @@
     'use strict';
 
     // Same pair /open/ loads: the site's Filament build and the sceneview.js viewer.
-    var VIEWER_SCRIPTS = ['/js/filament/filament.js?v=b32ea5d51e96', '/js/sceneview.js?v=b32ea5d51e96'];
+    var VIEWER_SCRIPTS = ['/js/filament/filament.js?v=5b9f4f8e29cb', '/js/sceneview.js?v=5b9f4f8e29cb'];
     // The 3D AR Viewer app declares a verified App Link on https://ar.sceneview.dev/open?url=
     // (VIEW + BROWSABLE, autoVerify), so an Android intent can hand it the model.
     var ARMV_PACKAGE = 'com.gorisse.thomas.arcamera';
@@ -1007,7 +1007,7 @@
         var box = $('vp-qr');
         if (!box.hidden) { box.hidden = true; return; }
         box.hidden = false;
-        import('/js/qrcode-min.js?v=b32ea5d51e96')
+        import('/js/qrcode-min.js?v=5b9f4f8e29cb')
           .then(function (mod) { return mod.renderQrSvg(share, { size: 128, padding: 0 }); })
           .then(function (svg) {
             // renderQrSvg returns SVG markup it generates itself from the encoded bits.
