@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=632556bab26a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=683b7ed03885">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=632556bab26a"></script>
+  <script src="/assets/analytics.js?v=683b7ed03885"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -99,7 +99,7 @@ function __md_analytics() {
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Index">
   <link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Full API Reference">
-  <script src="/assets/theme.js?v=632556bab26a"></script>
+  <script src="/assets/theme.js?v=683b7ed03885"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Ground an object against a surface \u2014 including a wall \u2014 with a soft contact shadow, without a shadow-casting light aimed at that surface. A complete Jetpack Compose sample for SceneView 4.83.1, imports included.", "headline": "Contact Shadow (procedural, works on walls)", "inLanguage": "en", "url": "https://sceneview.dev/docs/recipes/contact-shadow/"}]}</script>
 
   
@@ -216,7 +216,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=632556bab26a" defer></script>
+<script src="/assets/site-data.js?v=683b7ed03885" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -3186,7 +3186,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=632556bab26a" defer></script>
+<script src="/assets/sponsors-slot.js?v=683b7ed03885" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3300,7 +3300,7 @@ bakes into its app, done in-shader so no texture ships. It lives in <code>scenev
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">        </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
 </span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">        </span><span class="c1">// Your wall-mounted model, placed at the wall pose.</span>
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">        </span><span class="n">tv</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">        </span><span class="n">tv</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.3f</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">2.0f</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
 </span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">        </span><span class="c1">// Procedural grounding pool: wide, faint haze pushed below the panel,</span>
 </span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">        </span><span class="c1">// where a grazing ceiling light leaves a soft shadow on the wall.</span>
@@ -3341,7 +3341,11 @@ each situation — you rarely tune anything by hand:</p>
 </tr>
 </tbody>
 </table>
-<p><code>intensity</code> overrides the peak opacity if you need to; everything else follows the context.</p>
+<p><code>intensity</code> overrides the peak opacity if you need to; everything else follows the context.
+When you need an explicit metric outline and fade width (for example, a circular foot or a wide
+rectangular base), pass <code>footprint = ContactShadowFootprint(halfU, halfV, fade, cornerRadius)</code> —
+the shader then evaluates that metric rounded-rectangle SDF in place of the context's UV ellipse,
+and scaling the node scales the footprint with it without rebuilding the mesh.</p>
 <p><strong>Match <code>size</code> to <code>normal</code> — the one real footgun.</strong> <code>Plane</code> does <strong>not</strong> rotate its geometry to
 match its <code>normal</code> parameter, so the quad's plane is decided by which <code>size</code> component is zero:</p>
 <table class="stacked-table">
@@ -3392,9 +3396,11 @@ generously — the gradient fades out well before the edge.</p>
 </table>
 <p>They compose: nothing stops a floor from catching a real shadow while a wall gets a procedural
 one. The non-AR <code>ContactShadowPreviewDemo</code> (runs on any emulator, no ARCore) makes the value
-visible: two boxes side by side with deliberately different motion — one bounces and <em>lands</em>,
-grounded by a height-responsive contact pool, while its twin hovers high and never touches down,
-shadowless — plus a wall-mounted TV with switchable per-surface presets.</p>
+visible: two identical unbranded ceramic vessels (and round wall clocks in <strong>Wall</strong> mode) sit side
+by side at the same height and distance across switchable <strong>Floor</strong>, <strong>Table</strong>, and <strong>Wall</strong> stages
+— the left anchored by a deep round <code>ContactShadowFootprint</code> while the right stays unshadowed.
+Dragging the inline <strong>Lift</strong> bar or tapping the stage lifts and drops both models together so the
+shadow's spread, drift, and touchdown lock can be felt directly.</p>
 <blockquote>
 <p><strong>Platform status.</strong> <code>ContactShadow</code> is an Android API.</p>
 </blockquote>
