@@ -12,7 +12,7 @@
   var TOOLS = window.SVModelTools;
   if (!TOOLS) return;
 
-  var VIEWER_SCRIPTS = ['/js/filament/filament.js?v=738721484498', '/js/sceneview.js?v=738721484498'];
+  var VIEWER_SCRIPTS = ['/js/filament/filament.js?v=839b3ee344f0', '/js/sceneview.js?v=839b3ee344f0'];
   var ARMV_PACKAGE = 'com.gorisse.thomas.arcamera';
   var ARMV_LINK_HOST = 'ar.sceneview.dev';
   var ARMV_APPSTORE_URL = 'https://apps.apple.com/app/id6790808866';
@@ -430,7 +430,8 @@
       ? '3D AR Viewer' + since + ' opens this same ' + name + ' file. Install it, then '
       : 'Download the .glb above and install 3D AR Viewer. Then ') + (phone === 'android'
       ? 'tap ' + (file === 'same' ? 'your file' : 'that file') + ' in your file manager and choose 3D AR Viewer.'
-      : 'open its Library, tap the folder button and choose ' + (file === 'same' ? 'your file.' : 'that file.'));
+      : 'open its Library, tap the folder button and choose ' + (file === 'same' ? 'your file.' : 'that file.')) +
+      (since && file === 'same' && TOOLS.isMeasured(currentState) ? ' If your version does not open it, use the .glb above.' : '');
   }
 
   function renderArmvBridge() {
@@ -473,11 +474,11 @@
       setText('vt-armv-lead', '3D AR Viewer opens this model on an Android phone and places it in your room at its real size.' + free);
       if (qrWrap && !qrWrap.hidden) renderArmvQr(arUrl);
     } else {
-      setText('vt-armv-lead', (phone ? phoneSteps(phone) + ' It then stands in your room at its real size.'
+      setText('vt-armv-lead', (phone ? phoneSteps(phone) + ' The model then stands in your room at its real size.'
         : 'Send the file to your phone and open it with 3D AR Viewer: it stands in your room at its real size.' +
           (fileForApp('android') === 'same' && fileForApp('iphone') !== 'same'
             ? ' Android opens this .' + currentState.formatId + ' as it is' + (currentState.formatId === '3mf' ? ' (version 3.6.31 or later)' : '') +
-              (fileForApp('iphone') ? '. For an iPhone, send the .glb you download above.' : '.')
+              (fileForApp('iphone') ? (currentState.formatId === '3mf' ? '. For an iPhone or an older version, send the .glb you download above.' : '. For an iPhone, send the .glb you download above.') : '.')
             : fileForApp('android') === 'glb' ? ' Send the .glb you download above.' : '')) + free);
       if (qrWrap && !qrWrap.hidden) renderArmvQr(ARMV_PLAY_URL);
     }
@@ -492,7 +493,7 @@
         ? 'Scan with an Android phone to open this model in 3D AR Viewer.'
         : 'Scan with an Android phone to get 3D AR Viewer on Google Play. On iPhone, use the App Store button. Your file stays on this device.';
     }
-    import('/js/qrcode-min.js?v=738721484498')
+    import('/js/qrcode-min.js?v=839b3ee344f0')
       .then(function (mod) { return mod.renderQrSvg(targetUrl, { size: 128, padding: 0 }); })
       .then(function (svg) { codeHost.innerHTML = svg; })
       .catch(function () { codeHost.textContent = 'QR unavailable'; });
