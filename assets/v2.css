@@ -1,41 +1,41 @@
 @layer roles, base, pages, chrome, components;
 /* Shared generated roles; v3 art direction may refine them locally. */
-@import url('/assets/design-tokens.css?v=ab9ea5eb7f70') layer(roles);
-@import url('/assets/home.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/ai-3d-ar-app-android.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/ai-3d.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/companies.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/credits.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/embed.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/furniture-fit-stairs-doors.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/geometry-demo.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/go-android.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/go-chatgpt.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/go-claude.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/go-codex.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/go-discord.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/go-github.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/go-ios.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/go-mcp.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/go-npm.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/go-sponsor.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/go-web.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/go.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/open.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/photo-to-3d-shopify.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/platforms-showcase.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/preview-embed.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/preview.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/privacy.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/rerun.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/scene-lab.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/showcase.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/use-cases.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/view.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/pages/web.css?v=ab9ea5eb7f70') layer(pages);
-@import url('/assets/scene-gate.css?v=ab9ea5eb7f70') layer(pages);
+@import url('/assets/design-tokens.css?v=b39c65316397') layer(roles);
+@import url('/assets/home.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/ai-3d-ar-app-android.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/ai-3d.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/companies.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/credits.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/embed.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/furniture-fit-stairs-doors.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/geometry-demo.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/go-android.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/go-chatgpt.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/go-claude.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/go-codex.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/go-discord.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/go-github.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/go-ios.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/go-mcp.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/go-npm.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/go-sponsor.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/go-web.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/go.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/open.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/photo-to-3d-shopify.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/platforms-showcase.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/preview-embed.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/preview.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/privacy.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/rerun.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/scene-lab.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/showcase.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/use-cases.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/view.css?v=b39c65316397') layer(pages);
+@import url('/assets/pages/web.css?v=b39c65316397') layer(pages);
+@import url('/assets/scene-gate.css?v=b39c65316397') layer(pages);
 
-@import url('/assets/chrome.css?v=ab9ea5eb7f70') layer(chrome);
+@import url('/assets/chrome.css?v=b39c65316397') layer(chrome);
 
 @layer base {
 
@@ -1338,6 +1338,7 @@ main>.page-intro{max-width:min(var(--grid),calc(100% - var(--gutter) * 2));}
 .vs-mobile-pick label{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--outline);background:var(--surface);cursor:pointer;}
 .sv-compare-wrap{max-width:100%;overflow-x:auto;margin-bottom:28px;border:1px solid var(--hairline);border-radius:16px;background:var(--surface);padding:6px 18px;}
 .comparison-table--full{margin:0;width:100%;}
+.comparison-table--full :is(th,td){text-align:left;}
 .faq-list{display:grid;gap:10px;margin-bottom:18px;}
 .faq-list details{border:1px solid var(--hairline);border-radius:14px;background:var(--surface);padding:14px 18px;}
 .faq-list details[open]{border-color:rgba(96,165,250,.55);}
