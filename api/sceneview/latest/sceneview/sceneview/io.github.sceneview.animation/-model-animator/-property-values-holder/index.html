@@ -112,30 +112,7 @@
   <div class="breadcrumbs"><a href="../../../../index.html">sceneview</a><span class="delimiter">/</span><a href="../../index.html">io.github.sceneview.animation</a><span class="delimiter">/</span><a href="../index.html">ModelAnimator</a><span class="delimiter">/</span><span class="current">PropertyValuesHolder</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Property</span><wbr></wbr><span>Values</span><wbr></wbr><span><span>Holder</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">PropertyValuesHolder</a></div><p class="paragraph">This class holds information about a property and the values that that property should take during an animation.</p><p>PropertyValuesHolder objects can be used to create animations with ObjectAnimator or
-that operate on several different properties in parallel.</p><p class="paragraph"><h2>Warning:</h2></p><p>Using this PropertyValuesHolder is very useful for targeting multiple
-time or frame properties of multiple animations inside a same ObjectAnimator model</p>
-<p><b>and</b> insure a less consuming [android.view.Choreographer.FrameCallback] than
-using [android.animation.AnimatorSet.playTogether]</p>
-<p><b>but</b> If you want to use the
-[ObjectAnimator.setAutoCancel] functionality, you have to
-take care of this :</p><pre>
-ObjectAnimator.hasSameTargetAndProperties(Animator anim) {
-      PropertyValuesHolder[] theirValues = ((ObjectAnimator) anim).getValues();
-      if (((ObjectAnimator) anim).getTarget() == getTarget() &amp;&amp;
-              mValues.length == theirValues.length) {
-          for (int i = 0; i &lt; mValues.length; ++i) {
-              PropertyValuesHolder pvhMine = mValues[i];
-              PropertyValuesHolder pvhTheirs = theirValues[i];
-              if (pvhMine.getPropertyName() == null ||
-                      !pvhMine.getPropertyName().equals(pvhTheirs.getPropertyName())) {
-                  return false;
-              }
-          }
-          return true;
-      }
-}
-</pre><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":sceneview/main" data-filterable-set=":sceneview/main"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="https://developer.android.com/reference/kotlin/android/animation/ObjectAnimator.html"><span>Object</span><wbr></wbr><span><span>Animator</span></span></a></div></span></div><div></div></div></div></div></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">PropertyValuesHolder</a></div><p class="paragraph">The <a href="https://developer.android.com/reference/kotlin/android/animation/PropertyValuesHolder.html">android.animation.PropertyValuesHolder</a>s behind the animators of <a href="../index.html">ModelAnimator</a>, in the same units.</p><p class="paragraph">Pass several to <a href="../-companion/of-property-values-holder.html">ModelAnimator.ofPropertyValuesHolder</a> to drive several animations from one animator: lighter than an <a href="https://developer.android.com/reference/kotlin/android/animation/AnimatorSet.html">android.animation.AnimatorSet</a> of one animator each. The functions that take a name look the animation up in the model when the animator runs.</p><p class="paragraph"><a href="https://developer.android.com/reference/kotlin/android/animation/ObjectAnimator.html#setautocancel">ObjectAnimator.setAutoCancel</a> compares the property names of two animators, in order, and there is one name per animation and unit: an animator in frames never cancels one in seconds.</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>

@@ -1894,10 +1894,12 @@ $dokka.location:io.github.sceneview.node/SphereNode/geometry/#/PointingToDeclara
 $dokka.location:io.github.sceneview.node/SphereNode/updateGeometry/#kotlin.Float#dev.romainguy.kotlin.math.Float3#kotlin.Int#kotlin.Int/PointingToDeclaration/sceneview/io.github.sceneview.node/-sphere-node/update-geometry.html
 $dokka.location:io.github.sceneview.node/SplatNode///PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/index.html
 $dokka.location:io.github.sceneview.node/SplatNode/SplatNode/#io.github.sceneview.loaders.MaterialLoader#io.github.sceneview.core.splat.SplatCloud#kotlin.Function0[dev.romainguy.kotlin.math.Float3]?/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/-splat-node.html
+$dokka.location:io.github.sceneview.node/SplatNode/adaptiveDetail/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/adaptive-detail.html
 $dokka.location:io.github.sceneview.node/SplatNode/batches/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/batches.html
 $dokka.location:io.github.sceneview.node/SplatNode/cameraPositionProvider/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/camera-position-provider.html
 $dokka.location:io.github.sceneview.node/SplatNode/colorOpacityTexture/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/color-opacity-texture.html
 $dokka.location:io.github.sceneview.node/SplatNode/destroy/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/destroy.html
+$dokka.location:io.github.sceneview.node/SplatNode/drawnSplatCount/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/drawn-splat-count.html
 $dokka.location:io.github.sceneview.node/SplatNode/materialInstances/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/material-instances.html
 $dokka.location:io.github.sceneview.node/SplatNode/materialLoader/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/material-loader.html
 $dokka.location:io.github.sceneview.node/SplatNode/onFrame/#kotlin.Long/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/on-frame.html

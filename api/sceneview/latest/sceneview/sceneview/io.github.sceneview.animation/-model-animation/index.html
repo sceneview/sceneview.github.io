@@ -112,37 +112,7 @@
   <div class="breadcrumbs"><a href="../../../index.html">sceneview</a><span class="delimiter">/</span><a href="../index.html">io.github.sceneview.animation</a><span class="delimiter">/</span><span class="current">ModelAnimation</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Model</span><wbr></wbr><span><span>Animation</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">ModelAnimation</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">model<span class="token operator">: </span><a href="../-animatable-model/index.html">AnimatableModel</a><span class="token punctuation">, </span></span><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">duration<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">frameRate<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">An ModelAnimation is a reusable set of keyframe tracks which represent an animation.</p><p>
-This class provides support for animating time positions on a targeted
-[AnimatableModel]
-<p>
-<h2>Here are some use cases for animations :</h2>
-<ul>
-<li>
-     On a very basic 3D model like a single infinite rotating sphere, you should not have to
-use this class but probably instead just call
-[AnimatableModel.animate]
-</li>
-<li>
-For a synchronised animation set like animating a cube and a sphere position and rotation at same
-time or sequentially, please consider using an [android.animation.AnimatorSet] playing a
-[ModelAnimator.ofAnimation] or [ModelAnimator.ofPropertyValuesHolder]
-</li>
-<li>
-If the mesh is a character, for example, there may be one ModelAnimation for a walkcycle, a
-second for a jump, a third for sidestepping and so on.
-<br>Assuming a character object has a skeleton, one keyframe track could store the data for the
-position changes of the lower arm bone over time, a different track the data for the rotation
-changes of the same bone, a third the track position, rotation or scaling of another bone, and so
-on. It should be clear, that an ModelAnimation can act on lots of such tracks.
-<br>Assuming the model has morph targets (for example one morph target showing a friendly face
-and another showing an angry face), each track holds the information as to how the influence of a
-certain morph target changes during the performance of the clip.
-In this case you should manage one [android.animation.ObjectAnimator] coming from
-[ModelAnimator.ofAnimation] per action.
-And an [android.animation.AnimatorSet] to play them sequentially or together.
-</li>
-</ul></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">ModelAnimation</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">model<span class="token operator">: </span><a href="../-animatable-model/index.html">AnimatableModel</a><span class="token punctuation">, </span></span><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">duration<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">frameRate<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">One animation of an <a href="../-animatable-model/index.html">AnimatableModel</a>, such as the walk cycle of a character: keyframe tracks that move nodes, bones and morph targets together.</p><p class="paragraph"><a href="../-animatable-model/animate.html">AnimatableModel.animate</a> plays it. <a href="../-model-animator/index.html">ModelAnimator</a> plays part of it, or several at once.</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
@@ -193,7 +163,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-property-values-holder/index.html">PropertyValuesHolder</a></div><div class="brief "><p class="paragraph">This class holds information about a property and the values that that property should take during an animation. PropertyValuesHolder objects can be used to create animations with ObjectAnimator or that operate on several different properties in parallel.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-property-values-holder/index.html">PropertyValuesHolder</a></div><div class="brief "><p class="paragraph">The <a href="https://developer.android.com/reference/kotlin/android/animation/PropertyValuesHolder.html">android.animation.PropertyValuesHolder</a>s of an <a href="https://developer.android.com/reference/kotlin/android/animation/ObjectAnimator.html">android.animation.ObjectAnimator</a> whose target is a <a href="index.html">ModelAnimation</a>. To target an <a href="../-animatable-model/index.html">AnimatableModel</a>, use those of <a href="../-model-animator/-property-values-holder/index.html">ModelAnimator.PropertyValuesHolder</a>.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -212,7 +182,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="ge-index.html"><span class="token function">geIndex</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns The Zero-based index of the target <code class="lang-kotlin">animation</code> as defined in the original <a href="../-animatable-model/index.html">AnimatableModel</a></p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="ge-index.html"><span class="token function">geIndex</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Zero-based index of this animation in its <a href="../-animatable-model/index.html">AnimatableModel</a>.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -227,7 +197,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-duration.html"><span class="token function">getDuration</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Returns the duration of this animation in seconds.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-duration.html"><span class="token function">getDuration</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Duration in seconds.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -242,7 +212,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-duration-millis.html"><span class="token function">getDurationMillis</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Returns the duration of this animation in milliseconds.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-duration-millis.html"><span class="token function">getDurationMillis</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Duration in milliseconds.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -257,7 +227,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-fraction-at-time.html"><span class="token function">getFractionAtTime</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">time<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Get the fraction position at the elapsed time in seconds.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-fraction-at-time.html"><span class="token function">getFractionAtTime</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">time<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Fraction of the duration, from 0 to 1, at <a href="get-fraction-at-time.html">time</a> in seconds.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -272,7 +242,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-fraction-position.html"><span class="token function">getFractionPosition</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Get the fractional value at the current animation position.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-fraction-position.html"><span class="token function">getFractionPosition</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Current position as a fraction of the duration, from 0 to 1.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -287,7 +257,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-frame-at-time.html"><span class="token function">getFrameAtTime</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">time<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Get the frame position at the elapsed time in seconds.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-frame-at-time.html"><span class="token function">getFrameAtTime</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">time<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Frame shown at <a href="get-frame-at-time.html">time</a>, in seconds.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -302,7 +272,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-frame-count.html"><span class="token function">getFrameCount</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the total number of frames of this animation.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-frame-count.html"><span class="token function">getFrameCount</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Number of frames in <a href="get-duration.html">getDuration</a>.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -317,7 +287,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-frame-position.html"><span class="token function">getFramePosition</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Get the current frame number at the current animation position.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-frame-position.html"><span class="token function">getFramePosition</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Current position as a frame number, from 0 to <a href="get-frame-count.html">getFrameCount</a>.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -332,7 +302,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-frame-rate.html"><span class="token function">getFrameRate</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Get the frames per second originally defined in the <a href="https://developer.android.com/reference/kotlin/android/graphics/drawable/Animatable.html">android.graphics.drawable.Animatable</a>.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-frame-rate.html"><span class="token function">getFrameRate</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Frames per second of the original timeline. Converts frame numbers to times.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -347,7 +317,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-name.html"><span class="token function">getName</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Get the name of the <code class="lang-kotlin">animation</code></p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-name.html"><span class="token function">getName</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">The name exported with the model, usually the action name in the 3D creation software, or the index when it has none.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -362,7 +332,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-time-at-fraction.html"><span class="token function">getTimeAtFraction</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">fraction<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Get the elapsed time in seconds of a fraction position</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-time-at-fraction.html"><span class="token function">getTimeAtFraction</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">fraction<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Time in seconds at <a href="get-time-at-fraction.html">fraction</a> of the duration, from 0 to 1.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -377,7 +347,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-time-at-frame.html"><span class="token function">getTimeAtFrame</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">frame<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Get the elapsed time in seconds of a frame position</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-time-at-frame.html"><span class="token function">getTimeAtFrame</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">frame<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Time of <a href="get-time-at-frame.html">frame</a> in seconds.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -392,7 +362,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-time-position.html"><span class="token function">getTimePosition</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Get the current time position in seconds at the current animation position.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-time-position.html"><span class="token function">getTimePosition</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Current position in seconds, from 0 to <a href="get-duration.html">getDuration</a>.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -407,7 +377,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="is-dirty.html"><span class="token function">isDirty</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Internal usage for applying changes according to rendering update hierarchy. <br>Time position must be applied inside a global <a href="https://developer.android.com/reference/kotlin/android/view/Choreographer.html">android.view.Choreographer</a> frame callback to ensure that the transformations are applied in a hierarchical order.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="is-dirty.html"><span class="token function">isDirty</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Whether the position changed since the model last applied it.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -422,7 +392,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-dirty.html"><span class="token function">setDirty</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">isDirty<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set the state of this object properties to changed. And tell the <a href="../-animatable-model/index.html">AnimatableModel</a> to take care of it.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-dirty.html"><span class="token function">setDirty</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">isDirty<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Marks the position as changed and notifies the model (<a href="../-animatable-model/apply-animation-change.html">AnimatableModel.applyAnimationChange</a>), or as applied.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -437,7 +407,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-fraction-position.html"><span class="token function">setFractionPosition</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">fractionPosition<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Sets the current position of (seeks) the animation to the specified fraction position.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-fraction-position.html"><span class="token function">setFractionPosition</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">fractionPosition<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Moves the animation to <a href="set-fraction-position.html">fractionPosition</a> of its duration, from 0 to 1, and updates the model.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -452,7 +422,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-frame-position.html"><span class="token function">setFramePosition</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">frameNumber<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Sets the current position of (seeks) the animation to the specified frame number according to the <a href="get-frame-rate.html">getFrameRate</a>.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-frame-position.html"><span class="token function">setFramePosition</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">frameNumber<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Moves the animation to <a href="set-frame-position.html">frameNumber</a>, from 0 to <a href="get-frame-count.html">getFrameCount</a>, and updates the model.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -467,7 +437,7 @@ And an [android.animation.AnimatorSet] to play them sequentially or together.
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-time-position.html"><span class="token function">setTimePosition</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">timePosition<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Sets the current position of (seeks) the animation to the specified time position in seconds.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-time-position.html"><span class="token function">setTimePosition</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">timePosition<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Moves the animation to <a href="set-time-position.html">timePosition</a>, in seconds from 0 to <a href="get-duration.html">getDuration</a>, and updates the model.</p></div></div></div>
                 </div>
               </div>
             </div>

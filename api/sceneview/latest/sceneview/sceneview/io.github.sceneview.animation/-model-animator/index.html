@@ -112,122 +112,7 @@
   <div class="breadcrumbs"><a href="../../../index.html">sceneview</a><span class="delimiter">/</span><a href="../index.html">io.github.sceneview.animation</a><span class="delimiter">/</span><span class="current">ModelAnimator</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Model</span><wbr></wbr><span><span>Animator</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">ModelAnimator</a></div><p class="paragraph">This class provides support for animating an <a href="../-animatable-model/index.html">AnimatableModel</a> <h2>Usage</h2></p><p>
-By default the [ModelAnimator] can play the full [ModelAnimation] starting from 0 to
-the animation duration with:
-</p>
-<pre>
-[ModelAnimator.ofAnimation]
-</pre>
-<p>
-If you want to specify a start and end, you should use:
-</p>
-<pre>
-[ModelAnimator.ofAnimationTime]
-</pre>
-<pre>
-[ModelAnimator.ofAnimationFrame]
-</pre>
-<pre>
-[ModelAnimator.ofAnimationFraction]
-</pre><p class="paragraph"><h2>Use cases</h2></p><p class="paragraph"><h3>Simple usage</h3></p><p>
-On a very basic 3D model like a single infinite rotating sphere, you should not have to
-use [ModelAnimator] but probably instead just call:
-</p>
-<pre>
-[AnimatableModel.animate]
-</pre><p class="paragraph"><h3>Single Model with Single Animation</h3></p><p>
-If you want to animate a single model to a specific timeline position, use:
-</p>
-<pre>
-[ModelAnimator.ofAnimationTime]
-</pre>
-<pre>
-[ModelAnimator.ofAnimationFrame]
-</pre>
-<pre>
-[ModelAnimator.ofAnimationFraction]
-</pre>
-<ul>
-<li>
-A single time, frame, fraction value will go from the actual position to the desired one
-</li>
-<li>
-Two values means form value1 to value2
-</li>
-<li>
-More than two values means form value1 to value2 then to value3
-</ul>
-<i>Example:</i>
-<pre>
-ModelAnimator.ofAnimationFraction(model, "VerticalTranslation", 0f, 0.8f, 0f).start();
-</pre><p class="paragraph"><h3>Single Model with Multiple Animations</h3></p><p>
-If the model is a character, for example, there may be one ModelAnimation for a walkcycle, a
-second for a jump, a third for sidestepping and so on.
-</p>
-<pre>
-[ModelAnimator.ofAnimation]
-</pre>
-<pre>
-[ModelAnimator.ofMultipleAnimations]
-</pre>
-<i>Example:</i>
-<p>
-Here you can see that no call to `animator.cancel()` is required because the
-`animator.setAutoCancel(boolean)` is set to true by default.
-</p>
-<pre>
-ObjectAnimator walkAnimator = ModelAnimator.ofAnimation(model, "walk");
-walkButton.setOnClickListener(v -> walkAnimator.start());<p class="paragraph">ObjectAnimator runAnimator = ModelAnimator.ofAnimation(model, &quot;run&quot;); runButton.setOnClickListener(v -> runAnimator.start());</p></pre>
-<i>or sequentially:</i>
-<pre>
-AnimatorSet animatorSet = new AnimatorSet();
-animatorSet.playSequentially(ModelAnimator.ofMultipleAnimations(model, "walk", "run"));
-animatorSet.start();
-</pre>
-<h3>Multiple Models with Multiple Animations</h3>
-<p>
-For a synchronised animation set like animating a complete scene with multiple models
-time or sequentially, please consider using an [android.animation.AnimatorSet] with one
-[ModelAnimator] parametrized per step :
-</p>
-<i>Example:</i>
-<pre>
-AnimatorSet completeFly = new AnimatorSet();<p class="paragraph">ObjectAnimator liftOff = ModelAnimator.ofAnimationFraction(airPlaneModel, &quot;FlyAltitude&quot;,0, 40); liftOff.setInterpolator(new AccelerateInterpolator());</p><p class="paragraph">AnimatorSet flying = new AnimatorSet(); ObjectAnimator flyAround = ModelAnimator.ofAnimation(airPlaneModel, &quot;FlyAround&quot;); flyAround.setRepeatCount(ValueAnimator.INFINITE); flyAround.setDuration(10000); ObjectAnimator airportBusHome = ModelAnimator.ofAnimationFraction(busModel, &quot;Move&quot;, 0); flying.playTogether(flyAround, airportBusHome);</p><p class="paragraph">ObjectAnimator land = ModelAnimator.ofAnimationFraction(airPlaneModel, &quot;FlyAltitude&quot;, 0); land.setInterpolator(new DecelerateInterpolator());</p><p class="paragraph">completeFly.playSequentially(liftOff, flying, land);</p></pre><p class="paragraph"><h3>Morphing animation</h3></p><p>
-Assuming a character object has a skeleton, one keyframe track could store the data for the
-position changes of the lower arm bone over time, a different track the data for the rotation
-changes of the same bone, a third the track position, rotation or scaling of another bone, and so
-on. It should be clear, that an ModelAnimation can act on lots of such tracks.
-</p>
-<p>
-Assuming the model has morph targets (for example one morph target showing a friendly face
-and another showing an angry face), each track holds the information as to how the influence of a
-certain morph target changes during the performance of the clip.
-</p>
-<p>
-In a glTF context, this [android.animation.Animator] updates matrices according to glTF
-`animation` and `skin` definitions.
-</p><p class="paragraph"><h3><a href="index.html">ModelAnimator</a> can be used for two things</h3></p><ul>
-<li>
-Updating matrices in `TransformManager` components according to the model
-`animation` definitions.
-</li>
-<li>
-     Updating bone matrices in `RenderableManager` components according to the model
-     `skin` definitions.
-</li>
-</ul>
-<p>
-Every PropertyValuesHolder that applies a modification on the time position of the animation
-must use the ModelAnimation.TIME_POSITION instead of its own Property in order to possibly cancel
-any ObjectAnimator operating time modifications on the same ModelAnimation.
-</p>
-<p>
-More information about Animator:
-<a href="https://developer.android.com/guide/topics/graphics/prop-animation">
-https://developer.android.com/guide/topics/graphics/prop-animation
-</a>
-</p></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">ModelAnimator</a></div><p class="paragraph">Builds the <a href="https://developer.android.com/reference/kotlin/android/animation/ObjectAnimator.html">ObjectAnimator</a>s that play the <a href="../-model-animation/index.html">ModelAnimation</a>s of an <a href="../-animatable-model/index.html">AnimatableModel</a>. To play every animation of a model, <a href="../-animatable-model/animate.html">AnimatableModel.animate</a> is enough.</p><ul><li><p class="paragraph"><a href="-companion/of-animation.html">ofAnimation</a> and <a href="-companion/of-all-animations.html">ofAllAnimations</a> play whole animations, together.</p></li><li><p class="paragraph"><a href="-companion/of-multiple-animations.html">ofMultipleAnimations</a> returns one animator per animation, to sequence them in an <a href="https://developer.android.com/reference/kotlin/android/animation/AnimatorSet.html">android.animation.AnimatorSet</a>.</p></li><li><p class="paragraph"><a href="-companion/of-animation-time.html">ofAnimationTime</a>, <a href="-companion/of-animation-frame.html">ofAnimationFrame</a> and <a href="-companion/of-animation-fraction.html">ofAnimationFraction</a> play part of one animation, in seconds, in frames or in fractions of its duration. With one value, it moves from its current position to that value. With several, it goes through them in order, evenly spread over the duration.</p></li><li><p class="paragraph"><a href="-companion/of-property-values-holder.html">ofPropertyValuesHolder</a> plays any combination built with <a href="-property-values-holder/index.html">PropertyValuesHolder</a>.</p></li></ul><p class="paragraph">Every animator is linear, repeats forever (set <code class="lang-kotlin">repeatCount = 0</code> to play it once) and waits for <a href="https://developer.android.com/reference/kotlin/android/animation/ObjectAnimator.html#start">ObjectAnimator.start</a>. Those of <a href="-companion/of-property-values-holder.html">ofPropertyValuesHolder</a> have the platform's default duration. The others last as long as their longest animation, which then plays at its original speed, and put their animations back to time 0 when cancelled.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">// Loop the walk cycle.<br>ModelAnimator.ofAnimation(model, &quot;walk&quot;).start()<br><br>// Open the door to 80 % and close it again, once.<br>ModelAnimator.ofAnimationFraction(model, &quot;open&quot;, 0f, 0.8f, 0f).apply { repeatCount = 0 }.start()<br><br>// Walk once, then run once.<br>AnimatorSet().apply {<br>    playSequentially(ModelAnimator.ofMultipleAnimations(model, &quot;walk&quot;, &quot;run&quot;).onEach { it.repeatCount = 0 })<br>    start()<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Starting an animator cancels a running one only when both drive the same animations of the same model, in the same order and unit (see <a href="-property-values-holder/index.html">PropertyValuesHolder</a>). To go from &quot;walk&quot; to &quot;run&quot;, cancel &quot;walk&quot; yourself.</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
@@ -278,7 +163,7 @@ https://developer.android.com/guide/topics/graphics/prop-animation
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-property-values-holder/index.html">PropertyValuesHolder</a></div><div class="brief "><p class="paragraph">This class holds information about a property and the values that that property should take during an animation.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-property-values-holder/index.html">PropertyValuesHolder</a></div><div class="brief "><p class="paragraph">The <a href="https://developer.android.com/reference/kotlin/android/animation/PropertyValuesHolder.html">android.animation.PropertyValuesHolder</a>s behind the animators of <a href="index.html">ModelAnimator</a>, in the same units.</p></div></div></div>
                 </div>
               </div>
             </div>
