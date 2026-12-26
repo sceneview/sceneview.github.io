@@ -18,7 +18,7 @@
   'use strict';
 
   // Rewritten to ?v=<commit> by tools/prepare-site.py, like every quoted local URL.
-  const SELF_URL = '/assets/model-tools.js?v=5fbc7ac7c454';
+  const SELF_URL = '/assets/model-tools.js?v=832758370607';
 
   const UNIT_TO_MM = {
     mm: 1,
