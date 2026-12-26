@@ -1451,8 +1451,10 @@ $dokka.location:io.github.sceneview.ar/AutoPlacementState/floorHeight/#/Pointing
 $dokka.location:io.github.sceneview.ar/AutoPlacementState/guide/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar/-auto-placement-state/guide.html
 $dokka.location:io.github.sceneview.ar/AutoPlacementState/hasCameraFrame/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar/-auto-placement-state/has-camera-frame.html
 $dokka.location:io.github.sceneview.ar/AutoPlacementState/hasPlacement/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar/-auto-placement-state/has-placement.html
+$dokka.location:io.github.sceneview.ar/AutoPlacementState/hidesWhenTooClose/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar/-auto-placement-state/hides-when-too-close.html
 $dokka.location:io.github.sceneview.ar/AutoPlacementState/isAdjusting/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar/-auto-placement-state/is-adjusting.html
 $dokka.location:io.github.sceneview.ar/AutoPlacementState/isAtRealWorldSize/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar/-auto-placement-state/is-at-real-world-size.html
+$dokka.location:io.github.sceneview.ar/AutoPlacementState/isCameraTooClose/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar/-auto-placement-state/is-camera-too-close.html
 $dokka.location:io.github.sceneview.ar/AutoPlacementState/isEstimated/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar/-auto-placement-state/is-estimated.html
 $dokka.location:io.github.sceneview.ar/AutoPlacementState/isSelected/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar/-auto-placement-state/is-selected.html
 $dokka.location:io.github.sceneview.ar/AutoPlacementState/isSettled/#/PointingToDeclaration/arsceneview/io.github.sceneview.ar/-auto-placement-state/is-settled.html

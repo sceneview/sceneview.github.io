@@ -307,6 +307,21 @@
               </div>
             </div>
           </div>
+<a data-name="-369795004%2FProperties%2F-652796645" anchor-label="hidesWhenTooClose" id="-369795004%2FProperties%2F-652796645" data-filterable-set=":arsceneview/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":arsceneview/main" data-filterable-set=":arsceneview/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hides-when-too-close.html"><span>hides</span><wbr></wbr><span>When</span><wbr></wbr><span>Too</span><wbr></wbr><span><span>Close</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-369795004%2FProperties%2F-652796645"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="hides-when-too-close.html">hidesWhenTooClose</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Hide the placed object while <a href="is-camera-too-close.html">isCameraTooClose</a> is <code class="lang-kotlin">true</code>, so that its back faces never fill the screen. Set it to <code class="lang-kotlin">true</code> for an object that fills its box, such as a washing machine or a wardrobe. Off by default: the test is made on the bounding box, not on the surface, so a phone held above the seat of a sofa or a chair is inside the box and would hide it. An object being dragged never hides.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
 <a data-name="700642954%2FProperties%2F-652796645" anchor-label="isAdjusting" id="700642954%2FProperties%2F-652796645" data-filterable-set=":arsceneview/main"></a>
           <div class="table-row table-row_content" data-filterable-current=":arsceneview/main" data-filterable-set=":arsceneview/main">
             <div class="main-subrow keyValue ">
@@ -333,6 +348,21 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="is-at-real-world-size.html">isAtRealWorldSize</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">The model was placed at its authored size (<a href="../-placement-size/-real-world/index.html">PlacementSize.RealWorld</a>, or the default when the 10 m rule does not apply) and is shown at exactly 100 % — what the user sees is the object's true size.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-246500556%2FProperties%2F-652796645" anchor-label="isCameraTooClose" id="-246500556%2FProperties%2F-652796645" data-filterable-set=":arsceneview/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":arsceneview/main" data-filterable-set=":arsceneview/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-camera-too-close.html"><span>is</span><wbr></wbr><span>Camera</span><wbr></wbr><span>Too</span><wbr></wbr><span><span>Close</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-246500556%2FProperties%2F-652796645"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="is-camera-too-close.html">isCameraTooClose</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> once the phone is closer than 15 cm to the placed object's bounding box, or inside it (30 % of the longest side for a small object), until it is twice as far, whatever <a href="hides-when-too-close.html">hidesWhenTooClose</a> says. The box of a sofa includes the air above its seat. Always <code class="lang-kotlin">false</code> for an object a person fits in, such as a car or a room, even with the phone in it, and for content without a <code class="lang-kotlin">size</code>.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -527,7 +557,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="shows-contact-shadow.html">showsContactShadow</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Draw a soft contact shadow under the placed <a href="../-auto-placement-model.html">AutoPlacementModel</a> when it stands on a floor or a table, so it reads as resting on the surface rather than hovering above it — whatever the estimated light. Off by default: the bounds-based pool cannot infer actual contact points (for example chair legs) or lighting. <code class="lang-kotlin">groundShadows</code> keeps the light-driven shadow. Enable this with <a href="allows-off-polygon-floor-drag.html">allowsOffPolygonFloorDrag</a> for a shadow beyond the detected polygon. Never drawn for a wall placement.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="shows-contact-shadow.html">showsContactShadow</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Draw a soft contact shadow under a placed <a href="../-auto-placement-model.html">AutoPlacementModel</a>, or an <a href="../-auto-placement-node.html">AutoPlacementNode</a> given a <code class="lang-kotlin">size</code>, when it stands on a floor or a table, so it reads as resting on the surface whatever the estimated light. The lowest opaque and masked surfaces of a static model shape it, darker under its feet; a model with an animation, a skin or a morph target, and any failed capture, get a rounded rectangle on their bounds. It follows the object past the edge of the detected surface. On by default; set <code class="lang-kotlin">false</code> to draw your own shadow, or when <code class="lang-kotlin">groundShadows</code> alone should ground the object. Never drawn for a wall placement.</p></div></div></div>
                 </div>
               </div>
             </div>

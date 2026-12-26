@@ -144,7 +144,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><div class="block"><a href="-r-e-c-o-r-d-i-n-g/index.html">RECORDING</a></div></div><div class="brief "><p class="paragraph">ARCore is actively writing frames to <a href="../recording-file.html">recordingFile</a>.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><div class="block"><a href="-r-e-c-o-r-d-i-n-g/index.html">RECORDING</a></div></div><div class="brief "><p class="paragraph">A take is open: it started, and the app has not called <a href="../stop.html">stop</a> yet.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -174,7 +174,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><div class="block"><a href="-i-o_-e-r-r-o-r/index.html">IO_ERROR</a></div></div><div class="brief "><p class="paragraph">ARCore reported a disk I/O fault during recording — typically a full disk, an unmounted external storage card, or a permission failure on the target <a href="../recording-file.html">recordingFile</a>. Distinguished from <a href="-e-r-r-o-r/index.html">ERROR</a> so apps can offer the user a &quot;clear cache and retry&quot; action instead of a generic retry. Surface mapped from ARCore's <span data-unresolved-link="com.google.ar.core/RecordingStatus.IO_ERROR///PointingToDeclaration/{&amp;quot;org.jetbrains.dokka.links.EnumEntryDRIExtra&amp;quot;:{&amp;quot;key&amp;quot;:&amp;quot;org.jetbrains.dokka.links.EnumEntryDRIExtra&amp;quot;}}">com.google.ar.core.RecordingStatus.IO_ERROR</span> (#1770).</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":arsceneview/main"><div class="symbol monospace"><div class="block"><a href="-i-o_-e-r-r-o-r/index.html">IO_ERROR</a></div></div><div class="brief "><p class="paragraph">ARCore reported a disk I/O fault during recording — typically a full disk, an unmounted external storage card, or a permission failure on the target <a href="../recording-file.html">recordingFile</a>. Distinguished from <a href="-e-r-r-o-r/index.html">ERROR</a> so apps can offer the user a &quot;clear cache and retry&quot; action instead of a generic retry. <a href="../stop.html">stop</a> returns the file with what was written before the fault, or <code class="lang-kotlin">null</code> if ARCore could not close it. Surface mapped from ARCore's <span data-unresolved-link="com.google.ar.core/RecordingStatus.IO_ERROR///PointingToDeclaration/{&amp;quot;org.jetbrains.dokka.links.EnumEntryDRIExtra&amp;quot;:{&amp;quot;key&amp;quot;:&amp;quot;org.jetbrains.dokka.links.EnumEntryDRIExtra&amp;quot;}}">com.google.ar.core.RecordingStatus.IO_ERROR</span> (#1770).</p></div></div></div>
                 </div>
               </div>
             </div>
