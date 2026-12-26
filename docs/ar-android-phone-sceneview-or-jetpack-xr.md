@@ -2,7 +2,7 @@
 
 ## Answer
 
-To show a 3D model in the room on an Android phone, use **SceneView** (`io.github.sceneview:arsceneview:4.83.0`): it draws the camera image and your glTF model in Jetpack Compose, with ARCore tracking.
+To show a 3D model in the room on an Android phone, use **SceneView** (`io.github.sceneview:arsceneview:4.83.1`): it draws the camera image and your glTF model in Jetpack Compose, with ARCore tracking.
 **ARCore for Jetpack XR** also runs on phones, in developer preview, but it covers perception only: planes, anchors, depth, poses. Choose it when you want the same tracking code on Android XR devices and phones, and you bring your own renderer.
 Google's **Jetpack Compose for XR** and **Jetpack SceneCore** do draw 3D models, on Android XR headsets and wired XR glasses, not on phones.
 
@@ -12,7 +12,7 @@ Releases and device support as of December 25, 2026.
 
 | Library | On an Android phone | Draws the camera image and 3D models there? |
 |---|---|---|
-| **SceneView** (`arsceneview` 4.83.0) | Yes, on [ARCore-supported phones](https://developers.google.com/ar/devices) with Android 7.0 or later | **Yes**, with Filament: camera image, planes, glTF, GLB, 3MF, OBJ, STL and PLY models |
+| **SceneView** (`arsceneview` 4.83.1) | Yes, on [ARCore-supported phones](https://developers.google.com/ar/devices) with Android 7.0 or later | **Yes**, with Filament: camera image, planes, glTF, GLB, 3MF, OBJ, STL and PLY models |
 | **ARCore for Jetpack XR** ([releases](https://developer.android.com/jetpack/androidx/releases/xr-arcore): 1.0.0 stable, 1.1.0-alpha03) | Yes, [in developer preview](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/mobile), through Google Play Services for AR. No locally persistent anchors, face tracking or eye tracking on phones | **No**, perception only. You write or connect the renderer |
 | **Jetpack Compose for XR** ([releases](https://developer.android.com/jetpack/androidx/releases/xr-compose): 1.0.0-rc02, 1.1.0-alpha01) | The app runs, but [`Subspace`](https://developer.android.com/reference/kotlin/androidx/xr/compose/spatial/Subspace.composable) renders nothing on phones and tablets | **No**, made for XR headsets and wired XR glasses |
 | **Jetpack SceneCore** ([releases](https://developer.android.com/jetpack/androidx/releases/xr-scenecore): 1.0.1 stable, 1.1.0-alpha03) | Made for XR headsets and wired XR glasses | **No** |
@@ -24,7 +24,7 @@ Google's Scene Viewer, which opens a model in AR from a link or an intent, is an
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("io.github.sceneview:arsceneview:4.83.0")
+    implementation("io.github.sceneview:arsceneview:4.83.1")
 }
 ```
 

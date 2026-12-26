@@ -118,7 +118,7 @@ with another API. Use it for what the one above does not have: Gaussian splats
 ```html
 <canvas id="scene-canvas" style="display:block;width:100%;height:480px"></canvas>
 <script src="https://cdn.jsdelivr.net/npm/filament@1.52.3/filament.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sceneview-web@4.83.0/sceneview-web.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sceneview-web@4.83.1/sceneview-web.js"></script>
 <script>
   sceneview.createViewer("scene-canvas").then(async (viewer) => {
     const car = await viewer.addModelNode("https://sceneview.dev/models/platforms/ToyCar.glb");

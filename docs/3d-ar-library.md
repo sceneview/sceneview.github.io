@@ -13,12 +13,12 @@ apps, Philips Hue, Medal and IKEA.
 
 | You are building with | Dependency | Entry point |
 |---|---|---|
-| Jetpack Compose, 3D | `io.github.sceneview:sceneview:4.83.0` | `SceneView { }` |
-| Jetpack Compose, AR (ARCore) | `io.github.sceneview:arsceneview:4.83.0` | `AutoPlacementScene` for model placement, `ARSceneView { }` for custom AR |
+| Jetpack Compose, 3D | `io.github.sceneview:sceneview:4.83.1` | `SceneView { }` |
+| Jetpack Compose, AR (ARCore) | `io.github.sceneview:arsceneview:4.83.1` | `AutoPlacementScene` for model placement, `ARSceneView { }` for custom AR |
 | Android Views / XML layouts | the same artifacts | a `ComposeView` hosting `SceneView { }` |
-| Kotlin / Compose Multiplatform | `io.github.sceneview:sceneview-compose:4.83.0` | `SceneViewer(model = …)` in `commonMain` (viewer, no AR) |
+| Kotlin / Compose Multiplatform | `io.github.sceneview:sceneview-compose:4.83.1` | `SceneViewer(model = …)` in `commonMain` (viewer, no AR) |
 | Web | two script tags, or the `sceneview-web` npm package (from 4.83) | `SceneView.modelViewer("canvas-id", "model.glb")` |
-| Android TV (Compose for TV) | `io.github.sceneview:sceneview:4.83.0` | `SceneView { }` driven by the D-pad: [TV quickstart](quickstart-tv.md) |
+| Android TV (Compose for TV) | `io.github.sceneview:sceneview:4.83.1` | `SceneView { }` driven by the D-pad: [TV quickstart](quickstart-tv.md) |
 | SwiftUI — iOS, macOS, visionOS (end of life at 4.68.0) | Swift Package `https://github.com/sceneview/sceneview.git` | `SceneView { }`, `ARSceneView(…)` |
 | Flutter / React Native (end of life at 4.68.0) | `flutter_sceneview` / `@sceneview-sdk/react-native` | [Flutter](/docs/end-of-life/), [React Native](/docs/end-of-life/) |
 
@@ -28,7 +28,7 @@ apps, Philips Hue, Medal and IKEA.
 
 ```kotlin
 // app/build.gradle.kts
-implementation("io.github.sceneview:sceneview:4.83.0")
+implementation("io.github.sceneview:sceneview:4.83.1")
 ```
 
 ```kotlin
@@ -59,7 +59,7 @@ own: [Filament in Jetpack Compose](filament-jetpack-compose.md).
 
 ```kotlin
 // app/build.gradle.kts
-implementation("io.github.sceneview:arsceneview:4.83.0")   // includes the 3D module
+implementation("io.github.sceneview:arsceneview:4.83.1")   // includes the 3D module
 ```
 
 ```kotlin
@@ -132,7 +132,7 @@ container.addView(
 
 ```kotlin
 // commonMain dependencies
-implementation("io.github.sceneview:sceneview-compose:4.83.0")
+implementation("io.github.sceneview:sceneview-compose:4.83.1")
 ```
 
 ```kotlin

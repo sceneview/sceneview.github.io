@@ -2,7 +2,7 @@
 
 Add gravity and bounce physics to objects in a scene.
 
-Add `implementation("io.github.sceneview:sceneview:4.83.0")` to your app, then paste the Kotlin file below. To see it running, open [Rolling balls](https://sceneview.dev/open/?demo=rolling-balls) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.83.1")` to your app, then paste the Kotlin file below. To see it running, open [Rolling balls](https://sceneview.dev/open/?demo=rolling-balls) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Build a Jetpack Compose 3D scene where tapping drops spheres that fall under gravity and bounce off a floor.

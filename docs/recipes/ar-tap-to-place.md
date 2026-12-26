@@ -2,7 +2,7 @@
 
 Place a 3D model on a real surface at its real size, without a tap.
 
-Add `implementation("io.github.sceneview:arsceneview:4.83.0")` to your app, then paste the Kotlin file below. To see it running, open [Place a model](https://sceneview.dev/open/?demo=ar-placement) in the Android demo app.
+Add `implementation("io.github.sceneview:arsceneview:4.83.1")` to your app, then paste the Kotlin file below. To see it running, open [Place a model](https://sceneview.dev/open/?demo=ar-placement) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Build an Android AR screen in Jetpack Compose that detects a real surface and places a 3D GLB model at real size so the user can move and rotate it.

@@ -2,7 +2,7 @@
 
 Add floating text labels in a 3D scene.
 
-Add `implementation("io.github.sceneview:sceneview:4.83.0")` to your app, then paste the Kotlin file below. To see it running, open [Panels & media](https://sceneview.dev/open/?demo=two-d-in-three-d) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.83.1")` to your app, then paste the Kotlin file below. To see it running, open [Panels & media](https://sceneview.dev/open/?demo=two-d-in-three-d) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Place floating 3D text labels in a Jetpack Compose 3D scene that always turn to face the camera as the user orbits.

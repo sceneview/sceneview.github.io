@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SceneView 4.83.x release highlights (2026-12-26).">
+        <meta name="description" content="SceneView 4.83.x release highlights (2026-12-26): validate_code finds two bugs that compile and only show on a device.">
       
       
       
@@ -42,7 +42,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=9d958b7efce1">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=c7d656c66d38">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -50,7 +50,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=9d958b7efce1"></script>
+  <script src="/assets/analytics.js?v=c7d656c66d38"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -95,13 +95,13 @@ function __md_analytics() {
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Index">
   <link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Full API Reference">
-  <script src="/assets/theme.js?v=9d958b7efce1"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.83.x release highlights (2026-12-26).", "headline": "SceneView 4.83.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.83/"}]}</script>
+  <script src="/assets/theme.js?v=c7d656c66d38"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "SceneView 4.83.x release highlights (2026-12-26): validate_code finds two bugs that compile and only show on a device.", "headline": "SceneView 4.83.x release notes", "inLanguage": "en", "url": "https://sceneview.dev/docs/changelog/4.83/"}]}</script>
 
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="SceneView 4.83.x release notes - SceneView" />
-<meta property="og:description" content="SceneView 4.83.x release highlights (2026-12-26)." />
+<meta property="og:description" content="SceneView 4.83.x release highlights (2026-12-26): validate_code finds two bugs that compile and only show on a device." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.83.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -109,7 +109,7 @@ function __md_analytics() {
 <meta property="og:url" content="https://sceneview.dev/docs/changelog/4.83/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="SceneView 4.83.x release notes - SceneView" />
-<meta property="twitter:description" content="SceneView 4.83.x release highlights (2026-12-26)." />
+<meta property="twitter:description" content="SceneView 4.83.x release highlights (2026-12-26): validate_code finds two bugs that compile and only show on a device." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/changelog/4.83.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/changelog/4.83.md">
 </head>
@@ -212,7 +212,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=9d958b7efce1" defer></script>
+<script src="/assets/site-data.js?v=c7d656c66d38" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -2937,7 +2937,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=9d958b7efce1" defer></script>
+<script src="/assets/sponsors-slot.js?v=c7d656c66d38" defer></script>
 </nav>
                   </div>
                 </div>
@@ -2964,15 +2964,15 @@ function __md_analytics() {
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#v4830-2026-12-26" class="md-nav__link">
+  <a href="#v4831-2026-12-26" class="md-nav__link">
     <span class="md-ellipsis">
       
-        v4.83.0 — 2026-12-26
+        v4.83.1 — 2026-12-26
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="v4.83.0 — 2026-12-26">
+    <nav class="md-nav" aria-label="v4.83.1 — 2026-12-26">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3009,6 +3009,17 @@ function __md_analytics() {
 </li>
         
           <li class="md-nav__item">
+  <a href="#security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#performance" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3020,7 +3031,90 @@ function __md_analytics() {
 </li>
         
           <li class="md-nav__item">
+  <a href="#removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v4830-2026-12-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v4.83.0 — 2026-12-26
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v4.83.0 — 2026-12-26">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#performance_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docs_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Docs
@@ -3055,8 +3149,132 @@ function __md_analytics() {
 <h1 id="sceneview-483x">SceneView 4.83.x<a class="headerlink" href="#sceneview-483x" title="Permanent link">&para;</a></h1>
 <p><a href="../">All versions</a> · <a href="https://github.com/sceneview/sceneview/releases">GitHub Releases</a></p>
 <p>Highlights of each release. Where a release has notes on GitHub, its version number links to them.</p>
-<h2 id="v4830-2026-12-26"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.83.0">v4.83.0</a> — 2026-12-26<a class="headerlink" href="#v4830-2026-12-26" title="Permanent link">&para;</a></h2>
+<h2 id="v4831-2026-12-26"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.83.1">v4.83.1</a> — 2026-12-26<a class="headerlink" href="#v4831-2026-12-26" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>validate_code</code> finds two bugs that compile and only show on a device.</li>
+<li><code>validate_code</code> finds six more mistakes of AI answers.</li>
+<li>New MCP sample <code>ar-wall-placement</code>.</li>
+<li>Open STL, 3MF and GLB files from ChatGPT in the SceneView viewer.</li>
+<li><code>sceneview-mcp</code> tells us which questions it cannot answer.</li>
+<li><a href="https://sceneview.dev/3mf-viewer/">A 3MF viewer for phones and computers</a>.</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Tap-to-place code of the Android demo shortened by about 740 lines.</li>
+<li><code>sceneview-mcp</code> 4.12.0 came out on npm just after SceneView 4.83.0.</li>
+<li>Android demo: surfaces, text and borders move from warm gray to the cool slate of the 3D stages, and the main button is the same brand blue in light and dark.</li>
+<li>Simpler AR meshes and plane drawing.</li>
+<li>One camera pose type and shared AR polygon maths in the Android sample.</li>
+<li>The node composables share the code that pushes their parameters.</li>
+<li>One GLB writer for the Android sample's scans.</li>
+<li>One camera rig in the Android sample's Cosmos demo.</li>
+<li>The loaders, snapshots and video capture say each thing once.</li>
+<li>Nodes, geometry and camera gestures keep one copy of each rule.</li>
+<li>What an existing app can notice from these fixes.</li>
+<li>The animation helpers say each thing once.</li>
+<li>Simpler spatial audio and haptics.</li>
+<li>The live depth fusion of 3D Scan is simpler, with the same map.</li>
+<li>Docs: a quickstart in one dependency line and one file.</li>
+<li>Scanned objects, zones to scan again and the dollhouse view are simpler, with the same result.</li>
+<li>Object recognition in a scan is lighter during a replay, and simpler with the Cloud Anchor flow.</li>
+<li>The photo texture and the splats of a scan are built by simpler code, with the same result.</li>
+<li>Site: 3D and its code in the first phone screen.</li>
+<li><code>sceneview-mcp</code> 4.12.1 ships with this release, and its API reference is the one of SceneView 4.83.1.</li>
+<li>In <code>sceneview-mcp</code> 4.12.1, <code>get_ar_setup</code> is half as long, and is about your app.</li>
+</ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>sceneview-mcp</code> answers follow their own rules.</li>
+<li><code>AutoPlacementScene</code>: when a placement anchor resumes tracking by itself and is lost again, the failed replacement attempts of the earlier loss no longer delay its replacement, and a new refusal is reported again.</li>
+<li><code>ShadowReceiverPlane</code>, and <code>groundShadows = true</code> in <code>AutoPlacementScene</code> and <code>PlacementScene</code>: where ARCore tracks one floor as several overlapping planes, the shadow is drawn once instead of once per plane, so it no longer turns into darker patches with the outline of a plane.</li>
+<li>Android demo — If the camera fails to start in Pool, Depth occlusion, People occlusion or Image stabilization, the error message and “Try again” stay within reach, even in full screen.</li>
+<li>Android demo — On short screens, the camera error appears beside “Try again” so you can read it with large text and the system bars visible.</li>
+<li>Android demo — If camera access is blocked, you can scroll the explanation while “Open settings” stays in reach.</li>
+<li>AR placement — <code>AutoPlacementState</code> waits for a new camera frame after a session failure, and a late first frame ends <code>CAMERA_ERROR</code>.</li>
+<li>Android demo — Every automatic placement scene, including the recorded room and wall placement, shows “Try again” on the scene when the camera does not start.</li>
+<li>Android demo — A darker background keeps the first line of each Home title readable over bright previews.</li>
+<li>Android demo — Home cards give long titles more room on small phones when you enlarge the text.</li>
+<li>Android demo — Depth occlusion waits for a camera image before announcing its status.</li>
+<li>Android demo — The Phoenix now flies above the showroom floor and its reflection even at the bottom of a wingbeat.</li>
+<li>Android demo — The Phoenix stays in view as it turns and spreads its wings on Home.</li>
+<li>Android demo — Home keeps the Phoenix’s wing tips inside the frame through the entire turn, including on a phone held sideways.</li>
+<li>Android demo — On short screens the scroll hint no longer covers the shoe on the Product page.</li>
+<li>Android demo — The Product page describes how scrolling turns the shoe without promising a full turn.</li>
+<li>Android demo — The scroll hint disappears as soon as the Product page moves so it stays clear of the shoe.</li>
+<li>Android demo — When camera access is blocked for a recorded room, “Open settings” stays above the controls and you can still open the room in 3D.</li>
+<li>Changing the lighting during AR.</li>
+<li>A main light used again after AR.</li>
+<li>AR session setup that fails.</li>
+<li>A large Gaussian-splat scan starts small and grows while the GPU keeps up.</li>
+<li><code>SplatNode.adaptiveDetail</code> and <code>SplatNode.drawnSplatCount</code>.</li>
+<li>Demo app: Photographic 3D starts with fewer points and adds more while the phone keeps up.</li>
+<li>Demo app: Home shows the code of the model you picked, and its opening picture lines up with the live 3D.</li>
+<li>An animation started on a scene at rest now plays.</li>
+<li>A color changed on a scene at rest now shows.</li>
+<li>A button that moves the camera now shows its move on a scene at rest.</li>
+<li>AR: the model stays when its anchor changes.</li>
+<li>A node keeps its children when its model changes.</li>
+<li>Web: a large Gaussian-splat scan no longer freezes the page on a weak device.</li>
+<li>Web: a lost WebGL context is said on the page.</li>
+<li><code>setBaseColorUvMatrix</code> and the other <code>set…UvMatrix</code> setters now apply the matrix you give.</li>
+<li>A model with turned parts is no longer measured too large.</li>
+<li><code>sceneview-mcp</code> finds what an assistant asks for, however it writes it.</li>
+<li><code>search_models</code> no longer calls an outage an empty result.</li>
+<li><code>generate_scene</code>, <code>migrate_code</code> and <code>view_3d_model</code> do what they say.</li>
+<li><code>sceneview-mcp</code> starts with pnpm.</li>
+<li><code>rememberModelInstance</code> documentation: when the path changes it returns the previous model until the new one is ready, not <code>null</code>.</li>
+<li>Turned boxes and capsules collide where they are.</li>
+<li><code>lookAt(eye, target)</code> aims at the target.</li>
+<li>Straight extrusions and corrupt PLY files.</li>
+<li>Web: large splat clouds are complete.</li>
+<li>Web: <code>Node(engine)</code> works without an entity.</li>
+<li>Demo app: walls keep readable names past the 26th.</li>
+<li>Demo app: the arrow of Orbital AR shows the right way to turn.</li>
+<li>Site: every Kotlin example compiles as pasted.</li>
+<li>The privacy policy of <code>sceneview-mcp</code> lists everything its usage events hold.</li>
+<li>Demo app: Home starts no 3D on virtual devices without a GPU.</li>
+<li>sceneview-web/react: no error while Vite's dev server restarts its bundle.</li>
+<li>The 3MF viewer page says what to do on an older version of 3D AR Viewer.</li>
+<li>A session mode ARCore refuses at runtime no longer ends the app.</li>
+<li><code>imageNode.bitmap = …</code> and <code>billboardNode.updateBitmap(…)</code> take a bitmap of another size.</li>
+<li>A KTX environment URL that answers something else no longer ends the app at each launch.</li>
+<li><code>ViewNode</code> survives an image loaded by Coil or Glide.</li>
+<li>The Compose content of a <code>ViewNode</code> ends with its node.</li>
+<li><code>PhysicsNode</code> with a <code>gravity</code> or a <code>floorProvider</code> lets the scene rest once the body rests.</li>
+<li><code>lightNode.color = …</code> is drawn on a scene at rest.</li>
+<li><code>rememberDepthCollider</code> receives the depth mesh.</li>
+<li>An <code>AutoPlacementState</code> kept above its scene places again when the scene comes back.</li>
+<li>Web: a second viewer on a page appears, disposing one no longer disturbs the other, and a <code>.gltf</code> loads from a relative URL.</li>
+<li>Android AR: <code>ARRecorder</code> gives up after about two seconds when ARCore refuses the camera after a take.</li>
+<li>Docs: the multi-model web example shows its models.</li>
+</ul>
+<h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>hono</code> 4.13.28 in the MCP packages and the telemetry worker (<a href="https://github.com/advisories/GHSA-fchq-xxfc-3c5m">GHSA-fchq-xxfc-3c5m</a>).</li>
+<li><code>axios</code> 1.22.0 in the React Native demo (<a href="https://github.com/advisories/GHSA-6746-99mh-37fc">GHSA-6746-99mh-37fc</a>, <a href="https://github.com/advisories/GHSA-26pv-57r2-4g6r">GHSA-26pv-57r2-4g6r</a>).</li>
+</ul>
+<h3 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A scanned room is finished into its 3D model in less time and memory in the demo app.</li>
+</ul>
+<h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Retired Home hero code removed.</li>
+<li>Unread demo texts, pictures and code removed.</li>
+<li>The Android sample stops shipping a 7.6 MB garden scan nothing opens.</li>
+<li>The 3D Scan result keeps one camera.</li>
+<li>3D Scan's unused re-scan, saving flight and live map code is gone.</li>
+</ul>
+<h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The rules for Cursor, Windsurf and GitHub Copilot state facts.</li>
+<li>What the model loader does with vertex data that Filament cannot take.</li>
+<li><code>ARSceneView</code> parameters documented once.</li>
+<li>The Rerun docs describe what the 3D Scan demo does.</li>
+</ul>
+<h2 id="v4830-2026-12-26"><a href="https://github.com/sceneview/sceneview/releases/tag/v4.83.0">v4.83.0</a> — 2026-12-26<a class="headerlink" href="#v4830-2026-12-26" title="Permanent link">&para;</a></h2>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Android: load ordinary equirectangular JPEG, PNG and WebP panoramas as scene lighting and sky, estimate a matching directional light or use soft overhead shadows, and receive shadows on an invisible ground with <code>ShadowGround</code>.</li>
 <li>Demo app: 3D Scan can fill in what the depth sensor missed.</li>
@@ -3068,7 +3286,7 @@ function __md_analytics() {
 <li><code>sceneview.js</code>: <code>setMaterial()</code> takes <code>'#RRGGBB'</code>; <code>getAnimationNames()</code>, <code>pauseAnimation()</code> and <code>resumeAnimation()</code>; <code>playAnimation()</code> takes a name; <code>create({ fallback: false })</code> for pages that show their own error.</li>
 <li>Two guides: Filament in Jetpack Compose, and AR on a phone with SceneView or Jetpack XR.</li>
 </ul>
-<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>An object placed with <code>AutoPlacementScene</code> looks right without any setting.</li>
 <li><code>ARRecorder</code>: what an app updating from 4.82.1 can notice.</li>
@@ -3085,7 +3303,7 @@ function __md_analytics() {
 <li>The SceneView agent skill no longer sends assistants to Google's <code>android</code> CLI.</li>
 <li>Patch releases in the demo and the XR guide. The demo uses OkHttp 5.5.1, Activity 1.13.1 and the stable Material 3 1.5.0.</li>
 </ul>
-<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Demo app: filming a scan leaves the result as you had it.</li>
 <li>Android AR: <code>AutoPlacementScene</code> replaces the anchor that ARCore drops right after a placement, as long as ARCore still tracks the surface under the object.</li>
@@ -3142,11 +3360,11 @@ function __md_analytics() {
 <li>Tap-to-place examples keep the model on the second tap.</li>
 <li>The play and pause examples start again after a pause.</li>
 </ul>
-<h3 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h3>
+<h3 id="performance_1">Performance<a class="headerlink" href="#performance_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Demo app: Home does less work on a light or dark switch, and at rest.</li>
 </ul>
-<h3 id="docs">Docs<a class="headerlink" href="#docs" title="Permanent link">&para;</a></h3>
+<h3 id="docs_1">Docs<a class="headerlink" href="#docs_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Android native crash symbols.</li>
 <li>SceneView 2.0.1–2.2.1 apps have a free 16 KB upgrade that keeps their code.</li>

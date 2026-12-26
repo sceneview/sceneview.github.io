@@ -2,7 +2,7 @@
 
 Display multiple 3D models in a single scene with different positions.
 
-Add `implementation("io.github.sceneview:sceneview:4.83.0")` to your app, then paste the Kotlin file below. To see it running, open [Model Viewer](https://sceneview.dev/open/?demo=model-viewer) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.83.1")` to your app, then paste the Kotlin file below. To see it running, open [Model Viewer](https://sceneview.dev/open/?demo=model-viewer) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Create a Jetpack Compose 3D scene that loads three GLB models and arranges them at different positions and scales under studio lighting.
@@ -53,7 +53,7 @@ fun MultiModelScene() {
 ```html
 <canvas id="viewer" style="width:100%;height:100vh;display:block"></canvas>
 <script src="https://cdn.jsdelivr.net/npm/filament@1.52.3/filament.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sceneview-web@4.83.0/sceneview-web.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sceneview-web@4.83.1/sceneview-web.js"></script>
 <script>
   sceneview.createViewer("viewer").then(async (viewer) => {
     const table = await viewer.addModelNode("https://sceneview.dev/models/platforms/rivet_anne_desk.glb");

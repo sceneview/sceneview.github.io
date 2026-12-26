@@ -2,7 +2,7 @@
 
 Build an AR app where the user taps and AI explains what the camera sees.
 
-Add `implementation("io.github.sceneview:arsceneview:4.83.0")` to your app, then paste the Kotlin file below. To see it running, open [Point & Ask](https://sceneview.dev/open/?demo=point-and-ask) in the Android demo app.
+Add `implementation("io.github.sceneview:arsceneview:4.83.1")` to your app, then paste the Kotlin file below. To see it running, open [Point & Ask](https://sceneview.dev/open/?demo=point-and-ask) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Build an offline Android AR screen in Jetpack Compose where tapping captures the camera frame and asks on-device Gemini Nano to describe what the camera sees.

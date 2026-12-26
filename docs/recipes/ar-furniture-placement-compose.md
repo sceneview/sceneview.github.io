@@ -2,7 +2,7 @@
 
 ## Answer
 
-Use **SceneView**: add `implementation("io.github.sceneview:arsceneview:4.83.0")` and `AutoPlacementScene` places a piece of furniture at its real size, inside your own Compose screen.
+Use **SceneView**: add `implementation("io.github.sceneview:arsceneview:4.83.1")` and `AutoPlacementScene` places a piece of furniture at its real size, inside your own Compose screen.
 A GLB authored in meters appears at real size when you omit `scaleToUnits`.
 Use `ARSceneView` for a Compose catalog where users can choose, arrange and remove several pieces in the same room.
 Google's Scene Viewer needs no AR code, but it has been [closing as soon as it opens](../web-ar-android.md) since late October 2026.
@@ -216,7 +216,7 @@ In a Compose app using the Compose BOM, add SceneView and Material 3 for the cat
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("io.github.sceneview:arsceneview:4.83.0")
+    implementation("io.github.sceneview:arsceneview:4.83.1")
     implementation("androidx.compose.material3:material3")
 }
 ```

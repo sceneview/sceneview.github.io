@@ -9,7 +9,7 @@ A scannable, AI-first reference for the most-used node types exposed by `SceneVi
 
 All examples assume you are inside a `SceneView { … }` or `ARSceneView { … }` block (for AR nodes). The nodes need no import there. Everything else does: the package of each name is in [`llms-full.txt`](https://sceneview.dev/llms-full.txt), under “Imports”.
 
-Artifact versions: `io.github.sceneview:sceneview:4.83.0` and `io.github.sceneview:arsceneview:4.83.0`.
+Artifact versions: `io.github.sceneview:sceneview:4.83.1` and `io.github.sceneview:arsceneview:4.83.1`.
 
 ---
 

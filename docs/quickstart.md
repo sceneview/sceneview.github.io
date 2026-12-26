@@ -1,7 +1,7 @@
 # Quickstart
 
 A 3D model you can turn with a finger, in a new Android project: one dependency line and one file.
-CI repeats these steps on Google's current project template, with **SceneView 4.83.0**.
+CI repeats these steps on Google's current project template, with **SceneView 4.83.1**.
 
 ## Step 1: Create a new project
 
@@ -23,7 +23,7 @@ In `app/build.gradle.kts`, add one line, then sync:
 
 ```kotlin
 dependencies {
-    implementation("io.github.sceneview:sceneview:4.83.0")
+    implementation("io.github.sceneview:sceneview:4.83.1")
 }
 ```
 
@@ -31,7 +31,7 @@ For AR, use `arsceneview` instead. It includes the 3D library:
 
 ```kotlin
 dependencies {
-    implementation("io.github.sceneview:arsceneview:4.83.0")
+    implementation("io.github.sceneview:arsceneview:4.83.1")
 }
 ```
 

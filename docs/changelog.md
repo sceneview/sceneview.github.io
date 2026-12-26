@@ -4,7 +4,7 @@ Release highlights, grouped by minor version. Dates and summaries describe the l
 
 - [SceneView 4.83.x](changelog/4.83.md) — 2026-12-26
 
-    Android: load ordinary equirectangular JPEG, PNG and WebP panoramas as scene lighting and sky, estimate a matching directional light or use soft overhead shadows, and receive shadows on an invisible ground with ShadowGround.
+    validate_code finds two bugs that compile and only show on a device.
 
 - [SceneView 4.82.x](changelog/4.82.md) — 2026-12-19
 

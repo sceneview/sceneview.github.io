@@ -2,7 +2,7 @@
 
 Ground an object against a surface — including a wall — with a soft contact shadow, without a shadow-casting light aimed at that surface.
 
-Add `implementation("io.github.sceneview:sceneview:4.83.0")` to your app, then paste the Kotlin file below. To see it running, open [Contact shadows](https://sceneview.dev/open/?demo=contact-shadow-preview) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.83.1")` to your app, then paste the Kotlin file below. To see it running, open [Contact shadows](https://sceneview.dev/open/?demo=contact-shadow-preview) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Display a wall-mounted 3D TV model in Jetpack Compose with a soft procedural contact shadow behind it on the wall.

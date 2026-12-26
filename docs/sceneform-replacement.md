@@ -31,8 +31,8 @@ Volkswagen, Audi, Porsche and CUPRA apps, Philips Hue, Medal and IKEA.
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("io.github.sceneview:arsceneview:4.83.0")   // AR (includes the 3D module)
-    // implementation("io.github.sceneview:sceneview:4.83.0")  // 3D only, no camera
+    implementation("io.github.sceneview:arsceneview:4.83.1")   // AR (includes the 3D module)
+    // implementation("io.github.sceneview:sceneview:4.83.1")  // 3D only, no camera
 }
 ```
 

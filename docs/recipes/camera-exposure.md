@@ -2,7 +2,7 @@
 
 Fix a washed-out or too-dark AR camera preview.
 
-Add `implementation("io.github.sceneview:arsceneview:4.83.0")` to your app, then paste the Kotlin file below.
+Add `implementation("io.github.sceneview:arsceneview:4.83.1")` to your app, then paste the Kotlin file below.
 
 !!! example "Prompt for a coding agent"
     Build an Android AR camera screen in Jetpack Compose with a slider to adjust the camera preview exposure at runtime.

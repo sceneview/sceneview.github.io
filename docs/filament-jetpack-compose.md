@@ -2,17 +2,17 @@
 
 ## Answer
 
-Add **SceneView** (`io.github.sceneview:sceneview:4.83.0`) and declare your models inside its `SceneView { }` composable: it runs Google Filament for you, from glTF loading to surface lifecycle, and still hands you the Filament `Engine`, `View` and `MaterialInstance`.
+Add **SceneView** (`io.github.sceneview:sceneview:4.83.1`) and declare your models inside its `SceneView { }` composable: it runs Google Filament for you, from glTF loading to surface lifecycle, and still hands you the Filament `Engine`, `View` and `MaterialInstance`.
 Filament itself has no Compose API. If you need to own the render loop, or already share a Filament renderer across platforms, host Filament's `ModelViewer` or your own renderer in an `AndroidView`.
 
 ## Run Filament in Compose with SceneView
 
-SceneView 4.83.0 brings Filament 1.77.3 as a regular Gradle dependency (`filament-android`, `gltfio-android`, `filament-utils-android`). Your app needs `compileSdk = 37`, Kotlin 2.3+ and `minSdk` 24 ([requirements](quickstart.md#requirements)).
+SceneView 4.83.1 brings Filament 1.77.3 as a regular Gradle dependency (`filament-android`, `gltfio-android`, `filament-utils-android`). Your app needs `compileSdk = 37`, Kotlin 2.3+ and `minSdk` 24 ([requirements](quickstart.md#requirements)).
 
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("io.github.sceneview:sceneview:4.83.0")
+    implementation("io.github.sceneview:sceneview:4.83.1")
 }
 ```
 
