@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Site analytics — GA4 loader shared by every static page (G-HX1JWGSMTH).
        Synchronous on purpose: /go/* interstitials call gtag() right after it. -->
-  <script src="/assets/analytics.js?v=c7d656c66d38"></script>
+  <script src="/assets/analytics.js?v=68b0092b06e3"></script>
   <title>Open in SceneView Demo — SceneView</title>
   <meta name="description" content="Open this demo in the SceneView Demo app.">
   <meta name="robots" content="noindex">
@@ -28,11 +28,11 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
 
-<script src="/assets/scene-gate.js?v=c7d656c66d38"></script><link rel="stylesheet" href="/assets/v2.css?v=c7d656c66d38">
+<script src="/assets/scene-gate.js?v=68b0092b06e3"></script><link rel="stylesheet" href="/assets/v2.css?v=68b0092b06e3">
 
-<script src="/assets/theme.js?v=c7d656c66d38"></script>
-<script src="/assets/site-data.js?v=c7d656c66d38" defer></script>
-<script src="/assets/model-tools.js?v=c7d656c66d38" defer></script>
+<script src="/assets/theme.js?v=68b0092b06e3"></script>
+<script src="/assets/site-data.js?v=68b0092b06e3" defer></script>
+<script src="/assets/model-tools.js?v=68b0092b06e3" defer></script>
 <link rel="canonical" href="https://sceneview.dev/open/">
 <meta property="og:url" content="https://sceneview.dev/open/">
 </head>
@@ -387,7 +387,7 @@
       // anywhere else that wants a small QR (e.g. the Rerun viewer's
       // future "Open in app" prompt). 2 kB gzipped, no DOM deps.
       try {
-        const mod = await import('../js/qrcode-min.js?v=c7d656c66d38');
+        const mod = await import('../js/qrcode-min.js?v=68b0092b06e3');
         const svg = await mod.renderQrSvg(location.href, { size: 200, padding: 0 });
         document.getElementById('qr').innerHTML = svg;
       } catch (e) {
@@ -406,7 +406,7 @@
     // Reading, measuring and converting are not reimplemented here: `SVModelTools.openModel()`
     // (assets/model-tools.js) is the reader of /view, /stl-viewer/ and /convert/ too, and what
     // it hands back is a GLB for the site's own renderer.
-    const VIEWER_SCRIPTS = ['/js/filament/filament.js?v=c7d656c66d38', '/js/sceneview.js?v=c7d656c66d38'];
+    const VIEWER_SCRIPTS = ['/js/filament/filament.js?v=68b0092b06e3', '/js/sceneview.js?v=68b0092b06e3'];
 
     let viewerScriptsPromise = null;
 
