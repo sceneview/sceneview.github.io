@@ -2,7 +2,7 @@
 
 ## Answer
 
-Add `implementation("io.github.sceneview:arsceneview:4.82.1")` and use `ARSceneView`.
+Add `implementation("io.github.sceneview:arsceneview:4.83.0")` and use `ARSceneView`.
 Set `planeFindingMode` to choose which surfaces ARCore tracks and `planeRenderer` to show or hide them.
 In SceneView 4.x, `ARSceneView` replaces the 2.x `ARScene` composable.
 

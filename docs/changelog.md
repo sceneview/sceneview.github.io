@@ -2,6 +2,10 @@
 
 Release highlights, grouped by minor version. Dates and summaries describe the latest patch in each group. On each page, a version number links to its notes on [GitHub Releases](https://github.com/sceneview/sceneview/releases) where the release has them.
 
+- [SceneView 4.83.x](changelog/4.83.md) — 2026-12-26
+
+    Android: load ordinary equirectangular JPEG, PNG and WebP panoramas as scene lighting and sky, estimate a matching directional light or use soft overhead shadows, and receive shadows on an invisible ground with ShadowGround.
+
 - [SceneView 4.82.x](changelog/4.82.md) — 2026-12-19
 
     Zero-upload Android 16 KB & Sceneform readiness checker (sceneview.dev/16kb/) and fictional sample migration diagnostic report.

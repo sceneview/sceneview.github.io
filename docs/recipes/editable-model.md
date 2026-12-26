@@ -2,7 +2,7 @@
 
 Let the user drag, rotate, and scale a 3D model with gestures.
 
-Add `implementation("io.github.sceneview:sceneview:4.82.1")` to your app, then paste the Kotlin file below. To see it running, open [Camera & object controls](https://sceneview.dev/open/?demo=camera-gestures) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.83.0")` to your app, then paste the Kotlin file below. To see it running, open [Camera & object controls](https://sceneview.dev/open/?demo=camera-gestures) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Show a 3D model in Jetpack Compose that the user can drag, rotate with two fingers, and pinch to scale, with visual editing feedback.

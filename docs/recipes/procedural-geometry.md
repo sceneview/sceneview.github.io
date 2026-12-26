@@ -2,7 +2,7 @@
 
 Create 3D shapes without any model files.
 
-Add `implementation("io.github.sceneview:sceneview:4.82.1")` to your app, then paste the Kotlin file below. To see it running, open [Built-in shapes](https://sceneview.dev/open/?demo=geometry) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.83.0")` to your app, then paste the Kotlin file below. To see it running, open [Built-in shapes](https://sceneview.dev/open/?demo=geometry) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Render a 3D cube, sphere, cylinder, and floor plane in a Jetpack Compose screen using procedural geometry and colored materials.

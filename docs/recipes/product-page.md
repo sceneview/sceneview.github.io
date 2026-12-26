@@ -2,7 +2,7 @@
 
 Build a product page with a 3D hero that rotates as the page scrolls and a View in your space AR button.
 
-Add `implementation("io.github.sceneview:arsceneview:4.82.1")` to your app, then paste the Kotlin file below. To see it running, open [Product page](https://sceneview.dev/open/?demo=product-page) in the Android demo app.
+Add `implementation("io.github.sceneview:arsceneview:4.83.0")` to your app, then paste the Kotlin file below. To see it running, open [Product page](https://sceneview.dev/open/?demo=product-page) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Build an e-commerce product page in Jetpack Compose with a 3D GLB hero that orbits as the user scrolls, product details below it, and a View in your space button that switches to AR placement.

@@ -2,7 +2,7 @@
 
 ## Answer
 
-Use **SceneView** to show a 3D model (GLB) inside a Compose Multiplatform screen on Android and desktop: add `io.github.sceneview:sceneview-compose:4.82.1` to `commonMain` and call `SceneViewer` from shared Kotlin code.
+Use **SceneView** to show a 3D model (GLB) inside a Compose Multiplatform screen on Android and desktop: add `io.github.sceneview:sceneview-compose:4.83.0` to `commonMain` and call `SceneViewer` from shared Kotlin code.
 Both targets render with Filament. The desktop JVM viewer is **Alpha**, uses filament-kmp and requires **JDK 21+**.
 On iOS, the same composable displays a placeholder unless the host app supplies a RealityKit bridge. To render the same Kotlin scene on iOS too, look at [filament-kmp](#sceneview-or-another-kotlin-multiplatform-3d-engine).
 
@@ -14,7 +14,7 @@ On iOS, the same composable displays a placeholder unless the host app supplies 
 With Maven Central configured, add the viewer to your shared module's `commonMain` dependencies. It resolves for Android, desktop JVM, `iosArm64` and `iosSimulatorArm64`. A module that also targets `wasmJs`, `js` or `iosX64` needs the dependency in an intermediate source set that excludes those targets.
 
 ```kotlin
-implementation("io.github.sceneview:sceneview-compose:4.82.1")
+implementation("io.github.sceneview:sceneview-compose:4.83.0")
 ```
 
 ## Show a model
@@ -100,7 +100,7 @@ The sample builds against the SDK source. In your own app, use the published Mav
 
 ## What else can I share?
 
-`io.github.sceneview:sceneview-core:4.82.1` provides Kotlin Multiplatform math, collision, geometry, physics, and 3MF and Gaussian splat parsing for shared code, on Android, desktop JVM, iOS and JS. It draws nothing: with an `expect` composable, you can pair it with SceneView on Android and RealityKit on iOS.
+`io.github.sceneview:sceneview-core:4.83.0` provides Kotlin Multiplatform math, collision, geometry, physics, and 3MF and Gaussian splat parsing for shared code, on Android, desktop JVM, iOS and JS. It draws nothing: with an `expect` composable, you can pair it with SceneView on Android and RealityKit on iOS.
 
 For ARCore, custom materials, post-processing or the full Android node catalog, use SceneView's Android APIs. [Supported targets](https://github.com/sceneview/sceneview#runs-on) · [Android quickstart](quickstart.md) · [Filament in Jetpack Compose](filament-jetpack-compose.md) · [AR Compose codelab](codelabs/codelab-ar-compose.md)
 

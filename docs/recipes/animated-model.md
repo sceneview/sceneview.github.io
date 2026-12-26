@@ -2,7 +2,7 @@
 
 Load an animated model and control its animation playback.
 
-Add `implementation("io.github.sceneview:sceneview:4.82.1")` to your app, then paste the Kotlin file below. To see it running, open [Animation](https://sceneview.dev/open/?demo=animation-physics) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.83.0")` to your app, then paste the Kotlin file below. To see it running, open [Animation](https://sceneview.dev/open/?demo=animation-physics) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Display an animated 3D GLB model in Jetpack Compose with a button to pause and resume one animation.

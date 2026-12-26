@@ -2,7 +2,7 @@
 
 Apply a 3D AR face filter overlay using the front camera.
 
-Add `implementation("io.github.sceneview:arsceneview:4.82.1")` to your app, then paste the Kotlin file below. To see it running, open [Face effects](https://sceneview.dev/open/?demo=ar-face) in the Android demo app.
+Add `implementation("io.github.sceneview:arsceneview:4.83.0")` to your app, then paste the Kotlin file below. To see it running, open [Face effects](https://sceneview.dev/open/?demo=ar-face) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Build an Android AR face filter screen in Jetpack Compose using the front camera and ARCore face mesh tracking to render a translucent lit mask on the user's face.

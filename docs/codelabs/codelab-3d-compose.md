@@ -35,7 +35,7 @@ In your module's `build.gradle`:
 
 ```kotlin
 dependencies {
-    implementation("io.github.sceneview:sceneview:4.82.1")
+    implementation("io.github.sceneview:sceneview:4.83.0")
 }
 ```
 
