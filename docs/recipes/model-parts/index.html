@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=25819b069e68">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=b317d87ee2e9">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=25819b069e68"></script>
+  <script src="/assets/analytics.js?v=b317d87ee2e9"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -99,7 +99,7 @@ function __md_analytics() {
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Index">
   <link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Full API Reference">
-  <script src="/assets/theme.js?v=25819b069e68"></script>
+  <script src="/assets/theme.js?v=b317d87ee2e9"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Tell which part of a 3D model was tapped, change its color or material, and undo. A complete Jetpack Compose sample for SceneView 4.83.1, imports included.", "headline": "Tap a Part of a Model (Color Configurator)", "inLanguage": "en", "url": "https://sceneview.dev/docs/recipes/model-parts/"}]}</script>
 
   
@@ -216,7 +216,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=25819b069e68" defer></script>
+<script src="/assets/site-data.js?v=b317d87ee2e9" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -3156,7 +3156,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=25819b069e68" defer></script>
+<script src="/assets/sponsors-slot.js?v=b317d87ee2e9" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3261,7 +3261,7 @@ function __md_analytics() {
 </span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="n">Column</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">        </span><span class="n">SceneView</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">            </span><span class="n">rememberModelInstance</span><span class="p">(</span><span class="n">modelLoader</span><span class="p">,</span><span class="w"> </span><span class="s">"https://sceneview.dev/models/platforms/SheenChair.glb"</span><span class="p">)</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">                </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="n">onPartTap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">part</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">part</span><span class="w"> </span><span class="p">})</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">                </span><span class="n">ModelNode</span><span class="p">(</span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="n">onPartTap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">part</span><span class="w"> </span><span class="p">})</span>
 </span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">            </span><span class="p">}</span>
 </span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">        </span><span class="p">}</span>
 </span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="n">selected</span><span class="o">?.</span><span class="na">name</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"Tap a part of the chair"</span><span class="p">)</span>
@@ -3275,8 +3275,8 @@ function __md_analytics() {
 </span></code></pre></div>
 <h2 id="key-points">Key Points<a class="headerlink" href="#key-points" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>onPartTap</code> gives the part drawn under the finger, found on the triangles of the model where its
-  node and its animation have them, and the point touched: <code>onPartTap = { part, worldPosition -&gt; }</code>.
+<li><code>onPartTap = { hit -&gt; }</code> gives the part drawn under the finger, <code>hit.part</code>, found on the triangles of
+  the model where its node and its animation have them, and the point touched, <code>hit.worldPosition</code>.
   A tap beside the model, or on another node in front, calls nothing</li>
 <li>A part is one glTF mesh primitive: a piece of mesh with one material. <code>part.name</code> is the name of
   its glTF node, <code>part.materialName</code> the name of its material</li>
@@ -3289,11 +3289,18 @@ function __md_analytics() {
   <code>part.setMaterialInstance(materialLoader.createColorInstance(Color.Gray, metallic = 1f))</code></li>
 <li>Without a tap, <code>modelNode.parts</code> lists them all. To color every part drawn with one material:
   <code>node.parts.filter { it.materialName == part.materialName }.forEach { it.setColor(Color.Red) }</code></li>
+<li>Setting <code>onPartTap</code> has the file of the model read again in the background, for its triangles: about
+  1.3 MB of Java heap for 100,000. So does a tap with the other models it may be on, which can hide
+  this one. A tap that comes first is answered once they are read, at most 2 seconds later. An app
+  that asks for no part pays nothing</li>
 <li>A model compressed with Draco or meshopt, or of more than a million triangles, is told by the box of
   each part: exact enough for parts that stand apart, not for one part inside another. So is a model
-  loaded once those of the app keep 24 MB of triangles</li>
+  asked about once the others keep 24 MB of triangles</li>
+<li>A model created from a <code>Buffer</code> cannot be read again, and is told by its boxes too: set
+  <code>modelLoader.keepPartTriangles = true</code> before creating it. The log says when this is needed</li>
 <li>From a gesture or a ray of your own, such as a crosshair: <code>collisionSystem.nearestPart(motionEvent)</code>
-  or <code>nearestPart(ray)</code>, which give <code>hit.part</code> and <code>hit.worldPosition</code></li>
+  or <code>nearestPart(ray)</code>, which return the same <code>hit</code>. They do not wait for the triangles, read once a ray
+  first meets the model: until then <code>hit.isExact</code> is <code>false</code>, and the part is told by its box</li>
 </ul>
 <hr />
 <p><a href="../">All recipes</a> · <a href="https://github.com/sceneview/sceneview/blob/main/samples/recipes/model-parts.md">This recipe on GitHub</a></p>
