@@ -34,7 +34,11 @@
   </url>
   <url>
     <loc>https://sceneview.dev/docs/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://sceneview.dev/gaussian-splats.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://sceneview.dev/llms-full.txt</loc>
