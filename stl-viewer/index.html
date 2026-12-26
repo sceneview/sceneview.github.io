@@ -21,7 +21,7 @@
   <meta name="ai-ready" content="true">
   <meta name="mcp-server" content="npx -y sceneview-mcp">
   <meta name="llms-txt" content="https://sceneview.dev/llms.txt">
-  <script src="/assets/analytics.js?v=e630c5e3319a"></script>
+  <script src="/assets/analytics.js?v=9d74f07a1941"></script>
   <title>Free Online STL Viewer: Dimensions &amp; Print Checker — SceneView</title>
   <meta name="description" content="Open STL, 3MF, OBJ, PLY, GLB, glTF, or ZIP files locally in your browser with zero upload. Measure mm/inches dimensions, closed volume, watertightness and 3D printer build-plate fit.">
   <meta name="robots" content="index, follow">
@@ -102,13 +102,13 @@
   }
   </script>
 
-  <script src="/assets/theme.js?v=e630c5e3319a"></script>
-  <script src="/assets/v2.js?v=e630c5e3319a" defer></script>
-  <script src="/assets/scene-gate.js?v=e630c5e3319a"></script>
-  <link rel="stylesheet" href="/assets/v2.css?v=e630c5e3319a">
-  <script src="/assets/site-data.js?v=e630c5e3319a" defer></script>
-  <script src="/assets/model-tools.js?v=e630c5e3319a" defer></script>
-  <script src="/assets/view-tools.js?v=e630c5e3319a" defer></script>
+  <script src="/assets/theme.js?v=9d74f07a1941"></script>
+  <script src="/assets/v2.js?v=9d74f07a1941" defer></script>
+  <script src="/assets/scene-gate.js?v=9d74f07a1941"></script>
+  <link rel="stylesheet" href="/assets/v2.css?v=9d74f07a1941">
+  <script src="/assets/site-data.js?v=9d74f07a1941" defer></script>
+  <script src="/assets/model-tools.js?v=9d74f07a1941" defer></script>
+  <script src="/assets/view-tools.js?v=9d74f07a1941" defer></script>
 </head>
 <body data-sheet-view data-tool-mode="stl">
   <a class="skip" href="#main">Skip to content</a>
@@ -201,6 +201,10 @@
             <details>
               <summary>How do I preview a print at 1:1 scale on my desk?</summary>
               <p>Open your GLB, STL, OBJ or PLY file in <a href="https://play.google.com/store/apps/details?id=com.gorisse.thomas.arcamera&amp;referrer=utm_source%3Dsceneview%26utm_medium%3Dweb_tools%26utm_campaign%3Dstl_viewer" target="_blank" rel="noopener">3D AR Viewer</a> on Android or <a href="https://apps.apple.com/app/id6790808866" target="_blank" rel="noopener">iPhone</a>: it stands in your room at its real size. Opening files, viewing and AR are free, without an account.</p>
+            </details>
+            <details>
+              <summary>How do I preview STL or 3MF files inside my own Android app?</summary>
+              <p>Add SceneView (<code>io.github.sceneview:sceneview</code>) and pass your file path, <code>content://</code> URI, or URL to <code>rememberModelInstance</code>. See <a href="/android-stl-3mf-viewer.html">How do I preview STL and 3MF files in an Android app?</a></p>
             </details>
           </div>
         </section>
