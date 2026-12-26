@@ -1,5 +1,5 @@
-@import url("/assets/design-tokens.css?v=839b3ee344f0");
-@import url("/assets/chrome.css?v=839b3ee344f0");
+@import url("/assets/design-tokens.css?v=b32ea5d51e96");
+@import url("/assets/chrome.css?v=b32ea5d51e96");
 
 /* The site's own Inter and JetBrains Mono files (variable, latin and latin-ext; the same faces as
    website-static/assets/v2.css), in place of Material's render-blocking Google Fonts stylesheet
