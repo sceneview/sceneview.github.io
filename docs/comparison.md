@@ -39,7 +39,7 @@ includes open pull requests in that field.
 
     ```kotlin
     // build.gradle
-    implementation("io.github.sceneview:arsceneview:4.83.1")
+    implementation("io.github.sceneview:arsceneview:4.84.0")
 
     // One composable
     @Suppress("DEPRECATION")

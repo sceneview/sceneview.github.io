@@ -2,7 +2,7 @@
 
 Build a 3D product configurator in Jetpack Compose where tapping a part changes its color or material finish and switching glTF variants changes the base edition.
 
-Add `implementation("io.github.sceneview:sceneview:4.83.1")` to your app, then paste the Kotlin file below. To see it running, open [Configurator](https://sceneview.dev/open/?demo=product-configurator) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.84.0")` to your app, then paste the Kotlin file below. To see it running, open [Configurator](https://sceneview.dev/open/?demo=product-configurator) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Build a 3D product configurator in Jetpack Compose with SceneView: load a hosted GLB model, let the user tap a part via ModelNode.onPartTap, customize its color, metallic roughness finish, or custom MaterialInstance, switch KHR_materials_variants editions, and reset parts safely.

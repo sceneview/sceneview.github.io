@@ -2,7 +2,7 @@
 
 Tell which part of a 3D model was tapped, change its color or material, and undo.
 
-Add `implementation("io.github.sceneview:sceneview:4.83.1")` to your app, then paste the Kotlin file below. To see it running, open [Select objects](https://sceneview.dev/open/?demo=picking-collision) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.84.0")` to your app, then paste the Kotlin file below. To see it running, open [Select objects](https://sceneview.dev/open/?demo=picking-collision) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Build a 3D product configurator in Jetpack Compose: the user taps a part of a GLB model, sees its name, picks a color for that part only, and can undo.

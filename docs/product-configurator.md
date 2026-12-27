@@ -1,6 +1,6 @@
 # How do I build a 3D product configurator on Android?
 
-Use `io.github.sceneview:sceneview:4.83.1` with glTF/GLB assets. Capture a reference to `ModelNode`, modify named entries in `modelNode.materialInstances` via typed PBR setters (`setBaseColorFactor`, `setMetallicFactor`, `setRoughnessFactor`, `setBaseColorMap`), or switch baked `KHR_materials_variants` with `applyMaterialVariant`.
+Use `io.github.sceneview:sceneview:4.84.0` with glTF/GLB assets. Capture a reference to `ModelNode`, modify named entries in `modelNode.materialInstances` via typed PBR setters (`setBaseColorFactor`, `setMetallicFactor`, `setRoughnessFactor`, `setBaseColorMap`), or switch baked `KHR_materials_variants` with `applyMaterialVariant`.
 
 SceneView already provides neutral studio IBL, a two-light key/fill rig, and Filament PBR Neutral tone mapping out of the box, and cleans up native `ModelInstance` allocations when Compose leaves composition.
 
@@ -10,7 +10,7 @@ In **4.83.1 and later**, typed writers in `io.github.sceneview.material` (`setBa
 
 ```kotlin
 // Gradle dependency:
-// implementation("io.github.sceneview:sceneview:4.83.1")
+// implementation("io.github.sceneview:sceneview:4.84.0")
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable

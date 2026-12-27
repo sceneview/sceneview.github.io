@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head>
-<!-- Built for SceneView (4.83.1). -->
+<!-- Built for SceneView (4.84.0). -->
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' blob: https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://cdn.jsdelivr.net; worker-src 'self' blob:; base-uri 'self'; object-src 'none'">
-<script src="/assets/analytics.js?v=329a6486f356"></script>
+<script src="/assets/analytics.js?v=83905695727d"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <title>How do I preview STL and 3MF files in an Android app? — SceneView</title>
-<meta name="description" content="Preview .stl, .3mf, .obj, and .ply files in a native Android Jetpack Compose app in one line with SceneView (4.83.1) and Filament — automatic units, bounding dimensions, and real-size AR.">
+<meta name="description" content="Preview .stl, .3mf, .obj, and .ply files in a native Android Jetpack Compose app in one line with SceneView (4.84.0) and Filament — automatic units, bounding dimensions, and real-size AR.">
 <link rel="canonical" href="https://sceneview.dev/android-stl-3mf-viewer.html">
 <meta property="og:title" content="How do I preview STL and 3MF files in an Android app? — SceneView">
 <meta property="og:description" content="Load binary or ASCII STL, single-file 3MF, OBJ + MTL, and PLY print models natively in Jetpack Compose and ARCore using rememberModelInstance — no manual Filament buffers or WebView.">
@@ -79,10 +79,10 @@
   ]
 }
 </script>
-<script src="/assets/theme.js?v=329a6486f356"></script>
-<link rel="stylesheet" href="/assets/v2.css?v=329a6486f356">
-<script src="/assets/v2.js?v=329a6486f356" defer></script>
-<script src="/assets/site-data.js?v=329a6486f356" defer></script>
+<script src="/assets/theme.js?v=83905695727d"></script>
+<link rel="stylesheet" href="/assets/v2.css?v=83905695727d">
+<script src="/assets/v2.js?v=83905695727d" defer></script>
+<script src="/assets/site-data.js?v=83905695727d" defer></script>
 </head>
 <body class="answer-page">
 
@@ -106,7 +106,7 @@
 <p class="crumbs"><a href="/">Home</a> / <a href="/docs/formats/">Formats</a> / STL &amp; 3MF on Android</p>
 <div class="hero-eyebrow"><span class="hero-eyebrow-dot" aria-hidden="true"></span><span>Android · STL, 3MF, OBJ &amp; PLY</span></div>
 <h1 id="answer-title">How do I preview STL and 3MF files in an Android app?</h1>
-<p class="lead">Add <code>io.github.sceneview:sceneview:4.83.1</code> and pass a <code>.stl</code>, <code>.3mf</code>, <code>.obj</code>, or <code>.ply</code> path, <code>content://</code> URI, or URL straight to <code>rememberModelInstance</code>. Pure-Kotlin converters parse off the UI thread and scale to meters; a 3MF keeps its unit and colors and is turned from Z-up to Y-up. Filament renders it — no WebView needed.</p>
+<p class="lead">Add <code>io.github.sceneview:sceneview:4.84.0</code> and pass a <code>.stl</code>, <code>.3mf</code>, <code>.obj</code>, or <code>.ply</code> path, <code>content://</code> URI, or URL straight to <code>rememberModelInstance</code>. Pure-Kotlin converters parse off the UI thread and scale to meters; a 3MF keeps its unit and colors and is turned from Z-up to Y-up. Filament renders it — no WebView needed.</p>
 <div class="actions">
 <a class="btn btn--primary" href="/docs/stl-3mf-viewer/">Read the Android guide</a>
 <a class="btn btn--secondary" href="/3mf-viewer/">Try 3MF viewer</a>
@@ -207,14 +207,14 @@ fun InspectedPrintViewer(
 }</code></pre>
 </div>
 </div>
-<p class="answer-note">Gradle dependency: <code>io.github.sceneview:sceneview:4.83.1</code> for 3D, or <code>io.github.sceneview:arsceneview:4.83.1</code> for <a href="/docs/stl-3mf-viewer/#real-size-ar">true-scale AR placement (<code>PlacementSize.RealWorld</code>)</a>.</p>
+<p class="answer-note">Gradle dependency: <code>io.github.sceneview:sceneview:4.84.0</code> for 3D, or <code>io.github.sceneview:arsceneview:4.84.0</code> for <a href="/docs/stl-3mf-viewer/#real-size-ar">true-scale AR placement (<code>PlacementSize.RealWorld</code>)</a>.</p>
 </section>
 
 <section class="section" aria-labelledby="support-title">
-<div class="section-head"><h2 id="support-title">What Android reads — and what it ignores</h2><p class="lead">Read from the <code>sceneview-core</code> loaders of 4.83.1.</p></div>
+<div class="section-head"><h2 id="support-title">What Android reads — and what it ignores</h2><p class="lead">Read from the <code>sceneview-core</code> loaders of 4.84.0.</p></div>
 <div class="sv-compare-wrap">
 <table class="stacked-table comparison-table comparison-table--full">
-<thead><tr><th scope="col">Format or module</th><th scope="col">Read on Android (4.83.1)</th><th scope="col">Ignored or not supported yet</th></tr></thead>
+<thead><tr><th scope="col">Format or module</th><th scope="col">Read on Android (4.84.0)</th><th scope="col">Ignored or not supported yet</th></tr></thead>
 <tbody>
 <tr><th scope="row" data-label="Format or module"><code>.stl</code></th><td data-label="Read on Android">Binary and ASCII detection, default millimeter scaling (override with <code>ModelUnit</code>), up to <strong>32&nbsp;MiB</strong> and <strong>250,000 triangles</strong>. The axes of the file are kept.</td><td data-label="Ignored or not supported yet">Z-up to Y-up rotation (STL declares no up axis: rotate the node yourself); binary STL 2-byte per-triangle attribute color bits; implicit CAD unit metadata (always specify <code>ModelUnit.Inches</code> for imperial files).</td></tr>
 <tr><th scope="row" data-label="Format or module"><code>.3mf</code></th><td data-label="Read on Android"><code>3D/3dmodel.model</code> geometry, declared <code>unit</code> (mm, cm, m, in, ft, micron), Z-up to Y-up rotation, component hierarchies and transforms, <code>&lt;basematerials&gt;</code>, and <code>&lt;m:colorgroup&gt;</code> hex colors. No fixed size cap on Android: ZIP64 archives are refused.</td><td data-label="Ignored or not supported yet">External <code>p:path</code> part files (<code>3D/Objects/*.model</code> in Bambu Studio / OrcaSlicer projects: the load fails), slicer filament and painted colors, <code>texture2d</code> images, <code>p2</code>/<code>p3</code> multi-color gradients, beam lattices, and sliced G-code.</td></tr>

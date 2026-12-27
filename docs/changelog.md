@@ -2,6 +2,10 @@
 
 Release highlights, grouped by minor version. Dates and summaries describe the latest patch in each group. On each page, a version number links to its notes on [GitHub Releases](https://github.com/sceneview/sceneview/releases) where the release has them.
 
+- [SceneView 4.84.x](changelog/4.84.md) — 2026-12-27
+
+    Open Gaussian scans in .splat format.
+
 - [SceneView 4.83.x](changelog/4.83.md) — 2026-12-26
 
     validate_code finds two bugs that compile and only show on a device.
