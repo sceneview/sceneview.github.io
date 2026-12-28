@@ -2,6 +2,10 @@
 
 Release highlights, grouped by minor version. Dates and summaries describe the latest patch in each group. On each page, a version number links to its notes on [GitHub Releases](https://github.com/sceneview/sceneview/releases) where the release has them.
 
+- [SceneView 4.85.x](changelog/4.85.md) — 2026-12-28
+
+    Give a splat scan its size and stand it on the floor.
+
 - [SceneView 4.84.x](changelog/4.84.md) — 2026-12-27
 
     Open Gaussian scans in .splat format.

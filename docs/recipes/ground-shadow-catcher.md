@@ -5,7 +5,7 @@
 
 Show a soft contact shadow under a model in a non-AR `SceneView`, without a visible floor.
 
-Add `implementation("io.github.sceneview:arsceneview:4.84.0")` to your app, then paste the Kotlin file below.
+Add `implementation("io.github.sceneview:arsceneview:4.85.0")` to your app, then paste the Kotlin file below.
 
 !!! example "Prompt for a coding agent"
     Display a 3D GLB model in Jetpack Compose on a transparent background with a soft real cast shadow underneath it and no visible floor.

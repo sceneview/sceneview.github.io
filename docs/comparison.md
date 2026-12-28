@@ -93,7 +93,7 @@ Compare release builds of your app with and without SceneView to measure the dif
 === "SceneView"
 
     ```kotlin
-    // build.gradle.kts: implementation("io.github.sceneview:arsceneview:4.84.0")
+    // build.gradle.kts: implementation("io.github.sceneview:arsceneview:4.85.0")
     import androidx.compose.foundation.layout.fillMaxSize
     import androidx.compose.runtime.Composable
     import androidx.compose.ui.Modifier

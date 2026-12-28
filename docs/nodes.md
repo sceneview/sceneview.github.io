@@ -3,7 +3,7 @@
 The main 3D and AR composables you declare inside `SceneView { … }` or `ARSceneView { … }`. Other composables (`FogNode`, `DepthMeshNode`, `TerrainAnchorNode`, `ReticleNode`) are documented in [`llms-full.txt`](https://sceneview.dev/llms-full.txt) and the [API reference](https://sceneview.dev/api/sceneview/latest/sceneview/).
 
 <div class="sv-chip-row">
-  <span class="sv-chip">Android 4.84.0</span>
+  <span class="sv-chip">Android 4.85.0</span>
   <span class="sv-chip">Filament PBR &amp; ARCore</span>
 </div>
 
@@ -291,7 +291,7 @@ The main 3D and AR composables you declare inside `SceneView { … }` or `ARScen
 
 ## Index
 
-Paste examples containing `SceneView` or `ARSceneView` inside an `@Composable` function. Paste the remaining node examples inside the corresponding scene (`io.github.sceneview:sceneview:4.84.0` / `io.github.sceneview:arsceneview:4.84.0`).
+Paste examples containing `SceneView` or `ARSceneView` inside an `@Composable` function. Paste the remaining node examples inside the corresponding scene (`io.github.sceneview:sceneview:4.85.0` / `io.github.sceneview:arsceneview:4.85.0`).
 
 Screenshots show full demo scenes; the adjacent snippets isolate the featured node composable. Supply referenced asset files (`models/…`, `images/…`, `videos/…`, `splats/…`, `environments/…`) under `app/src/main/assets/`.
 
