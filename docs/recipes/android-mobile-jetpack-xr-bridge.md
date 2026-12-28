@@ -17,6 +17,9 @@ entities. It has not been tested on a headset.
 
 ## Shared content and mobile hosts
 
+![InspectionContent is called by three hosts: SceneView on a phone, PlacementScene with an anchor on a phone, and an experimental SceneView preview in a Jetpack XR app](../assets/images/recipes/diagram-android-mobile-jetpack-xr-bridge-light.svg){ .sv-theme-light width=460 height=384 loading=lazy }![InspectionContent is called by three hosts: SceneView on a phone, PlacementScene with an anchor on a phone, and an experimental SceneView preview in a Jetpack XR app](../assets/images/recipes/diagram-android-mobile-jetpack-xr-bridge-dark.svg){ .sv-theme-dark width=460 height=384 loading=lazy }
+{ .sv-diagram }
+
 Use `implementation("io.github.sceneview:arsceneview:4.84.0")`, which includes
 3D. Follow the [Android setup](../quickstart.md) for the toolchain and AR
 manifest. Put a GLB at `app/src/main/assets/models/model.glb`. The AR host below uses the

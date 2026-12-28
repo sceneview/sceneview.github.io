@@ -35,12 +35,14 @@ implementation("io.github.sceneview:sceneview:4.84.0")
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import io.github.sceneview.SceneStage
 import io.github.sceneview.SceneView
 import io.github.sceneview.rememberModelInstance
 
 @Composable
 fun ModelScreen() {
-    SceneView(modifier = Modifier.fillMaxSize()) {          // orbit camera + default lighting
+    // Your screen behind the model, a soft shadow under it, light and an orbit camera
+    SceneView(modifier = Modifier.fillMaxSize(), stage = SceneStage.Studio) {
         // engine and modelLoader come from the SceneView scope
         rememberModelInstance(modelLoader, "https://sceneview.dev/models/platforms/ToyCar.glb")?.let { instance ->
             ModelNode(modelInstance = instance, scaleToUnits = 1.0f, autoAnimate = true)
@@ -117,7 +119,7 @@ The API is composables, and they run in any View hierarchy through a `ComposeVie
 container.addView(
     ComposeView(context).apply {
         setContent {
-            SceneView(modifier = Modifier.fillMaxSize()) {
+            SceneView(modifier = Modifier.fillMaxSize(), stage = SceneStage.Studio) {
                 // modelLoader comes from the SceneView scope
                 rememberModelInstance(modelLoader, "models/helmet.glb")?.let {
                     ModelNode(modelInstance = it, scaleToUnits = 1.0f)

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Render .spz (v2–v4), INRIA .ply, and raw .splat (since 4.84) captures in Jetpack Compose, ARCore, and SceneView Web (Alpha).">
+        <meta name="description" content="Open a 3D Gaussian splat scan, .splat, .spz or .ply, in Jetpack Compose, in AR with ARCore and on the web: the code, what each format needs, and the limits.">
       
       
       
@@ -29,7 +29,7 @@
     
   
 
-    <title>3D Gaussian Splatting on Android & AR (Jetpack Compose) — SceneView</title>
+    <title>Show a .splat, .spz or .ply Scan on Android (Gaussian Splatting) — SceneView</title>
 
     
       <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=83905695727d">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=87e2e5573b40">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=83905695727d"></script>
+  <script src="/assets/analytics.js?v=87e2e5573b40"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -99,21 +99,21 @@ function __md_analytics() {
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Index">
   <link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Full API Reference">
-  <script src="/assets/theme.js?v=83905695727d"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Render .spz (v2\u2013v4), INRIA .ply, and raw .splat (since 4.84) captures in Jetpack Compose, ARCore, and SceneView Web (Alpha).", "headline": "3D Gaussian Splatting on Android \u0026 AR (Jetpack Compose)", "inLanguage": "en", "url": "https://sceneview.dev/docs/gaussian-splats/"}]}</script>
+  <script src="/assets/theme.js?v=87e2e5573b40"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Open a 3D Gaussian splat scan, .splat, .spz or .ply, in Jetpack Compose, in AR with ARCore and on the web: the code, what each format needs, and the limits.", "headline": "Show a .splat, .spz or .ply Scan on Android (Gaussian Splatting)", "inLanguage": "en", "url": "https://sceneview.dev/docs/gaussian-splats/"}]}</script>
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="3D Gaussian Splatting on Android & AR (Jetpack Compose) - SceneView" />
-<meta property="og:description" content="Render .spz (v2–v4), INRIA .ply, and raw .splat (since 4.84) captures in Jetpack Compose, ARCore, and SceneView Web (Alpha)." />
+<meta property="og:title" content="Show a .splat, .spz or .ply Scan on Android (Gaussian Splatting) - SceneView" />
+<meta property="og:description" content="Open a 3D Gaussian splat scan, .splat, .spz or .ply, in Jetpack Compose, in AR with ARCore and on the web: the code, what each format needs, and the limits." />
 <meta property="og:image" content="https://sceneview.dev/docs/assets/images/social/gaussian-splats.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://sceneview.dev/docs/gaussian-splats/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="3D Gaussian Splatting on Android & AR (Jetpack Compose) - SceneView" />
-<meta property="twitter:description" content="Render .spz (v2–v4), INRIA .ply, and raw .splat (since 4.84) captures in Jetpack Compose, ARCore, and SceneView Web (Alpha)." />
+<meta property="twitter:title" content="Show a .splat, .spz or .ply Scan on Android (Gaussian Splatting) - SceneView" />
+<meta property="twitter:description" content="Open a 3D Gaussian splat scan, .splat, .spz or .ply, in Jetpack Compose, in AR with ARCore and on the web: the code, what each format needs, and the limits." />
 <meta property="twitter:image" content="https://sceneview.dev/docs/assets/images/social/gaussian-splats.png" />
   <link rel="describedby" type="text/markdown" href="https://sceneview.dev/docs/gaussian-splats.md">
 </head>
@@ -216,7 +216,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=83905695727d" defer></script>
+<script src="/assets/site-data.js?v=87e2e5573b40" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -270,6 +270,33 @@ function __md_analytics() {
     
   
     Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../whats-new/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's New
   
 
     
@@ -344,10 +371,10 @@ function __md_analytics() {
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
@@ -365,8 +392,8 @@ function __md_analytics() {
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -857,6 +884,17 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
+  <a href="#set-its-size-and-stand-it-on-the-floor-since-485" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set its size and stand it on the floor (since 4.85)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#in-arcore-arsceneview" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -868,10 +906,10 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#adaptive-detail-4831-and-later" class="md-nav__link">
+  <a href="#adaptive-detail" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Adaptive detail (4.83.1 and later)
+        Adaptive detail
       
     </span>
   </a>
@@ -961,10 +999,10 @@ function __md_analytics() {
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_16" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_16" >
         
           
-          <label class="md-nav__link" for="__nav_2_16" id="__nav_2_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
             
   
   
@@ -982,8 +1020,8 @@ function __md_analytics() {
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_16">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1290,6 +1328,10 @@ function __md_analytics() {
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1302,10 +1344,10 @@ function __md_analytics() {
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_16_10" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_16_10" >
         
           
-          <label class="md-nav__link" for="__nav_2_16_10" id="__nav_2_16_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_16_10" id="__nav_3_16_10_label" tabindex="0">
             
   
   
@@ -1323,8 +1365,8 @@ function __md_analytics() {
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_16_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_16_10">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_16_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_16_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1377,6 +1419,34 @@ function __md_analytics() {
     
   
     AR Face Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/ar-plane-node/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR Plane Node & Room Surfaces
   
 
     
@@ -1453,6 +1523,34 @@ function __md_analytics() {
   
   
     <li class="md-nav__item">
+      <a href="../recipes/ar-without-arcore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AR When ARCore Is Missing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../recipes/camera-exposure/" class="md-nav__link">
         
   
@@ -1460,7 +1558,7 @@ function __md_analytics() {
   <span class="md-ellipsis">
     
   
-    AR Camera Exposure
+    Object Exposure in AR
   
 
     
@@ -1970,6 +2068,8 @@ function __md_analytics() {
       
         
       
+        
+      
     
     
     
@@ -1985,10 +2085,10 @@ function __md_analytics() {
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -2006,8 +2106,8 @@ function __md_analytics() {
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2116,6 +2216,34 @@ function __md_analytics() {
     
   
     AR Recording & Playback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar-fallback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    View in your room without ARCore
   
 
     
@@ -2280,10 +2408,10 @@ function __md_analytics() {
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -2301,8 +2429,8 @@ function __md_analytics() {
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2471,7 +2599,7 @@ function __md_analytics() {
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2493,14 +2621,14 @@ function __md_analytics() {
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2719,10 +2847,10 @@ function __md_analytics() {
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -2740,8 +2868,8 @@ function __md_analytics() {
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2898,10 +3026,10 @@ function __md_analytics() {
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
             
   
   
@@ -2919,8 +3047,8 @@ function __md_analytics() {
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3029,10 +3157,10 @@ function __md_analytics() {
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
             
   
   
@@ -3050,8 +3178,8 @@ function __md_analytics() {
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3241,7 +3369,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=83905695727d" defer></script>
+<script src="/assets/sponsors-slot.js?v=87e2e5573b40" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3290,6 +3418,17 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
+  <a href="#set-its-size-and-stand-it-on-the-floor-since-485" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set its size and stand it on the floor (since 4.85)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#in-arcore-arsceneview" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3301,10 +3440,10 @@ function __md_analytics() {
 </li>
       
         <li class="md-nav__item">
-  <a href="#adaptive-detail-4831-and-later" class="md-nav__link">
+  <a href="#adaptive-detail" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Adaptive detail (4.83.1 and later)
+        Adaptive detail
       
     </span>
   </a>
@@ -3371,13 +3510,13 @@ function __md_analytics() {
 
 <h1 id="how-do-i-render-3d-gaussian-splats-on-android">How do I render 3D Gaussian splats on Android?<a class="headerlink" href="#how-do-i-render-3d-gaussian-splats-on-android" title="Permanent link">&para;</a></h1>
 <h2 id="answer">Answer<a class="headerlink" href="#answer" title="Permanent link">&para;</a></h2>
-<p>SceneView has supported raw <strong><code>.splat</code> files since 4.84</strong>. Use <code>rememberSplatCloud("splats/scan.splat")</code> and declare <code>SplatNode(splatCloud = cloud)</code> inside <code>SceneView { }</code> or <code>ARSceneView { }</code>. The same calls open Niantic <strong><code>.spz</code> (v2–v4)</strong> and INRIA <strong><code>.ply</code></strong> captures.</p>
-<p>Add <code>io.github.sceneview:sceneview:4.84.0</code> for 3D or <code>io.github.sceneview:arsceneview:4.84.0</code> for AR. For <code>.splat</code>, use version 4.84 or later.</p>
+<p>Load the scan with <code>rememberSplatCloud("splats/scan.splat")</code> and declare <code>SplatNode(splatCloud = cloud)</code> inside <code>SceneView { }</code>, or inside <code>ARSceneView { }</code> for AR. The same two calls open <code>.splat</code>, Niantic <code>.spz</code> (v2–v4) and INRIA <code>.ply</code> files.</p>
+<p>Add <code>io.github.sceneview:sceneview:4.84.0</code> for 3D or <code>io.github.sceneview:arsceneview:4.84.0</code> for AR. <code>.splat</code> files need SceneView 4.84 or later; <code>.spz</code> and <code>.ply</code> also open with older versions.</p>
 <p>SceneView decodes the file off the main thread, renders oriented 2D covariance ellipses with Google Filament, splits clouds above 32,767 splats into instanced batches, and runs a back-to-front painter's sort off the main thread as the camera moves.</p>
 <div class="admonition info">
 <p class="admonition-title">Formats and current limits</p>
 <ul>
-<li><strong>Raw <code>.splat</code> (since 4.84)</strong> stores 32 bytes per point without a file header. Keep the <code>.splat</code> extension in the file name or URL path. Android also checks the display name of a <code>content://</code> document.</li>
+<li><strong><code>.splat</code></strong> stores 32 bytes per point without a file header. Keep the <code>.splat</code> extension in the file name or URL path. Android also checks the display name of a <code>content://</code> document.</li>
 <li><strong>Niantic <code>.spz</code></strong> (gzip v2 and v3, ZSTD <code>NGSP</code> v4) and <strong>INRIA <code>.ply</code></strong> (<code>binary_little_endian 1.0</code>) are recognized by their headers. Convert ASCII and big-endian PLY captures to binary little-endian first.</li>
 <li><strong>Rendering limits:</strong> spherical harmonics degree 0 (view-independent color), premultiplied alpha blending, half-float centers (~1 cm precision at 16 m — best for object and room-scale scans).</li>
 <li><strong><code>SceneStage.Studio</code> does not frame a scan in 4.84:</strong> the camera stays in front of the origin, and a scan centered somewhere else is out of view. Set <code>position</code> and <code>scale</code> on the <code>SplatNode</code>, or pass your own <code>cameraNode</code>, which turns the stage off.</li>
@@ -3392,78 +3531,112 @@ function __md_analytics() {
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nd">@Composable</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">SplatScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberSplatCloud</span><span class="p">(</span><span class="s">"splats/scan.spz"</span><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberSplatCloud</span><span class="p">(</span><span class="s">"splats/scan.splat"</span><span class="p">)</span><span class="w"> </span><span class="c1">// or .spz, .ply</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="n">SceneView</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="n">cloud</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SplatNode</span><span class="p">(</span><span class="n">splatCloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">}</span>
 </span></code></pre></div>
-<p><code>rememberSplatCloud</code> accepts an asset path (<code>"splats/scan.spz"</code> under <code>src/main/assets/</code>), an absolute file path, or a <code>file://</code>, <code>content://</code>, or <code>http(s)://</code> URI. It returns <code>null</code> while loading or on failure and logs errors under the <code>SceneView</code> tag. To handle errors yourself, call <code>io.github.sceneview.loadSplatCloud(context, fileLocation)</code> from a coroutine.</p>
+<p><code>rememberSplatCloud</code> accepts an asset path (<code>"splats/scan.splat"</code> under <code>src/main/assets/</code>), an absolute file path, or a <code>file://</code>, <code>content://</code>, or <code>http(s)://</code> URI. It returns <code>null</code> while loading or on failure and logs errors under the <code>SceneView</code> tag. To handle errors yourself, call <code>io.github.sceneview.loadSplatCloud(context, fileLocation)</code> from a coroutine.</p>
 <p>Android limits raw SPLAT input as it reads to leave room for decoding, sorting, and texture uploads. For compressed SPZ, the decode budget is three quarters of the app’s maximum Java heap after subtracting the file size.</p>
 <p>The SDK preserves the axes of raw SPLAT and INRIA PLY. If the capture uses Y down and Z forward, import <code>io.github.sceneview.math.Rotation</code> and pass <code>rotation = Rotation(x = 180f)</code> to <code>SplatNode</code>. The Android demo applies this rotation automatically to both formats and leaves SPZ upright.</p>
-<h2 id="in-arcore-arsceneview">In ARCore (<code>ARSceneView</code>)<a class="headerlink" href="#in-arcore-arsceneview" title="Permanent link">&para;</a></h2>
-<p><code>SplatNode</code> is a member of <code>SceneScope</code>, which <code>ARSceneScope</code> inherits. It automatically sorts for the live AR camera:</p>
+<h2 id="set-its-size-and-stand-it-on-the-floor-since-485">Set its size and stand it on the floor (since 4.85)<a class="headerlink" href="#set-its-size-and-stand-it-on-the-floor-since-485" title="Permanent link">&para;</a></h2>
+<p>A scan comes at the size and place the phone gave it. Since 4.85, <code>SplatNode</code> takes the same <code>scaleToUnits</code> and <code>centerOrigin</code> as <code>ModelNode</code>:</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.fillMaxSize</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.Composable</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Modifier</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.ar.ARSceneView</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.SceneView</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.math.Position</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.rememberSplatCloud</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nd">@Composable</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">ARSplatScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">ScanOnTheFloor</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberSplatCloud</span><span class="p">(</span><span class="s">"splats/scan.spz"</span><span class="p">)</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="n">ARSceneView</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="n">cloud</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">            </span><span class="n">SplatNode</span><span class="p">(</span><span class="n">splatCloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">2f</span><span class="p">))</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="p">}</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="c1">// By default, SceneView centers what it shows.</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="n">SceneView</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span><span class="w"> </span><span class="n">autoCenterContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">        </span><span class="n">cloud</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">            </span><span class="n">SplatNode</span><span class="p">(</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">                </span><span class="n">splatCloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">                </span><span class="n">scaleToUnits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="c1">// 1 m for its longest side</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">                </span><span class="n">centerOrigin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="m">0f</span><span class="p">),</span><span class="w"> </span><span class="c1">// standing on y = 0</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">            </span><span class="p">)</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="p">}</span>
 </span></code></pre></div>
-<h2 id="adaptive-detail-4831-and-later">Adaptive detail (4.83.1 and later)<a class="headerlink" href="#adaptive-detail-4831-and-later" title="Permanent link">&para;</a></h2>
-<p>Drawing hundreds of thousands of splats on frame one can stall modest GPUs and trigger a driver reset. In <strong>4.83.1 and later</strong>, <code>SplatNode</code> enables adaptive detail by default on both Android and Web:</p>
 <ul>
-<li>Starts at <strong>8,192 splats</strong>, measures backend latency (GPU fence on Android, WebGL 2 sync object on Web), and scales up while frames stay responsive.</li>
-<li>Reads the active count from <code>SplatNode.drawnSplatCount</code> (Android) or <code>handle.drawnSplatCount</code> (Web).</li>
-<li>Disable adaptive detail for deterministic screenshot tests or benchmarks:</li>
+<li><code>scaleToUnits</code> replaces <code>scale</code>, which is then ignored.</li>
+<li><code>centerOrigin</code> makes that point the origin of the node. The scan turns and is scaled about it, by <code>rotation</code>, <code>scale</code> or two fingers, and <code>position</code> says where it goes.</li>
+<li>A scan given either of them is touched, centered and fitted by the box of its subject, as a model is by its own: <code>SceneView</code> counts it in <code>autoCenterContent</code> and <code>autoFitContent</code>, and <code>apply = { isEditable = true }</code> lets two fingers turn and scale it. Without them, <code>SceneView</code> leaves the scan where it is and it has no collision shape, as before 4.85.</li>
+<li>The size is the subject's. A scan always holds a few splats lost far away or under its floor, so the outermost 0.5% at each end of each axis are left out of the measure. They are still drawn.</li>
+<li>If more than about 0.5% of the splats are lost under the floor, or 1% all around, the box grows to them. A capture that kept its surroundings is measured with them. Crop the scan first.</li>
+<li><code>centerOrigin</code> follows the axes of the file. For a Y-down file shown with <code>rotation = Rotation(x = 180f)</code>, the bottom is <code>Position(0f, 1f, 0f)</code>.</li>
+<li>Before 4.85, set <code>scale</code> and <code>position</code> yourself.</li>
 </ul>
+<h2 id="in-arcore-arsceneview">In ARCore (<code>ARSceneView</code>)<a class="headerlink" href="#in-arcore-arsceneview" title="Permanent link">&para;</a></h2>
+<p><code>SplatNode</code> is a member of <code>SceneScope</code>, which <code>ARSceneScope</code> inherits. It automatically sorts for the live AR camera:</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.fillMaxSize</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.Composable</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Modifier</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.SceneView</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.rememberSplatCloud</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nd">@Composable</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">FullDetailSplatScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberSplatCloud</span><span class="p">(</span><span class="s">"splats/scan.spz"</span><span class="p">)</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="n">SceneView</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">        </span><span class="n">cloud</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">            </span><span class="n">SplatNode</span><span class="p">(</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">                </span><span class="n">splatCloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">                </span><span class="n">apply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">adaptiveDetail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">            </span><span class="p">)</span>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="p">}</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.ar.ARSceneView</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.math.Position</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.rememberSplatCloud</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nd">@Composable</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">ARSplatScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberSplatCloud</span><span class="p">(</span><span class="s">"splats/scan.splat"</span><span class="p">)</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="n">ARSceneView</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">        </span><span class="n">cloud</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">            </span><span class="n">SplatNode</span><span class="p">(</span><span class="n">splatCloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">2f</span><span class="p">))</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>To control surrounding scene post-processing (shadows, SSAO, bloom, dynamic resolution) when combining splats with PBR models, pass <code>renderQuality = RenderQuality.Performance</code> (see <strong>4.83.1 and later</strong> release notes and <a href="../performance/">Performance</a>).</p>
+<h2 id="adaptive-detail">Adaptive detail<a class="headerlink" href="#adaptive-detail" title="Permanent link">&para;</a></h2>
+<p>Drawing hundreds of thousands of splats on frame one can stall modest GPUs and trigger a driver reset. <code>SplatNode</code> therefore starts small and grows, on Android and on the web:</p>
+<ul>
+<li>Starts at <strong>8,192 splats</strong>, measures backend latency (GPU fence on Android, WebGL 2 sync object on Web), and scales up while frames stay responsive.</li>
+<li>Reads the active count from <code>SplatNode.drawnSplatCount</code> (Android) or <code>handle.drawnSplatCount</code> (Web). On Android it grows across frames from 0/8,192, so observe it inside <code>SceneView(onFrame = { … })</code> rather than <code>apply = { … }</code>.</li>
+<li>Disable adaptive detail for deterministic screenshot tests or benchmarks:</li>
+</ul>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.fillMaxSize</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.Composable</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Modifier</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.SceneView</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">import</span><span class="w"> </span><span class="nn">io.github.sceneview.rememberSplatCloud</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nd">@Composable</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">FullDetailSplatScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberSplatCloud</span><span class="p">(</span><span class="s">"splats/scan.splat"</span><span class="p">)</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="n">SceneView</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">        </span><span class="n">cloud</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">            </span><span class="n">SplatNode</span><span class="p">(</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">                </span><span class="n">splatCloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">                </span><span class="n">apply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">adaptiveDetail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">            </span><span class="p">)</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>To control surrounding scene post-processing (shadows, SSAO, bloom, dynamic resolution) when combining splats with PBR models, pass <code>renderQuality = RenderQuality.Performance</code> (see <a href="../performance/">Performance</a>).</p>
 <h2 id="parsing-directly-in-kotlin-multiplatform">Parsing directly in Kotlin Multiplatform<a class="headerlink" href="#parsing-directly-in-kotlin-multiplatform" title="Permanent link">&para;</a></h2>
 <p><code>SplatParser</code> lives in <code>io.github.sceneview:sceneview-core:4.84.0</code> with pure-Kotlin gzip and ZSTD decoders:</p>
 <ul>
-<li><code>SplatParser.parse(bytes, fileName)</code> — reads all three formats, including headerless <code>.splat</code> since 4.84. Pass a decoded file name, an absolute URL, or the path of a relative URL.</li>
+<li><code>SplatParser.parse(bytes, fileName)</code> — reads all three formats. Pass a decoded file name, an absolute URL, or the path of a relative URL.</li>
 <li><code>SplatParser.fromSplat(bytes)</code> — decodes known raw SPLAT data without a file name.</li>
 <li><code>SplatParser.parse(bytes, maxDecodedBytes)</code> — recognizes <code>.ply</code> and <code>.spz</code> v2–v4 by their headers.</li>
 <li><code>SplatParser.fromPly(bytes)</code> — INRIA binary little-endian <code>.ply</code></li>
 <li><code>SplatParser.fromSpz(bytes, maxDecodedBytes)</code> — Niantic <code>.spz</code> v2, v3 (gzip), or v4 (ZSTD <code>NGSP</code>)</li>
 </ul>
 <h2 id="web-alpha">Web (Alpha)<a class="headerlink" href="#web-alpha" title="Permanent link">&para;</a></h2>
-<p>Use the main <code>createViewer</code> entry of <code>sceneview-web</code>. The viewer reads <code>.ply</code>, <code>.spz</code>, and <code>.splat</code> (since 4.84) up to 2^24 splats. Keep <code>.splat</code> in the URL path.</p>
-<div class="language-js highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">sceneview</span><span class="p">.</span><span class="nx">createViewer</span><span class="p">(</span><span class="s2">"scene-canvas"</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">viewer</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">splat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">viewer</span><span class="p">.</span><span class="nx">addSplatNode</span><span class="p">(</span><span class="s2">"/splats/scan.splat"</span><span class="p">);</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Drawn splats:"</span><span class="p">,</span><span class="w"> </span><span class="nx">splat</span><span class="p">.</span><span class="nx">drawnSplatCount</span><span class="p">);</span><span class="w"> </span><span class="c1">// 4.83.1 and later</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">});</span>
+<p>To preview a <code>.splat</code> capture, <a href="https://sceneview.dev/view">open the 3D viewer</a> and drop the file or paste its HTTPS link.</p>
+<p>Use the main <code>createViewer</code> entry of <code>sceneview-web</code>. The viewer reads <code>.splat</code>, <code>.spz</code> and <code>.ply</code>, up to 2^24 splats. Keep <code>.splat</code> in the URL path.</p>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">sceneview</span><span class="p">.</span><span class="nx">createViewer</span><span class="p">(</span><span class="s2">"scene-canvas"</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">viewer</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">splat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">viewer</span><span class="p">.</span><span class="nx">addSplatNode</span><span class="p">(</span><span class="s2">"/splats/scan.splat"</span><span class="p">);</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Drawn splats:"</span><span class="p">,</span><span class="w"> </span><span class="nx">splat</span><span class="p">.</span><span class="nx">drawnSplatCount</span><span class="p">);</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">});</span>
 </span></code></pre></div>
-<p>Adaptive detail and the WebGL context-loss notice ship in <strong>4.83.1 and later</strong>. See <a href="../quickstart-web/#gaussian-splats-3mf-and-picking">Web quickstart</a>.</p>
+<p>See <a href="../quickstart-web/#gaussian-splats-3mf-and-picking">Web quickstart</a>.</p>
 <h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://sceneview.dev/gaussian-splats.html">Gaussian splats overview</a></li>
@@ -3548,12 +3721,6 @@ function __md_analytics() {
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  Back to top
-</button>
-        
       </main>
       
         <footer class="site-footer">
@@ -3582,12 +3749,32 @@ function __md_analytics() {
   
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "/docs/", "features": ["navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "/docs/", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
 
     
+  
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
+  <script>
+    // Material swaps articles on instant navigation. Measure again when a tab opens.
+    const codeSizes = new ResizeObserver(entries => {
+      for (const { target } of entries) {
+        const wide = target.scrollWidth > target.clientWidth + 1;
+        target.parentElement.toggleAttribute('data-wide', wide);
+        target.tabIndex = wide ? 0 : -1;
+      }
+    });
+    document$.subscribe(() => {
+      codeSizes.disconnect();
+      document.querySelectorAll('.md-typeset .highlight pre > code').forEach(code => {
+        const language = code.closest('.highlight').className.match(/\blanguage-([\w+-]+)/);
+        code.parentElement.dataset.language = language ? language[1] : 'code';
+        codeSizes.observe(code);
+      });
+    });
+  </script>
+
   </body>
 </html>
