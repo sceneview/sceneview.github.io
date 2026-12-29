@@ -2,7 +2,7 @@
 
 Switch a sphere's material by tapping a Compose button in the 3D scene.
 
-Add `implementation("io.github.sceneview:sceneview:4.85.0")` to your app, then paste the Kotlin file below. To see it running, open [Panels & media](https://sceneview.dev/open/?demo=two-d-in-three-d) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.86.0")` to your app, then paste the Kotlin file below. To see it running, open [Panels & media](https://sceneview.dev/open/?demo=two-d-in-three-d) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Use SceneView and Jetpack Compose to place a button above a 3D sphere, inside the scene. Tap the button to switch the sphere between blue and gold and drag to orbit.

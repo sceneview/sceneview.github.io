@@ -2,7 +2,7 @@
 
 Hear a sound move from ear to ear as its source circles you in 3D.
 
-Add `implementation("io.github.sceneview:sceneview:4.85.0")` to your app, then paste the Kotlin file below. To see it running, open [Spatial audio](https://sceneview.dev/open/?demo=spatial-audio) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.86.0")` to your app, then paste the Kotlin file below. To see it running, open [Spatial audio](https://sceneview.dev/open/?demo=spatial-audio) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Build a Jetpack Compose scene with a ball orbiting a listener. Make a looping mono sound follow the ball, turn the listener with the camera, and pause playback when the app goes into the background.

@@ -2,7 +2,7 @@
 
 Orbit a Gaussian splat capture and adjust how many splats the phone draws.
 
-Add `implementation("io.github.sceneview:sceneview:4.85.0")` to your app, then paste the Kotlin file below. To see it running, open [Photographic 3D](https://sceneview.dev/open/?demo=splat-preview) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.86.0")` to your app, then paste the Kotlin file below. To see it running, open [Photographic 3D](https://sceneview.dev/open/?demo=splat-preview) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Build a Jetpack Compose Gaussian splat viewer with SceneView. Load a PLY, SPZ or SPLAT file, frame the subject, and use a slider to limit the number of splats without decoding the file again.

@@ -1,6 +1,6 @@
 # How do I preview STL and 3MF files in an Android app?
 
-Use SceneView (`io.github.sceneview:sceneview:4.85.0`) and pass a `.stl`, `.3mf`, `.obj`, `.ply`, or `.glb` asset path, `content://` URI, or HTTPS URL directly to `rememberModelInstance`.
+Use SceneView (`io.github.sceneview:sceneview:4.86.0`) and pass a `.stl`, `.3mf`, `.obj`, `.ply`, or `.glb` asset path, `content://` URI, or HTTPS URL directly to `rememberModelInstance`.
 
 Pure-Kotlin converters in `sceneview-core` parse the mesh off the main thread, scale it to meters, and feed the resulting glTF binary directly into Filament — no manual index/vertex buffers and no `WebView`.
 
@@ -10,7 +10,7 @@ A 3MF keeps its declared unit and its `<basematerials>` / `<m:colorgroup>` color
 
 ```kotlin
 // Gradle dependency:
-// implementation("io.github.sceneview:sceneview:4.85.0")
+// implementation("io.github.sceneview:sceneview:4.86.0")
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -104,7 +104,7 @@ Because `ModelLoader` scales STL/3MF geometry into accurate Filament meters, pai
 
 ```kotlin
 // Gradle dependency:
-// implementation("io.github.sceneview:arsceneview:4.85.0")
+// implementation("io.github.sceneview:arsceneview:4.86.0")
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -157,7 +157,7 @@ All three open plate by plate in the browser [3MF viewer](https://sceneview.dev/
 
 ## Pure-Kotlin KMP conversion (`sceneview-core`)
 
-To pre-convert bytes on any Kotlin Multiplatform target (Android, JVM desktop, JS) or inspect a stream before upload, use `io.github.sceneview:sceneview-core:4.85.0`, which `sceneview` already brings in:
+To pre-convert bytes on any Kotlin Multiplatform target (Android, JVM desktop, JS) or inspect a stream before upload, use `io.github.sceneview:sceneview-core:4.86.0`, which `sceneview` already brings in:
 
 ```kotlin
 import io.github.sceneview.core.model.ModelConverter
