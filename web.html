@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Site analytics — GA4 loader shared by every static page (G-HX1JWGSMTH).
        Synchronous on purpose: /go/* interstitials call gtag() right after it. -->
-  <script src="/assets/analytics.js?v=5ab8fc2b950e"></script>
+  <script src="/assets/analytics.js?v=cb33e2087b68"></script>
   <title>Web (Alpha) — glTF and GLB in the browser with Filament.js — SceneView</title>
   <meta name="description" content="SceneView Web (Alpha): glTF and GLB rendering with Filament.js and WebAssembly.">
   <meta name="keywords" content="SceneView Web, 3D web, JavaScript 3D, Filament.js, WASM 3D, glTF viewer, GLB viewer, lightweight 3D, model viewer, web 3D library">
@@ -48,9 +48,9 @@
 
   <!-- Filament.js v1.72.1 WASM engine (required by SceneView Web) — version pinned by
        gradle/libs.versions.toml `filamentWebsite` + js/filament/RUNTIME.json (#2783) -->
-  <script type="text/plain" data-scene-src="/js/filament/filament.js?v=5ab8fc2b950e"></script>
+  <script type="text/plain" data-scene-src="/js/filament/filament.js?v=cb33e2087b68"></script>
   <!-- SceneView Web library -->
-  <script type="text/plain" data-scene-src="/js/sceneview.js?v=5ab8fc2b950e"></script>
+  <script type="text/plain" data-scene-src="/js/sceneview.js?v=cb33e2087b68"></script>
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -81,9 +81,9 @@
   }
   </script>
 
-<script src="/assets/theme.js?v=5ab8fc2b950e"></script><script src="/assets/v2.js?v=5ab8fc2b950e" defer></script><script src="/assets/scene-gate.js?v=5ab8fc2b950e"></script><link rel="stylesheet" href="/assets/v2.css?v=5ab8fc2b950e">
+<script src="/assets/theme.js?v=cb33e2087b68"></script><script src="/assets/v2.js?v=cb33e2087b68" defer></script><script src="/assets/scene-gate.js?v=cb33e2087b68"></script><link rel="stylesheet" href="/assets/v2.css?v=cb33e2087b68">
 
-<script src="/assets/site-data.js?v=5ab8fc2b950e" defer></script></head>
+<script src="/assets/site-data.js?v=cb33e2087b68" defer></script></head>
 <body data-sheet-web>
 
   <!-- ===== NAVIGATION ===== -->
@@ -212,8 +212,8 @@
             <td class="web-compare__dim" data-label="model-viewer">Native</td>
           </tr>
           <tr>
-            <td data-label="Feature">3MF &amp; Gaussian splats</td>
-            <td class="web-compare__highlight" data-label="SceneView Web"><code>.3mf</code>, <code>.splat</code>, <code>.spz</code> and <code>.ply</code> via <a href="/docs/quickstart-web/#gaussian-splats-3mf-and-picking"><code>createViewer</code></a></td>
+            <td data-label="Feature">Prints, meshes &amp; Gaussian splats</td>
+            <td class="web-compare__highlight" data-label="SceneView Web">3MF, Gaussian splats and, from 4.86, STL, OBJ and PLY meshes via <a href="/docs/quickstart-web/#gaussian-splats-3mf-and-picking"><code>createViewer</code></a></td>
             <td class="web-compare__dim" data-label="Three.js">Third-party loaders</td>
             <td class="web-compare__dim" data-label="model-viewer">No</td>
           </tr>
@@ -239,7 +239,7 @@
         </div>
         <div class="card">
           <h3>Choose SceneView Web (Alpha) when…</h3>
-          <p>You already ship SceneView on Android and want the same Filament PBR lighting and materials, need browser rendering of <strong>3MF print projects</strong> or <strong>Gaussian splats (<code>.splat</code>, <code>.spz</code>, <code>.ply</code>)</strong> from the same SDK, or want direct <code>addModel</code>, <code>setMaterial</code>, <code>setStudio</code>, and <code>hitTest</code> control. <a href="/product-configurator.html">Product configurator guide&nbsp;→</a> · <a href="/gaussian-splats.html">Gaussian splats guide&nbsp;→</a></p>
+          <p>You already ship SceneView on Android and want the same Filament PBR lighting and materials, need browser rendering of <a href="/docs/quickstart-web/#open-a-print-from-your-computer">STL, OBJ, PLY or 3MF parts</a> or <strong>Gaussian splats (<code>.splat</code>, <code>.spz</code>, <code>.ply</code>)</strong> from the same SDK, or want direct <code>addModel</code>, <code>setMaterial</code>, <code>setStudio</code>, and <code>hitTest</code> control. <a href="/product-configurator.html">Product configurator guide&nbsp;→</a> · <a href="/gaussian-splats.html">Gaussian splats guide&nbsp;→</a></p>
         </div>
       </div>
     </div>
@@ -408,7 +408,7 @@
 <a href="/privacy.html">Privacy</a>
 <a href="/credits.html">Credits</a></div><span>Built with SceneView + Filament</span></div></footer>
 
-  <script src="script.js?v=5ab8fc2b950e"></script>
+  <script src="script.js?v=cb33e2087b68"></script>
 
   <!-- Live demo initialization -->
   <script>

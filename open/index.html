@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Site analytics — GA4 loader shared by every static page (G-HX1JWGSMTH).
        Synchronous on purpose: /go/* interstitials call gtag() right after it. -->
-  <script src="/assets/analytics.js?v=5ab8fc2b950e"></script>
+  <script src="/assets/analytics.js?v=cb33e2087b68"></script>
   <title>Open in SceneView Demo — SceneView</title>
   <meta name="description" content="Open this demo in the SceneView Demo app.">
   <meta name="robots" content="noindex">
@@ -28,11 +28,11 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
 
-<script src="/assets/scene-gate.js?v=5ab8fc2b950e"></script><link rel="stylesheet" href="/assets/v2.css?v=5ab8fc2b950e">
+<script src="/assets/scene-gate.js?v=cb33e2087b68"></script><link rel="stylesheet" href="/assets/v2.css?v=cb33e2087b68">
 
-<script src="/assets/theme.js?v=5ab8fc2b950e"></script>
-<script src="/assets/site-data.js?v=5ab8fc2b950e" defer></script>
-<script src="/assets/model-tools.js?v=5ab8fc2b950e" defer></script>
+<script src="/assets/theme.js?v=cb33e2087b68"></script>
+<script src="/assets/site-data.js?v=cb33e2087b68" defer></script>
+<script src="/assets/model-tools.js?v=cb33e2087b68" defer></script>
 <link rel="canonical" href="https://sceneview.dev/open/">
 <meta property="og:url" content="https://sceneview.dev/open/">
 </head>
@@ -180,10 +180,10 @@
       'fog': 'Lighting',
       'environment': 'Lighting',
       'two-d-in-three-d': 'Panels & media',
-      'text': 'Panels & media',
+      'text': 'Lines & curves',
       'lines-paths': 'Lines & curves',
       'image': 'Panels & media',
-      'billboard': 'Panels & media',
+      'billboard': 'Lines & curves',
       'video': 'Panels & media',
       'camera-controls': 'Camera & object controls',
       'gesture-editing': 'Camera & object controls',
@@ -252,8 +252,11 @@
       'animation-physics': 'Animation',
       'camera-gestures': 'Camera & object controls',
       'contact-shadow-preview': 'Contact shadows',
+      'finger-drawing': 'Draw in 3D',
+      'model-thumbnails': 'Model thumbnails',
       'product-configurator': 'Configurator',
       'product-page': 'Product page',
+      'splat-preview': 'Photographic 3D',
     };
     const ALLOWED_DEMOS = new Set(Object.keys(DEMO_TITLES));
     // Generated illustration of what the demo does (/demos/ shows the same pictures).
@@ -407,7 +410,7 @@
       // anywhere else that wants a small QR (e.g. the Rerun viewer's
       // future "Open in app" prompt). 2 kB gzipped, no DOM deps.
       try {
-        const mod = await import('../js/qrcode-min.js?v=5ab8fc2b950e');
+        const mod = await import('../js/qrcode-min.js?v=cb33e2087b68');
         const svg = await mod.renderQrSvg(location.href, { size: 200, padding: 0 });
         document.getElementById('qr').innerHTML = svg;
       } catch (e) {
@@ -426,7 +429,7 @@
     // Reading, measuring and converting are not reimplemented here: `SVModelTools.openModel()`
     // (assets/model-tools.js) is the reader of /view, /stl-viewer/ and /convert/ too, and what
     // it hands back is a GLB for the site's own renderer.
-    const VIEWER_SCRIPTS = ['/js/filament/filament.js?v=5ab8fc2b950e', '/js/sceneview.js?v=5ab8fc2b950e'];
+    const VIEWER_SCRIPTS = ['/js/filament/filament.js?v=cb33e2087b68', '/js/sceneview.js?v=cb33e2087b68'];
 
     let viewerScriptsPromise = null;
 
