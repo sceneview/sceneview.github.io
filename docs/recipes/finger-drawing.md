@@ -2,7 +2,7 @@
 
 Draw a stroke with one finger, orbit it, then draw from another angle.
 
-Add `implementation("io.github.sceneview:sceneview:4.86.0")` to your app, then paste the Kotlin file below. To see it running, open [Draw in 3D](https://sceneview.dev/open/?demo=finger-drawing) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.87.0")` to your app, then paste the Kotlin file below. To see it running, open [Draw in 3D](https://sceneview.dev/open/?demo=finger-drawing) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Build a Jetpack Compose 3D sketchpad with SceneView. Turn each drag into a rounded TubeNode under my finger and let me switch between drawing and orbiting the sketch.

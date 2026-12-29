@@ -2,7 +2,7 @@
 
 Hang a framed picture, TV, clock or shelf on a real wall and drag it along the wall.
 
-Add `implementation("io.github.sceneview:arsceneview:4.86.0")` to your app, then paste the Kotlin file below. To see it running, open [Place a model](https://sceneview.dev/open/?demo=ar-placement) in the Android demo app.
+Add `implementation("io.github.sceneview:arsceneview:4.87.0")` to your app, then paste the Kotlin file below. To see it running, open [Place a model](https://sceneview.dev/open/?demo=ar-placement) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Build an Android AR screen in Jetpack Compose that hangs a framed picture on a wall automatically and lets the user drag it along the wall.

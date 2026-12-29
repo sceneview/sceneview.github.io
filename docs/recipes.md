@@ -1,6 +1,6 @@
 # Recipes / Cookbook
 
-Copy-paste patterns for common SceneView tasks, using **SceneView 4.86.0** and Jetpack Compose.
+Copy-paste patterns for common SceneView tasks, using **SceneView 4.87.0** and Jetpack Compose.
 A block that shows no import takes its names from the packages listed in [`llms-full.txt`](https://sceneview.dev/llms-full.txt), under “Imports”.
 
 [Complete samples](#complete-samples) · [Guides](#standalone-recipes) · [Loading](#loading-display) · [Animation](#animation) · [Camera](#camera) · [Interaction](#interaction) · [Lighting](#lighting-environment) · [AR](#ar-patterns) · [Layout](#layout-composition) · [Materials](#materials)

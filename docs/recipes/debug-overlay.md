@@ -2,7 +2,7 @@
 
 Watch the frame rate as you add 3D objects and see when rendering goes idle.
 
-Add `implementation("io.github.sceneview:sceneview:4.86.0")` to your app, then paste the Kotlin file below. To see it running, open [Performance test](https://sceneview.dev/open/?demo=debug-overlay) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.87.0")` to your app, then paste the Kotlin file below. To see it running, open [Performance test](https://sceneview.dev/open/?demo=debug-overlay) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Show a live frame rate, frame time and sphere count over a SceneView in Jetpack Compose. Switch between 27 and 125 spheres and let the scene stop drawing when the camera rests.

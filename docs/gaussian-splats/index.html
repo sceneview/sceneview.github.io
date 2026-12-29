@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=52252f096e3f">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=36f33c274e97">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=52252f096e3f"></script>
+  <script src="/assets/analytics.js?v=36f33c274e97"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -99,7 +99,7 @@ function __md_analytics() {
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Index">
   <link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Full API Reference">
-  <script src="/assets/theme.js?v=52252f096e3f"></script>
+  <script src="/assets/theme.js?v=36f33c274e97"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Open a 3D Gaussian splat scan, .splat, .spz or .ply, in Jetpack Compose, in AR with ARCore and on the web: the code, what each format needs, and the limits.", "headline": "Show a .splat, .spz or .ply Scan on Android (Gaussian Splatting)", "inLanguage": "en", "url": "https://sceneview.dev/docs/gaussian-splats/"}]}</script>
 
   
@@ -216,7 +216,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=52252f096e3f" defer></script>
+<script src="/assets/site-data.js?v=36f33c274e97" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -3609,7 +3609,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=52252f096e3f" defer></script>
+<script src="/assets/sponsors-slot.js?v=36f33c274e97" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3751,7 +3751,7 @@ function __md_analytics() {
 <h1 id="how-do-i-render-3d-gaussian-splats-on-android">How do I render 3D Gaussian splats on Android?<a class="headerlink" href="#how-do-i-render-3d-gaussian-splats-on-android" title="Permanent link">&para;</a></h1>
 <h2 id="answer">Answer<a class="headerlink" href="#answer" title="Permanent link">&para;</a></h2>
 <p>Load the scan with <code>rememberSplatCloud("splats/scan.splat")</code> and declare <code>SplatNode(splatCloud = cloud)</code> inside <code>SceneView { }</code>, or inside <code>ARSceneView { }</code> for AR. The same two calls open <code>.splat</code>, Niantic <code>.spz</code> (v2–v4) and INRIA <code>.ply</code> files.</p>
-<p>Add <code>io.github.sceneview:sceneview:4.86.0</code> for 3D or <code>io.github.sceneview:arsceneview:4.86.0</code> for AR. <code>.splat</code> files need SceneView 4.84 or later; <code>.spz</code> and <code>.ply</code> also open with older versions.</p>
+<p>Add <code>io.github.sceneview:sceneview:4.87.0</code> for 3D or <code>io.github.sceneview:arsceneview:4.87.0</code> for AR. <code>.splat</code> files need SceneView 4.84 or later; <code>.spz</code> and <code>.ply</code> also open with older versions.</p>
 <p>SceneView decodes the file off the main thread, renders oriented 2D covariance ellipses with Google Filament, splits clouds above 32,767 splats into instanced batches, and runs a back-to-front painter's sort off the main thread as the camera moves.</p>
 <div class="admonition info">
 <p class="admonition-title">Formats and current limits</p>
@@ -3860,7 +3860,7 @@ function __md_analytics() {
 </span></code></pre></div>
 <p>To control surrounding scene post-processing (shadows, SSAO, bloom, dynamic resolution) when combining splats with PBR models, pass <code>renderQuality = RenderQuality.Performance</code> (see <a href="../performance/">Performance</a>).</p>
 <h2 id="parsing-directly-in-kotlin-multiplatform">Parsing directly in Kotlin Multiplatform<a class="headerlink" href="#parsing-directly-in-kotlin-multiplatform" title="Permanent link">&para;</a></h2>
-<p><code>SplatParser</code> lives in <code>io.github.sceneview:sceneview-core:4.86.0</code> with pure-Kotlin gzip and ZSTD decoders:</p>
+<p><code>SplatParser</code> lives in <code>io.github.sceneview:sceneview-core:4.87.0</code> with pure-Kotlin gzip and ZSTD decoders:</p>
 <ul>
 <li><code>SplatParser.parse(bytes, fileName)</code> — reads all three formats. Pass a decoded file name, an absolute URL, or the path of a relative URL.</li>
 <li><code>SplatParser.fromSplat(bytes)</code> — decodes known raw SPLAT data without a file name.</li>

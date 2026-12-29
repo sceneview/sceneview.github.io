@@ -2,7 +2,7 @@
 
 Fly a camera through a row of gates and scrub back to any point in the flight.
 
-Add `implementation("io.github.sceneview:sceneview:4.86.0")` to your app, then paste the Kotlin file below. To see it running, open [Camera paths](https://sceneview.dev/open/?demo=camera-path) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.87.0")` to your app, then paste the Kotlin file below. To see it running, open [Camera paths](https://sceneview.dev/open/?demo=camera-path) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Build a Jetpack Compose camera flight through 3D rings with SceneView. Place the camera keyframes at the ring centers, add a pause and play button, and let me drag a slider to inspect any frame.
