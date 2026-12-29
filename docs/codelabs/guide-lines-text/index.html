@@ -46,7 +46,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=36f33c274e97">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=22a460da3534">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -54,7 +54,7 @@
   
 
 
-  <script src="/assets/analytics.js?v=36f33c274e97"></script>
+  <script src="/assets/analytics.js?v=22a460da3534"></script>
 <script id="__analytics">
 function __md_analytics() {
   var property = "G-HX1JWGSMTH";
@@ -99,7 +99,7 @@ function __md_analytics() {
   <link rel="preload" href="/assets/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="llms" href="/llms.txt" type="text/plain" title="SceneView API Index">
   <link rel="llms-full" href="/llms-full.txt" type="text/plain" title="SceneView Full API Reference">
-  <script src="/assets/theme.js?v=36f33c274e97"></script>
+  <script src="/assets/theme.js?v=22a460da3534"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://github.com/sceneview/sceneview#code", "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/sceneview/sceneview", "description": "SceneView: open-source 3D and AR for Android (Jetpack Compose, Filament, ARCore), web, and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0. The maintained successor to Google Sceneform.", "keywords": "3D, AR, augmented reality, Jetpack Compose, Compose Multiplatform, ARCore, Filament, glTF, GLB, Sceneform replacement", "license": "https://www.apache.org/licenses/LICENSE-2.0", "name": "SceneView", "programmingLanguage": ["Kotlin", "JavaScript"], "runtimePlatform": ["Android", "Jetpack Compose", "Compose Multiplatform desktop", "Web"], "url": "https://sceneview.dev/"}, {"@type": "TechArticle", "about": {"@id": "https://github.com/sceneview/sceneview#code"}, "description": "Draw 3D lines and polylines with LineNode and PathNode, and add camera-facing labels with TextNode in SceneView.", "headline": "Lines, paths, and text labels", "inLanguage": "en", "url": "https://sceneview.dev/docs/codelabs/guide-lines-text/"}]}</script>
 
   
@@ -216,7 +216,7 @@ function __md_analytics() {
 
 </div>
 
-<script src="/assets/site-data.js?v=36f33c274e97" defer></script>
+<script src="/assets/site-data.js?v=22a460da3534" defer></script>
     
     <div class="md-container" data-md-component="container">
       
@@ -1213,6 +1213,8 @@ function __md_analytics() {
       
         
       
+        
+      
     
     
     
@@ -1664,6 +1666,34 @@ function __md_analytics() {
     
   
     Ground Shadow Catcher
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/hotspots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hotspots on a 3D Model
   
 
     
@@ -3025,17 +3055,6 @@ function __md_analytics() {
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Parameters
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#positioning-labels" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3643,7 +3662,7 @@ function __md_analytics() {
   <span class="sv-sponsors__title" id="sv-sponsors-title">Sponsors</span>
   <a class="sv-sponsors__empty" data-sponsors-empty href="https://opencollective.com/sceneview/contribute">Your logo here — Become a sponsor</a>
 </div>
-<script src="/assets/sponsors-slot.js?v=36f33c274e97" defer></script>
+<script src="/assets/sponsors-slot.js?v=22a460da3534" defer></script>
 </nav>
                   </div>
                 </div>
@@ -3743,17 +3762,6 @@ function __md_analytics() {
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Parameters
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#positioning-labels" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3826,7 +3834,7 @@ function __md_analytics() {
 <ul>
 <li><strong><code>LineNode</code></strong> — a single line segment between two points</li>
 <li><strong><code>PathNode</code></strong> — a polyline through multiple points (open or closed)</li>
-<li><strong><code>TextNode</code></strong> — a text label rendered on a quad that faces the camera when given a <code>cameraPositionProvider</code></li>
+<li><strong><code>TextNode</code></strong> — a one-line label that faces the camera by default from 4.88</li>
 </ul>
 <hr />
 <h2 id="lines-and-paths">Lines and paths<a class="headerlink" href="#lines-and-paths" title="Permanent link">&para;</a></h2>
@@ -3870,84 +3878,26 @@ function __md_analytics() {
 </span></code></pre></div>
 <hr />
 <h2 id="text-labels">Text labels<a class="headerlink" href="#text-labels" title="Permanent link">&para;</a></h2>
-<p><code>TextNode</code> renders text to a bitmap and displays it on a quad that turns toward the camera
-when it is given a <code>cameraPositionProvider</code>.</p>
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">cameraNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCameraNode</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">SceneView</span><span class="p">(</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">,</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="n">modelLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelLoader</span><span class="p">,</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="n">cameraNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cameraNode</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="n">TextNode</span><span class="p">(</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">        </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Hello 3D!"</span><span class="p">,</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="n">fontSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">48f</span><span class="p">,</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">        </span><span class="n">textColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">android</span><span class="p">.</span><span class="na">graphics</span><span class="p">.</span><span class="na">Color</span><span class="p">.</span><span class="na">WHITE</span><span class="p">,</span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="n">backgroundColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="n">xCC000000</span><span class="p">.</span><span class="na">toInt</span><span class="p">(),</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">        </span><span class="n">typeface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Typeface</span><span class="p">.</span><span class="na">DEFAULT_BOLD</span><span class="p">,</span>
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">        </span><span class="n">widthMeters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.6f</span><span class="p">,</span>
-</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">        </span><span class="n">heightMeters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.2f</span><span class="p">,</span>
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">        </span><span class="c1">// Read by the node on each frame — no Compose state, no recomposition.</span>
-</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">        </span><span class="n">cameraPositionProvider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cameraNode</span><span class="p">.</span><span class="na">worldPosition</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">    </span><span class="p">)</span>
-</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="p">}</span>
+<p>From Android 4.88, <code>TextNode("Hello")</code> faces the scene camera. The label is <code>height</code> meters
+tall including padding. Its width follows the measured single line, including changes to the
+text or typeface. An optional <code>maxWidth</code> shrinks both dimensions to fit. Colors use
+<code>androidx.compose.ui.graphics.Color</code>. Use <code>backgroundColor = Color.Transparent</code> for letters alone.
+A fixed local <code>rotation</code> overrides the camera. Use <code>Rotation(0f)</code> for a wall or
+<code>Rotation(x = -90f)</code> for a tabletop.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">SceneView</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">TextNode</span><span class="p">(</span><span class="s">"Hello 3D!"</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.2f</span><span class="p">)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>A label off the view axis that must stay a rectangle (a card beside the model) should not face
 the eye, which shows it as a parallelogram: see
 <a href="../../nodes/#what-facing-the-camera-means">What "facing the camera" means</a> for the
 screen-parallel form.</p>
-<h3 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h3>
-<table class="stacked-table">
-<thead>
-<tr>
-<th data-label="Parameter">Parameter</th>
-<th data-label="Effect">Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td data-label="Parameter"><code>text</code></td>
-<td data-label="Effect">The string to display</td>
-</tr>
-<tr>
-<td data-label="Parameter"><code>fontSize</code></td>
-<td data-label="Effect">Font size in pixels for the bitmap texture</td>
-</tr>
-<tr>
-<td data-label="Parameter"><code>textColor</code></td>
-<td data-label="Effect">ARGB text color</td>
-</tr>
-<tr>
-<td data-label="Parameter"><code>backgroundColor</code></td>
-<td data-label="Effect">ARGB background fill</td>
-</tr>
-<tr>
-<td data-label="Parameter"><code>typeface</code></td>
-<td data-label="Effect"><code>android.<wbr>graphics.<wbr>Typeface</code> of the text (default <code>Typeface.<wbr>DEFAULT_BOLD</code>)</td>
-</tr>
-<tr>
-<td data-label="Parameter"><code>widthMeters</code> / <code>heightMeters</code></td>
-<td data-label="Effect">Size of the quad in world space (read once, at creation)</td>
-</tr>
-<tr>
-<td data-label="Parameter"><code>position</code> / <code>scale</code></td>
-<td data-label="Effect">Local transform of the label</td>
-</tr>
-<tr>
-<td data-label="Parameter"><code>cameraPositionProvider</code></td>
-<td data-label="Effect">Lambda returning camera position — label faces the camera. Without it the label does not turn</td>
-</tr>
-</tbody>
-</table>
-<p>The backing bitmap is 512 × 128 px. <code>bitmapWidth</code> / <code>bitmapHeight</code> are not parameters of the
-composable: they belong to the constructor of the node class, <code>io.github.sceneview.node.TextNode</code>.</p>
 <h3 id="positioning-labels">Positioning labels<a class="headerlink" href="#positioning-labels" title="Permanent link">&para;</a></h3>
 <p>Set the label's position like any node:</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">TextNode</span><span class="p">(</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Earth"</span><span class="p">,</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2f</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0f</span><span class="p">),</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="n">cameraPositionProvider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cameraNode</span><span class="p">.</span><span class="na">worldPosition</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">)</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2f</span><span class="p">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span>
 </span></code></pre></div>
 <hr />
 <h2 id="combining-lines-and-labels">Combining lines and labels<a class="headerlink" href="#combining-lines-and-labels" title="Permanent link">&para;</a></h2>
@@ -3962,13 +3912,11 @@ composable: they belong to the constructor of the node class, <code>io.github.sc
 </span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="c1">// Label at midpoint</span>
 </span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="n">TextNode</span><span class="p">(</span>
 </span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">        </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"2.0 m"</span><span class="p">,</span>
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">        </span><span class="n">fontSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">36f</span><span class="p">,</span>
-</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">        </span><span class="n">widthMeters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.4f</span><span class="p">,</span>
-</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">        </span><span class="n">heightMeters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.15f</span><span class="p">,</span>
-</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">        </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="m">0.2f</span><span class="p">,</span><span class="w"> </span><span class="m">0f</span><span class="p">),</span>
-</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">        </span><span class="n">cameraPositionProvider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cameraNode</span><span class="p">.</span><span class="na">worldPosition</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="p">)</span>
-</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="p">}</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">        </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.15f</span><span class="p">,</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">        </span><span class="n">maxWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.4f</span><span class="p">,</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">        </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Position</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.2f</span><span class="p">)</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">    </span><span class="p">)</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="p">}</span>
 </span></code></pre></div>
 <hr />
 <h2 id="whats-next">What's next<a class="headerlink" href="#whats-next" title="Permanent link">&para;</a></h2>
