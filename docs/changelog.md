@@ -2,6 +2,10 @@
 
 Release highlights, grouped by minor version. Dates and summaries describe the latest patch in each group. On each page, a version number links to its notes on [GitHub Releases](https://github.com/sceneview/sceneview/releases) where the release has them.
 
+- [SceneView 4.88.x](changelog/4.88.md) — 2026-12-29
+
+    Play and scrub a camera path with SceneView(cameraPath = player).
+
 - [SceneView 4.87.x](changelog/4.87.md) — 2026-12-29
 
     Put a Compose button in 3D or AR with ViewNode { Button(onClick = onClick) { Text("Use gold") } }.

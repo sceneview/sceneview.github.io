@@ -2,7 +2,7 @@
 
 Add numbered, tappable annotations to a 3D model in Jetpack Compose and hide them when the model turns away.
 
-Add `implementation("io.github.sceneview:sceneview:4.87.0")` to your app, then paste the Kotlin file below. To see it running, open [Configurator](https://sceneview.dev/open/?demo=product-configurator) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.88.0")` to your app, then paste the Kotlin file below. To see it running, open [Configurator](https://sceneview.dev/open/?demo=product-configurator) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Show a watch with two accessible hotspots in SceneView. Tap a dot to read a note, orbit and pinch to zoom, and tap the model to find coordinates for a new point of interest.

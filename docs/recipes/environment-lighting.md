@@ -5,7 +5,7 @@
 
 Light a scene with a 360° photo or an HDR file: sky, reflections and sun.
 
-Add `implementation("io.github.sceneview:sceneview:4.87.0")` to your app, then paste the Kotlin file below. To see it running, open [Lighting](https://sceneview.dev/open/?demo=lighting) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.88.0")` to your app, then paste the Kotlin file below. To see it running, open [Lighting](https://sceneview.dev/open/?demo=lighting) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Render a 3D GLB model in Jetpack Compose lit by a 360° panorama photo or an HDR file, with its reflections on the model, the panorama in the background and the shadow of the model on the ground.

@@ -13,8 +13,8 @@ in [`llms-full.txt`](https://sceneview.dev/llms-full.txt), under “Imports”.
 
 ```kotlin
 // build.gradle
-implementation("io.github.sceneview:sceneview:4.87.0")     // 3D
-implementation("io.github.sceneview:arsceneview:4.87.0")    // AR + 3D
+implementation("io.github.sceneview:sceneview:4.88.0")     // 3D
+implementation("io.github.sceneview:arsceneview:4.88.0")    // AR + 3D
 ```
 
 ---

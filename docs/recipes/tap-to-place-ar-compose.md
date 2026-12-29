@@ -2,7 +2,7 @@
 
 ## Answer
 
-Add `implementation("io.github.sceneview:arsceneview:4.87.0")` and use `ARSceneView` with `onTap` (4.88+).
+Add `implementation("io.github.sceneview:arsceneview:4.88.0")` and use `ARSceneView` with `onTap` (4.88+).
 Tap a tracked plane to place a model. Each tap creates a separate anchor. For a single model that appears without a tap, use [`AutoPlacementScene`](ar-tap-to-place.md).
 Do not use `arsceneview:2.2.1` or older: it pulls Filament 1.52, and Google Play blocks app updates that ship it from 1 February 2027 (16 KB memory pages).
 
@@ -88,7 +88,7 @@ use the tap handler above. To place one model automatically, follow the
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("io.github.sceneview:arsceneview:4.87.0")
+    implementation("io.github.sceneview:arsceneview:4.88.0")
 }
 ```
 

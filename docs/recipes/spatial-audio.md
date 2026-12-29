@@ -2,7 +2,7 @@
 
 Hear a bell cross from left to right with a moving ball.
 
-Add `implementation("io.github.sceneview:sceneview:4.87.0")` to your app, then paste the Kotlin file below. To see it running, open [Spatial audio](https://sceneview.dev/open/?demo=spatial-audio) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.88.0")` to your app, then paste the Kotlin file below. To see it running, open [Spatial audio](https://sceneview.dev/open/?demo=spatial-audio) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Build a Jetpack Compose scene with a ball moving from left to right. Make a looping mono bell follow the ball, listen from the camera, and pause playback when the screen stops.
