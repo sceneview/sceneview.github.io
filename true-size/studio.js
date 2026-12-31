@@ -1,8 +1,8 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, DirectionalLight, ShadowMaterial, PlaneGeometry, Mesh,
   PMREMGenerator, RoomEnvironment, PCFShadowMap, NeutralToneMapping, GLTFLoader,
-} from './three.min.js?v=027412998210'
-import { objects } from './scale.mjs?v=027412998210'
+} from './three.min.js?v=2f6a687d2a89'
+import { objects } from './scale.mjs?v=2f6a687d2a89'
 
 export function studio(canvas, context) {
   const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true })
