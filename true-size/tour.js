@@ -1,5 +1,5 @@
-import { objects, last, clamp, layout, measurement, positionAt, tick } from './scale.mjs?v=b868fb97f1dd'
-import { bindSharing, room } from './share.js?v=b868fb97f1dd'
+import { objects, last, clamp, layout, measurement, positionAt, tick } from './scale.mjs?v=027412998210'
+import { bindSharing, room } from './share.js?v=027412998210'
 
 const $ = selector => document.querySelector(selector)
 const stage = $('.ts-stage')
@@ -63,7 +63,7 @@ async function startStudio() {
   preload.crossOrigin = 'anonymous'
   preload.href = './models/' + objects[selected].id + '.glb'
   document.head.append(preload)
-  const { studio } = await import('./studio.js?v=b868fb97f1dd')
+  const { studio } = await import('./studio.js?v=027412998210')
   engine = studio(canvas, gl)
   requestModel(objects[selected])
   invalidate()
