@@ -55,7 +55,7 @@ export async function room(item) {
   $('#app').scrollTop = 0
   if (android || apple) return
   try {
-    const { renderQrSvg } = await import('/js/qrcode-min.js?v=87038092c92d')
+    const { renderQrSvg } = await import('/js/qrcode-min.js?v=b868fb97f1dd')
     const svg = await renderQrSvg(page + '#room/' + item.id, { size: 172, padding: 4 })
     if ($('#app').open && $('#download').href.endsWith(file)) qr.innerHTML = svg
   } catch {

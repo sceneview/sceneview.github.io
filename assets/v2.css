@@ -1,42 +1,43 @@
 @layer roles, base, pages, chrome, components;
 /* Shared generated roles; v3 art direction may refine them locally. */
-@import url('/assets/design-tokens.css?v=87038092c92d') layer(roles);
-@import url('/assets/home.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/ai-3d-ar-app-android.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/ai-3d.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/companies.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/credits.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/embed.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/furniture-fit-stairs-doors.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/geometry-demo.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/go-android.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/go-chatgpt.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/go-claude.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/go-codex.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/go-discord.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/go-github.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/go-ios.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/go-mcp.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/go-npm.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/go-sponsor.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/go-web.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/go.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/open.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/photo-to-3d-shopify.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/platforms-showcase.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/preview-embed.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/preview.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/privacy.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/rerun.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/scene-lab.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/showcase.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/true-size.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/use-cases.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/view.css?v=87038092c92d') layer(pages);
-@import url('/assets/pages/web.css?v=87038092c92d') layer(pages);
-@import url('/assets/scene-gate.css?v=87038092c92d') layer(pages);
+@import url('/assets/design-tokens.css?v=b868fb97f1dd') layer(roles);
+@import url('/assets/home.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/ai-3d-ar-app-android.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/ai-3d.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/companies.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/credits.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/embed.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/furniture-fit-stairs-doors.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/geometry-demo.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/go-android.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/go-chatgpt.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/go-claude.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/go-codex.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/go-discord.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/go-github.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/go-ios.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/go-mcp.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/go-npm.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/go-sponsor.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/go-web.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/go.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/open.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/photo-to-3d-shopify.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/platforms-showcase.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/preview-embed.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/preview.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/privacy.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/production.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/rerun.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/scene-lab.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/showcase.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/true-size.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/use-cases.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/view.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/pages/web.css?v=b868fb97f1dd') layer(pages);
+@import url('/assets/scene-gate.css?v=b868fb97f1dd') layer(pages);
 
-@import url('/assets/chrome.css?v=87038092c92d') layer(chrome);
+@import url('/assets/chrome.css?v=b868fb97f1dd') layer(chrome);
 
 @layer base {
 
@@ -1610,6 +1611,7 @@ body[data-sheet-credits] .credits-card__files{font:var(--web-small);color:var(--
 .page-intro.compact h1{font:var(--web-title);margin-bottom:var(--space-4);}
 .page-intro.compact p{margin:0;}
 .page-intro.compact .crumbs{margin-bottom:var(--space-8);}
+body[data-sheet-production] .prod-body h3{font:var(--web-title);letter-spacing:var(--web-title-tracking);margin:0;}
 .playground-layout{grid-template-columns:minmax(0,1fr) 330px;gap:var(--space-24);align-items:start;padding-bottom:var(--space-48);}
 .playground-stage-col{display:flex;flex-direction:column;gap:var(--space-24);min-width:0;}
 .lab-stage{height:clamp(460px,56vh,560px);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-stage);}
