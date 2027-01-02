@@ -113,7 +113,7 @@
   <div class="cover ">
     <h1 class="cover"><span>texture</span><wbr></wbr><span><span>Size</span></span></h1>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="texture-size.html"><span class="token function">textureSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">count<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><p class="paragraph">Side of the square data texture needed to hold <a href="texture-size.html">count</a> texels: the smallest <code class="lang-kotlin">w</code> with <code class="lang-kotlin">w * w &gt;= count</code> (minimum 1 — Filament rejects 0-sized textures).</p><p class="paragraph">Square because <code class="lang-kotlin">splat.mat</code> derives both texel coordinates from the single <code class="lang-kotlin">texWidth</code> parameter.</p></div></div>
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="texture-size.html"><span class="token function">textureSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">count<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><p class="paragraph">Texture width for a cloud of <a href="texture-size.html">count</a> splats, the smallest <code class="lang-kotlin">w</code> with <code class="lang-kotlin">w * w &gt;= count</code> (minimum 1 — Filament rejects 0-sized textures).</p><p class="paragraph">All levels use this width. The shader derives both texel coordinates from <code class="lang-kotlin">texWidth</code>.</p></div></div>
 </div>
     <div class="footer">
         <div class="footer--container">
@@ -124,7 +124,7 @@
                     <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
                         Dokka
                     </a>
-                    <div>© 2026 Copyright</div>
+                    <div>© 2027 Copyright</div>
                 </div>
             </div>
         </div>

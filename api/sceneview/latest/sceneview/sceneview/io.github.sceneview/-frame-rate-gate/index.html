@@ -182,7 +182,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="did-render.html"><span class="token function">didRender</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">frameTimeNanos<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Closes the settle window once <a href="did-render.html">frameTimeNanos</a> has reached its deadline and at least <span data-unresolved-link="io.github.sceneview//SETTLE_MIN_PRESENTED_FRAMES/#/PointingToDeclaration/">SETTLE_MIN_PRESENTED_FRAMES</span> frames were presented since the last change. Called only when a frame really reached the surface: it is presented frames that carry Filament's upload and prefiltering work, so a window closed on ticks that drew nothing would not have waited for anything.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="did-render.html"><span class="token function">didRender</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">frameTimeNanos<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Closes the settle window once <a href="did-render.html">frameTimeNanos</a> has reached its deadline and at least <span data-unresolved-link="io.github.sceneview//SETTLE_MIN_PRESENTED_FRAMES/#/PointingToDeclaration/">SETTLE_MIN_PRESENTED_FRAMES</span> frames were submitted since the last change. Only submitted frames carry Filament's upload and prefiltering work. Refused ticks do not count.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -231,7 +231,7 @@
                     <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
                         Dokka
                     </a>
-                    <div>© 2026 Copyright</div>
+                    <div>© 2027 Copyright</div>
                 </div>
             </div>
         </div>

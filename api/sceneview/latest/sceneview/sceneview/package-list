@@ -1941,15 +1941,11 @@ $dokka.location:io.github.sceneview.node/SplatNode/batches/#/PointingToDeclarati
 $dokka.location:io.github.sceneview.node/SplatNode/boundingBox/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/bounding-box.html
 $dokka.location:io.github.sceneview.node/SplatNode/cameraPositionProvider/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/camera-position-provider.html
 $dokka.location:io.github.sceneview.node/SplatNode/center/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/center.html
-$dokka.location:io.github.sceneview.node/SplatNode/colorOpacityTexture/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/color-opacity-texture.html
 $dokka.location:io.github.sceneview.node/SplatNode/destroy/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/destroy.html
 $dokka.location:io.github.sceneview.node/SplatNode/drawnSplatCount/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/drawn-splat-count.html
 $dokka.location:io.github.sceneview.node/SplatNode/materialInstances/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/material-instances.html
 $dokka.location:io.github.sceneview.node/SplatNode/materialLoader/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/material-loader.html
 $dokka.location:io.github.sceneview.node/SplatNode/onFrame/#kotlin.Long/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/on-frame.html
-$dokka.location:io.github.sceneview.node/SplatNode/orderTexture/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/order-texture.html
-$dokka.location:io.github.sceneview.node/SplatNode/positionScaleTexture/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/position-scale-texture.html
-$dokka.location:io.github.sceneview.node/SplatNode/rotationScaleTexture/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/rotation-scale-texture.html
 $dokka.location:io.github.sceneview.node/SplatNode/shownSplats/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/shown-splats.html
 $dokka.location:io.github.sceneview.node/SplatNode/splatCloud/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/splat-cloud.html
 $dokka.location:io.github.sceneview.node/SplatNode/splatCount/#/PointingToDeclaration/sceneview/io.github.sceneview.node/-splat-node/splat-count.html
@@ -2223,6 +2219,8 @@ $dokka.location:io.github.sceneview//DEFAULT_MAIN_LIGHT_DIRECTION/#/PointingToDe
 $dokka.location:io.github.sceneview//DEFAULT_MAIN_LIGHT_INTENSITY/#/PointingToDeclaration/sceneview/io.github.sceneview/-d-e-f-a-u-l-t_-m-a-i-n_-l-i-g-h-t_-i-n-t-e-n-s-i-t-y.html
 $dokka.location:io.github.sceneview//DEFAULT_OBJECT_POSITION/#/PointingToDeclaration/sceneview/io.github.sceneview/-d-e-f-a-u-l-t_-o-b-j-e-c-t_-p-o-s-i-t-i-o-n.html
 $dokka.location:io.github.sceneview//DimensionMarks/io.github.sceneview.SceneScope#dev.romainguy.kotlin.math.Float3#kotlin.Function1[kotlin.Float,kotlin.String]#dev.romainguy.kotlin.math.Float3#androidx.compose.ui.graphics.Color#androidx.compose.ui.graphics.Color#androidx.compose.ui.graphics.Color#kotlin.Boolean#kotlin.Float#kotlin.Function0[dev.romainguy.kotlin.math.Float3]?#kotlin.Float#dev.romainguy.kotlin.math.Float3?#io.github.sceneview.DimensionTagClearance?/PointingToDeclaration/sceneview/io.github.sceneview/-dimension-marks.html
+$dokka.location:io.github.sceneview//LocalAdaptiveSavings/#/PointingToDeclaration/sceneview/io.github.sceneview/-local-adaptive-savings.html
+$dokka.location:io.github.sceneview//LocalRenderQuality/#/PointingToDeclaration/sceneview/io.github.sceneview/-local-render-quality.html
 $dokka.location:io.github.sceneview//NULL_ENTITY/#/PointingToDeclaration/sceneview/io.github.sceneview/-n-u-l-l_-e-n-t-i-t-y.html
 $dokka.location:io.github.sceneview//ProvideHotspots/io.github.sceneview.SceneRenderer#kotlin.Function0[kotlin.Unit]/PointingToDeclaration/sceneview/io.github.sceneview/-provide-hotspots.html
 $dokka.location:io.github.sceneview//ProvideSceneAudio/io.github.sceneview.SceneRenderer#io.github.sceneview.node.CameraNode#androidx.lifecycle.Lifecycle#kotlin.Function0[kotlin.Unit]/PointingToDeclaration/sceneview/io.github.sceneview/-provide-scene-audio.html
@@ -2357,6 +2355,12 @@ $dokka.location:io.github.sceneview/Aabb/isEmpty/#/PointingToDeclaration/scenev
 $dokka.location:io.github.sceneview/Aabb/max/#/PointingToDeclaration/sceneview/io.github.sceneview/-aabb/max.html
 $dokka.location:io.github.sceneview/Aabb/min/#/PointingToDeclaration/sceneview/io.github.sceneview/-aabb/min.html
 $dokka.location:io.github.sceneview/Aabb/union/#io.github.sceneview.Aabb/PointingToDeclaration/sceneview/io.github.sceneview/-aabb/union.html
+$dokka.location:io.github.sceneview/AdaptiveSavings///PointingToDeclaration/sceneview/io.github.sceneview/-adaptive-savings/index.html
+$dokka.location:io.github.sceneview/AdaptiveSavings/AdaptiveSavings/#kotlin.Float#kotlin.Boolean#kotlin.Boolean#kotlin.Boolean/PointingToDeclaration/sceneview/io.github.sceneview/-adaptive-savings/-adaptive-savings.html
+$dokka.location:io.github.sceneview/AdaptiveSavings/hardShadows/#/PointingToDeclaration/sceneview/io.github.sceneview/-adaptive-savings/hard-shadows.html
+$dokka.location:io.github.sceneview/AdaptiveSavings/noAmbientOcclusion/#/PointingToDeclaration/sceneview/io.github.sceneview/-adaptive-savings/no-ambient-occlusion.html
+$dokka.location:io.github.sceneview/AdaptiveSavings/noAntiAliasing/#/PointingToDeclaration/sceneview/io.github.sceneview/-adaptive-savings/no-anti-aliasing.html
+$dokka.location:io.github.sceneview/AdaptiveSavings/resolutionScale/#/PointingToDeclaration/sceneview/io.github.sceneview/-adaptive-savings/resolution-scale.html
 $dokka.location:io.github.sceneview/AssetLoadState.Available///PointingToDeclaration/sceneview/io.github.sceneview/-asset-load-state/-available/index.html
 $dokka.location:io.github.sceneview/AssetLoadState.Failed///PointingToDeclaration/sceneview/io.github.sceneview/-asset-load-state/-failed/index.html
 $dokka.location:io.github.sceneview/AssetLoadState.Failed/Failed/#kotlin.Throwable/PointingToDeclaration/sceneview/io.github.sceneview/-asset-load-state/-failed/-failed.html
@@ -2498,6 +2502,7 @@ $dokka.location:io.github.sceneview/RenderInvalidator/attach/#io.github.scenevie
 $dokka.location:io.github.sceneview/RenderInvalidator/attach/#io.github.sceneview.FrameRateGate/PointingToDeclaration/sceneview/io.github.sceneview/-render-invalidator/attach.html
 $dokka.location:io.github.sceneview/RenderInvalidator/detach/#io.github.sceneview.FrameRateGate/PointingToDeclaration/sceneview/io.github.sceneview/-render-invalidator/detach.html
 $dokka.location:io.github.sceneview/RenderInvalidator/requestRender/#/PointingToDeclaration/sceneview/io.github.sceneview/-render-invalidator/request-render.html
+$dokka.location:io.github.sceneview/RenderQuality.Adaptive///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}sceneview/io.github.sceneview/-render-quality/-adaptive/index.html
 $dokka.location:io.github.sceneview/RenderQuality.Cinematic///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}sceneview/io.github.sceneview/-render-quality/-cinematic/index.html
 $dokka.location:io.github.sceneview/RenderQuality.Default///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}sceneview/io.github.sceneview/-render-quality/-default/index.html
 $dokka.location:io.github.sceneview/RenderQuality.Performance///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}sceneview/io.github.sceneview/-render-quality/-performance/index.html
@@ -2549,6 +2554,7 @@ $dokka.location:io.github.sceneview/SceneRenderer/SceneRenderer/#com.google.andr
 $dokka.location:io.github.sceneview/SceneRenderer/applyResize/#kotlin.Int#kotlin.Int/PointingToDeclaration/sceneview/io.github.sceneview/-scene-renderer/apply-resize.html
 $dokka.location:io.github.sceneview/SceneRenderer/attachToSurfaceView/#android.view.SurfaceView#kotlin.Boolean#android.content.Context#android.view.Display#kotlin.Function1[android.view.MotionEvent,kotlin.Unit]?/PointingToDeclaration/sceneview/io.github.sceneview/-scene-renderer/attach-to-surface-view.html
 $dokka.location:io.github.sceneview/SceneRenderer/attachToTextureView/#android.view.TextureView#kotlin.Boolean#android.content.Context#android.view.Display#kotlin.Function1[android.view.MotionEvent,kotlin.Unit]?/PointingToDeclaration/sceneview/io.github.sceneview/-scene-renderer/attach-to-texture-view.html
+$dokka.location:io.github.sceneview/SceneRenderer/collisionSystem/#/PointingToDeclaration/sceneview/io.github.sceneview/-scene-renderer/collision-system.html
 $dokka.location:io.github.sceneview/SceneRenderer/destroy/#/PointingToDeclaration/sceneview/io.github.sceneview/-scene-renderer/destroy.html
 $dokka.location:io.github.sceneview/SceneRenderer/isAttached/#/PointingToDeclaration/sceneview/io.github.sceneview/-scene-renderer/is-attached.html
 $dokka.location:io.github.sceneview/SceneRenderer/maxRefreshRate/#/PointingToDeclaration/sceneview/io.github.sceneview/-scene-renderer/max-refresh-rate.html

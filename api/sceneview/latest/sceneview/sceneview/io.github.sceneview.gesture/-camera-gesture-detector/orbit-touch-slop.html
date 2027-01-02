@@ -113,7 +113,7 @@
   <div class="cover ">
     <h1 class="cover"><span>orbit</span><wbr></wbr><span>Touch</span><wbr></wbr><span><span>Slop</span></span></h1>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="orbit-touch-slop.html">orbitTouchSlop</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><p class="paragraph">How far, in pixels, one finger must travel before its stream becomes an orbit (#3641).</p><p class="paragraph">A real fingertip reports several moves during a plain tap: an orbit that began with them would cancel the double-tap zoom, and any idle animation that ends when the user grabs the camera. Measured from where the finger landed; the camera follows what goes past it.</p><p class="paragraph">Defaults to the platform's 8 dp touch slop — the very distance under which <a href="https://developer.android.com/reference/kotlin/android/view/GestureDetector.html">android.view.GestureDetector</a> still calls a touch a tap, so a tap and an orbit can never both claim the same finger. <code class="lang-kotlin">SceneView</code> overrides it with the device's own <a href="https://developer.android.com/reference/kotlin/android/view/ViewConfiguration.html#getscaledtouchslop">ViewConfiguration.getScaledTouchSlop</a>. With <code class="lang-kotlin">0f</code> the first move begins an orbit.</p></div></div>
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sceneview/main"><div class="symbol monospace"><span class="token keyword">var </span><a href="orbit-touch-slop.html">orbitTouchSlop</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><p class="paragraph">How far, in pixels, one finger must travel before its stream becomes an orbit (#3641).</p><p class="paragraph">A real fingertip reports several moves during a plain tap: an orbit that began with them would cancel the double-tap zoom, and any idle animation that ends when the user grabs the camera. Measured from where the finger landed; the camera follows what goes past it.</p><p class="paragraph">Defaults to the platform's 8 dp touch slop — the very distance under which <a href="https://developer.android.com/reference/kotlin/android/view/GestureDetector.html">android.view.GestureDetector</a> still calls a touch a tap, so a tap and an orbit can never both claim the same finger. <code class="lang-kotlin">SceneView</code> overrides it with the device's own <a href="https://developer.android.com/reference/kotlin/android/view/ViewConfiguration.html#getScaledTouchSlop()">ViewConfiguration.getScaledTouchSlop</a>. With <code class="lang-kotlin">0f</code> the first move begins an orbit.</p></div></div>
 </div>
     <div class="footer">
         <div class="footer--container">
@@ -124,7 +124,7 @@
                     <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
                         Dokka
                     </a>
-                    <div>© 2026 Copyright</div>
+                    <div>© 2027 Copyright</div>
                 </div>
             </div>
         </div>
