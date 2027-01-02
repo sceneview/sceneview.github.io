@@ -5,7 +5,7 @@
 
 Cast a shadow from a directional light in `SceneView` without showing a floor.
 
-Add `implementation("io.github.sceneview:sceneview:4.88.0")` to your app, then paste the Kotlin file below.
+Add `implementation("io.github.sceneview:sceneview:4.89.0")` to your app, then paste the Kotlin file below.
 
 !!! example "Prompt for a coding agent"
     Display a 3D GLB model in Jetpack Compose on a transparent background with a soft real cast shadow underneath it and no visible floor.

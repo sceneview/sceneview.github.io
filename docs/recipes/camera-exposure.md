@@ -2,7 +2,7 @@
 
 My AR object is too dark or too bright in the room, or the camera image itself is too dark.
 
-Add `implementation("io.github.sceneview:arsceneview:4.88.0")` to your app, then paste the Kotlin file below.
+Add `implementation("io.github.sceneview:arsceneview:4.89.0")` to your app, then paste the Kotlin file below.
 
 !!! example "Prompt for a coding agent"
     Build an Android AR screen in Jetpack Compose where I tap to place a 3D model, with a slider that makes the model brighter or darker, from -2 to +2 stops, and leaves the camera image as it is.

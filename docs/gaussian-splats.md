@@ -4,7 +4,7 @@
 
 From 4.88, write `SceneView { SplatNode("splats/scan.splat") }`. The same call inside `ARSceneView` opens a scan in AR. For earlier versions, use `rememberSplatCloud("splats/scan.splat")?.let { SplatNode(splatCloud = it) }`.
 
-Add `io.github.sceneview:sceneview:4.88.0` for 3D or `io.github.sceneview:arsceneview:4.88.0` for AR. `.splat` files need SceneView 4.84 or later; `.spz` and `.ply` also open with older versions.
+Add `io.github.sceneview:sceneview:4.89.0` for 3D or `io.github.sceneview:arsceneview:4.89.0` for AR. `.splat` files need SceneView 4.84 or later; `.spz` and `.ply` also open with older versions.
 
 SceneView decodes the file off the main thread, renders oriented 2D covariance ellipses with Google Filament, splits clouds above 32,767 splats into instanced batches, and runs a back-to-front painter's sort off the main thread as the camera moves.
 
@@ -130,7 +130,7 @@ To control surrounding scene post-processing (shadows, SSAO, bloom, dynamic reso
 
 ## Parsing directly in Kotlin Multiplatform
 
-`SplatParser` lives in `io.github.sceneview:sceneview-core:4.88.0` with pure-Kotlin gzip and ZSTD decoders:
+`SplatParser` lives in `io.github.sceneview:sceneview-core:4.89.0` with pure-Kotlin gzip and ZSTD decoders:
 
 - `SplatParser.parse(bytes, fileName)` — reads all three formats. Pass a decoded file name, an absolute URL, or the path of a relative URL.
 - `SplatParser.fromSplat(bytes)` — decodes known raw SPLAT data without a file name.

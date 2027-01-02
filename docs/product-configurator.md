@@ -2,7 +2,7 @@
 
 Load the product as a GLB file, give `ModelNode` an `onPartTap`, and set a color on the part it gives you. `hit.part` is the part under the finger, the seat and not the whole chair. `hit.part.setColor(color)` changes that part only, and `hit.part.reset()` gives it its own material back.
 
-Add `io.github.sceneview:sceneview:4.88.0`. The path example uses 4.88 or later. From 4.84 to 4.87, pass a loaded instance as the first argument. The light, the camera gestures and the cleanup of the model when the screen closes are included.
+Add `io.github.sceneview:sceneview:4.89.0`. The path example uses 4.88 or later. From 4.84 to 4.87, pass a loaded instance as the first argument. The light, the camera gestures and the cleanup of the model when the screen closes are included.
 
 ## Let people tap a part and choose its color
 

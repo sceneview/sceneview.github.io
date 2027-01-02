@@ -2,7 +2,7 @@
 
 Show each GLB of a library as a transparent image in a Compose grid.
 
-Add `implementation("io.github.sceneview:sceneview:4.88.0")` to your app, then paste the Kotlin file below. To see it running, open [Model thumbnails](https://sceneview.dev/open/?demo=model-thumbnails) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.89.0")` to your app, then paste the Kotlin file below. To see it running, open [Model thumbnails](https://sceneview.dev/open/?demo=model-thumbnails) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Show a grid of GLB thumbnails in Jetpack Compose with ModelThumbnail. Share one offscreen renderer and cache across the cells.

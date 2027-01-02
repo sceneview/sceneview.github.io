@@ -5,7 +5,7 @@
 
 Show AR on a phone with ARCore and the same model in 3D on a phone without it, with no crash.
 
-Add `implementation("io.github.sceneview:arsceneview:4.88.0")` to your app, then paste the Kotlin file below.
+Add `implementation("io.github.sceneview:arsceneview:4.89.0")` to your app, then paste the Kotlin file below.
 
 !!! example "Prompt for a coding agent"
     Build an Android screen in Jetpack Compose that shows a product in AR with ARCore, offers to install Google Play Services for AR when it is missing, and shows the same 3D model without the camera on a phone that does not support AR.

@@ -2,8 +2,8 @@
 
 SceneView shows 3D models and AR in a Jetpack Compose app. This page says what the latest release brings,
 one sentence per thing. To install it, change one number:
-`io.github.sceneview:sceneview:4.88.0`, or
-`io.github.sceneview:arsceneview:4.88.0` for AR.
+`io.github.sceneview:sceneview:4.89.0`, or
+`io.github.sceneview:arsceneview:4.89.0` for AR.
 
 ## SceneView 4.84
 

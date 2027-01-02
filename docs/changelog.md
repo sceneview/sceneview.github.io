@@ -2,6 +2,10 @@
 
 Release highlights, grouped by minor version. Dates and summaries describe the latest patch in each group. On each page, a version number links to its notes on [GitHub Releases](https://github.com/sceneview/sceneview/releases) where the release has them.
 
+- [SceneView 4.89.x](changelog/4.89.md) — 2027-01-02
+
+    A lighter touch on a heavy Android scene.
+
 - [SceneView 4.88.x](changelog/4.88.md) — 2026-12-29
 
     Play and scrub a camera path with SceneView(cameraPath = player).

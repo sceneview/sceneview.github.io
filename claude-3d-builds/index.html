@@ -21,7 +21,7 @@
   <meta name="ai-ready" content="true">
   <meta name="mcp-server" content="npx -y sceneview-mcp">
   <meta name="llms-txt" content="https://sceneview.dev/llms.txt">
-  <script src="/assets/analytics.js?v=b1eb8d180185"></script>
+  <script src="/assets/analytics.js?v=3013a0926f8b"></script>
   <title>Check 3MF and STL files from Claude 3D Builds — SceneView</title>
   <meta name="description" content="Open a 3MF or STL from Claude 3D Builds in your browser. See it at true size on your table in AR and check for thin walls and overhangs on Android.">
   <meta name="apple-itunes-app" content="app-id=6790808866">
@@ -100,13 +100,13 @@
   }
   </script>
 
-  <script src="/assets/theme.js?v=b1eb8d180185"></script>
-  <script src="/assets/v2.js?v=b1eb8d180185" defer></script>
-  <script src="/assets/scene-gate.js?v=b1eb8d180185"></script>
-  <link rel="stylesheet" href="/assets/v2.css?v=b1eb8d180185">
-  <script src="/assets/site-data.js?v=b1eb8d180185" defer></script>
-  <script src="/assets/model-tools.js?v=b1eb8d180185" defer></script>
-  <script src="/assets/view-tools.js?v=b1eb8d180185" defer></script>
+  <script src="/assets/theme.js?v=3013a0926f8b"></script>
+  <script src="/assets/v2.js?v=3013a0926f8b" defer></script>
+  <script src="/assets/scene-gate.js?v=3013a0926f8b"></script>
+  <link rel="stylesheet" href="/assets/v2.css?v=3013a0926f8b">
+  <script src="/assets/site-data.js?v=3013a0926f8b" defer></script>
+  <script src="/assets/model-tools.js?v=3013a0926f8b" defer></script>
+  <script src="/assets/view-tools.js?v=3013a0926f8b" defer></script>
 </head>
 <body data-sheet-view data-tool-mode="claude-3d-builds">
   <a class="skip" href="#main">Skip to content</a>
@@ -393,7 +393,7 @@
           <p class="note"><a href="/docs/quickstart/#requirements">Setup</a> · JDK 21 · Android SDK 37. In an existing Compose app, add the dependency, copy the Kotlin file into your package and call <code>PrintInRoom(uri.toString())</code> with a readable document URI.</p>
           <div class="code-block">
             <div class="code-bar"><span>app/build.gradle.kts</span><button type="button" data-copy>Copy</button></div>
-            <pre tabindex="0"><code>implementation("io.github.sceneview:arsceneview:4.88.0")</code></pre>
+            <pre tabindex="0"><code>implementation("io.github.sceneview:arsceneview:4.89.0")</code></pre>
           </div>
           <div class="code-block">
             <div class="code-bar"><span>PrintInRoom.kt</span><button type="button" data-copy>Copy Kotlin</button></div>
@@ -433,7 +433,7 @@ fun PrintInRoom(
           const code = document.getElementById('android-qr');
           const target = document.querySelector('link[rel="canonical"]').href + '#android';
           try {
-            const { renderQrSvg } = await import('/js/qrcode-min.js?v=b1eb8d180185');
+            const { renderQrSvg } = await import('/js/qrcode-min.js?v=3013a0926f8b');
             code.innerHTML = await renderQrSvg(target, { size: 128, padding: 4 });
             code.hidden = document.getElementById('android-qr-label').hidden = false;
           } catch {

@@ -52,8 +52,8 @@ Follow these four steps sequentially on one screen before touching a second:
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("io.github.sceneview:arsceneview:4.88.0")   // AR (includes the 3D module)
-    // implementation("io.github.sceneview:sceneview:4.88.0")  // 3D only, no camera
+    implementation("io.github.sceneview:arsceneview:4.89.0")   // AR (includes the 3D module)
+    // implementation("io.github.sceneview:sceneview:4.89.0")  // 3D only, no camera
 }
 ```
 

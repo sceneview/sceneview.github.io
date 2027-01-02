@@ -2,7 +2,7 @@
 
 Build a knotted ribbon from vertices and triangles and change its width as you drag.
 
-Add `implementation("io.github.sceneview:sceneview:4.88.0")` to your app, then paste the Kotlin file below. To see it running, open [Custom geometry](https://sceneview.dev/open/?demo=custom-geometry) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.89.0")` to your app, then paste the Kotlin file below. To see it running, open [Custom geometry](https://sceneview.dev/open/?demo=custom-geometry) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Draw a trefoil knot in Jetpack Compose with SceneView. Generate a ribbon mesh in Kotlin, give it smooth normals, and update its width with a slider without reloading the geometry.

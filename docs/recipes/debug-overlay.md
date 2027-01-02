@@ -2,7 +2,7 @@
 
 Watch the frame rate and node count and see when rendering goes idle.
 
-Add `implementation("io.github.sceneview:sceneview:4.88.0")` to your app, then paste the Kotlin file below. To see it running, open [Performance test](https://sceneview.dev/open/?demo=debug-overlay) in the Android demo app.
+Add `implementation("io.github.sceneview:sceneview:4.89.0")` to your app, then paste the Kotlin file below. To see it running, open [Performance test](https://sceneview.dev/open/?demo=debug-overlay) in the Android demo app.
 
 !!! example "Prompt for a coding agent"
     Show a live frame rate, frame time and node count with DebugOverlay inside a Jetpack Compose SceneView. Let the scene stop drawing when the camera rests.
